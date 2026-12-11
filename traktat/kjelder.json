@@ -1676,6 +1676,22 @@
       "relation": "prøveopplegg"
     },
     {
+      "id": "prop-7-1741",
+      "proposition": "7.1741",
+      "section": null,
+      "note": "Tapa per 11. desember 2026. Kvar føreseiing vart forsegla i stolar-db før prøva vart opna, og står med forsegling, opning og utfall i FORSEGLINGAR.md der. Stilen: A2 i Studie A slo feil i Nasjonalmuseet og heldt i V&A; P1 og P2 i forsegla8, stolar etter 1915, slo feil, medan P3 heldt. Dette er føreseiing (xi) i registeret (2.202). Materialet: R1 og R2 i forsegla5, at setehøgda samlar seg att etter skiftet (3.2); N1 i forsegla2, at røyr og stang opnar sona under setet; E2 i forsegla2, at materialet bind understellet meir enn setehøgda (5.011, 5.012). Kroppen: forsegla10, at kontaktflata står fastare enn stolen elles (A), følgjer tida mindre (B) og varierer med stillinga til den som sit (C), der setebreidda slo feil i A og B, romdjupna i B og stillinga i C; E1 i forsegla2, at spreiinga i setehøgda målt på 3D-modellane er under fire femdelar av den minste av dei andre (6.672, 6.6721); E3 i forsegla2, at setet vert lågare når stolen vert breiare og djupare; S2 i forsegla2, at setesona daterer stolen høgst ti prosent betre enn medianåret (2.122); P2b i Rijksmuseum, at tidsbolkane ber meir enn to femdelar av spreiinga i ryggen; M1 i forsegla3, at krakkane i The Met ligg der stolsetet ligg (1.0211, 5.15). Krakken heldt i V&A og Nasjonalmuseet (t5 i forsegla2). Av 81 føreseiingar med eigen dom har 42 slått feil, 24 halde og 14 vore ugyldige; éi er utsett.",
+      "sources": [],
+      "relation": "tapsliste"
+    },
+    {
+      "id": "prop-7-1742",
+      "proposition": "7.1742",
+      "section": null,
+      "note": "Prøvene i stolar-db: forsegla4 T1 til T3; forsegla6 N1 til N3; forsegla9 D1 og D2, der dei nyskapande stolane låg nærare dei yngre; P4 i protokollen, der sju slo feil og sju var ugyldige; p02 f1 til f4, med f5 ugyldig; p04 nr. 1 og 2, med 3 og 4 ugyldige; p06 i V&A, der eksponenten vart om lag 1,3 og ikkje 2, medan prøva var ugyldig i Nasjonalmuseet; p09 F1, F3, F4 og F5, medan F2 heldt i Nasjonalmuseet. Utan forsegling vart det òg prøvd at stålet støyter trestolane frå seg etter 1925. Trestolane gjekk mot stålet (Studie D i manuskriptet «Kva held stolen på plass?», 5. desember 2026).",
+      "sources": [],
+      "relation": "tapsliste"
+    },
+    {
       "id": "prop-3-01",
       "proposition": "3.01",
       "section": null,

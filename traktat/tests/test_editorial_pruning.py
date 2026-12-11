@@ -11,7 +11,7 @@ PROPOSITIONS = dict(re.findall(r"\\begin\{formproposition\}\{([\d.]+)\}\{[datio]
 
 class EditorialPruning(unittest.TestCase):
     def test_redundant_propositions_are_removed(self):
-        self.assertEqual(len(PROPOSITIONS), 488)
+        self.assertEqual(len(PROPOSITIONS), 490)
         for number in ("5.7221", "6.201", "6.5111"):
             self.assertNotIn(number, PROPOSITIONS)
 
