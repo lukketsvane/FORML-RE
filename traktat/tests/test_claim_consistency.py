@@ -95,6 +95,76 @@ class ClaimConsistency(unittest.TestCase):
         self.assertIn("uverna utelatingar", proposition("7.1"))
         self.assertIn("mot alternativa og forløpet", proposition("7.24"))
 
+    def test_5641_bridges_prediction_and_regulation_to_discrete_steps(self):
+        text = proposition("5.641")
+        self.assertIn("prediksjon og regulering", text)
+        self.assertIn("diskrete steg", text)
+        self.assertIn("estimerte avvika", text)
+        self.assertIn("reguleringa vektar", text)
+
+    def test_layer_term_tuple_and_agent_role_distinctions(self):
+        p5721 = proposition("5.721")
+        self.assertIn("det generative laget", p5721)
+        self.assertIn("det epistemiske laget", p5721)
+        self.assertIn("laget for mål og gjennomføring", p5721)
+
+        p57231 = proposition("5.7231")
+        self.assertIn("dei tre ledda generering, vekting og gjennomføring", p57231)
+        self.assertNotIn("dei tre laga", p57231)
+
+        p572312 = proposition("5.72312")
+        self.assertIn("Eit mønster eller fråvær", p572312)
+        self.assertIn("stega, vektinga eller haldet", p572312)
+        self.assertNotIn("vurderinga", p572312)
+
+        p5724 = proposition("5.724")
+        self.assertIn(
+            r"skil grunnen \(\mathbb M\) og landskapet \(\Lambda\) frå dei tre laga",
+            p5724,
+        )
+
+        p6001 = proposition("6.001")
+        self.assertIn("tenkjer forma", p6001)
+        self.assertIn("vil ha henne", p6001)
+        self.assertIn("maktar henne", p6001)
+        self.assertIn("skal leve med henne", p6001)
+        self.assertIn("gjennom eit substrat som gjer navigasjonen mogleg", p6001)
+        self.assertNotIn("krev hjelp, meir kapasitet eller endra vilkår", p6001)
+
+        root = Path(__file__).resolve().parents[1]
+        short_tex = (root / "nettstad" / "kortversjon.tex").read_text(encoding="utf-8")
+        notes = {
+            n["id"]: n
+            for n in json.loads((root / "kjelder.json").read_text(encoding="utf-8"))["notes"]
+        }
+        self.assertIn("Når steg, vekting og hald er fastsette kvar for seg", short_tex)
+        self.assertNotIn("Når steg, vurdering og hald", short_tex)
+
+        self.assertIn(
+            "ikkje-markovsk historisk verknad eller ei autonom norm",
+            notes["prop-5-7231"]["note"],
+        )
+        self.assertIn(
+            "(x) Når steg, vekting og hald er fastsette kvar for seg",
+            notes["prop-7-174"]["note"],
+        )
+        self.assertNotIn("Når steg, vurdering og hald", notes["prop-7-174"]["note"])
+        self.assertIn(
+            "ikkje-markovsk historisk verknad eller ei autonom norm",
+            notes["prop-7-174"]["note"],
+        )
+
+    def test_6661_and_668_choice_outcome_progression(self):
+        p6661 = proposition("6.661")
+        self.assertIn("ikkje éi einskild form", p6661)
+        self.assertIn("korleis fordelinga flyttar seg", p6661)
+        self.assertIn("steg, estimat eller vekter", p6661)
+
+        p668 = proposition("6.68")
+        self.assertIn("grunnfordeling og vurdering", p668)
+        self.assertIn("kapasitet og faktiske vilkår", p668)
+        self.assertIn("mønstera av vern og skade", p668)
+
 
 if __name__ == "__main__":
     unittest.main()
