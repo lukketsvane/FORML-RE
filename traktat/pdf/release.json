@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "8265ba3c70decfbae797ba1198582ed30711e0c6f75e12dab896374595e6f359",
+  "sourceHash": "c9bc93514e75520ecaede138170fda14d8366eb5915a367b3884383fb0e93999",
   "inputs": {
     "edition.json": "d5af50384e1bb28881f3fda669dd86108fafab4c8320be4e7e5ec3f302053615",
     "figurar.json": "90acc772fc900a229770312c7ae371fbc792d81d7a2c45068bd2384f9af32c99",
-    "kjelder.json": "da8fd5326cc43528bea3e9996ede333862baee87995079f9d22e2d382f22ee56",
+    "kjelder.json": "1f3d5fa9d1a32dd4da76511fa2aca265d0db8868d5a9191d4e0338ac02f0e746",
     "layout/authoring.tex": "0ac14df9ba935c57df5270b10ed30ddb61be09016c483f7966e7315360031279",
     "layout/cover-stolar.png": "d36c004dc82d20f8897adacea5f2a0ad6846dba151e4d581ec44bc24c838545f",
     "layout/fonts/EBGaramond08-Italic.otf": "c9717f40d3d87bbcd874cbd31fca568f9e27cbaf68ac1d8886ad9c2122fc488f",
@@ -55,8 +55,8 @@
     "vercel.json": "486eb3b93b98cf6c8795127bed0822161e4dc062cf56da247f049964430574f8"
   },
   "outputs": {
-    "formlaere.pdf": "cd9de5d31566cae3b2a569e0b52cd789805c9e725e75eceb62f1f90419f4b572",
-    "formlaere-latex.zip": "3ec4a97879d438ec99588d60839bd4d1e9134ea3fe293b063376d655f8152c69"
+    "formlaere.pdf": "df409c1d9aa42c5c71de268f5c07481e9ffdb0cac79e8b2a78ad4cc20e03277d",
+    "formlaere-latex.zip": "722234a5390ec8b97d68a8600d7a2b83c0e448f600dbb01ec7002663f678e004"
   },
   "quality": {
     "pages": 105,
