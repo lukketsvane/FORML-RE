@@ -971,6 +971,13 @@
       "year": "1990",
       "verified_on": "2026-11-11",
       "verification_note": "Forfattarar, tittel, redaktørar, forlag og år kontrollerte 11. november 2026. Sidetalet er ikkje stadfesta og er difor utelate."
+    },
+    {
+      "id": "180",
+      "citation": "Levin, M. (2026). Ingressing Minds: Causal, Non-Physical Patterns In-Form Natural, Synthetic, and Hybrid Embodiments. Philosophies, 11(5), 161.",
+      "year": "2026",
+      "url": "https://doi.org/10.3390/philosophies11050161",
+      "verified_on": "2026-12-14"
     }
   ],
   "notes": [
@@ -1354,6 +1361,16 @@
         "93"
       ],
       "relation": "designfagleg vidareføring"
+    },
+    {
+      "id": "prop-6-301",
+      "proposition": "6.301",
+      "section": null,
+      "note": "Levin kallar dette innstiging: mønster frå eit ordna, ikkje-fysisk rom av moglege former kjem til syne gjennom kroppar, maskiner og gjenstandar, og det kjem meir ut enn det som vart lagt inn. Prøva er ein rekneskap over kva handa, materialet, førebiletet og kopieringa forklarer. Hypotesen fell dersom resten er null i prøve etter prøve og ikkje fører til nye funn.",
+      "sources": [
+        "180"
+      ],
+      "relation": "prøveopplegg"
     },
     {
       "id": "prop-6-31",
@@ -2038,6 +2055,16 @@
       "note": "Uforklart er korleis den felles reguleringa vert halden, og kva tilgang den nye avgrensinga gjev.",
       "sources": [],
       "relation": "avgrensing"
+    },
+    {
+      "id": "prop-1-2223",
+      "proposition": "1.2223",
+      "section": null,
+      "note": "Hypotesen er Levins: mønstera spenner frå statiske matematiske sanningar til aktive mønster som åtferdsvitskapen ville kjenne att som sinn, og forholdet mellom sinn og kropp er det same som mellom matematiske fakta og fysikken.",
+      "sources": [
+        "180"
+      ],
+      "relation": "vidareføring"
     }
   ],
   "aliases": {
