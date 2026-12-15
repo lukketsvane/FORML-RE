@@ -4,9 +4,9 @@
 
 ## Originalkjelder og påstandar
 
-Armand Hatchuel og Benoît Weil, *A New Approach of Innovative Design: An Introduction to C-K Theory* (ICED 2003, 15 PDF-sider), lokal originalkopi: [original-PDF i referansearkivet](../../references/referansar/HatchuelWeil_2003_CK_Theory.pdf).
+Armand Hatchuel og Benoît Weil, *A New Approach of Innovative Design: An Introduction to C-K Theory* (ICED 2003, 15 PDF-sider).
 
-Hatchuel og Weil, *C-K Design Theory: An Advanced Formulation*, Research in Engineering Design, 19, 181–192 (volumår 2009; publisert digitalt 19. august 2008), DOI [10.1007/s00163-008-0043-4](https://doi.org/10.1007/s00163-008-0043-4), [lokal original-PDF](../../references/referansar/HatchuelWeil_2009_CK_DesignTheory.pdf).
+Hatchuel og Weil, *C-K Design Theory: An Advanced Formulation*, Research in Engineering Design, 19, 181–192 (volumår 2009; publisert digitalt 19. august 2008), DOI [10.1007/s00163-008-0043-4](https://doi.org/10.1007/s00163-008-0043-4).
 
 **Viktig historisk korreksjon:** 2003-artikkelen framstiller allereie C–K som ei samlande designteori, og drøftar andre formelle teoriar som spesialtilfelle. Formlæra kan ikkje hevde prioritet for sjølve ideen om ein felles teori, og må difor overgå eit konkret, tidlegare samlingsforsøk.
 
