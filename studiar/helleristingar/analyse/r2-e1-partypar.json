@@ -1,0 +1,211 @@
+{
+ "merk": "utforskande, ikkje registrert; par med avstand minst ei lengd; side om side er målt mot aksen til den største figuren i paret",
+ "kalkering, elongasjon >= 1,3": {
+  "skip–skip": {
+   "par": 3598,
+   "ark": 522,
+   "cos2": 0.607,
+   "cos2_ki95": [
+    0.515,
+    0.694
+   ],
+   "avstand_median_lengder": 3.13
+  },
+  "skip–anna avlangt": {
+   "par": 1036,
+   "ark": 230,
+   "cos2": 0.325,
+   "cos2_ki95": [
+    0.231,
+    0.422
+   ],
+   "avstand_median_lengder": 3.23
+  },
+  "anna–anna": {
+   "par": 245,
+   "ark": 89,
+   "cos2": 0.171,
+   "cos2_ki95": [
+    0.055,
+    0.296
+   ],
+   "avstand_median_lengder": 2.94
+  },
+  "skip–skip, side om side": {
+   "par": 1711,
+   "ark": 355,
+   "cos2": 0.615,
+   "cos2_ki95": [
+    0.503,
+    0.707
+   ],
+   "avstand_median_lengder": 3.15
+  },
+  "skip–skip, ende mot ende": {
+   "par": 1887,
+   "ark": 402,
+   "cos2": 0.6,
+   "cos2_ki95": [
+    0.497,
+    0.695
+   ],
+   "avstand_median_lengder": 3.1
+  }
+ },
+ "direkte avtrykk, elongasjon >= 1,3": {
+  "skip–skip": {
+   "par": 2567,
+   "ark": 149,
+   "cos2": 0.385,
+   "cos2_ki95": [
+    0.268,
+    0.506
+   ],
+   "avstand_median_lengder": 3.51
+  },
+  "skip–anna avlangt": {
+   "par": 1150,
+   "ark": 70,
+   "cos2": 0.252,
+   "cos2_ki95": [
+    0.155,
+    0.374
+   ],
+   "avstand_median_lengder": 3.39
+  },
+  "anna–anna": {
+   "par": 196,
+   "ark": 33,
+   "cos2": 0.098,
+   "cos2_ki95": [
+    -0.016,
+    0.26
+   ],
+   "avstand_median_lengder": 3.83
+  },
+  "skip–skip, side om side": {
+   "par": 1046,
+   "ark": 114,
+   "cos2": 0.35,
+   "cos2_ki95": [
+    0.264,
+    0.46
+   ],
+   "avstand_median_lengder": 3.36
+  },
+  "skip–skip, ende mot ende": {
+   "par": 1521,
+   "ark": 127,
+   "cos2": 0.409,
+   "cos2_ki95": [
+    0.272,
+    0.547
+   ],
+   "avstand_median_lengder": 3.64
+  }
+ },
+ "kalkering, elongasjon >= 2,5": {
+  "skip–skip": {
+   "par": 2651,
+   "ark": 464,
+   "cos2": 0.644,
+   "cos2_ki95": [
+    0.547,
+    0.73
+   ],
+   "avstand_median_lengder": 3.14
+  },
+  "skip–anna avlangt": {
+   "par": 378,
+   "ark": 116,
+   "cos2": 0.541,
+   "cos2_ki95": [
+    0.417,
+    0.656
+   ],
+   "avstand_median_lengder": 3.17
+  },
+  "anna–anna": {
+   "par": 35,
+   "ark": 26,
+   "cos2": 0.406,
+   "cos2_ki95": [
+    0.112,
+    0.649
+   ],
+   "avstand_median_lengder": 3.49
+  },
+  "skip–skip, side om side": {
+   "par": 1254,
+   "ark": 308,
+   "cos2": 0.633,
+   "cos2_ki95": [
+    0.517,
+    0.731
+   ],
+   "avstand_median_lengder": 3.15
+  },
+  "skip–skip, ende mot ende": {
+   "par": 1397,
+   "ark": 335,
+   "cos2": 0.654,
+   "cos2_ki95": [
+    0.543,
+    0.749
+   ],
+   "avstand_median_lengder": 3.13
+  }
+ },
+ "direkte avtrykk, elongasjon >= 2,5": {
+  "skip–skip": {
+   "par": 1227,
+   "ark": 130,
+   "cos2": 0.577,
+   "cos2_ki95": [
+    0.44,
+    0.703
+   ],
+   "avstand_median_lengder": 3.48
+  },
+  "skip–anna avlangt": {
+   "par": 274,
+   "ark": 47,
+   "cos2": 0.485,
+   "cos2_ki95": [
+    0.303,
+    0.671
+   ],
+   "avstand_median_lengder": 3.22
+  },
+  "anna–anna": {
+   "par": 33,
+   "ark": 10,
+   "cos2": 0.159,
+   "cos2_ki95": [
+    -0.125,
+    0.609
+   ],
+   "avstand_median_lengder": 3.08
+  },
+  "skip–skip, side om side": {
+   "par": 486,
+   "ark": 97,
+   "cos2": 0.538,
+   "cos2_ki95": [
+    0.411,
+    0.673
+   ],
+   "avstand_median_lengder": 3.29
+  },
+  "skip–skip, ende mot ende": {
+   "par": 741,
+   "ark": 108,
+   "cos2": 0.603,
+   "cos2_ki95": [
+    0.444,
+    0.738
+   ],
+   "avstand_median_lengder": 3.71
+  }
+ }
+}

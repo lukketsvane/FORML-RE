@@ -1,0 +1,143 @@
+{
+ "merk": "lagt til etter registrering: den registrerte negative kontrollen brukte arkmerkelappar og var difor ikkje rein",
+ "runde klumpar (elongasjon < 1,15)": {
+  "ark": 20,
+  "figurar": 74,
+  "R": 0.447,
+  "R_stokka": 0.44,
+  "R_uniform": 0.454,
+  "p_R_stokka": 0.4138,
+  "par_skilde": 108,
+  "cos_skilde": 0.012,
+  "cos_ki95_ark": [
+   -0.143,
+   0.208
+  ],
+  "cos_stokka": -0.012,
+  "cos_stokka95": [
+   -0.129,
+   0.126
+  ],
+  "p_cos_stokka": 0.3343
+ },
+ "nesten runde (elongasjon < 1,3), alle medium": {
+  "ark": 91,
+  "figurar": 340,
+  "R": 0.472,
+  "R_stokka": 0.445,
+  "R_uniform": 0.45,
+  "p_R_stokka": 0.2104,
+  "par_skilde": 496,
+  "cos_skilde": 0.09,
+  "cos_ki95_ark": [
+   0.02,
+   0.172
+  ],
+  "cos_stokka": -0.005,
+  "cos_stokka95": [
+   -0.065,
+   0.057
+  ],
+  "p_cos_stokka": 0.003
+ },
+ "nesten runde, kalkering": {
+  "ark": 64,
+  "figurar": 244,
+  "R": 0.494,
+  "R_stokka": 0.442,
+  "R_uniform": 0.44,
+  "p_R_stokka": 0.086,
+  "par_skilde": 381,
+  "cos_skilde": 0.092,
+  "cos_ki95_ark": [
+   0.01,
+   0.183
+  ],
+  "cos_stokka": -0.004,
+  "cos_stokka95": [
+   -0.07,
+   0.073
+  ],
+  "p_cos_stokka": 0.0085
+ },
+ "nesten runde, frottasje og 3D": {
+  "ark": 27,
+  "figurar": 96,
+  "R": 0.471,
+  "R_stokka": 0.46,
+  "R_uniform": 0.454,
+  "p_R_stokka": 0.4198,
+  "par_skilde": 115,
+  "cos_skilde": 0.083,
+  "cos_ki95_ark": [
+   -0.044,
+   0.235
+  ],
+  "cos_stokka": -0.002,
+  "cos_stokka95": [
+   -0.12,
+   0.123
+  ],
+  "p_cos_stokka": 0.094
+ },
+ "alle avlange (elongasjon >= 1,3), kalkering": {
+  "ark": 1237,
+  "figurar": 8740,
+  "R": 0.507,
+  "R_stokka": 0.411,
+  "R_uniform": 0.348,
+  "p_R_stokka": 0.0005,
+  "par_skilde": 38120,
+  "cos_skilde": 0.2,
+  "cos_ki95_ark": [
+   0.169,
+   0.232
+  ],
+  "cos_stokka": 0.069,
+  "cos_stokka95": [
+   0.06,
+   0.079
+  ],
+  "p_cos_stokka": 0.0005
+ },
+ "alle avlange, frottasje": {
+  "ark": 279,
+  "figurar": 3339,
+  "R": 0.452,
+  "R_stokka": 0.305,
+  "R_uniform": 0.263,
+  "p_R_stokka": 0.0005,
+  "par_skilde": 21881,
+  "cos_skilde": 0.124,
+  "cos_ki95_ark": [
+   0.098,
+   0.153
+  ],
+  "cos_stokka": 0.029,
+  "cos_stokka95": [
+   0.019,
+   0.039
+  ],
+  "p_cos_stokka": 0.0005
+ },
+ "alle avlange, 3D": {
+  "ark": 136,
+  "figurar": 1560,
+  "R": 0.413,
+  "R_stokka": 0.275,
+  "R_uniform": 0.267,
+  "p_R_stokka": 0.0005,
+  "par_skilde": 9644,
+  "cos_skilde": 0.13,
+  "cos_ki95_ark": [
+   0.089,
+   0.175
+  ],
+  "cos_stokka": 0.007,
+  "cos_stokka95": [
+   -0.007,
+   0.021
+  ],
+  "p_cos_stokka": 0.0005
+ }
+}

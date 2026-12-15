@@ -1,0 +1,33 @@
+{
+ "direkte avtrykk (primær)": {
+  "ark": 89,
+  "figurar": 646,
+  "rho_median": 0.034,
+  "ki95": [
+   0.0,
+   0.102
+  ],
+  "null95": [
+   -0.069,
+   0.046
+  ],
+  "p_einsidig": 0.052,
+  "del_ark_positiv": 0.573
+ },
+ "kalkering (sekundær)": {
+  "ark": 212,
+  "figurar": 1213,
+  "rho_median": 0.063,
+  "ki95": [
+   -0.018,
+   0.132
+  ],
+  "null95": [
+   -0.071,
+   0.038
+  ],
+  "p_einsidig": 0.0035,
+  "del_ark_positiv": 0.542
+ },
+ "dom": "ikkje bestått"
+}

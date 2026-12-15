@@ -1,0 +1,131 @@
+{
+ "merk": "par på same ark med senteravstand minst ei lengd; SHFA utan duplikatark; KI frå bootstrap på lokalitet; stokka = same figurar stokka mellom ark innan medium",
+ "rader": {
+  "skip, kalkering": {
+   "ark": 522,
+   "par": 3623,
+   "cos": 0.601,
+   "ki95": [
+    0.51,
+    0.686
+   ],
+   "stokka": 0.485,
+   "stokka95": [
+    0.452,
+    0.518
+   ]
+  },
+  "skip, direkte avtrykk, reine figurar": {
+   "ark": 50,
+   "par": 189,
+   "cos": 0.398,
+   "ki95": [
+    0.23,
+    0.589
+   ],
+   "stokka": 0.183,
+   "stokka95": [
+    0.089,
+    0.292
+   ]
+  },
+  "skip, direkte avtrykk, alle (teksturflak)": {
+   "ark": 149,
+   "par": 2650,
+   "cos": 0.371,
+   "ki95": [
+    0.263,
+    0.48
+   ],
+   "stokka": 0.388,
+   "stokka95": [
+    0.344,
+    0.434
+   ]
+  },
+  "menneske, kalkering": {
+   "ark": 208,
+   "par": 910,
+   "cos": 0.76,
+   "ki95": [
+    0.701,
+    0.809
+   ],
+   "stokka": 0.719,
+   "stokka95": [
+    0.69,
+    0.749
+   ]
+  },
+  "firbeinte, kalkering": {
+   "ark": 136,
+   "par": 1619,
+   "cos": 0.093,
+   "ki95": [
+    0.022,
+    0.158
+   ],
+   "stokka": 0.012,
+   "stokka95": [
+    -0.021,
+    0.047
+   ]
+  },
+  "fotsole, alle medium": {
+   "ark": 23,
+   "par": 934,
+   "cos": 0.094,
+   "ki95": [
+    0.041,
+    0.187
+   ],
+   "stokka": 0.01,
+   "stokka95": [
+    -0.028,
+    0.063
+   ]
+  },
+  "alle avlange merke utan skip, kalkering": {
+   "ark": 1249,
+   "par": 28399,
+   "cos": 0.159,
+   "ki95": [
+    0.118,
+    0.203
+   ],
+   "stokka": 0.016,
+   "stokka95": [
+    0.007,
+    0.026
+   ]
+  },
+  "nesten runde (elongasjon < 1,3)": {
+   "ark": 247,
+   "par": 663,
+   "cos": 0.084,
+   "ki95": [
+    0.029,
+    0.144
+   ],
+   "stokka": -0.003,
+   "stokka95": [
+    -0.055,
+    0.053
+   ]
+  },
+  "runde klumpar (elongasjon < 1,15)": {
+   "ark": 79,
+   "par": 167,
+   "cos": 0.068,
+   "ki95": [
+    -0.052,
+    0.209
+   ],
+   "stokka": -0.008,
+   "stokka95": [
+    -0.106,
+    0.098
+   ]
+  }
+ }
+}

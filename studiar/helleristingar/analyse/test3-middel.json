@@ -1,0 +1,101 @@
+{
+ "test": "test3_middel",
+ "resultat": {
+  "skip, skipsliknande": {
+   "utval": "skip, skipsliknande",
+   "ark": 474,
+   "figurar": 1487,
+   "median_lengdeforhold_størst_minst": 2.08,
+   "strek": {
+    "b": 0.181,
+    "ki95": [
+     0.142,
+     0.22
+    ],
+    "p_perm": 0.0005
+   },
+   "proporsjon": {
+    "b": 0.082,
+    "ki95": [
+     0.029,
+     0.133
+    ],
+    "p_perm": 0.0005
+   },
+   "detalj": {
+    "b": 0.42,
+    "ki95": [
+     0.383,
+     0.459
+    ],
+    "p_perm": 0.0005
+   }
+  },
+  "skip, alle skjerma": {
+   "utval": "skip, alle skjerma",
+   "ark": 810,
+   "figurar": 3316,
+   "median_lengdeforhold_størst_minst": 2.69,
+   "strek": {
+    "b": 0.171,
+    "ki95": [
+     0.143,
+     0.197
+    ],
+    "p_perm": 0.0005
+   },
+   "proporsjon": {
+    "b": 0.108,
+    "ki95": [
+     0.068,
+     0.147
+    ],
+    "p_perm": 0.0005
+   },
+   "detalj": {
+    "b": 0.332,
+    "ki95": [
+     0.304,
+     0.361
+    ],
+    "p_perm": 0.0005
+   }
+  },
+  "menneske, alle skjerma": {
+   "utval": "menneske, alle skjerma",
+   "ark": 297,
+   "figurar": 1003,
+   "median_lengdeforhold_størst_minst": 2.14,
+   "strek": {
+    "b": 0.142,
+    "ki95": [
+     0.088,
+     0.197
+    ],
+    "p_perm": 0.0005
+   },
+   "proporsjon": {
+    "b": -0.011,
+    "ki95": [
+     -0.078,
+     0.056
+    ],
+    "p_perm": 0.7206
+   },
+   "detalj": {
+    "b": 0.411,
+    "ki95": [
+     0.361,
+     0.46
+    ],
+    "p_perm": 0.0005
+   }
+  }
+ },
+ "krav": {
+  "reiskapen skalerer ikkje": true,
+  "proporsjonen held": true,
+  "detaljen veks": true,
+  "dom": "bestått"
+ }
+}

@@ -1,0 +1,416 @@
+{
+ "tydeleg tung ende (primær)": {
+  "figurar": 1648,
+  "ark": 843,
+  "lokalitetar": 698,
+  "D1": {
+   "del_chi_pluss": 0.504,
+   "ki95": [
+    0.479,
+    0.528
+   ],
+   "z_mot_0,5": 0.35
+  },
+  "D2": {
+   "par": 1657,
+   "ark_med_par": 417,
+   "del_like": 0.511,
+   "stokka": 0.499,
+   "stokka95": [
+    0.476,
+    0.523
+   ],
+   "p_einsidig": 0.1749
+  },
+  "D3": {
+   "ark": 185,
+   "figurar": 758,
+   "R_ned": 0.488,
+   "tilfeldig_vending": 0.353,
+   "vending95": [
+    0.341,
+    0.378
+   ],
+   "p_einsidig": 0.0005
+  },
+  "D4": [
+   {
+    "klasse": "same ark",
+    "par": 1657,
+    "overskot_like": 0.0111,
+    "ki95": [
+     -0.0152,
+     0.0375
+    ]
+   },
+   {
+    "klasse": "anna ark, same lokalitet",
+    "par": 1191,
+    "overskot_like": 0.0012,
+    "ki95": [
+     -0.0274,
+     0.0296
+    ]
+   },
+   {
+    "klasse": "annan lokalitet < 1 km",
+    "par": 20943,
+    "overskot_like": 0.0015,
+    "ki95": [
+     -0.0112,
+     0.0188
+    ]
+   },
+   {
+    "klasse": "1–10 km",
+    "par": 205864,
+    "overskot_like": -0.0007,
+    "ki95": [
+     -0.0044,
+     0.0036
+    ]
+   },
+   {
+    "klasse": "10–100 km",
+    "par": 655430,
+    "overskot_like": -0.0004,
+    "ki95": [
+     -0.0022,
+     0.0005
+    ]
+   },
+   {
+    "klasse": "> 100 km",
+    "par": 472043,
+    "overskot_like": -0.0002,
+    "ki95": [
+     -0.0023,
+     0.0005
+    ]
+   }
+  ],
+  "D4_rekkjevidd": "ingen"
+ },
+ "alle v2 (sensitivitet)": {
+  "figurar": 3308,
+  "ark": 1148,
+  "lokalitetar": 899,
+  "D1": {
+   "del_chi_pluss": 0.502,
+   "ki95": [
+    0.485,
+    0.52
+   ],
+   "z_mot_0,5": 0.27
+  },
+  "D2": {
+   "par": 7059,
+   "ark_med_par": 738,
+   "del_like": 0.499,
+   "stokka": 0.5,
+   "stokka95": [
+    0.489,
+    0.511
+   ],
+   "p_einsidig": 0.5042
+  },
+  "D3": {
+   "ark": 466,
+   "figurar": 2354,
+   "R_ned": 0.554,
+   "tilfeldig_vending": 0.341,
+   "vending95": [
+    0.336,
+    0.351
+   ],
+   "p_einsidig": 0.0005
+  },
+  "D4": [
+   {
+    "klasse": "same ark",
+    "par": 7059,
+    "overskot_like": -0.0006,
+    "ki95": [
+     -0.0104,
+     0.0101
+    ]
+   },
+   {
+    "klasse": "anna ark, same lokalitet",
+    "par": 5326,
+    "overskot_like": 0.0043,
+    "ki95": [
+     -0.0081,
+     0.0158
+    ]
+   },
+   {
+    "klasse": "annan lokalitet < 1 km",
+    "par": 80826,
+    "overskot_like": -0.0001,
+    "ki95": [
+     -0.006,
+     0.0075
+    ]
+   },
+   {
+    "klasse": "1–10 km",
+    "par": 820516,
+    "overskot_like": -0.0003,
+    "ki95": [
+     -0.0019,
+     0.0016
+    ]
+   },
+   {
+    "klasse": "10–100 km",
+    "par": 2624807,
+    "overskot_like": -0.0002,
+    "ki95": [
+     -0.0011,
+     0.0002
+    ]
+   },
+   {
+    "klasse": "> 100 km",
+    "par": 1931244,
+    "overskot_like": -0.0,
+    "ki95": [
+     -0.0009,
+     0.0003
+    ]
+   }
+  ],
+  "D4_rekkjevidd": "ingen"
+ },
+ "tydeleg, berre direkte avtrykk": {
+  "figurar": 444,
+  "ark": 167,
+  "lokalitetar": 138,
+  "D1": {
+   "del_chi_pluss": 0.482,
+   "ki95": [
+    0.44,
+    0.528
+   ],
+   "z_mot_0,5": -0.8
+  },
+  "D2": {
+   "par": 705,
+   "ark_med_par": 110,
+   "del_like": 0.492,
+   "stokka": 0.5,
+   "stokka95": [
+    0.465,
+    0.54
+   ],
+   "p_einsidig": 0.6547
+  },
+  "D3": {
+   "ark": 62,
+   "figurar": 291,
+   "R_ned": 0.335,
+   "tilfeldig_vending": 0.356,
+   "vending95": [
+    0.332,
+    0.416
+   ],
+   "p_einsidig": 0.948
+  },
+  "D4": [
+   {
+    "klasse": "same ark",
+    "par": 705,
+    "overskot_like": -0.0085,
+    "ki95": [
+     -0.0381,
+     0.0205
+    ]
+   },
+   {
+    "klasse": "anna ark, same lokalitet",
+    "par": 507,
+    "overskot_like": 0.0023,
+    "ki95": [
+     -0.0415,
+     0.0411
+    ]
+   },
+   {
+    "klasse": "annan lokalitet < 1 km",
+    "par": 1260,
+    "overskot_like": -0.0078,
+    "ki95": [
+     -0.0629,
+     0.0377
+    ]
+   },
+   {
+    "klasse": "1–10 km",
+    "par": 3884,
+    "overskot_like": 0.0086,
+    "ki95": [
+     -0.0189,
+     0.0399
+    ]
+   },
+   {
+    "klasse": "10–100 km",
+    "par": 28571,
+    "overskot_like": -0.0027,
+    "ki95": [
+     -0.0105,
+     0.0043
+    ]
+   },
+   {
+    "klasse": "> 100 km",
+    "par": 63419,
+    "overskot_like": -0.0008,
+    "ki95": [
+     -0.006,
+     0.0001
+    ]
+   }
+  ],
+  "D4_rekkjevidd": "ingen"
+ },
+ "tydeleg, berre kalkering": {
+  "figurar": 1204,
+  "ark": 676,
+  "lokalitetar": 596,
+  "D1": {
+   "del_chi_pluss": 0.512,
+   "ki95": [
+    0.482,
+    0.543
+   ],
+   "z_mot_0,5": 0.82
+  },
+  "D2": {
+   "par": 952,
+   "ark_med_par": 307,
+   "del_like": 0.525,
+   "stokka": 0.5,
+   "stokka95": [
+    0.47,
+    0.533
+   ],
+   "p_einsidig": 0.065
+  },
+  "D3": {
+   "ark": 123,
+   "figurar": 467,
+   "R_ned": 0.794,
+   "tilfeldig_vending": 0.355,
+   "vending95": [
+    0.339,
+    0.39
+   ],
+   "p_einsidig": 0.0005
+  },
+  "D4": [
+   {
+    "klasse": "same ark",
+    "par": 952,
+    "overskot_like": 0.0249,
+    "ki95": [
+     -0.0134,
+     0.0647
+    ]
+   },
+   {
+    "klasse": "anna ark, same lokalitet",
+    "par": 375,
+    "overskot_like": 0.0277,
+    "ki95": [
+     -0.0111,
+     0.074
+    ]
+   },
+   {
+    "klasse": "annan lokalitet < 1 km",
+    "par": 16561,
+    "overskot_like": 0.0033,
+    "ki95": [
+     -0.0127,
+     0.0236
+    ]
+   },
+   {
+    "klasse": "1–10 km",
+    "par": 164320,
+    "overskot_like": -0.0018,
+    "ki95": [
+     -0.0061,
+     0.0024
+    ]
+   },
+   {
+    "klasse": "10–100 km",
+    "par": 395131,
+    "overskot_like": -0.0002,
+    "ki95": [
+     -0.0028,
+     0.001
+    ]
+   },
+   {
+    "klasse": "> 100 km",
+    "par": 146867,
+    "overskot_like": -0.0,
+    "ki95": [
+     -0.0049,
+     0.0029
+    ]
+   }
+  ],
+  "D4_rekkjevidd": "ingen"
+ },
+ "D3_diagnose_etter_registrering": {
+  "direkte, alle v2": {
+   "ark": 115,
+   "figurar": 724,
+   "R_ned": 0.338,
+   "tilfeldig_vending": 0.336,
+   "vending95": [
+    0.324,
+    0.358
+   ],
+   "p": 0.2719
+  },
+  "direkte, tydeleg opp/ned (over medianen)": {
+   "ark": 25,
+   "figurar": 98,
+   "R_ned": 0.369,
+   "tilfeldig_vending": 0.405,
+   "vending95": [
+    0.332,
+    0.507
+   ],
+   "p": 0.6717
+  },
+  "kalkering, alle v2": {
+   "ark": 351,
+   "figurar": 1630,
+   "R_ned": 0.711,
+   "tilfeldig_vending": 0.343,
+   "vending95": [
+    0.337,
+    0.357
+   ],
+   "p": 0.0005
+  },
+  "kalkering, tydeleg opp/ned": {
+   "ark": 165,
+   "figurar": 681,
+   "R_ned": 0.987,
+   "tilfeldig_vending": 0.342,
+   "vending95": [
+    0.335,
+    0.358
+   ],
+   "p": 0.0005
+  }
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "test": "test6_binding",
+ "resultat": {
+  "skip, skipsliknande": {
+   "utval": "skip, skipsliknande",
+   "ark": 118,
+   "figurar": 621,
+   "median_R": 0.98,
+   "null_median": 0.974,
+   "null_95": [
+    0.971,
+    0.978
+   ],
+   "uniform_median": 0.386,
+   "skilnad": 0.006,
+   "p": 0.001,
+   "del_ark_R_over_0_9": 0.983
+  },
+  "skip, alle skjerma": {
+   "utval": "skip, alle skjerma",
+   "ark": 331,
+   "figurar": 1896,
+   "median_R": 0.944,
+   "null_median": 0.712,
+   "null_95": [
+    0.687,
+    0.739
+   ],
+   "uniform_median": 0.371,
+   "skilnad": 0.232,
+   "p": 0.0005,
+   "del_ark_R_over_0_9": 0.598
+  },
+  "menneske, alle skjerma": {
+   "utval": "menneske, alle skjerma",
+   "ark": 67,
+   "figurar": 362,
+   "median_R": 0.915,
+   "null_median": 0.813,
+   "null_95": [
+    0.76,
+    0.861
+   ],
+   "uniform_median": 0.381,
+   "skilnad": 0.102,
+   "p": 0.0005,
+   "del_ark_R_over_0_9": 0.582
+  },
+  "skip, skipsliknande i alle retningar (post hoc)": {
+   "utval": "skip, skipsliknande i alle retningar (post hoc)",
+   "ark": 156,
+   "figurar": 866,
+   "median_R": 0.958,
+   "null_median": 0.748,
+   "null_95": [
+    0.706,
+    0.794
+   ],
+   "uniform_median": 0.376,
+   "skilnad": 0.211,
+   "p": 0.0005,
+   "del_ark_R_over_0_9": 0.679
+  },
+  "skip, frottasje (direkte avtrykk)": {
+   "utval": "skip, frottasje (direkte avtrykk)",
+   "ark": 68,
+   "figurar": 469,
+   "median_R": 0.936,
+   "null_median": 0.681,
+   "null_95": [
+    0.636,
+    0.731
+   ],
+   "uniform_median": 0.343,
+   "skilnad": 0.255,
+   "p": 0.0005,
+   "del_ark_R_over_0_9": 0.588
+  },
+  "skip, 3D (direkte avtrykk)": {
+   "utval": "skip, 3D (direkte avtrykk)",
+   "ark": 26,
+   "figurar": 202,
+   "median_R": 0.915,
+   "null_median": 0.692,
+   "null_95": [
+    0.633,
+    0.758
+   ],
+   "uniform_median": 0.327,
+   "skilnad": 0.223,
+   "p": 0.0005,
+   "del_ark_R_over_0_9": 0.615
+  },
+  "skip, frottasje og 3D (direkte avtrykk)": {
+   "utval": "skip, frottasje og 3D (direkte avtrykk)",
+   "ark": 94,
+   "figurar": 671,
+   "median_R": 0.933,
+   "null_median": 0.685,
+   "null_95": [
+    0.649,
+    0.726
+   ],
+   "uniform_median": 0.337,
+   "skilnad": 0.248,
+   "p": 0.0005,
+   "del_ark_R_over_0_9": 0.596
+  }
+ },
+ "par_med_avstand": {
+  "kalkeringar, skipsliknande i alle retningar; avstand > 1 x lengd": {
+   "utval": "kalkeringar, skipsliknande i alle retningar",
+   "ark": 429,
+   "par": 2511,
+   "middel_cos2": 0.679,
+   "null": 0.539,
+   "null_95": [
+    0.503,
+    0.575
+   ],
+   "p": 0.0005
+  },
+  "kalkeringar, skipsliknande i alle retningar; avstand > 2 x lengd": {
+   "utval": "kalkeringar, skipsliknande i alle retningar",
+   "ark": 342,
+   "par": 1824,
+   "middel_cos2": 0.662,
+   "null": 0.54,
+   "null_95": [
+    0.496,
+    0.584
+   ],
+   "p": 0.0005
+  },
+  "frottasje og 3D (direkte avtrykk); avstand > 1 x lengd": {
+   "utval": "frottasje og 3D (direkte avtrykk)",
+   "ark": 148,
+   "par": 2342,
+   "middel_cos2": 0.672,
+   "null": 0.46,
+   "null_95": [
+    0.403,
+    0.514
+   ],
+   "p": 0.0005
+  },
+  "frottasje og 3D (direkte avtrykk); avstand > 2 x lengd": {
+   "utval": "frottasje og 3D (direkte avtrykk)",
+   "ark": 133,
+   "par": 1726,
+   "middel_cos2": 0.652,
+   "null": 0.459,
+   "null_95": [
+    0.399,
+    0.517
+   ],
+   "p": 0.0005
+  },
+  "menneske, kalkeringar; avstand > 1 x lengd": {
+   "utval": "menneske, kalkeringar",
+   "ark": 224,
+   "par": 1030,
+   "middel_cos2": 0.739,
+   "null": 0.637,
+   "null_95": [
+    0.596,
+    0.676
+   ],
+   "p": 0.0005
+  },
+  "menneske, kalkeringar; avstand > 2 x lengd": {
+   "utval": "menneske, kalkeringar",
+   "ark": 188,
+   "par": 761,
+   "middel_cos2": 0.705,
+   "null": 0.636,
+   "null_95": [
+    0.589,
+    0.683
+   ],
+   "p": 0.002
+  }
+ },
+ "krav": {
+  "krav": "skilnad >= 0,10 og p < 0,01, skrive for hovudutvalet",
+  "dom_hovudutval": "ikkje bestått: takeffekt, utvalet er valt i nedteikna retning og er alt vassrett",
+  "post_hoc": "same krav på skipsliknande spor i alle retningar (same 17 klyngemalar, akseretta): oppfylt"
+ }
+}
