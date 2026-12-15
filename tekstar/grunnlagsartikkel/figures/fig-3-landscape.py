@@ -9,7 +9,8 @@ from scipy.stats import gaussian_kde
 import os
 
 # ── Load data ──
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+# stolar-db: set STOLAR, elles vert klonen ved sida av dette repoet brukt
+REPO = os.environ.get("STOLAR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "stolar-db"))
 df = pd.read_csv(os.path.join(REPO, "STOLAR", "STOLAR.csv"))
 
 # ── Map Nynorsk column names ──

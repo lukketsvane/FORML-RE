@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from autoresearch import harness
+import harness
 
 
 class HarnessTests(unittest.TestCase):

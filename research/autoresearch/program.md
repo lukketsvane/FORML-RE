@@ -21,8 +21,8 @@ Ei betre formulering er ikkje eit betre forskingsresultat. Hovudmålet er predik
 2. Beskriv minst éi seriøs rivalforklaring eller motmodell. Oppgje kva ulik observasjon dei føreseier, eller kva konkret motdøme som kan felle påstanden.
 3. Finn moglege belegg i begge korpus. Kontroller primærkjelda, faktiske avsnitt/sider og utvalsvilkår før du oppgraderer noko frå kandidat. Manglande fulltekst vert ståande som uviss, aldri negativ evidens.
 4. Frys metode, utval, baseline, målevariabel og avgjerdsregel før du ser testutfalla. Skil utviklingsmaterialet frå ei uendra utprøvingsmengde; det same materialet kan ikkje både utvikle og validere modellen.
-5. Skriv eitt avgrensa forsøkskort i `autoresearch/experiments/` med `claim`, `rival`, `falsifier`, `measurement`, `baseline`, `proposition`, `status`, `evidence`. Bruk berre `open`, `needs-human-review` eller `inconclusive` før uavhengig vurdering.
-6. Køyre `python autoresearch/harness.py check --record <fil>` og `python -m unittest discover -s autoresearch -p "test_*.py"`. Logg faktiske data, nullfunn, testskårar og svikt.
+5. Skriv eitt avgrensa forsøkskort i `research/autoresearch/experiments/` med `claim`, `rival`, `falsifier`, `measurement`, `baseline`, `proposition`, `status`, `evidence`. Bruk berre `open`, `needs-human-review` eller `inconclusive` før uavhengig vurdering.
+6. Køyre `python research/autoresearch/harness.py check --record <fil>` og `python -m unittest discover -s research/autoresearch -p "test_*.py"`. Logg faktiske data, nullfunn, testskårar og svikt.
 7. Forslag til endringar i proposisjonar kjem som ein eigen diff med argument, kjelder og reverserbar test. Berre dersom prøva skil rivalane og resultatet toler kontroll, kan endringa tilrådast. Ingen auto-merge.
 
 Agentrollene kan vere *forslagsstillar*, *kritisk motlesar*, *matematisk kontrollør* og *kjeldelesar*. Dei må byggje på same frosne kjelder, ikkje berre samtykkje med kvarandre.
@@ -30,11 +30,11 @@ Agentrollene kan vere *forslagsstillar*, *kritisk motlesar*, *matematisk kontrol
 ## Køyrbar avgrensa kontroll
 
 ```sh
-python autoresearch/harness.py status
-python autoresearch/harness.py search "replication"
-python autoresearch/harness.py search "participatory design" --designteori /sti/til/designteori/docs/data/korpus.csv
-python autoresearch/harness.py check --record autoresearch/experiments/0001-kumulativitet.json
-python -m unittest discover -s autoresearch -p "test_*.py"
+python research/autoresearch/harness.py status
+python research/autoresearch/harness.py search "replication"
+python research/autoresearch/harness.py search "participatory design" --designteori /sti/til/designteori/docs/data/korpus.csv
+python research/autoresearch/harness.py check --record research/autoresearch/experiments/0001-kumulativitet.json
+python -m unittest discover -s research/autoresearch -p "test_*.py"
 ```
 
 `status` tel proposisjonar, bibliografiske kandidatar og dokumentert fulltekstkontroll og rapporterer kjeldehashar. `search` er berre enkelt tittelordsøk for å finne kandidatar, ikkje semantisk relevans eller validert fagleg bevis. `check` validerer strukturen til forsøkskort, ikkje vitskapleg sanning.

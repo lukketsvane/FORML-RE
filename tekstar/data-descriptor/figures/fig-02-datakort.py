@@ -12,7 +12,7 @@ import numpy as np
 
 apply_style()
 
-NN_DIR = REPO / "writings" / "figures" / "stolar-nn"
+NN_DIR = pathlib.Path(__file__).resolve().parents[3] / "figures" / "stolar-nn"
 
 # pick 6 chairs spanning time and style
 exemplars = [

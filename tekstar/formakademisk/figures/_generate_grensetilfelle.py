@@ -14,7 +14,7 @@ Quadrant placements follow the axis semantics (theoretical coherence):
   - top-right (rik + strukturert)  : Formlære - full likning  [accent]
   - bottom-left (triviell + flatt) : Utelukka
 
-Output: writings/formakademisk/figures/grensetilfelle.png (1200x800 @ 150 dpi)
+Output: grensetilfelle.png i same mappe (1200x800 @ 150 dpi)
 """
 
 from pathlib import Path
@@ -208,7 +208,7 @@ ax.text(q4_cx, q4_top - 0.48, "verken grammatikk eller landskap",
         ha="center", va="top", fontsize=9.5, style="italic", color=DIM_TEXT)
 
 # ----- save -----
-out = Path("C:/Users/Shadow/Documents/GitHub/stolar-db/writings/formakademisk/figures/grensetilfelle.png")
+out = Path(__file__).resolve().parent / "grensetilfelle.png"
 out.parent.mkdir(parents=True, exist_ok=True)
 plt.savefig(out, dpi=150, bbox_inches="tight", pad_inches=0.3, facecolor="white")
 print(f"Saved: {out}")

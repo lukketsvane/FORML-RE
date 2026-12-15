@@ -46,7 +46,8 @@ warnings.filterwarnings("ignore")
 
 # ─── Paths ────────────────────────────────────────────────────────────
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+# stolar-db: set STOLAR, elles vert klonen ved sida av dette repoet brukt
+REPO = os.environ.get("STOLAR", os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "stolar-db")))
 CSV  = os.path.join(REPO, "STOLAR", "STOLAR.csv")
 GLB  = os.path.join(REPO, "STOLAR", "glb")
 OUT  = os.path.join(HERE, "png_empirical")

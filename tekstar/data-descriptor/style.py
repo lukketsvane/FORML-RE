@@ -5,7 +5,7 @@ All figure scripts import this module.  Call apply_style() once before plotting.
 """
 
 from __future__ import annotations
-import pathlib, warnings
+import os, pathlib, warnings
 import numpy as np
 import pandas as pd
 import matplotlib as mpl
@@ -13,7 +13,8 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, LinearSegmentedColormap
 
 # ── paths ────────────────────────────────────────────────────────────────────
-REPO   = pathlib.Path(__file__).resolve().parents[2]       # stolar-db root
+# stolar-db: set STOLAR, elles vert klonen ved sida av dette repoet brukt
+REPO   = pathlib.Path(os.environ.get("STOLAR", pathlib.Path(__file__).resolve().parents[3] / "stolar-db"))
 DATA   = REPO / "STOLAR"
 FIG_DIR = pathlib.Path(__file__).resolve().parent / "figures"
 

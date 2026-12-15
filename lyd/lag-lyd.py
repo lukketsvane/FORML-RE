@@ -4,7 +4,7 @@
 
 Deler teksten i bitar, kallar TTS parallelt (med backoff på rate limit),
 skøyter PCM-en saman til éi WAV-fil og ein MP3 per tekst. Køyr med
-GEMINI_API_KEY i miljøet:  GEMINI_API_KEY=... python3 lag-lyd.py
+GEMINI_API_KEY i miljøet:  GEMINI_API_KEY=... python3 lyd/lag-lyd.py
 """
 import os, re, time, wave, threading
 from pathlib import Path
@@ -13,6 +13,7 @@ from google import genai
 from google.genai import types
 
 MODELL = os.environ.get("TTS_MODELL", "gemini-3.1-flash-tts-preview")
+LYD = Path(__file__).resolve().parent
 JOBS = int(os.environ.get("TTS_JOBS", "3"))
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 try:
@@ -73,7 +74,7 @@ def tts(tekst, voice, stil):
 
 
 def lag(namn, voice, stil):
-    tekst = (Path("lyd") / namn / "tekst.txt").read_text(encoding="utf-8")
+    tekst = (LYD / namn / "tekst.txt").read_text(encoding="utf-8")
     bitar = del_tekst(tekst)
     print(f"[{namn}] {len(bitar)} bitar · modell {MODELL} · voice {voice}", flush=True)
     pcm = [None] * len(bitar)
@@ -93,7 +94,7 @@ def lag(namn, voice, stil):
         list(ex.map(one, range(len(bitar))))
 
     data = b"".join(p for p in pcm if p)
-    ut = Path("lyd") / namn
+    ut = LYD / namn
     wavp = ut / f"{namn}.wav"
     with wave.open(str(wavp), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(data)
