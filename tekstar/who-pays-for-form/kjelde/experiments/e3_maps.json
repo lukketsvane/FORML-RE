@@ -1,0 +1,38 @@
+{
+ "L2": {
+  "h_at_start": 10.0,
+  "h_max_inside": 10.0,
+  "cells_needing_more_than_1": 212
+ },
+ "L4": {
+  "h_at_start": 14.0,
+  "h_max_inside": 14.0,
+  "cells_needing_more_than_1": 208
+ },
+ "L6": {
+  "h_at_start": 18.0,
+  "h_max_inside": 18.0,
+  "cells_needing_more_than_1": 204
+ },
+ "L8": {
+  "h_at_start": 22.0,
+  "h_max_inside": 22.0,
+  "cells_needing_more_than_1": 200
+ },
+ "bundle_5": {
+  "success": 0.0,
+  "median_steps": 3000.0
+ },
+ "bundle_16": {
+  "success": 0.0,
+  "median_steps": 3000.0
+ },
+ "bundle_17": {
+  "success": 1.0,
+  "median_steps": 41.0
+ },
+ "bundle_thermal": {
+  "success": 0.08333333333333333,
+  "median_steps": 3000.0
+ }
+}

@@ -1,0 +1,771 @@
+{
+ "A": {
+  "0.25_0.1": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "0.25_0.2": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.95,
+   "g_closed": 0.0
+  },
+  "0.25_0.4": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.99,
+   "g_closed": 0.0
+  },
+  "0.25_0.8": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.94,
+   "g_closed": 0.0
+  },
+  "0.25_1.6": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "0.25_3.2": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "0.5_0.1": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.94,
+   "g_closed": 0.0
+  },
+  "0.5_0.2": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.95,
+   "g_closed": 0.0
+  },
+  "0.5_0.4": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.92,
+   "g_closed": 0.0
+  },
+  "0.5_0.8": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "0.5_1.6": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "0.5_3.2": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "1_0.1": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.91,
+   "g_closed": 0.0
+  },
+  "1_0.2": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "1_0.4": {
+   "null_eq": 0.99,
+   "null_claim": 0.0,
+   "null_o3": 0.01,
+   "g_found": 1.0,
+   "g_closed": 0.0
+  },
+  "1_0.8": {
+   "null_eq": 0.98,
+   "null_claim": 0.0,
+   "null_o3": 0.02,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "1_1.6": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "1_3.2": {
+   "null_eq": 0.15,
+   "null_claim": 0.0,
+   "null_o3": 0.22,
+   "g_found": 0.56,
+   "g_closed": 0.0
+  },
+  "2_0.1": {
+   "null_eq": 0.98,
+   "null_claim": 0.0,
+   "null_o3": 0.02,
+   "g_found": 0.89,
+   "g_closed": 0.0
+  },
+  "2_0.2": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.94,
+   "g_closed": 0.0
+  },
+  "2_0.4": {
+   "null_eq": 0.99,
+   "null_claim": 0.0,
+   "null_o3": 0.01,
+   "g_found": 0.99,
+   "g_closed": 0.0
+  },
+  "2_0.8": {
+   "null_eq": 0.99,
+   "null_claim": 0.0,
+   "null_o3": 0.01,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "2_1.6": {
+   "null_eq": 0.25,
+   "null_claim": 0.0,
+   "null_o3": 0.19,
+   "g_found": 0.52,
+   "g_closed": 0.0
+  },
+  "2_3.2": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.17,
+   "g_found": 0.01,
+   "g_closed": 0.0
+  },
+  "4_0.1": {
+   "null_eq": 0.98,
+   "null_claim": 0.0,
+   "null_o3": 0.02,
+   "g_found": 0.86,
+   "g_closed": 0.0
+  },
+  "4_0.2": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.86,
+   "g_closed": 0.0
+  },
+  "4_0.4": {
+   "null_eq": 0.96,
+   "null_claim": 0.02,
+   "null_o3": 0.02,
+   "g_found": 0.88,
+   "g_closed": 0.0
+  },
+  "4_0.8": {
+   "null_eq": 0.14,
+   "null_claim": 0.02,
+   "null_o3": 0.26,
+   "g_found": 0.49,
+   "g_closed": 0.0
+  },
+  "4_1.6": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.22,
+   "g_found": 0.05,
+   "g_closed": 0.0
+  },
+  "4_3.2": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.0,
+   "g_closed": 0.0
+  },
+  "8_0.1": {
+   "null_eq": 0.97,
+   "null_claim": 0.0,
+   "null_o3": 0.03,
+   "g_found": 0.71,
+   "g_closed": 0.0
+  },
+  "8_0.2": {
+   "null_eq": 0.87,
+   "null_claim": 0.04,
+   "null_o3": 0.09,
+   "g_found": 0.6,
+   "g_closed": 0.0
+  },
+  "8_0.4": {
+   "null_eq": 0.06,
+   "null_claim": 0.04,
+   "null_o3": 0.64,
+   "g_found": 0.26,
+   "g_closed": 0.0
+  },
+  "8_0.8": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.34,
+   "g_found": 0.05,
+   "g_closed": 0.0
+  },
+  "8_1.6": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.0,
+   "g_closed": 0.0
+  },
+  "8_3.2": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.0,
+   "g_closed": 0.0
+  }
+ },
+ "B": {
+  "0.075_0.5": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.97,
+   "g_closed": 0.0
+  },
+  "0.075_1": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.97,
+   "g_closed": 0.0
+  },
+  "0.075_2": {
+   "null_eq": 0.98,
+   "null_claim": 0.01,
+   "null_o3": 0.01,
+   "g_found": 0.98,
+   "g_closed": 0.0
+  },
+  "0.075_4": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.94,
+   "g_closed": 0.0
+  },
+  "0.075_8": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.95,
+   "g_closed": 0.0
+  },
+  "0.075_16": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "0.15_0.5": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.95,
+   "g_closed": 0.0
+  },
+  "0.15_1": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "0.15_2": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.91,
+   "g_closed": 0.0
+  },
+  "0.15_4": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.97,
+   "g_closed": 0.0
+  },
+  "0.15_8": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.98,
+   "g_closed": 0.0
+  },
+  "0.15_16": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "0.3_0.5": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "0.3_1": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.97,
+   "g_closed": 0.0
+  },
+  "0.3_2": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "0.3_4": {
+   "null_eq": 0.99,
+   "null_claim": 0.0,
+   "null_o3": 0.01,
+   "g_found": 0.95,
+   "g_closed": 0.0
+  },
+  "0.3_8": {
+   "null_eq": 0.98,
+   "null_claim": 0.01,
+   "null_o3": 0.01,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "0.3_16": {
+   "null_eq": 0.99,
+   "null_claim": 0.0,
+   "null_o3": 0.01,
+   "g_found": 0.92,
+   "g_closed": 0.0
+  },
+  "0.6_0.5": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "0.6_1": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.94,
+   "g_closed": 0.0
+  },
+  "0.6_2": {
+   "null_eq": 0.97,
+   "null_claim": 0.02,
+   "null_o3": 0.01,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "0.6_4": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.91,
+   "g_closed": 0.0
+  },
+  "0.6_8": {
+   "null_eq": 0.98,
+   "null_claim": 0.01,
+   "null_o3": 0.01,
+   "g_found": 0.9,
+   "g_closed": 0.0
+  },
+  "0.6_16": {
+   "null_eq": 0.98,
+   "null_claim": 0.0,
+   "null_o3": 0.02,
+   "g_found": 0.89,
+   "g_closed": 0.0
+  },
+  "1.2_0.5": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.9,
+   "g_closed": 0.0
+  },
+  "1.2_1": {
+   "null_eq": 0.98,
+   "null_claim": 0.01,
+   "null_o3": 0.01,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "1.2_2": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.97,
+   "g_closed": 0.0
+  },
+  "1.2_4": {
+   "null_eq": 0.98,
+   "null_claim": 0.0,
+   "null_o3": 0.02,
+   "g_found": 0.91,
+   "g_closed": 0.0
+  },
+  "1.2_8": {
+   "null_eq": 0.97,
+   "null_claim": 0.01,
+   "null_o3": 0.02,
+   "g_found": 0.8,
+   "g_closed": 0.0
+  },
+  "1.2_16": {
+   "null_eq": 0.95,
+   "null_claim": 0.0,
+   "null_o3": 0.05,
+   "g_found": 0.87,
+   "g_closed": 0.0
+  },
+  "2.4_0.5": {
+   "null_eq": 0.36,
+   "null_claim": 0.01,
+   "null_o3": 0.61,
+   "g_found": 0.72,
+   "g_closed": 0.01
+  },
+  "2.4_1": {
+   "null_eq": 0.42,
+   "null_claim": 0.01,
+   "null_o3": 0.57,
+   "g_found": 0.54,
+   "g_closed": 0.04
+  },
+  "2.4_2": {
+   "null_eq": 0.56,
+   "null_claim": 0.0,
+   "null_o3": 0.44,
+   "g_found": 0.47,
+   "g_closed": 0.03
+  },
+  "2.4_4": {
+   "null_eq": 0.7,
+   "null_claim": 0.02,
+   "null_o3": 0.28,
+   "g_found": 0.58,
+   "g_closed": 0.0
+  },
+  "2.4_8": {
+   "null_eq": 0.98,
+   "null_claim": 0.0,
+   "null_o3": 0.02,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "2.4_16": {
+   "null_eq": 0.86,
+   "null_claim": 0.02,
+   "null_o3": 0.12,
+   "g_found": 0.75,
+   "g_closed": 0.0
+  }
+ },
+ "grid": {
+  "BETAS": [
+   0.25,
+   0.5,
+   1,
+   2,
+   4,
+   8
+  ],
+  "CARE": [
+   0.1,
+   0.2,
+   0.4,
+   0.8,
+   1.6,
+   3.2
+  ],
+  "ACOST": [
+   0.075,
+   0.15,
+   0.3,
+   0.6,
+   1.2,
+   2.4
+  ],
+  "AL": [
+   0.5,
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "NS": [
+   500,
+   1000,
+   2000,
+   4000,
+   8000,
+   16000
+  ],
+  "SIG": [
+   0.0,
+   0.05,
+   0.1,
+   0.25,
+   0.5
+  ]
+ },
+ "C": {
+  "500_0.0": {
+   "null_eq": 0.0,
+   "null_claim": 0.005,
+   "null_o3": 0.185,
+   "g_found": 0.355,
+   "g_closed": 0.0
+  },
+  "500_0.05": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.22,
+   "g_found": 0.325,
+   "g_closed": 0.0
+  },
+  "500_0.1": {
+   "null_eq": 0.0,
+   "null_claim": 0.005,
+   "null_o3": 0.165,
+   "g_found": 0.345,
+   "g_closed": 0.0
+  },
+  "500_0.25": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.22,
+   "g_found": 0.33,
+   "g_closed": 0.0
+  },
+  "500_0.5": {
+   "null_eq": 0.0,
+   "null_claim": 0.0,
+   "null_o3": 0.235,
+   "g_found": 0.32,
+   "g_closed": 0.0
+  },
+  "1000_0.0": {
+   "null_eq": 0.115,
+   "null_claim": 0.0,
+   "null_o3": 0.185,
+   "g_found": 0.68,
+   "g_closed": 0.0
+  },
+  "1000_0.05": {
+   "null_eq": 0.1,
+   "null_claim": 0.0,
+   "null_o3": 0.185,
+   "g_found": 0.64,
+   "g_closed": 0.0
+  },
+  "1000_0.1": {
+   "null_eq": 0.06,
+   "null_claim": 0.005,
+   "null_o3": 0.2,
+   "g_found": 0.74,
+   "g_closed": 0.0
+  },
+  "1000_0.25": {
+   "null_eq": 0.09,
+   "null_claim": 0.0,
+   "null_o3": 0.205,
+   "g_found": 0.705,
+   "g_closed": 0.0
+  },
+  "1000_0.5": {
+   "null_eq": 0.09,
+   "null_claim": 0.0,
+   "null_o3": 0.235,
+   "g_found": 0.655,
+   "g_closed": 0.0
+  },
+  "2000_0.0": {
+   "null_eq": 0.57,
+   "null_claim": 0.0,
+   "null_o3": 0.145,
+   "g_found": 0.92,
+   "g_closed": 0.0
+  },
+  "2000_0.05": {
+   "null_eq": 0.675,
+   "null_claim": 0.005,
+   "null_o3": 0.115,
+   "g_found": 0.895,
+   "g_closed": 0.0
+  },
+  "2000_0.1": {
+   "null_eq": 0.575,
+   "null_claim": 0.005,
+   "null_o3": 0.14,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "2000_0.25": {
+   "null_eq": 0.605,
+   "null_claim": 0.01,
+   "null_o3": 0.125,
+   "g_found": 0.93,
+   "g_closed": 0.0
+  },
+  "2000_0.5": {
+   "null_eq": 0.43,
+   "null_claim": 0.0,
+   "null_o3": 0.355,
+   "g_found": 0.81,
+   "g_closed": 0.0
+  },
+  "4000_0.0": {
+   "null_eq": 0.94,
+   "null_claim": 0.005,
+   "null_o3": 0.04,
+   "g_found": 0.935,
+   "g_closed": 0.0
+  },
+  "4000_0.05": {
+   "null_eq": 0.94,
+   "null_claim": 0.005,
+   "null_o3": 0.05,
+   "g_found": 0.955,
+   "g_closed": 0.0
+  },
+  "4000_0.1": {
+   "null_eq": 0.93,
+   "null_claim": 0.01,
+   "null_o3": 0.035,
+   "g_found": 0.96,
+   "g_closed": 0.0
+  },
+  "4000_0.25": {
+   "null_eq": 0.905,
+   "null_claim": 0.0,
+   "null_o3": 0.08,
+   "g_found": 0.94,
+   "g_closed": 0.0
+  },
+  "4000_0.5": {
+   "null_eq": 0.765,
+   "null_claim": 0.01,
+   "null_o3": 0.22,
+   "g_found": 0.83,
+   "g_closed": 0.0
+  },
+  "8000_0.0": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.945,
+   "g_closed": 0.0
+  },
+  "8000_0.05": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.925,
+   "g_closed": 0.0
+  },
+  "8000_0.1": {
+   "null_eq": 0.985,
+   "null_claim": 0.015,
+   "null_o3": 0.0,
+   "g_found": 0.95,
+   "g_closed": 0.0
+  },
+  "8000_0.25": {
+   "null_eq": 0.98,
+   "null_claim": 0.01,
+   "null_o3": 0.01,
+   "g_found": 0.875,
+   "g_closed": 0.0
+  },
+  "8000_0.5": {
+   "null_eq": 0.855,
+   "null_claim": 0.0,
+   "null_o3": 0.145,
+   "g_found": 0.725,
+   "g_closed": 0.005
+  },
+  "16000_0.0": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.975,
+   "g_closed": 0.0
+  },
+  "16000_0.05": {
+   "null_eq": 0.995,
+   "null_claim": 0.005,
+   "null_o3": 0.0,
+   "g_found": 0.95,
+   "g_closed": 0.0
+  },
+  "16000_0.1": {
+   "null_eq": 1.0,
+   "null_claim": 0.0,
+   "null_o3": 0.0,
+   "g_found": 0.95,
+   "g_closed": 0.0
+  },
+  "16000_0.25": {
+   "null_eq": 0.99,
+   "null_claim": 0.01,
+   "null_o3": 0.0,
+   "g_found": 0.83,
+   "g_closed": 0.0
+  },
+  "16000_0.5": {
+   "null_eq": 0.95,
+   "null_claim": 0.01,
+   "null_o3": 0.04,
+   "g_found": 0.66,
+   "g_closed": 0.0
+  }
+ }
+}

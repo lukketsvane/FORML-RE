@@ -1,0 +1,38 @@
+{
+ "skip": 2671,
+ "med_periode": 67,
+ "med_ein_periode": 33,
+ "ein_periode_per_landskap": {
+  "Bohuslän": {
+   "Ship (Boat) Per. II 1500-1300BC": 4,
+   "Ship (Boat) Per. V 900-700BC": 8,
+   "Ship (Boat) Per. I 1700-1500BC": 10,
+   "Ship (Boat) Per. SN2 2000-1700BC": 1,
+   "Ship (Boat) Per. III 1300-1100BC": 4,
+   "Ship (Boat) Per. IV 1100-900BC": 2
+  },
+  "Mälardalen": {},
+  "Östergötland": {},
+  "Søraust": {},
+  "Østfold": {},
+  "anna": {
+   "Ship (Boat) Per. I 1700-1500BC": 4
+  }
+ },
+ "med_periode_per_landskap": {
+  "Bohuslän": 63,
+  "Mälardalen": 0,
+  "Östergötland": 0,
+  "Søraust": 0,
+  "Østfold": 0,
+  "anna": 4
+ },
+ "med_ein_periode_per_landskap": {
+  "Bohuslän": 29,
+  "Mälardalen": 0,
+  "Östergötland": 0,
+  "Søraust": 0,
+  "Østfold": 0,
+  "anna": 4
+ }
+}

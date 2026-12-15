@@ -1,0 +1,38 @@
+{
+ "lively": {
+  "old_share_first": 0.412,
+  "old_share_w5": 0.001,
+  "naive_first": 0.246,
+  "mix_first": 0.006,
+  "new_first": -0.032,
+  "naive_mean10": 0.034,
+  "mix_mean10": 0.0,
+  "new_mean10": -0.006,
+  "mix_maxabs10": 0.019,
+  "late_mix": -0.012
+ },
+ "tradition": {
+  "old_share_first": 0.841,
+  "old_share_w5": 0.308,
+  "naive_first": 0.492,
+  "mix_first": 0.002,
+  "new_first": -0.044,
+  "naive_mean10": 0.211,
+  "mix_mean10": 0.005,
+  "new_mean10": -0.022,
+  "mix_maxabs10": 0.033,
+  "late_mix": 0.022
+ },
+ "ingression": {
+  "old_share_first": 0.704,
+  "old_share_w5": 0.144,
+  "naive_first": 0.545,
+  "mix_first": 0.224,
+  "new_first": 0.16,
+  "naive_mean10": 0.312,
+  "mix_mean10": 0.216,
+  "new_mean10": 0.188,
+  "mix_maxabs10": 0.034,
+  "late_mix": 0.205
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "band": 4521,
+ "mmax": 8,
+ "nmax": 4,
+ "hmax": 4,
+ "sving": 0.5,
+ "spearman": -0.011259387486391437,
+ "p": 0.44912317250618555,
+ "del_usamde_par": 0.5132404935421025,
+ "innstiging_vel": [
+  "F",
+  "FFFFLFRFFFFRFL",
+  "FFFLFRFFFFRFL",
+  "FFLFRFFFFRFL",
+  "FFFLFRFFFRFL",
+  "FFFFLFFRFFFFRFFL",
+  "FLFRFFFFRFL",
+  "FFLFRFFFRFL"
+ ],
+ "handa_vel": [
+  "F",
+  "FFFFLFRFFFFRFL",
+  "FFFFLFRFFFFLFRFFFFRFLFFFFRFL",
+  "FFFLFRFFFFLFRFFFFRFLFFFFRFL",
+  "FFFLFRFFFFRFLFFFFLFRFFFFRFL",
+  "FFFLFRFFFFRFLFFFFRFLFFFFLFR",
+  "FFFLFRFFFFRFL",
+  "FFLFRFFFFLFRFFFFRFLFFFFRFL"
+ ],
+ "kort_dyr": [
+  [
+   "FLFFFFRFRFFFFL",
+   8,
+   6.0
+  ],
+  [
+   "FLFFFRFRFFFL",
+   8,
+   5.0
+  ],
+  [
+   "FLFFFFRFFRFFFFL",
+   8,
+   4.333
+  ],
+  [
+   "FLFFRFRFFL",
+   8,
+   4.0
+  ]
+ ],
+ "lang_billeg": [
+  [
+   "FFFFLFRFFFFLFRFFFFRFLFFFFRFL",
+   16,
+   1.5
+  ],
+  [
+   "FFFLFRFFFFLFRFFFFRFLFFFFRFL",
+   16,
+   1.533
+  ],
+  [
+   "FFFLFRFFFFRFLFFFFLFRFFFFRFL",
+   16,
+   1.533
+  ],
+  [
+   "FFFLFRFFFFRFLFFFFRFLFFFFLFR",
+   16,
+   1.533
+  ]
+ ],
+ "tal_per_K": {
+  "1": 1,
+  "8": 40,
+  "12": 256,
+  "16": 4224
+ }
+}

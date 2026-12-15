@@ -1,0 +1,18 @@
+{
+ "n": 478,
+ "avstand_understell": 0.7174655795097351,
+ "avstand_rygg": 0.6756575703620911,
+ "avstand_understell_form": 0.7243054509162903,
+ "avstand_rygg_form": 0.625067412853241,
+ "avstand_understell_omhyll": 0.2811705768108368,
+ "avstand_rygg_omhyll": 0.4301536977291107,
+ "reinleik_understell": 0.3253138075313807,
+ "reinleik_rygg": 0.348326359832636,
+ "reinleik_understell_form": 0.28786610878661084,
+ "reinleik_rygg_form": 0.3014644351464435,
+ "sjanse": 0.12700232839060943,
+ "skilnad_ki": [
+  -0.05677718669176102,
+  -0.028522346168756485
+ ]
+}

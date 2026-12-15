@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandverkstaden</title>
+<meta name="claude:search" content="Bandverkstaden er fyrste utgåve av instrumentet for ornamentprøva i formlæra. Ein makar vel mellom band, lagar band med to verktøy (stempel og sting) med verktøybyte, og får ein rekneskap over skildringslengda K per verktøy. Kvart trykk vert logga, og økta kan takast ut som JSON.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* LAYOUT: one phone-wide column. The band on top, the tile you work on beneath it, one action button.
+   COLOUR and TYPE: black ink on white paper only (svartblekk); white on near black at night. Crimson Pro throughout. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121211);--ink:light-dark(#141414,#efede6);--soft:light-dark(rgba(20,20,20,.58),rgba(239,237,230,.62));--hair:light-dark(rgba(20,20,20,.18),rgba(239,237,230,.22));--display:"Crimson Pro",Georgia,serif;--body:"Crimson Pro",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 var(--body);font-variant-numeric:lining-nums;overflow-x:clip}
+.wrap{max-width:30rem;margin:0 auto;padding:14px 16px 48px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px}
+header b{font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+header span{color:var(--soft);font-variant-numeric:lining-nums tabular-nums}
+.gang{height:1.5px;background:var(--hair);margin-top:-8px}
+.gang i{display:block;height:100%;background:var(--ink)}
+h1{font:600 44px/1.02 var(--display);margin:10px 0 0;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 30px/1.08 var(--display);margin:0;text-wrap:balance}
+p{margin:0;max-width:34em}
+.eyebrow{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.stack{display:flex;flex-direction:column;gap:12px}
+svg.b{display:block;width:100%;height:auto;color:var(--ink);border:1px solid var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink)}
+.cell{position:relative;aspect-ratio:1;border:0;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);background:var(--bg);color:var(--soft);font:16px/1 var(--body);padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cell:nth-child(4n){border-right:0}.cell:nth-child(n+9){border-bottom:0}
+.cell span{position:absolute;left:7px;top:6px}
+.cell.on{background:var(--ink);color:var(--bg)}
+.cell.on span{opacity:.55}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cell:focus-visible{outline-offset:-5px}.cell.on:focus-visible{outline-color:var(--bg)}
+.btn{min-height:50px;padding:8px 18px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 19px/1.2 var(--body);cursor:pointer;touch-action:manipulation}
+.btn.lett{background:var(--bg);color:var(--ink);font-weight:400}
+.btn:disabled{opacity:.3;cursor:default}
+.rad{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.rad .btn{flex:1 1 9rem}
+.stempel{font-size:17px}.stempel em{font-style:italic}
+.val{display:block;width:100%;padding:14px;border:1px solid var(--hair);background:var(--bg);cursor:pointer;touch-action:manipulation}
+.val:hover{border-color:var(--ink)}
+.liten{font-size:16px;color:var(--soft)}
+.mini{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 12px}
+.mini figure{margin:0}.mini figcaption{font-size:14px;color:var(--soft);font-variant-numeric:lining-nums tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:right;padding:5px 0 5px 10px;border-bottom:1px solid var(--hair);font-variant-numeric:lining-nums tabular-nums;font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{border-bottom:1.5px solid var(--ink);font-weight:600}
+svg.fig{display:block;width:100%;height:auto;color:var(--ink)}
+svg.fig text{font:13px var(--body);fill:var(--ink)}svg.fig .s{fill:var(--soft)}
+textarea{width:100%;height:9rem;font:12px/1.3 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--hair);padding:8px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+hr{border:0;border-top:1.5px solid var(--ink);margin:6px 0;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+/*KJERNE: fliseverda frå «Who pays for form?» 5.1, omsett linje for linje frå experiments/tw.py */
+const H=3,W=4,NC=H*W,NT=1<<NC;
+const MAPS=[];
+for(const fr of [0,1])for(const sg of [1,-1])for(let t=0;t<W;t++){
+  const perm=[];
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++)perm.push((fr?H-1-r:r)*W+(((sg*c+t)%W)+W)%W);
+  MAPS.push({fr,sg,t,perm});
+}
+const bit=(x,j)=>(x>>j)&1;
+function fast(x,perm){for(let j=0;j<NC;j++)if(bit(x,perm[j])!==bit(x,j))return false;return true}
+function baner(perms){
+  const par=[...Array(NC).keys()];
+  const f=a=>{while(par[a]!==a){par[a]=par[par[a]];a=par[a]}return a};
+  for(const p of perms)for(let i=0;i<NC;i++){const a=f(i),b=f(p[i]);if(a!==b)par[a]=b}
+  const rot=par.map((_,i)=>f(i)),u=[...new Set(rot)].sort((a,b)=>a-b);
+  return rot.map(r=>u.indexOf(r));
+}
+const mi=(fr,sg,t)=>MAPS.findIndex(m=>m.fr===fr&&m.sg===sg&&m.t===t);
+const PROG=[
+  {id:"free",namn:"fritt",gens:[]},
+  {id:"mirror_h",namn:"spegel opp og ned",gens:[mi(1,1,0)]},
+  {id:"mirror_v",namn:"spegel side til side",gens:[mi(0,-1,0)]},
+  {id:"mirror_v_offset",namn:"spegel mellom ruter",gens:[mi(0,-1,1)]},
+  {id:"rotate",namn:"halv omdreiing",gens:[mi(1,-1,0)]},
+  {id:"glide",namn:"glidespegling",gens:[mi(1,1,W/2)]},
+  {id:"half_repeat",namn:"halv rapport",gens:[mi(0,1,W/2)]},
+  {id:"mirror_hv",namn:"to speglar",gens:[mi(1,1,0),mi(0,-1,0)]}];
+for(const p of PROG){p.lab=baner(p.gens.map(g=>MAPS[g].perm));p.o=Math.max(...p.lab)+1}
+const KK=new Uint8Array(NT),PREF=new Float32Array(NT),NFILL=new Uint8Array(NT);
+for(let x=0;x<NT;x++){
+  const st=MAPS.filter(m=>fast(x,m.perm));
+  KK[x]=Math.max(...baner(st.map(m=>m.perm)))+1;PREF[x]=Math.log2(st.length);
+  let n=0;for(let j=0;j<NC;j++)n+=bit(x,j);NFILL[x]=n;
+}
+const K_STEMPEL=6.39,K_STING=10.59; /* forventa K når verktøyet arbeider åleine (same kjelde) */
+/*SLUTT KJERNE*/
+
+const N_PAR=12,N_KAL=6,N_PROD=8,REPS=6,LAGER="bandverkstaden.v0";
+const NAMN={stempel:"Stempel",sting:"Sting"};
+const $=s=>document.querySelector(s),app=$("#app");
+const tr=n=>Math.floor(Math.random()*n);
+const komma=(x,d=1)=>x.toFixed(d).replace(".",",");
+const snitt=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:NaN;
+
+function lagPar(n){
+  const sym={},asym={};
+  for(let x=0;x<NT;x++){const k=NFILL[x];if(k<4||k>8)continue;(PREF[x]>0?sym:asym)[k]=((PREF[x]>0?sym:asym)[k]||[]).concat(x)}
+  const ut=[];
+  for(let i=0;i<n;i++){const k=4+tr(5);ut.push({sym:sym[k][tr(sym[k].length)],asym:asym[k][tr(asym[k].length)],symFyrst:Math.random()<.5,val:null,ms:null})}
+  return ut;
+}
+function ny(){
+  const a=new Uint8Array(4);crypto.getRandomValues(a);
+  return {instrument:"bandverkstaden",versjon:"0.1",id:[...a].map(v=>v.toString(16).padStart(2,"0")).join(""),start:new Date().toISOString(),
+    rekkje:Math.random()<.5?["stempel","sting"]:["sting","stempel"],par:lagPar(N_PAR),band:[],steg:0};
+}
+function byggSteg(){
+  const s=[{type:"kort",key:"intro"}];
+  for(let i=0;i<N_PAR;i++)s.push({type:"par",i});
+  [0,1].forEach(b=>{
+    s.push({type:"kort",key:"verktoy",b});
+    for(let i=0;i<N_KAL;i++)s.push({type:"band",b,oppg:"kal",i});
+    s.push({type:"kort",key:"oppdrag",b});
+    for(let i=0;i<N_PROD;i++)s.push({type:"band",b,oppg:"prod",i});
+  });
+  s.push({type:"slutt"});return s;
+}
+function hent(){try{const s=JSON.parse(localStorage.getItem(LAGER));if(s&&s.versjon==="0.1"&&s.par&&s.band)return s}catch(e){}return null}
+function lagre(){try{localStorage.setItem(LAGER,JSON.stringify(S))}catch(e){}}
+let S=hent()||ny(),cur=null,t0=0,DL=null;
+const STEG=byggSteg();
+
+function bandSvg(x,reps=REPS){
+  let r="";
+  for(let j=0;j<NC;j++)if(bit(x,j))for(let k=0;k<reps;k++)r+=`<rect x="${k*W+j%W}" y="${Math.floor(j/W)}" width="1.02" height="1.02"/>`;
+  return `<svg class="b" shape-rendering="crispEdges" viewBox="0 0 ${W*reps} ${H}" fill="currentColor" aria-hidden="true">${r}</svg>`;
+}
+function hovud(tekst){
+  return `<header><b>Bandverkstaden</b><span>${tekst||""}</span></header><div class="gang"><i style="width:${Math.round(100*S.steg/(STEG.length-1))}%"></i></div>`;
+}
+function vidare(){S.steg++;lagre();teikn()}
+
+function teikn(){
+  const s=STEG[S.steg];cur=null;t0=performance.now();
+  if(s.type==="kort")kort(s);else if(s.type==="par")par(s);else if(s.type==="band")band(s);else slutt();
+  window.scrollTo(0,0);
+}
+
+function kort(s){
+  const v=s.b==null?null:S.rekkje[s.b];
+  const kal=`<p>Fyrst lagar du ${N_KAL===6?"seks":N_KAL} band der du set merka heilt tilfeldig. Ikkje tenk på korleis dei ser ut.</p>`;
+  let h;
+  if(s.key==="intro")h=`<h1>Bandverkstaden</h1>
+    <p>Her lagar du små band, slike som kan gå rundt kanten på ein kopp. Fyrst vel du mellom ferdige band. Så lagar du dine eigne med to verktøy, eitt om gongen.</p>
+    <div class="stack">${[1445,1185,63].map(x=>bandSvg(x)).join("")}</div>
+    <p>Det tek om lag ti minutt. Ingenting vert sendt nokon stad. Til slutt ser du tala dine, og du kan ta dei med deg som ei fil utan namn eller andre opplysningar om deg.</p>`;
+  else if(s.key==="verktoy"&&v==="stempel")h=`<p class="eyebrow">${s.b?"Verktøybyte":"Fyrste verktøy"}</p><h2>Stempel</h2>
+    <p>Stempelet set fleire ruter i slengen. Ruter med same tal høyrer saman. Trykk på éi av dei, så vert alle fylte. Trykk ein gong til, så vert dei tomme att.</p>
+    <p>Kvart band får eit nytt stempel. Vil du ha eit anna, kan du byte, men då byrjar bandet på nytt.</p>${kal}`;
+  else if(s.key==="verktoy")h=`<p class="eyebrow">${s.b?"Verktøybyte":"Fyrste verktøy"}</p><h2>Sting</h2>
+    <p>Stinget set éi rute om gongen. Trykk på ei rute for å fylle henne. Trykk ein gong til, så vert ho tom att.</p>${kal}`;
+  else h=`<p class="eyebrow">${NAMN[v]}</p><h2>Band til ein kopp</h2>
+    <p>No lagar du ${N_PROD===8?"åtte":N_PROD} band til kanten på ein kopp. Lag band du sjølv ville ha brukt. Bruk den tida du treng.</p>
+    <p>Banda du har laga, ligg under ruteflata medan du arbeider.</p>`;
+  app.innerHTML=hovud()+h+`<button class="btn" id="vidare">${s.key==="intro"?"Start":"Hald fram"}</button>`;
+  $("#vidare").onclick=vidare;
+}
+
+function par(s){
+  const p=S.par[s.i],rek=p.symFyrst?["sym","asym"]:["asym","sym"];
+  app.innerHTML=hovud(`Par ${s.i+1} av ${N_PAR}`)+`<h2>Kva for eit band likar du best?</h2>
+    <div class="stack">${rek.map((k,i)=>`<button class="val" data-v="${k}" aria-label="Band ${i+1}">${bandSvg(p[k])}</button>`).join("")}</div>`;
+  app.querySelectorAll(".val").forEach(b=>b.onclick=()=>{p.val=b.dataset.v;p.ms=Math.round(performance.now()-t0);vidare()});
+}
+
+function band(s){
+  const v=S.rekkje[s.b],n=s.oppg==="kal"?N_KAL:N_PROD;
+  cur={flis:0,prog:v==="stempel"?tr(PROG.length):null,logg:[],trykk:0,omdelt:0};
+  if(cur.prog!=null)cur.logg.push([0,"s",cur.prog]);
+  const far=s.oppg==="prod"?S.band.filter(b=>b.verktoy===v&&b.oppgave==="prod"):[];
+  app.innerHTML=hovud(`${NAMN[v]} · ${s.i+1} av ${n}`)+`<h2>${s.oppg==="kal"?"Set merka tilfeldig":"Band til ein kopp"}</h2>
+    <div id="vis"></div><div class="pad" id="pad"></div>
+    ${v==="stempel"?`<div class="rad"><span class="stempel" id="st"></span><button class="btn lett" id="nytt" style="flex:0 0 auto">Nytt stempel</button></div>`:""}
+    <button class="btn" id="ferdig" disabled>Ferdig</button>
+    ${far.length?`<p class="liten">Banda dine så langt, det siste fyrst</p><div class="mini">${far.slice().reverse().map(b=>`<figure>${bandSvg(b.flis,3)}</figure>`).join("")}</div>`:""}`;
+  const pad=$("#pad");
+  for(let j=0;j<NC;j++){const c=document.createElement("button");c.className="cell";c.dataset.j=j;c.innerHTML="<span></span>";pad.appendChild(c)}
+  const opp=()=>{
+    $("#vis").innerHTML=bandSvg(cur.flis);
+    pad.querySelectorAll(".cell").forEach((c,j)=>{
+      const on=bit(cur.flis,j);c.classList.toggle("on",!!on);
+      c.setAttribute("aria-label",`Rad ${Math.floor(j/W)+1}, kolonne ${j%W+1}, ${on?"fylt":"tom"}`);
+      c.firstChild.textContent=cur.prog==null?"":PROG[cur.prog].lab[j]+1;
+    });
+    if(cur.prog!=null)$("#st").innerHTML=`Stempel: <em>${PROG[cur.prog].namn}</em>`;
+    $("#ferdig").disabled=cur.trykk===0;
+  };
+  pad.onpointerdown=e=>{
+    const c=e.target.closest(".cell");if(!c)return;e.preventDefault();
+    const j=+c.dataset.j,på=!bit(cur.flis,j);
+    let m=1<<j;
+    if(cur.prog!=null){m=0;const l=PROG[cur.prog].lab;for(let i=0;i<NC;i++)if(l[i]===l[j])m|=1<<i}
+    cur.flis=på?cur.flis|m:cur.flis&~m;cur.trykk++;
+    cur.logg.push([Math.round(performance.now()-t0),"t",j]);opp();
+  };
+  pad.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".cell")){e.preventDefault();pad.onpointerdown(e)}};
+  if(v==="stempel")$("#nytt").onclick=()=>{
+    cur.prog=(cur.prog+1+tr(PROG.length-1))%PROG.length;cur.flis=0;cur.trykk++;cur.omdelt++;
+    cur.logg.push([Math.round(performance.now()-t0),"s",cur.prog]);opp();
+  };
+  $("#ferdig").onclick=()=>{
+    const x=cur.flis;
+    S.band.push({verktoy:v,oppgave:s.oppg,nr:s.i,stempel:cur.prog==null?null:PROG[cur.prog].id,flis:x,K:KK[x],pref:PREF[x],fyll:NFILL[x],
+      trykk:cur.trykk,omdelt:cur.omdelt,ms:Math.round(performance.now()-t0),logg:cur.logg});
+    vidare();
+  };
+  opp();
+}
+
+function figur(){
+  const x0=26,x1=326,X=k=>x0+(k-2)*(x1-x0)/10,rad={stempel:118,sting:268};
+  let g="";
+  for(const v of S.rekkje.slice().sort().reverse()){ /* stempel øvst */
+    const y=rad[v],e=v==="stempel"?K_STEMPEL:K_STING;
+    g+=`<text x="${x0}" y="${y-92}" style="font-weight:600;font-size:15px">${NAMN[v]}</text><line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="1"/>`;
+    for(let k=2;k<=12;k++)g+=`<line x1="${X(k)}" x2="${X(k)}" y1="${y-3}" y2="${y+3}" stroke="currentColor" stroke-width="1"/>`;
+    g+=`<line x1="${X(e)}" x2="${X(e)}" y1="${y-84}" y2="${y+58}" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>`;
+    for(const [o,opp] of [["prod",1],["kal",0]]){
+      const tel={};
+      for(const b of S.band)if(b.verktoy===v&&b.oppgave===o){const i=tel[b.K]=(tel[b.K]||0)+1;
+        g+=`<circle cx="${X(b.K)}" cy="${opp?y-1-i*10:y+1+i*10}" r="3.8" fill="${opp?"currentColor":"none"}" stroke="currentColor" stroke-width="1.2"/>`}
+    }
+  }
+  let ax="";for(const k of [2,4,6,8,10,12])ax+=`<text x="${X(k)}" y="350" text-anchor="middle">${k}</text>`;
+  return `<svg class="fig" viewBox="0 0 340 392" role="img" aria-label="K for kvart band, per verktøy">${g}${ax}
+    <text x="${x0}" y="368" class="s">mykje symmetri</text><text x="${x1}" y="368" text-anchor="end" class="s">lite symmetri</text>
+    <circle cx="${x0+4}" cy="384" r="3.8" fill="currentColor"/><text x="${x0+12}" y="388">til koppen</text>
+    <circle cx="118" cy="384" r="3.8" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="126" y="388">tilfeldig</text>
+    <line x1="196" x2="196" y1="378" y2="390" stroke="currentColor" stroke-dasharray="2 3"/><text x="202" y="388">verktøyet åleine</text></svg>`;
+}
+function eksport(){return JSON.stringify(S)}
+function slutt(){
+  const B=(v,o)=>S.band.filter(b=>b.verktoy===v&&b.oppgave===o),m=(v,o,f)=>snitt(B(v,o).map(f));
+  const nSym=S.par.filter(p=>p.val==="sym").length;
+  const rad=(t,f)=>`<tr><td>${t}</td><td>${f("stempel")}</td><td>${f("sting")}</td></tr>`;
+  app.innerHTML=hovud("Ferdig")+`<h2>Rekneskapen din</h2>
+    <p>Kvart punkt er eitt band. K tel kor mange ruter du må oppgje for å skildre bandet når symmetrien gjer resten. Låg K er mykje symmetri.</p>
+    ${figur()}
+    <table><thead><tr><th>Snitt</th><th>Stempel</th><th>Sting</th></tr></thead><tbody>
+    ${rad("K, verktøyet åleine",v=>komma(v==="stempel"?K_STEMPEL:K_STING))}
+    ${rad("K, tilfeldige merke",v=>komma(m(v,"kal",b=>b.K)))}
+    ${rad("K, band til koppen",v=>komma(m(v,"prod",b=>b.K)))}
+    ${rad("Trykk per band til koppen",v=>komma(m(v,"prod",b=>b.trykk)))}
+    ${rad("Sekund per band til koppen",v=>komma(m(v,"prod",b=>b.ms/1000),0))}
+    </tbody></table>
+    <p>Du valde det mest symmetriske bandet i ${nSym} av ${N_PAR} par.</p>
+    <p>Stempelet gjer symmetri billeg. Stinget gjer det ikkje. Rekneskapen spør kor mykje av symmetrien i banda dine verktøyet og smaken din kan forklare, og om det står noko att etterpå. Ein rest som står seg i båe verktøya, ville vere eit teikn på det Michael Levin kallar innstiging («ingression»).</p>
+    <p>Éi økt kan ikkje svare på det. Den registrerte prøva treng om lag 8 000 band per verktøy.</p>
+    <hr>
+    ${S.rekkje.map(v=>`<p class="eyebrow">${NAMN[v]}, band til koppen</p><div class="mini">${B(v,"prod").map(b=>`<figure>${bandSvg(b.flis,3)}<figcaption>K ${b.K}</figcaption></figure>`).join("")}</div>`).join("")}
+    <hr>
+    <p>Fila under inneheld vala dine, banda og kvart trykk med tid. Ho inneheld ikkje namn. Send henne til den som bad deg om å prøve, om du vil.</p>
+    <div class="rad"><button class="btn" id="kopier">Kopier dataa</button><button class="btn lett" id="last" hidden>Last ned fila</button></div>
+    <p class="liten" id="meld" role="status"></p>
+    <details><summary>Vis dataa</summary><textarea id="data" readonly aria-label="Dataa frå økta"></textarea></details>
+    <button class="btn lett" id="omatt">Start på nytt</button>`;
+  $("#data").value=eksport();
+  $("#kopier").onclick=()=>{
+    const ok=()=>$("#meld").textContent="Dataa er kopierte.";
+    const feil=()=>{$("#meld").textContent="Kopieringa gjekk ikkje. Opne «Vis dataa» og kopier teksten derifrå.";document.querySelector("details").open=true;$("#data").select()};
+    try{navigator.clipboard.writeText(eksport()).then(ok,feil)}catch(e){feil()}
+  };
+  $("#last").onclick=()=>DL.save({filename:`bandverkstaden-${S.id}.json`,data:eksport()}).then(
+    ()=>$("#meld").textContent="Fila er lagra.",
+    e=>$("#meld").textContent=e&&e.code==="declined"?"Fila vart ikkje lagra.":"Nedlasting er ikkje mogleg her. Bruk «Kopier dataa».");
+  if(DL)$("#last").hidden=false;
+  let stadfest=false;
+  $("#omatt").onclick=e=>{
+    if(!stadfest){stadfest=true;e.target.textContent="Trykk ein gong til for å slette denne økta";return}
+    S=ny();lagre();teikn();
+  };
+}
+
+if(window.claude&&claude.use)claude.use("downloads").then(d=>{DL=d;const b=$("#last");if(d&&b)b.hidden=false},()=>{});
+teikn();
+</script>
+</body>
+</html>

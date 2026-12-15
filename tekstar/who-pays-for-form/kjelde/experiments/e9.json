@@ -1,0 +1,138 @@
+{
+ "N8000_none": {
+  "outcome_shares": {
+   "1": 0.005,
+   "2": 0.995,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "outcome_shares_amended": {
+   "1": 0.005,
+   "2": 0.995,
+   "3": 0.0,
+   "4": 0.0
+  },
+  "mean_gamma_stamp": 0.0007,
+  "mean_gamma_stitch": -0.0012,
+  "mean_halfwidth90": 0.0263
+ },
+ "N8000_g05": {
+  "outcome_shares": {
+   "1": 0.88,
+   "2": 0.035,
+   "3": 0.085,
+   "4": 0.0
+  },
+  "outcome_shares_amended": {
+   "1": 0.88,
+   "2": 0.035,
+   "3": 0.085,
+   "4": 0.0
+  },
+  "mean_gamma_stamp": 0.0491,
+  "mean_gamma_stitch": 0.0492,
+  "mean_halfwidth90": 0.0242
+ },
+ "N8000_g10": {
+  "outcome_shares": {
+   "1": 0.94,
+   "2": 0.0,
+   "3": 0.06,
+   "4": 0.0
+  },
+  "outcome_shares_amended": {
+   "1": 0.94,
+   "2": 0.0,
+   "3": 0.06,
+   "4": 0.0
+  },
+  "mean_gamma_stamp": 0.0987,
+  "mean_gamma_stitch": 0.0992,
+  "mean_halfwidth90": 0.0224
+ },
+ "N8000_misdecl": {
+  "outcome_shares": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.06,
+   "4": 0.94
+  },
+  "outcome_shares_amended": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 1.0,
+   "4": 0.0
+  },
+  "mean_gamma_stamp": -0.3155,
+  "mean_gamma_stitch": -0.002,
+  "mean_halfwidth90": 0.0263
+ },
+ "N2000_none": {
+  "outcome_shares": {
+   "1": 0.0,
+   "2": 0.65,
+   "3": 0.05,
+   "4": 0.3
+  },
+  "outcome_shares_amended": {
+   "1": 0.0,
+   "2": 0.65,
+   "3": 0.125,
+   "4": 0.225
+  },
+  "mean_gamma_stamp": -0.0019,
+  "mean_gamma_stitch": -0.0012,
+  "mean_halfwidth90": 0.0525
+ },
+ "N2000_g05": {
+  "outcome_shares": {
+   "1": 0.35,
+   "2": 0.055,
+   "3": 0.425,
+   "4": 0.17
+  },
+  "outcome_shares_amended": {
+   "1": 0.35,
+   "2": 0.055,
+   "3": 0.425,
+   "4": 0.17
+  },
+  "mean_gamma_stamp": 0.0469,
+  "mean_gamma_stitch": 0.0492,
+  "mean_halfwidth90": 0.0484
+ },
+ "N2000_g10": {
+  "outcome_shares": {
+   "1": 0.9,
+   "2": 0.0,
+   "3": 0.1,
+   "4": 0.0
+  },
+  "outcome_shares_amended": {
+   "1": 0.9,
+   "2": 0.0,
+   "3": 0.1,
+   "4": 0.0
+  },
+  "mean_gamma_stamp": 0.1027,
+  "mean_gamma_stitch": 0.0999,
+  "mean_halfwidth90": 0.0449
+ },
+ "N2000_misdecl": {
+  "outcome_shares": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.035,
+   "4": 0.965
+  },
+  "outcome_shares_amended": {
+   "1": 0.0,
+   "2": 0.0,
+   "3": 1.0,
+   "4": 0.0
+  },
+  "mean_gamma_stamp": -0.3181,
+  "mean_gamma_stitch": 0.0023,
+  "mean_halfwidth90": 0.0525
+ }
+}

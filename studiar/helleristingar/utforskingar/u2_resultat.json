@@ -1,0 +1,17 @@
+{
+ "n_skip": 2671,
+ "n_i_rutenett": 2661,
+ "beta": 0.6367627027676351,
+ "del_i_9_celler": 0.7989477639984968,
+ "tomme_celler": 12,
+ "kappa_median": 0.03203125,
+ "rho_median": 0.2375,
+ "del_kjol_nedboga": 0.08229988726042842,
+ "hand_del_kjol_nedboga": 0.29123324397128847,
+ "del_lag_stamn": 0.023299511461856444,
+ "hand_del_lag_stamn": 0.18461091798715723,
+ "lag_stamn_grense": 0.07142857142857142,
+ "rest_maks_bit": 3.2285349562956616,
+ "rest_min_bit": -7.131154684346926,
+ "G_stat": 6350.1205163482255
+}

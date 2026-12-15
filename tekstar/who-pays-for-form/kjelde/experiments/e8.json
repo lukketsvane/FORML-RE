@@ -1,0 +1,32 @@
+{
+ "free": {
+  "follow_before": 0.488,
+  "follow_sd_before": 0.117,
+  "follow_after_swap": -0.359,
+  "follow_end": 0.454,
+  "gens_to_positive": 4,
+  "gens_to_half": 7,
+  "domain_len": 1.38,
+  "share_target": 0.009
+ },
+ "det": {
+  "follow_before": 0.099,
+  "follow_sd_before": 0.102,
+  "follow_after_swap": -0.057,
+  "follow_end": 0.037,
+  "gens_to_positive": 5,
+  "gens_to_half": 22,
+  "domain_len": 4.02,
+  "share_target": 0.526
+ },
+ "noc": {
+  "follow_before": 0.878,
+  "follow_sd_before": 0.055,
+  "follow_after_swap": -0.811,
+  "follow_end": 0.89,
+  "gens_to_positive": 7,
+  "gens_to_half": 14,
+  "domain_len": 1.28,
+  "share_target": 0.004
+ }
+}

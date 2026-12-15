@@ -1,0 +1,38 @@
+{
+ "lively": {
+  "pred_stamp": 5.431,
+  "pred_stitch": 10.034,
+  "meanK_stamp_end": 5.424,
+  "meanK_stitch_end": 10.106,
+  "lag_half": 3,
+  "gamma_stamp_eq": 0.0,
+  "gamma_stitch_eq": -0.009,
+  "gamma_post_max": 0.246,
+  "gamma_post_first": 0.246,
+  "windows_post_sig": 3
+ },
+ "tradition": {
+  "pred_stamp": 5.431,
+  "pred_stitch": 10.034,
+  "meanK_stamp_end": 5.405,
+  "meanK_stitch_end": 9.869,
+  "lag_half": 18,
+  "gamma_stamp_eq": 0.011,
+  "gamma_stitch_eq": 0.022,
+  "gamma_post_max": 0.492,
+  "gamma_post_first": 0.492,
+  "windows_post_sig": 9
+ },
+ "ingression": {
+  "pred_stamp": 4.742,
+  "pred_stitch": 8.548,
+  "meanK_stamp_end": 4.727,
+  "meanK_stitch_end": 8.454,
+  "lag_half": 9,
+  "gamma_stamp_eq": 0.204,
+  "gamma_stitch_eq": 0.211,
+  "gamma_post_max": 0.545,
+  "gamma_post_first": 0.545,
+  "windows_post_sig": 10
+ }
+}
