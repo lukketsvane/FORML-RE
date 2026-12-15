@@ -1,0 +1,132 @@
+{
+ "T1r": {
+  "n": 1894,
+  "lokalitetar": 713,
+  "runde1": {
+   "ekte": 7.63,
+   "stokka": 8.729,
+   "forhold": 0.874
+  },
+  "andre_lokalitetar": {
+   "ekte": 7.648,
+   "stokka": 8.728,
+   "forhold": 0.876,
+   "under_alle_200": true,
+   "stokka_min": 8.701
+  },
+  "andre_lokalitetar_utan_duplikatark": {
+   "n": 1693,
+   "ekte": 7.703,
+   "stokka": 8.797,
+   "forhold": 0.876,
+   "under_alle_200": true
+  },
+  "dom": "bestått"
+ },
+ "T5r": {
+  "k": 32,
+  "runde1": {
+   "ekte": 0.612,
+   "stokka": 0.399,
+   "margin": 0.213
+  },
+  "lokalitetsvis": {
+   "ekte": 0.611,
+   "stokka": 0.399,
+   "margin": 0.212,
+   "ki95": [
+    0.208,
+    0.217
+   ]
+  },
+  "lokalitetsvis_utan_duplikatark": {
+   "n": 1693,
+   "ekte": 0.605,
+   "stokka": 0.391,
+   "margin": 0.214,
+   "ki95": [
+    0.208,
+    0.219
+   ]
+  },
+  "dom": "bestått"
+ },
+ "T3r": {
+  "runde1_gjenskapt": {
+   "ark": 474,
+   "figurar": 1487,
+   "strek": {
+    "b": 0.181,
+    "ki95": [
+     0.146,
+     0.218
+    ]
+   },
+   "proporsjon": {
+    "b": 0.082,
+    "ki95": [
+     0.03,
+     0.131
+    ]
+   },
+   "detalj": {
+    "b": 0.42,
+    "ki95": [
+     0.385,
+     0.458
+    ]
+   }
+  },
+  "utan_duplikatark": {
+   "ark": 426,
+   "figurar": 1307,
+   "strek": {
+    "b": 0.186,
+    "ki95": [
+     0.147,
+     0.225
+    ]
+   },
+   "proporsjon": {
+    "b": 0.08,
+    "ki95": [
+     0.024,
+     0.133
+    ]
+   },
+   "detalj": {
+    "b": 0.425,
+    "ki95": [
+     0.387,
+     0.467
+    ]
+   }
+  },
+  "dom": "bestått"
+ },
+ "T6r": {
+  "merk": "ark med minst 4 figurar",
+  "med_duplikatark": {
+   "ark": 162,
+   "figurar": 914,
+   "R": 0.957,
+   "null": 0.724,
+   "null95": [
+    0.685,
+    0.766
+   ],
+   "p": 0.0005
+  },
+  "utan_duplikatark": {
+   "ark": 142,
+   "figurar": 797,
+   "R": 0.955,
+   "null": 0.681,
+   "null95": [
+    0.643,
+    0.726
+   ],
+   "p": 0.0005
+  }
+ }
+}

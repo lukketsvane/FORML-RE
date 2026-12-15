@@ -1,0 +1,51 @@
+{
+ "skildring": "test6_fotavtrykk",
+ "rammer": [
+  {
+   "ramme": "Skandinavia",
+   "einingar": 17,
+   "i_ramma": 12,
+   "del_i_største": 0.759,
+   "spor": 6306,
+   "r90_km": 341.23,
+   "år_før": 500.0,
+   "år_etter": 700.0
+  },
+  {
+   "ramme": "Regionen",
+   "einingar": 15,
+   "i_ramma": 15,
+   "del_i_største": 0.154,
+   "spor": 4788,
+   "r90_km": 26.86,
+   "år_før": 100.0,
+   "år_etter": 100.0
+  },
+  {
+   "ramme": "Distriktet",
+   "einingar": 14,
+   "i_ramma": 13,
+   "del_i_største": 0.253,
+   "spor": 735,
+   "r90_km": 3.14,
+   "år_før": 500.0,
+   "år_etter": 700.0
+  },
+  {
+   "ramme": "Feltet",
+   "einingar": 10,
+   "i_ramma": 10,
+   "del_i_største": 0.199,
+   "spor": 186,
+   "r90_km": 0.35,
+   "år_før": 100.0,
+   "år_etter": 100.0
+  }
+ ],
+ "einingar_i_alt": {
+  "100.0": 17,
+  "10.0": 59,
+  "1.0": 264,
+  "0.1": 654
+ }
+}

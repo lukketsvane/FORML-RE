@@ -1,0 +1,44 @@
+% Forma viser kor langt omhugen nådde
+% XeLaTeX, to gjennomkøyringar. Krev bokstil.tex og mappa figurar/.
+\documentclass[twoside]{article}
+\input{bokstil.tex}
+\renewcommand{\korttittel}{Forma viser kor langt omhugen nådde}
+\newcommand{\fl}{\textit{formlære}}
+\newcommand{\Fl}{\textit{Formlære}}
+\hypersetup{pdftitle={Forma viser kor langt omhugen nådde}, pdfauthor={Iver Raknes Finne}, pdflang={nn}}
+\begin{document}
+
+% ---------- tittel ----------
+\thispagestyle{empty}
+\vspace*{-2mm}
+\noindent\includegraphics[width=\textwidth]{00-stolar.pdf}\par
+\vspace{9mm}
+{\noindent\raggedright\fontsize{30pt}{30.5pt}\selectfont\bfseries Forma viser kor langt\\ omhugen nådde\par}
+\vskip 7pt\hrule height 0.35pt\vskip 12pt
+{\noindent\raggedright Grunnlaget for ein vitskap\\ om design\par}
+\vskip 18.45pt
+{\raggedright\noindent Iver Raknes Finne\\ 5.~desember 2026\par
+\vskip 12.3pt
+\noindent Kvifor har ting den forma dei har? Design har aldri hatt eit svar som kunne ta feil. Her er eitt. Ein agent designar i den grad avviket hjå ein annan vert eit kriterium i hans eige arbeid, og forma viser kor langt denne omhugen nådde. Éi likning for fordelinga av former gjev tre lover: kor tett omhugen held, kor langt han når og kva veg han verkar. Sju av åtte spådommar, forsegla før data vart henta, heldt for stolane i eit tredje museum. I bergkunsten når omhugen til ristaren ei armlengd og ei arbeidsøkt, og all likskap lenger ute er betalt av båten og berget. Den tredje lova er forsegla som eksperiment. Same rekneskap gjer det eldste spørsmålet i kunsthistoria og det djervaste i biologien til eitt: kan eit mønster halde seg sjølv?\par}
+\clearpage
+
+% ---------- innhald ----------
+\renewcommand{\bolk}{Innhald}\markboth{Innhald}{Innhald}\thispagestyle{berrehovud}
+\vspace*{-2pt}
+\innhaldsrad{\innhaldscelle{t01}{Setet}{Kvifor står setet når ryggen vandrar?}{b1}}{\innhaldscelle{t02}{Designaren}{Ein definisjon som kan prøvast ved forstyrring.}{b2}}
+\innhaldsrad{\innhaldscelle{t03}{Likninga}{Det gjevne, det forbodne og det haldne.}{b3}}{\innhaldscelle{t04}{Tre lover}{Kor tett, kor langt og kva veg.}{b4}}
+\innhaldsrad{\innhaldscelle{t05}{Det tredje museet}{Sju av åtte forsegla spådommar heldt.}{b5}}{\innhaldscelle{t06}{Ei armlengd}{Handa, båten og berget i granitten.}{b6}}
+\clearpage
+\thispagestyle{berrehovud}
+\vspace*{-2pt}
+\innhaldsrad{\innhaldscelle{t07}{Vakta}{Eit forsegla eksperiment på designarar.}{b7}}{\innhaldscelle{t08}{Klismosen}{Kan eit mønster halde seg sjølv?}{b8}}
+\innhaldsrad{\innhaldscelle{t09}{Innsida}{Forma er omhug sett utanfrå.}{b9}}{\innhaldscelle{t10}{Bindinga}{Design frå celler til kultur.}{b10}}
+\innhaldsrad{\innhaldscelle{t11}{Tolv problem}{Det faget no kan arbeide med.}{b11}}{\innhaldsliste[10mm]{\innhaldspost{Grensene}{b12}\innhaldspost{Avslutning}{b13}\innhaldspost{Data og framgangsmåte}{b14}\innhaldspost{Referansar}{b15}}}
+\clearpage
+
+\input{del1.tex}
+\input{del2.tex}
+\input{del3.tex}
+\input{del4.tex}
+
+\end{document}

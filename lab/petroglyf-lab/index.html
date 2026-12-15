@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Petroglyf-lab">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Petroglyf-lab</title>
+<style>
+/* VOICE: four experiments with the same 19,488 carvings and one song; no words on screen
+   IDEA: each experiment is one way a rhythm can carry form: a wall, a morphing beam, sand, and feedback
+   COLOUR: black ground, white line; morf brings phosphor, sand brings embers
+   LAYOUT: tap to load or pause, swipe sideways for the next experiment, swipe up or down for a variant,
+           two fingers to seek, tune and zoom, three-finger tap for the tour, hold to film */
+:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body.idle{cursor:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
+#file{position:fixed;left:-100px;top:0;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<canvas id="v" aria-label="Petroglyfar som rører seg med musikken. Trykk for å velje lydfil, sveip for neste eksperiment."></canvas>
+<input id="file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac" tabindex="-1">
+<audio id="au" preload="auto" playsinline></audio>
+<script>
+{
+try { navigator.audioSession.type = 'playback'; } catch (e) {}
+const $ = (id) => document.getElementById(id);
+const cv = $('v'), ctx = cv.getContext('2d'), au = $('au'), file = $('file');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COARSE = matchMedia('(pointer: coarse)').matches;
+const TAU = Math.PI * 2, rnd = Math.random;
+const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+const pickFrom = (l) => l[(rnd() * l.length) | 0];
+const frac = (x) => x - Math.floor(x);
+
+/* ---------- settings ---------- */
+const NX = 4, NV = [3, 3, 3, 3];
+const DEF = {exp: 0, vars: [0, 0, 0, 0], react: 1, zoom: 1, tour: 1};
+const set = JSON.parse(JSON.stringify(DEF));
+try { Object.assign(set, JSON.parse(localStorage.getItem('petroglyf-lab2') || '{}')); } catch (e) {}
+function limit() {
+  set.exp = (((Math.round(+set.exp) || 0) % NX) + NX) % NX;
+  if (!Array.isArray(set.vars) || set.vars.length !== NX) set.vars = DEF.vars.slice();
+  set.vars = set.vars.map((v, i) => (((Math.round(+v) || 0) % NV[i]) + NV[i]) % NV[i]);
+  set.react = clamp(+set.react || 1, .2, 3); set.zoom = clamp(+set.zoom || 1, .4, 3); set.tour = set.tour ? 1 : 0;
+}
+{ const m = /^#([1-4])(?:\.([1-3]))?/.exec(location.hash); if (m) { set.exp = +m[1] - 1; if (m[2]) set.vars[+m[1] - 1] = +m[2] - 1; set.tour = 0; } }
+limit();
+let saveT = 0;
+const save = () => { limit(); clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('petroglyf-lab2', JSON.stringify(set)); } catch (e) {} }, 400); };
+
+let W = 0, H = 0, M = 0, D = 1, SAT = 0, SAB = 0, LW = 2, gen = 0;
+function resize() {
+  D = Math.min(2, window.devicePixelRatio || 1);
+  W = cv.width = Math.round(innerWidth * D); H = cv.height = Math.round(innerHeight * D); M = Math.min(W, H);
+  const cs = getComputedStyle(document.documentElement);
+  SAT = (parseFloat(cs.getPropertyValue('--st')) || 0) * D; SAB = (parseFloat(cs.getPropertyValue('--sb')) || 0) * D;
+  LW = Math.max(1.2, M / 420); gen++;
+}
+
+/* ---------- the catalogue: 19,488 published vectors, 3,050 ranked, and a 140 x 140 likeness map ---------- */
+let LIB = null;
+Promise.all([fetch('lib.json').then((r) => r.json()), fetch('grid.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (!j) return null; const s = atob(j.g), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }).catch(() => null)]).then(([d, gb]) => {
+  const raw = atob(d.b64), u8 = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
+  const v = new DataView(u8.buffer), n = v.getUint32(0, true), figs = [], center = [[], [], [], []], gods = [];
+  let o = 4;
+  for (let i = 0; i < n; i++) {
+    const fl = v.getUint8(o), nc = v.getUint8(o + 1), cons = []; o += 2;
+    for (let c = 0; c < nc; c++) {
+      const np = v.getUint16(o, true), a = new Int16Array(np * 2); let x = v.getInt16(o + 2, true), y = v.getInt16(o + 4, true); o += 6;
+      a[0] = x; a[1] = y;
+      for (let j = 1; j < np; j++) { x += v.getInt8(o); y += v.getInt8(o + 1); o += 2; a[2 * j] = x; a[2 * j + 1] = y; }
+      cons.push(a);
+    }
+    const f = {i, cl: fl & 3, cons, gx: i % 140, gy: (i / 140) | 0}; figs.push(f);
+    if (fl & 4) center[fl & 3].push(f);
+    if (fl & 8) gods.push(f);
+  }
+  const G = 140, cell = new Int32Array(G * G).fill(-1);
+  if (gb && gb.byteLength >= 2 * n) { const g = new Uint8Array(gb); for (const f of figs) { f.gx = g[2 * f.i]; f.gy = g[2 * f.i + 1]; } }
+  for (const f of figs) cell[f.gy * G + f.gx] = f.i;
+  LIB = {figs, center, gods, all: center.flat(), G, cell};
+  window.__lab.lib = n;
+}).catch(() => {});
+
+const BOX = new WeakMap();
+function box(f) {
+  let b = BOX.get(f); if (b) return b;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  for (const c of f.cons) for (let i = 0; i < c.length; i += 2) { const x = c[i], y = c[i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  b = {cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: Math.max(1, x1 - x0), h: Math.max(1, y1 - y0)}; b.s = Math.max(b.w, b.h);
+  BOX.set(f, b); return b;
+}
+function mkPath(f) {                                                // centred, longest side 1
+  const b = box(f), k = 1 / b.s, p = new Path2D();
+  for (const c of f.cons) { p.moveTo((c[0] - b.cx) * k, (c[1] - b.cy) * k); for (let i = 2; i < c.length; i += 2) p.lineTo((c[i] - b.cx) * k, (c[i + 1] - b.cy) * k); p.closePath(); }
+  return p;
+}
+const PC = new Map();
+function upath(f) {
+  let p = PC.get(f);
+  if (p) { PC.delete(f); PC.set(f, p); return p; }
+  p = mkPath(f); PC.set(f, p); if (PC.size > 1600) PC.delete(PC.keys().next().value);
+  return p;
+}
+function samples(f, n) {                                            // n points spaced evenly along all outlines, jump marks a new outline
+  const b = box(f), k = 1 / b.s, lens = []; let L = 0;
+  for (const c of f.cons) { const m = c.length / 2; let l = 0; for (let i = 0; i < m; i++) { const j = (i + 1) % m; l += Math.hypot(c[2 * j] - c[2 * i], c[2 * j + 1] - c[2 * i + 1]); } lens.push(l); L += l; }
+  const p = new Float32Array(2 * n), jump = new Uint8Array(n); let o = 0;
+  f.cons.forEach((c, ci) => {
+    const m = c.length / 2; if (o >= n || !lens[ci]) return;
+    const cnt = ci === f.cons.length - 1 ? n - o : Math.min(n - o, Math.max(1, Math.round(n * lens[ci] / Math.max(1e-9, L))));
+    const step = lens[ci] / cnt; let e = 0, eAcc = 0, eLen = Math.hypot(c[2] - c[0], c[3] - c[1]) || 0;
+    if (m < 2) eLen = 0;
+    for (let s = 0; s < cnt; s++) {
+      const d = s * step;
+      while (eAcc + eLen < d && e < m - 1) { eAcc += eLen; e++; const j = (e + 1) % m; eLen = Math.hypot(c[2 * j] - c[2 * e], c[2 * j + 1] - c[2 * e + 1]); }
+      const j = (e + 1) % m, u = eLen > 0 ? clamp((d - eAcc) / eLen) : 0;
+      p[2 * o] = (c[2 * e] + (c[2 * j] - c[2 * e]) * u - b.cx) * k; p[2 * o + 1] = (c[2 * e + 1] + (c[2 * j + 1] - c[2 * e + 1]) * u - b.cy) * k;
+      jump[o] = s === 0 ? 1 : 0; o++;
+    }
+  });
+  for (; o < n; o++) { p[2 * o] = o ? p[2 * o - 2] : 0; p[2 * o + 1] = o ? p[2 * o - 1] : 0; }
+  return {p, jump};
+}
+function glow(path, sc, a, lw, col) {                               // the carved line: a soft halo and a sharp core
+  if (a < .01) return;
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = col || '#fff';
+  ctx.globalAlpha = a * .13; ctx.lineWidth = lw * 4 / sc; ctx.stroke(path);
+  ctx.globalAlpha = a; ctx.lineWidth = lw / sc; ctx.stroke(path);
+}
+function drawSub(img, sx, sy, sw, sh, dx, dy, dw, dh) {             // drawImage with the source clipped to the image (Safari draws nothing otherwise)
+  const iw = img.width, ih = img.height, kx = dw / sw, ky = dh / sh;
+  const x0 = Math.max(0, sx), y0 = Math.max(0, sy), x1 = Math.min(iw, sx + sw), y1 = Math.min(ih, sy + sh);
+  if (x1 <= x0 || y1 <= y0) return;
+  ctx.drawImage(img, x0, y0, x1 - x0, y1 - y0, dx + (x0 - sx) * kx, dy + (y0 - sy) * ky, (x1 - x0) * kx, (y1 - y0) * ky);
+}
+const PRIOR = [1, 1.15, 1.25, .55], catAvg = [.3, .3, .3, .3];      // ship, animal, human, sun
+function pickCat() {                                                // the band group that stands out picks the kind of figure
+  const g = [0, 2, 4, 6].map((b) => (S[b] + S[b + 1]) / 2);
+  const w = g.map((v, i) => Math.pow(v / Math.max(.05, catAvg[i]), 3) * PRIOR[i]);
+  let r = rnd() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < 4; i++) if ((r -= w[i]) <= 0) return i;
+  return 2;
+}
+const pickFig = () => pickFrom(LIB.center[pickCat()]);
+
+/* ---------- audio ---------- */
+let AC = null, an = null, fbuf = null, prevLog = null, plan = null, url = null, loadTok = 0, hasTrack = false, unlocked = false, name = 'petroglyf';
+const EDGES = [40, 90, 180, 350, 700, 1400, 2800, 5600, 12000];
+const E = new Float32Array(8), S = new Float32Array(8), HI = new Float32Array(8).fill(-30), LO = new Float32Array(8).fill(-80);
+const EQ = new Float32Array(8), EQV = new Float32Array(8);
+let loud = 0, kick = 0, kickR = 0, kickNow = false, onset = false, fluxMu = 0, fluxSd = 0, lastOnset = -9, lastKick = -9, lowAvg = 0, live = false;
+let period = 0, conf = 0, anchor = 0, lastTempo = -9;
+const env = [];
+window.__lab = {bpm: 0, conf: 0, beats: 0, exp: 0, lib: 0, frames: 0, ms: 0};
+function ensureAudio() {
+  const C = window.AudioContext || window.webkitAudioContext;
+  if (!AC && C) {
+    AC = new C(); const src = AC.createMediaElementSource(au); an = AC.createAnalyser(); an.fftSize = 2048; an.smoothingTimeConstant = 0;
+    src.connect(an); an.connect(AC.destination); fbuf = new Float32Array(an.frequencyBinCount); prevLog = new Float32Array(an.frequencyBinCount);
+  }
+  if (AC && AC.state !== 'running') AC.resume().catch(() => {});
+}
+function unlock() {                                                 // iOS: a silent play inside the tap lets the chosen file start later
+  if (unlocked || hasTrack) return; unlocked = true;
+  const n = 800, b = new DataView(new ArrayBuffer(44 + n)), w = (o, s) => { for (let i = 0; i < 4; i++) b.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true);
+  b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+  au.src = URL.createObjectURL(new Blob([b.buffer], {type: 'audio/wav'}));
+  const p = au.play(); if (p && p.then) p.then(() => { if (!hasTrack) au.pause(); }).catch(() => {});
+}
+function tempo(now) {                                               // beat period and phase from the last 8 s of onset strength
+  const B = new Float32Array(400), t0 = now - 8;
+  for (const [t, v] of env) { const k = Math.floor((t - t0) * 50); if (k >= 0 && k < 400) B[k] += v; }
+  let mean = 0; for (const v of B) mean += v; mean /= 400;
+  let e0 = 1e-9; for (let k = 0; k < 400; k++) { B[k] = Math.max(0, B[k] - mean); e0 += B[k] * B[k]; }
+  const A = new Float32Array(52); let best = 0, bestL = 0;
+  for (let L = 16; L <= 51; L++) {
+    let s = 0; for (let k = L; k < 400; k++) s += B[k] * B[k - L];
+    A[L] = s; const sc = s * Math.exp(-.5 * (Math.log2(3000 / L / 120) / .6) ** 2);
+    if (L >= 17 && L <= 50 && sc > best) { best = sc; bestL = L; }
+  }
+  conf = best / e0;
+  if (!bestL) return;
+  const den = A[bestL - 1] - 2 * A[bestL] + A[bestL + 1];
+  const Lr = bestL + (den < 0 ? clamp(.5 * (A[bestL - 1] - A[bestL + 1]) / den, -.5, .5) : 0);
+  period = Lr / 50;
+  let bo = 0, bs = -1;
+  for (let o = 0; o < Math.round(Lr); o++) { let s = 0; for (let j = 0; 399 - o - Math.round(j * Lr) >= 0; j++) s += B[399 - o - Math.round(j * Lr)]; if (s > bs) { bs = s; bo = o; } }
+  anchor = t0 + (399 - bo) / 50;
+  window.__lab.bpm = Math.round(60 / period); window.__lab.conf = +conf.toFixed(3);
+}
+function analyse(dt, t) {
+  onset = kickNow = false;
+  if (live) {
+    an.getFloatFrequencyData(fbuf);
+    const hz = AC.sampleRate / an.fftSize, top = Math.min(fbuf.length, Math.ceil(12000 / hz));
+    let flux = 0;
+    for (let i = 2; i < top; i++) { const v = Math.log1p(1000 * Math.pow(10, fbuf[i] / 20)); if (v > prevLog[i]) flux += v - prevLog[i]; prevLog[i] = v; }
+    flux /= top - 2;
+    env.push([t, flux]); while (env.length && env[0][0] < t - 10) env.shift();
+    if (t - lastTempo > 1.5) { lastTempo = t; tempo(t); }
+    for (let b = 0; b < 8; b++) {
+      const i0 = Math.max(1, Math.floor(EDGES[b] / hz)), i1 = Math.max(i0 + 1, Math.ceil(EDGES[b + 1] / hz));
+      let p = 0; for (let i = i0; i < i1; i++) p += Math.pow(10, fbuf[i] / 10);
+      const db = 10 * Math.log10(p / (i1 - i0) + 1e-12);
+      HI[b] = Math.max(db, HI[b] - dt * 1.5); LO[b] = Math.min(db, LO[b] + dt * .8); if (HI[b] - LO[b] < 20) LO[b] = HI[b] - 20;
+      E[b] = Math.pow(clamp((db - LO[b]) / (HI[b] - LO[b])), 1.6);
+    }
+    if (flux > fluxMu + 2.2 * fluxSd + .004 && t - lastOnset > .11) { onset = true; lastOnset = t; }
+    const a = 1 - Math.exp(-dt / .6); fluxMu += (flux - fluxMu) * a; fluxSd += (Math.abs(flux - fluxMu) - fluxSd) * a;
+    const low = (E[0] + E[1]) / 2;
+    if (low - lowAvg > .16 && t - lastKick > .14) { kickNow = true; kick = 1; lastKick = t; EQV[0] += 5; EQV[1] += 4; }
+    lowAvg += (low - lowAvg) * (1 - Math.exp(-dt / .3));
+  } else {                                                          // no song yet: a slow pulse so every experiment idles
+    for (let b = 0; b < 8; b++) E[b] = .24 + .16 * Math.sin(t * (.7 + b * .13) + b * 1.7) + .12 * Math.max(0, 1 - frac(mt) * 3) * (b < 3);
+  }
+  let sum = 0;
+  for (let b = 0; b < 8; b++) {
+    S[b] += (E[b] - S[b]) * (1 - Math.exp(-dt / (E[b] > S[b] ? .03 : .18))); sum += S[b];
+    EQV[b] += (S[b] * S[b] - EQ[b]) * 140 * dt; EQV[b] *= Math.exp(-dt * 8); EQ[b] += EQV[b] * dt;      // springy equaliser
+  }
+  for (let i = 0; i < 4; i++) catAvg[i] += ((S[2 * i] + S[2 * i + 1]) / 2 - catAvg[i]) * (1 - Math.exp(-dt / 8));
+  loud += (sum / 8 - loud) * (1 - Math.exp(-dt / .4));
+  kick *= Math.exp(-dt * 6); kickR = Math.min(1.5, kick * set.react);
+}
+
+/* musical time in beats: free-running, pulled onto the detected beat */
+let mt = 0, beatN = 0, beatNow = false, barNow = false, beats = 0;
+function clock(dt, t) {
+  beatNow = barNow = false;
+  const sure = live && period && conf > .08, per = sure ? period : .545;
+  mt += dt / per;
+  if (sure) { let d = (t - anchor) / period - mt; d -= Math.round(d); mt += d * Math.min(1, dt * 3); }
+  const n = Math.floor(mt);
+  if (n > beatN) {
+    beatN = n; beatNow = true; beats++; window.__lab.beats = beats;
+    if (((n % 4) + 4) % 4 === 0) barNow = true;
+    if (!live) { kick = .8; kickNow = true; onset = true; EQV[0] += 3; }
+  } else if (n < beatN - 2) beatN = n;
+}
+
+/* offline pass: section boundaries for the tour */
+function decode(buf) {
+  const O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  if (!O || !buf || buf.byteLength > 80e6) return null;
+  const oc = new O(1, 2, 22050);
+  return new Promise((res, rej) => { const p = oc.decodeAudioData(buf, res, rej); if (p && p.then) p.then(res, rej); }).then(makePlan);
+}
+function makePlan(ab) {
+  const hop = Math.round(ab.sampleRate / 10), n = Math.floor(ab.length / hop), L = new Float64Array(n);
+  for (let c = 0; c < ab.numberOfChannels; c++) {
+    const d = ab.getChannelData(c);
+    for (let i = 0; i < n; i++) { let s = 0; for (let j = i * hop, e = j + hop; j < e; j++) s += d[j] * d[j]; L[i] += s / hop; }
+  }
+  const P = new Float64Array(n + 1);
+  for (let i = 0; i < n; i++) P[i + 1] = P[i] + 10 * Math.log10(L[i] / ab.numberOfChannels + 1e-10);
+  const mean = (a, b) => { a = Math.max(0, a); b = Math.min(n, b); return b > a ? (P[b] - P[a]) / (b - a) : 0; };
+  const c = []; for (let i = 80; i < n - 80; i++) c.push([Math.abs(mean(i, i + 60) - mean(i - 60, i)), i]);
+  c.sort((x, y) => y[0] - x[0]); const cuts = [];
+  for (const [v, i] of c) { if (v < 1.5 || cuts.length >= 14) break; if (cuts.every((s) => Math.abs(s - i) > 120)) cuts.push(i); }
+  return {cuts: cuts.sort((x, y) => x - y).map((i) => i / 10)};
+}
+
+/* =====================================================================================
+   THE EXPERIMENTS
+   ===================================================================================== */
+
+/* 1 ATLAS: the whole catalogue as one wall, ordered by likeness; the song lights it */
+const atlas = (() => {
+  const C = 20; let wall = null, g = null, built = 0, cam = {ph: Math.random() * 99}; const rip = [], flares = [], hist = [];
+  let hT = 0;
+  function build(ms) {
+    if (!LIB || built >= LIB.figs.length) return;
+    if (!wall) { wall = mk(LIB.G * C, LIB.G * C); g = wall.getContext('2d'); g.strokeStyle = '#fff'; g.lineJoin = 'round'; }
+    const t0 = performance.now(), k = C * .8;
+    while (built < LIB.figs.length && performance.now() - t0 < ms) {
+      const f = LIB.figs[built++];
+      g.setTransform(k, 0, 0, k, (f.gx + .5) * C, (f.gy + .5) * C); g.lineWidth = 1.1 / k; g.stroke(mkPath(f));
+    }
+  }
+  function view() {
+    const G = LIB.G, VW = (W > H ? 30 : 14) / set.zoom / (1 + .035 * kickR), ppc = W / VW, VH = H / ppc;
+    const ax = Math.max(0, G / 2 - VW / 2 - 1), ay = Math.max(0, G / 2 - VH / 2 - 1), p = cam.ph;
+    const x = G / 2 + ax * (.62 * Math.sin(p * .9 + 1) + .38 * Math.sin(p * 2.3)), y = G / 2 + ay * (.6 * Math.sin(p * .7) + .4 * Math.sin(p * 1.9 + 2));
+    return {VW, VH, ppc, x0: x - VW / 2, y0: y - VH / 2};
+  }
+  return {
+    bg: build,
+    draw(dt) {
+      build(10);
+      const v = set.vars[0], G = LIB.G;
+      cam.ph += dt * (v === 2 ? .028 + .06 * loud : .012 + .03 * loud) * (reduce ? .3 : 1);
+      const {VW, VH, ppc, x0, y0} = view();
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+      if (wall) { ctx.globalAlpha = .09 + .07 * loud; drawSub(wall, x0 * C, y0 * C, VW * C, VH * C, 0, 0, W, H); }
+      if ((hT += dt) > 1 / 30) { hT = 0; hist.unshift(Float32Array.from(S)); if (hist.length > 160) hist.pop(); }
+      if (kickNow) { rip.push({x: x0 + VW * (.2 + .6 * rnd()), y: y0 + VH * (.2 + .6 * rnd()), t: tt, s: .6 + .5 * kickR}); if (rip.length > 6) rip.shift(); }
+      if (beatNow) flares.push({x: Math.floor(x0 + VW * (.15 + .7 * rnd())), y: Math.floor(y0 + VH * (.15 + .7 * rnd())), t: tt, s: .5 + loud});
+      for (let i = flares.length - 1; i >= 0; i--) if (tt - flares[i].t > 2.2) flares.splice(i, 1);
+      const ry = (y) => Math.max(0, Math.min(G - 1, y));
+      for (let iy = ry(Math.floor(y0)); iy <= ry(Math.floor(y0 + VH)); iy++) for (let ix = ry(Math.floor(x0)); ix <= ry(Math.floor(x0 + VW)); ix++) {
+        const fi = LIB.cell[iy * G + ix]; if (fi < 0) continue;
+        const sx = (ix + .5 - x0) * ppc, sy = (iy + .5 - y0) * ppc;
+        let L = 0;
+        if (v === 0) {                                              // equaliser: bass in the middle columns, highs at the edges
+          const u = Math.abs(sx / W - .5) * 2, b = Math.min(7, (u * 8) | 0), lev = clamp(S[b] * 1.05 * set.react), hgt = 1 - sy / H;
+          if (hgt < lev) L = .55 + .45 * sstep(lev - .2, lev, hgt);
+        } else if (v === 1) {                                       // waterfall: time runs down the wall, frequency across it
+          const lag = Math.min(hist.length - 1, Math.floor(sy / H * 150)), row = hist[lag];
+          if (row) { const bx = clamp(sx / W) * 7, b0 = Math.floor(bx), f = bx - b0, val = row[b0] * (1 - f) + row[Math.min(7, b0 + 1)] * f; L = sstep(.3, .85, val * set.react) * (1 - lag / 170); }
+        }
+        for (const r of rip) {
+          const age = tt - r.t, d = Math.hypot(ix - r.x, iy - r.y), z = (d - age * 11) / 1.4;
+          if (z > -3 && z < 3) L += r.s * Math.exp(-z * z) * Math.exp(-age * 1.1);
+        }
+        if (L > .04) {
+          const k = ppc * .8 * (1 + .2 * Math.min(1, L));
+          ctx.setTransform(k, 0, 0, k, sx, sy); glow(upath(LIB.figs[fi]), k, Math.min(1, L), LW * .75);
+        }
+      }
+      for (const fl of flares) {                                    // one carving on each beat steps out of the wall
+        const fi = LIB.cell[ry(fl.y) * G + ry(fl.x)]; if (fi < 0) continue;
+        const age = tt - fl.t, up = sstep(0, .25, age) * (1 - sstep(1.2, 2.2, age)), k = ppc * .8 * (1 + 3.2 * fl.s * up);
+        const sx = (fl.x + .5 - x0) * ppc, sy = (fl.y + .5 - y0) * ppc;
+        ctx.setTransform(k, 0, 0, k, sx, sy - ppc * .6 * up); ctx.fillStyle = '#000'; ctx.globalAlpha = up * .85; ctx.fill(upath(LIB.figs[fi]), 'evenodd');
+        glow(upath(LIB.figs[fi]), k, up, LW * 1.2);
+      }
+    }
+  };
+})();
+
+/* 2 MORF: one beam drawing carving after carving, melting from figure to figure like a vector display */
+const morf = (() => {
+  const N = 640; let A = null, B = null, JA = null, JB = null, P = new Float32Array(2 * N), u0 = -9, dur = 1, pp = null, pg = null, pgen = -1, v = -1;
+  const COL = [['#ffffff', '#9fc6ff'], ['#7dffaa', '#2cff6e'], ['#ffc46b', '#ff8c1a']];
+  function next() {
+    A = Float32Array.from(P); JA = JB;
+    const s = samples(pickFig(), N);
+    let best = 0, bd = Infinity;                                    // turn the new outline so points travel the shortest way
+    for (let o = 0; o < N; o += N / 32) { let d = 0; for (let i = 0; i < N; i += 8) { const j = (i + o) % N; d += (s.p[2 * j] - A[2 * i]) ** 2 + (s.p[2 * j + 1] - A[2 * i + 1]) ** 2; } if (d < bd) { bd = d; best = o; } }
+    B = new Float32Array(2 * N); JB = new Uint8Array(N);
+    for (let i = 0; i < N; i++) { const j = (i + best) % N; B[2 * i] = s.p[2 * j]; B[2 * i + 1] = s.p[2 * j + 1]; JB[i] = s.jump[j]; }
+    JB[0] = 1; if (!JA) { JA = JB; A = Float32Array.from(B); }
+    u0 = mt; dur = loud > .5 ? .75 : 1.5;
+  }
+  return {
+    draw(dt) {
+      if (pgen !== gen || !pp) { pp = mk(W, H); pg = pp.getContext('2d'); pgen = gen; }
+      if (!B) next();
+      if (beatNow && beats % (loud > .5 ? 1 : 2) === 0) next();
+      v = set.vars[1];
+      const e0 = clamp((mt - u0) / dur), e = e0 < .5 ? 4 * e0 ** 3 : 1 - (-2 * e0 + 2) ** 3 / 2, J = e < .5 ? JA : JB;
+      let mx = 0, my = 0;
+      for (let i = 0; i < N; i++) { P[2 * i] = A[2 * i] + (B[2 * i] - A[2 * i]) * e; P[2 * i + 1] = A[2 * i + 1] + (B[2 * i + 1] - A[2 * i + 1]) * e; mx += P[2 * i]; my += P[2 * i + 1]; }
+      mx /= N; my /= N;
+      const sz = M * .78 * set.zoom * (1 + .05 * kickR), cx = W / 2, cy = H / 2, wob = reduce ? 0 : .025 * kickR;
+      pg.setTransform(1, 0, 0, 1, 0, 0); pg.globalCompositeOperation = 'source-over'; pg.globalAlpha = 1;
+      pg.fillStyle = `rgba(0,0,0,${reduce ? .5 : .16 + .1 * (1 - loud)})`; pg.fillRect(0, 0, W, H);     // phosphor decay
+      const paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()], AL = [.05, .3, .6, 1];
+      let px = 0, py = 0;
+      for (let i = 0; i <= N; i++) {
+        const k = i % N, b = Math.min(7, (k * 8 / N) | 0), r = 1 + .07 * EQ[b] * set.react + wob * Math.sin(k / N * TAU * 9 - tt * 18);
+        const x = cx + (mx + (P[2 * k] - mx) * r) * sz, y = cy + (my + (P[2 * k + 1] - my) * r) * sz;
+        if (i) {
+          const len = Math.hypot(x - px, y - py), q = J[k] ? 0 : len > 6 * LW ? 1 : len > 2.5 * LW ? 2 : 3;
+          paths[q].moveTo(px, py); paths[q].lineTo(x, y);
+        }
+        px = x; py = y;
+      }
+      const [c1, c2] = COL[v];
+      pg.globalCompositeOperation = 'lighter'; pg.lineCap = 'round'; pg.lineJoin = 'round';
+      for (let q = 0; q < 4; q++) {
+        pg.strokeStyle = c2; pg.globalAlpha = AL[q] * .16; pg.lineWidth = LW * 4.5; pg.stroke(paths[q]);
+        pg.strokeStyle = c1; pg.globalAlpha = AL[q] * .9; pg.lineWidth = LW * 1.1; pg.stroke(paths[q]);
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+      if (v) {                                                      // a scope's graticule for the green and amber screens
+        const gs = M * .09; ctx.strokeStyle = COL[v][1]; ctx.lineWidth = D * .8; ctx.globalAlpha = .1; ctx.beginPath();
+        for (let x = cx % gs; x < W; x += gs) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+        for (let y = cy % gs; y < H; y += gs) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+        ctx.stroke(); ctx.globalAlpha = .22; ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(pp, 0, 0); ctx.globalCompositeOperation = 'source-over';
+    }
+  };
+})();
+
+/* 3 SAND: every carving made of loose grains; the kick blows it apart, the bar sets it again as the next figure */
+const sand = (() => {
+  const n = COARSE ? 4000 : 8000, X = new Float32Array(n), Y = new Float32Array(n), VX = new Float32Array(n), VY = new Float32Array(n), TX = new Float32Array(n), TY = new Float32Array(n);
+  let ic = null, ig = null, img = null, u32 = null, buf = null, bw = 0, bh = 0, sgen = -1, v = -1, lut = null, storm = 0, ready = false;
+  const LUTS = [
+    (x) => [x, x, x],
+    (x) => [Math.min(1, x * 2.4), Math.max(0, Math.min(1, x * 1.6 - .25)), Math.max(0, x * 1.4 - .55)],
+    (x) => [1 - x * .95, 1 - x * .95, 1 - x * .92]
+  ];
+  function makeLut() {
+    lut = new Uint32Array(256);
+    for (let i = 0; i < 256; i++) { const [r, g, b] = LUTS[v](i / 255); lut[i] = (255 << 24) | ((b * 255) << 16) | ((g * 255) << 8) | (r * 255); }
+  }
+  function target(f) {
+    const s = samples(f, n).p, sz = Math.min(bw, bh) * .8 * set.zoom, cx = bw / 2, cy = bh / 2;
+    const ti = new Array(n), pi = new Array(n), at = new Float32Array(n), ap = new Float32Array(n);
+    for (let i = 0; i < n; i++) { ti[i] = pi[i] = i; at[i] = Math.atan2(s[2 * i + 1], s[2 * i]); ap[i] = Math.atan2(Y[i] - cy, X[i] - cx); }
+    ti.sort((a, b) => at[a] - at[b]); pi.sort((a, b) => ap[a] - ap[b]);
+    for (let k = 0; k < n; k++) { const i = pi[k], j = ti[k], jit = (rnd() - .5) * .9; TX[i] = cx + s[2 * j] * sz + jit; TY[i] = cy + s[2 * j + 1] * sz + (rnd() - .5) * .9; }
+  }
+  return {
+    draw(dt) {
+      if (sgen !== gen || !ic) {
+        sgen = gen; bw = Math.ceil(W / 2); bh = Math.ceil(H / 2); ic = mk(bw, bh); ig = ic.getContext('2d'); img = ig.createImageData(bw, bh);
+        u32 = new Uint32Array(img.data.buffer); buf = new Float32Array(bw * bh);
+        for (let i = 0; i < n; i++) { X[i] = rnd() * bw; Y[i] = rnd() * bh; VX[i] = VY[i] = 0; }
+        ready = false;
+      }
+      if (v !== set.vars[2]) { v = set.vars[2]; makeLut(); }
+      if (!ready || barNow) { target(pickFig()); ready = true; storm = Math.max(storm, .6); }
+      if (kickNow) {
+        storm = Math.min(1.2, storm + .45 * kickR);
+        const cx = bw / 2, cy = bh / 2, imp = 90 * kickR;
+        for (let i = 0; i < n; i++) { const dx = X[i] - cx, dy = Y[i] - cy, r = Math.hypot(dx, dy) + 1; VX[i] += dx / r * imp * (.4 + rnd()); VY[i] += dy / r * imp * (.4 + rnd()); }
+      }
+      storm *= Math.exp(-dt * 2.2);
+      const k = 26 * (1 - .85 * Math.min(1, storm)), c = 5.5, flow = 18 + 260 * storm + 40 * S[7] * set.react, t = tt, h = Math.min(dt, 1 / 30);
+      for (let i = 0; i < n; i++) {
+        const x = X[i], y = Y[i];
+        const fx = Math.sin(y * .021 + t * .9) + Math.sin((x + y) * .013 - t * .6) * .7, fy = Math.cos(x * .019 - t * .7) + Math.cos((x - y) * .011 + t * .5) * .7;
+        VX[i] += ((TX[i] - x) * k - VX[i] * c + fx * flow) * h; VY[i] += ((TY[i] - y) * k - VY[i] * c + fy * flow) * h;
+        X[i] = x + VX[i] * h; Y[i] = y + VY[i] * h;
+      }
+      const dec = reduce ? .3 : .72 + .12 * storm;
+      for (let i = 0; i < buf.length; i++) buf[i] *= dec;
+      const add = n > 5000 ? .32 : .45;
+      for (let i = 0; i < n; i++) { const x = X[i] | 0, y = Y[i] | 0; if (x >= 0 && y >= 0 && x < bw && y < bh) buf[y * bw + x] += add; }
+      for (let i = 0; i < buf.length; i++) { const q = buf[i]; u32[i] = lut[q >= 1 ? 255 : (q * 255) | 0]; }
+      ig.putImageData(img, 0, 0);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true; ctx.drawImage(ic, 0, 0, W, H);
+    }
+  };
+})();
+
+/* 4 EKKO: video feedback; each carving falls into the tunnel of all the ones before it */
+const ekko = (() => {
+  let A = null, B = null, egen = -1, fig = null, old = null, born = 0, v = -1;
+  return {
+    draw(dt) {
+      if (egen !== gen || !A) { egen = gen; A = mk(W / 2, H / 2); B = mk(W / 2, H / 2); }
+      v = set.vars[3];
+      if (!fig) { fig = pickFig(); born = tt; }
+      if (beatNow && beats % (loud > .55 ? 1 : 2) === 0) { old = fig; fig = pickFig(); born = tt; }
+      const w = A.width, h = A.height, g = B.getContext('2d');
+      const zoom = v === 1 ? .968 - .02 * kickR : 1.016 + .03 * kickR * set.react + .012 * loud, rot = (v === 2 ? .002 : .006) + .02 * (S[3] - .3) * set.react;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+      g.globalAlpha = reduce ? .6 : v === 2 ? .52 + .04 * loud : .9 + .05 * loud;
+      g.setTransform(zoom * Math.cos(rot), zoom * Math.sin(rot), -zoom * Math.sin(rot), zoom * Math.cos(rot), w / 2, h / 2); g.drawImage(A, -w / 2, -h / 2);
+      if (v === 2) { g.globalAlpha = .2; g.setTransform(-zoom, 0, 0, zoom, w / 2, h / 2); g.globalCompositeOperation = 'lighter'; g.drawImage(A, -w / 2, -h / 2); g.setTransform(zoom, 0, 0, -zoom, w / 2, h / 2); g.drawImage(A, -w / 2, -h / 2); }
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'multiply'; g.globalAlpha = 1; g.fillStyle = v === 1 ? 'rgb(255,236,214)' : 'rgb(226,236,255)'; g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'lighter';
+      const m = Math.min(w, h), sz = m * (v === 1 ? .62 : .42) * set.zoom * (1 + .1 * EQ[1] * set.react), age = tt - born, a = sstep(0, .15, age);
+      g.setTransform(sz, 0, 0, sz, w / 2, h / 2); g.strokeStyle = '#fff'; g.lineJoin = 'round'; g.lineWidth = LW * .55 / sz;
+      g.globalAlpha = a * (.5 + .5 * loud); g.stroke(upath(fig));
+      if (onset && S[7] > .35) for (let k = 0; k < 2; k++) {        // highs throw small carvings into the stream
+        const s2 = m * (.04 + rnd() * .07), x = w * (.1 + .8 * rnd()), y = h * (.1 + .8 * rnd());
+        g.setTransform(s2, 0, 0, s2, x, y); g.globalAlpha = .7; g.lineWidth = LW * .5 / s2; g.stroke(upath(pickFrom(LIB.figs)));
+      }
+      g.globalCompositeOperation = 'source-over';
+      const T = A; A = B; B = T;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = true; ctx.drawImage(A, 0, 0, W, H);
+      const s = M * (v === 1 ? .62 : .42) * set.zoom * (1 + .1 * EQ[1] * set.react);
+      if (old && age < .3) { ctx.setTransform(s, 0, 0, s, W / 2, H / 2); glow(upath(old), s, 1 - age / .3, LW); }
+      ctx.setTransform(s, 0, 0, s, W / 2, H / 2); glow(upath(fig), s, a, LW * 1.1);
+    }
+  };
+})();
+
+const EXP = [atlas, morf, sand, ekko];
+
+/* ---------- playback and filming ---------- */
+let lock = null, icon = null, wantPlay = false;
+let rec = null, recTrack = null, recChunks = [], recBlob = null, recExt = 'webm', recDest = null, saveBtn = null, ignoreClick = 0;
+function play() {
+  ensureAudio();
+  const p = au.play(); if (p && p.catch) p.catch(() => {});
+  try { if (navigator.wakeLock && !lock) navigator.wakeLock.request('screen').then((l) => { lock = l; l.addEventListener('release', () => { lock = null; }); }).catch(() => {}); } catch (e) {}
+}
+au.addEventListener('pause', () => { if (lock) { lock.release().catch(() => {}); lock = null; } });
+function toggle() { wantPlay = false; if (au.paused) play(); else au.pause(); icon = {k: au.paused ? 'pause' : 'play', t: tt}; }
+au.addEventListener('canplay', () => { if (wantPlay && au.paused) play(); wantPlay = false; });
+function load(f) {
+  stopRec(); recBlob = null;
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(f); au.src = url; hasTrack = true; plan = null; wantPlay = true; name = (f.name || 'petroglyf').replace(/\.[^.]+$/, '');
+  env.length = 0; period = 0; conf = 0; lastSwitch = tt;
+  const tok = ++loadTok; play();
+  f.arrayBuffer().then(decode).then((p) => { if (tok === loadTok) plan = p; }).catch(() => {});
+}
+const isAudio = (f) => /^audio\//.test(f.type) || /\.(mp3|wav|m4a|aac|ogg|oga|opus|flac)$/i.test(f.name);
+function pick() { ensureAudio(); unlock(); file.click(); }
+file.onchange = () => { const f = file.files[0]; if (f && isAudio(f)) load(f); file.value = ''; };
+function startRec() {
+  if (!hasTrack || !AC || !window.MediaRecorder || !cv.captureStream) return;
+  if (!recDest) { recDest = AC.createMediaStreamDestination(); an.connect(recDest); }
+  recTrack = cv.captureStream(30).getVideoTracks()[0];
+  const stream = new MediaStream([recTrack, ...recDest.stream.getAudioTracks()]);
+  const type = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t)) || '';
+  try { rec = new MediaRecorder(stream, type ? {mimeType: type, videoBitsPerSecond: 16e6, audioBitsPerSecond: 256e3} : {}); } catch (e) { rec = null; return; }
+  recChunks = []; recBlob = null;
+  const r = rec;
+  r.ondataavailable = (e) => { if (e.data && e.data.size) recChunks.push(e.data); };
+  r.onstop = () => {
+    const t = r.mimeType || type || 'video/webm';
+    recExt = t.includes('mp4') ? 'mp4' : 'webm';
+    if (recChunks.length) recBlob = new Blob(recChunks, {type: t});
+    if (recTrack) recTrack.stop();
+    rec = null;
+  };
+  au.currentTime = 0; play();
+  r.start(1000);
+}
+function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
+au.addEventListener('ended', stopRec);
+function hold() { ignoreClick = performance.now() + 600; if (rec) stopRec(); else startRec(); }
+let DL = null;                                                      // inside Claude, films are saved through the viewer
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then((d) => { DL = d; }).catch(() => {}); } catch (e) {}
+function saveRec() {
+  if (!recBlob) return;
+  if (DL) {
+    DL.save({filename: `${name}-petroglyf-lab.${recExt}`, data: recBlob}).then(() => { recBlob = null; })
+      .catch((e) => { if (!e || !/declined|rate_limited/.test(e.code)) recBlob = null; });
+    return;
+  }
+  const f = new File([recBlob], `${name}-petroglyf-lab.${recExt}`, {type: recBlob.type});
+  if (COARSE && navigator.canShare && navigator.canShare({files: [f]})) { navigator.share({files: [f]}).then(() => { recBlob = null; }).catch(() => {}); return; }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(f); a.download = f.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  recBlob = null;
+}
+function fullscreen() {
+  const d = document, el = d.documentElement;
+  try { if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d); else (el.requestFullscreen || el.webkitRequestFullscreen).call(el); } catch (e) {}
+}
+
+/* ---------- switching experiments, and the tour ---------- */
+let cur = -1, switchT = -9, lastSwitch = 0, lastSwitchBeat = 0, gauge = null;
+const show = (k) => { gauge = {k, t: tt}; save(); };
+function go(i, manual, v) {
+  i = ((i % NX) + NX) % NX;
+  if (manual) set.tour = 0;
+  if (v != null) set.vars[i] = ((v % NV[i]) + NV[i]) % NV[i];
+  set.exp = cur = i; switchT = tt; lastSwitch = tt; lastSwitchBeat = beats;
+  if (LIB && EXP[i].enter) EXP[i].enter();
+  window.__lab.exp = i; show('exp');
+}
+function variant(d) { set.vars[cur] = (set.vars[cur] + d + NV[cur]) % NV[cur]; if (EXP[cur].enter) EXP[cur].enter(); show('var'); }
+function tour() {                                                   // move on at a section change in the song, or after 8 bars
+  if (!set.tour) return;
+  if (live) {
+    const at = au.currentTime, crossed = plan && plan.cuts.some((c) => at >= c && at - c < .1 && tt - lastSwitch > 6);
+    if (crossed || (barNow && beats - lastSwitchBeat >= 32)) go(cur + 1, false, (rnd() * 3) | 0);
+  } else if (!hasTrack && tt - lastSwitch > 11) go(cur + 1, false, (rnd() * 3) | 0);
+}
+
+/* ---------- touch: tap, swipe, hold; two and three fingers ---------- */
+const pts = new Map();
+let gest = null, one = null, seq = null, lastTouch = -9, lastMove = performance.now(), moved = false, lp = 0, scrubbing = false;
+const wake = () => { lastMove = performance.now(); document.body.classList.remove('idle'); };
+function centroid() { let x = 0, y = 0; for (const p of pts.values()) { x += p.x; y += p.y; } return [x / pts.size, y / pts.size]; }
+function spread(c) { let s = 0; for (const p of pts.values()) s += Math.hypot(p.x - c[0], p.y - c[1]); return s / pts.size; }
+function startGesture() { const c = centroid(); gest = {n: pts.size, c0: c, s0: spread(c), snap: {react: set.react, zoom: set.zoom, at: au.currentTime || 0}, kind: null}; }
+function applyGesture() {
+  const c = centroid(), dx = c[0] - gest.c0[0], dy = c[1] - gest.c0[1], ratio = spread(c) / Math.max(1, gest.s0);
+  if (!gest.kind) {
+    const sc = {panH: Math.abs(dx) / 18, panV: Math.abs(dy) / 18, pinch: Math.abs(Math.log(ratio)) / .12};
+    let best = null, bv = 1; for (const k in sc) if (sc[k] > bv) { bv = sc[k]; best = k; }
+    if (!best) return;
+    seq.moved = true; startGesture(); gest.kind = best; return;
+  }
+  const s = gest.snap, k = gest.kind;
+  if (k === 'panH') { if (hasTrack && au.duration) { scrubbing = true; au.currentTime = clamp(s.at + dx / innerWidth * Math.min(au.duration, 120), 0, au.duration - .05); } }
+  else if (k === 'panV') { set.react = s.react * Math.exp(-dy / innerHeight * 2.4); show('react'); }
+  else { set.zoom = s.zoom * ratio; show('zoom'); }
+}
+addEventListener('pointerdown', (e) => {
+  if (!pts.size) seq = {maxN: 0, moved: false, t0: tt};
+  pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); seq.maxN = Math.max(seq.maxN, pts.size);
+  lastTouch = tt; wake(); clearTimeout(lp);
+  if (pts.size === 1) { one = {x0: e.clientX, y0: e.clientY, t0: performance.now()}; lp = setTimeout(() => { if (one && pts.size === 1 && !seq.moved) { seq.moved = true; hold(); } }, 650); }
+  else { one = null; startGesture(); }
+});
+addEventListener('pointermove', (e) => {
+  const p = pts.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse') wake(); return; }
+  p.x = e.clientX; p.y = e.clientY; lastTouch = tt;
+  if (gest) moved = true;
+  else if (one && Math.hypot(p.x - one.x0, p.y - one.y0) > 12) { clearTimeout(lp); seq.moved = true; }
+});
+const up = (e) => {
+  const p = pts.get(e.pointerId);
+  if (!pts.delete(e.pointerId)) return;
+  clearTimeout(lp);
+  if (pts.size >= 2) { startGesture(); return; }
+  if (pts.size === 1) { gest = null; one = null; return; }
+  gest = null; scrubbing = false;
+  const held = tt - seq.t0;
+  if (one && seq.maxN === 1 && p) {                                 // a swipe: sideways for the experiment, up or down for its variant
+    const dx = p.x - one.x0, dy = p.y - one.y0, fast = performance.now() - one.t0 < 900;
+    if (fast && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) go(cur + (dx < 0 ? 1 : -1), true);
+    else if (fast && Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.2) variant(dy < 0 ? 1 : -1);
+  }
+  one = null;
+  if (!seq.moved && seq.maxN === 3 && held < .45) { set.tour = set.tour ? 0 : 1; show('tour'); if (set.tour) lastSwitchBeat = beats - 28; }
+  else if (!seq.moved && seq.maxN === 2 && held > .9) { set.react = 1; set.zoom = 1; show('reset'); }
+};
+addEventListener('pointerup', up); addEventListener('pointercancel', up);
+let lastClick = -9, lcx = 0, lcy = 0;
+cv.addEventListener('click', (e) => {
+  if (performance.now() < ignoreClick || (seq && (seq.moved || seq.maxN > 1))) return;
+  if (saveBtn && Math.hypot(e.clientX * D - saveBtn.x, e.clientY * D - saveBtn.y) < saveBtn.r * 1.4) { saveRec(); return; }
+  const now = performance.now() / 1000, dbl = now - lastClick < .32 && Math.hypot(e.clientX - lcx, e.clientY - lcy) < 40;
+  lastClick = dbl ? -9 : now; lcx = e.clientX; lcy = e.clientY;
+  if (!hasTrack || dbl) pick(); else toggle();
+});
+let gsnap = 1;
+addEventListener('gesturestart', (e) => { e.preventDefault(); gsnap = set.zoom; });
+addEventListener('gesturechange', (e) => { e.preventDefault(); if (!pts.size) { set.zoom = gsnap * e.scale; show('zoom'); } });
+let wheelX = 0, wheelT = 0;
+addEventListener('wheel', (e) => {                                  // trackpad: pinch zooms, scroll up/down tunes, a hard sideways flick switches
+  e.preventDefault(); wake();
+  const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1, dx = e.deltaX * k, dy = e.deltaY * k;
+  if (e.ctrlKey) { set.zoom *= Math.exp(-dy * .01); show('zoom'); return; }
+  if (Math.abs(dx) > Math.abs(dy)) {
+    if (performance.now() - wheelT > 400) wheelX = 0;
+    wheelT = performance.now(); wheelX += dx;
+    if (Math.abs(wheelX) > 160) { go(cur + (wheelX > 0 ? 1 : -1), true); wheelX = -1e4 * Math.sign(wheelX); }
+  } else if (e.shiftKey) { set.zoom *= Math.exp(-dy * .002); show('zoom'); }
+  else { set.react *= Math.exp(-dy * .002); show('react'); }
+}, {passive: false});
+addEventListener('keydown', (e) => {
+  wake();
+  if (e.code === 'Space') { e.preventDefault(); hasTrack ? toggle() : pick(); }
+  else if (e.key === 'ArrowRight') go(cur + 1, true);
+  else if (e.key === 'ArrowLeft') go(cur - 1, true);
+  else if (e.key === 'ArrowUp') { e.preventDefault(); variant(1); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); variant(-1); }
+  else if (/^[1-4]$/.test(e.key)) go(+e.key - 1, true);
+  else if (e.key === 't') { set.tour = set.tour ? 0 : 1; show('tour'); }
+  else if (e.key === 'o') pick();
+  else if (e.key === 'f') fullscreen();
+  else if (e.key === 'r' || e.key === 'R') hold();
+  else if (e.key === '0') { set.react = 1; set.zoom = 1; show('reset'); }
+  else if (e.key === ']' && au.duration) au.currentTime = Math.min(au.duration - .05, au.currentTime + 5);
+  else if (e.key === '[' && au.duration) au.currentTime = Math.max(0, au.currentTime - 5);
+});
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('drop', (e) => { e.preventDefault(); const f = [...((e.dataTransfer && e.dataTransfer.files) || [])].find(isAudio); if (f) { ensureAudio(); load(f); } });
+addEventListener('pagehide', () => { save(); stopRec(); });
+
+/* ---------- marks instead of words ---------- */
+let progA = 0;
+function drawUI(dt, at, dur) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.setLineDash([]); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalCompositeOperation = 'source-over';
+  const lw = 1.5 * D, ui = cur === 2 && set.vars[2] === 2 ? '#000' : '#fff';
+  ctx.strokeStyle = ctx.fillStyle = ui;
+  progA += (((hasTrack && au.paused) || scrubbing || tt - lastTouch < 2.5 ? 1 : 0) - progA) * (1 - Math.exp(-dt / .25));
+  if (hasTrack && dur && progA > .01) {
+    const y = H - SAB - 3 * D;
+    ctx.globalAlpha = progA * .22; ctx.fillRect(0, y, W, 2 * D);
+    ctx.globalAlpha = progA * .85; ctx.fillRect(0, y, W * at / dur, 2 * D);
+  }
+  if (!hasTrack) {                                                  // a breathing ring with an arrow: tap to bring a song
+    const r = M * .035, cx = W / 2, cy = H - SAB - M * .12;
+    ctx.globalAlpha = .45 + .25 * Math.sin(tt * 2.2); ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.arc(cx, cy, r * (1 + .06 * Math.sin(tt * 2.2)), 0, TAU); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy + r * .45); ctx.lineTo(cx, cy - r * .45); ctx.moveTo(cx - r * .32, cy - r * .12); ctx.lineTo(cx, cy - r * .45); ctx.lineTo(cx + r * .32, cy - r * .12); ctx.stroke();
+  }
+  if (!LIB) { ctx.globalAlpha = .6; ctx.lineWidth = lw; ctx.beginPath(); ctx.arc(W / 2, H / 2, M * .05, tt * 3, tt * 3 + 1.2); ctx.stroke(); }
+  if (icon && tt - icon.t < .8) {
+    const a = 1 - (tt - icon.t) / .8, r = M * .05, cx = W / 2, cy = H / 2;
+    ctx.globalAlpha = a * .8; ctx.lineWidth = lw * 1.4; ctx.beginPath();
+    if (icon.k === 'play') { ctx.moveTo(cx - r * .55, cy - r * .7); ctx.lineTo(cx + r * .75, cy); ctx.lineTo(cx - r * .55, cy + r * .7); ctx.closePath(); }
+    else { ctx.moveTo(cx - r * .35, cy - r * .7); ctx.lineTo(cx - r * .35, cy + r * .7); ctx.moveTo(cx + r * .35, cy - r * .7); ctx.lineTo(cx + r * .35, cy + r * .7); }
+    ctx.stroke();
+  }
+  if (rec) { ctx.globalAlpha = 1; ctx.fillStyle = '#e5322d'; ctx.beginPath(); ctx.arc(W - 26 * D, SAT + 26 * D, (5 + 2 * Math.sin(tt * 6)) * D, 0, TAU); ctx.fill(); ctx.fillStyle = ui; }
+  saveBtn = null;
+  if (recBlob && !rec) {
+    const r = 26 * D, x = W / 2, y = H - SAB - 64 * D;
+    saveBtn = {x, y, r};
+    ctx.globalAlpha = 1; ctx.fillStyle = ui; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+    ctx.strokeStyle = ui === '#fff' ? '#000' : '#fff'; ctx.lineWidth = 3 * D; ctx.beginPath();
+    ctx.moveTo(x, y - 11 * D); ctx.lineTo(x, y + 9 * D); ctx.moveTo(x - 8 * D, y + D); ctx.lineTo(x, y + 9 * D); ctx.lineTo(x + 8 * D, y + D); ctx.stroke();
+    ctx.strokeStyle = ctx.fillStyle = ui;
+  }
+  if (!gauge || tt - gauge.t > 1.6) return;
+  const a = Math.min(1, (1.6 - (tt - gauge.t)) / .4), k = gauge.k, e = 22 * D, dot = 4 * D, gap = 16 * D;
+  const lg = (x, lo, hi) => (Math.log(x) - Math.log(lo)) / (Math.log(hi) - Math.log(lo));
+  ctx.lineWidth = lw;
+  if (k === 'exp' || k === 'var' || k === 'tour') {                 // one dot per experiment, small ones above for the variant
+    const y = H - SAB - 28 * D, x0 = W / 2 - (NX - 1) / 2 * gap;
+    for (let i = 0; i < NX; i++) { ctx.globalAlpha = a * .9; ctx.beginPath(); ctx.arc(x0 + i * gap, y, dot * (i === cur ? 1.5 : 1), 0, TAU); i === cur ? ctx.fill() : ctx.stroke(); }
+    for (let j = 0; j < NV[cur]; j++) { ctx.globalAlpha = a * (j === set.vars[cur] ? .9 : .35); ctx.beginPath(); ctx.arc(x0 + cur * gap, y - (12 + j * 8) * D, 2 * D, 0, TAU); ctx.fill(); }
+    if (set.tour) { ctx.globalAlpha = a * .7; ctx.beginPath(); ctx.arc(W / 2, y, (NX / 2 + .6) * gap, Math.PI * 1.15 + tt, Math.PI * 1.85 + tt, false); ctx.stroke(); }
+  } else if (k === 'react') {
+    ctx.globalAlpha = a * .35; ctx.beginPath(); ctx.moveTo(W - e, H * .75); ctx.lineTo(W - e, H * .25); ctx.stroke();
+    ctx.globalAlpha = a * .9; ctx.beginPath(); ctx.arc(W - e, H * .75 - H * .5 * lg(set.react, .2, 3), dot, 0, TAU); ctx.fill();
+  } else if (k === 'zoom') { ctx.globalAlpha = a * .8; ctx.setLineDash([4 * D, 6 * D]); ctx.beginPath(); ctx.arc(W / 2, H / 2, M * .22 * set.zoom, 0, TAU); ctx.stroke(); ctx.setLineDash([]); }
+  else if (k === 'reset') { ctx.globalAlpha = a * .8; ctx.beginPath(); ctx.arc(W / 2, H / 2, M * (.05 + .25 * (tt - gauge.t)), 0, TAU); ctx.stroke(); }
+}
+
+/* ---------- frame ---------- */
+let tt = 0, lastT = performance.now() / 1000, fpsAcc = 0, fpsN = 0;
+function frame(ms) {
+  const t0 = performance.now(), now = ms / 1000, dt = Math.min(.05, Math.max(0, now - lastT)); lastT = now; tt += dt;
+  if (moved && gest && pts.size === gest.n) applyGesture();
+  moved = false;
+  live = !!(an && hasTrack && !au.paused && AC.state === 'running');
+  clock(dt, tt); analyse(dt, tt);
+  const at = au.currentTime || 0, dur = hasTrack && isFinite(au.duration) ? au.duration : 0;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  if (LIB) {
+    if (cur !== set.exp) go(set.exp, false);
+    tour();
+    try { EXP[cur].draw(dt); } catch (err) { window.__lab.err = String(err && err.stack || err); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'source-over';
+    const f = 1 - sstep(0, .45, tt - switchT);                      // a cut through black between experiments
+    if (f > 0) { ctx.globalAlpha = f; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+    if (cur !== 0) atlas.bg(3);                                     // keep building the wall in the background
+  } else { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
+  drawUI(dt, at, dur);
+  if (hasTrack && !au.paused && performance.now() - lastMove > 2600) document.body.classList.add('idle');
+  fpsAcc += performance.now() - t0; fpsN++; if (fpsN >= 60) { window.__lab.ms = +(fpsAcc / fpsN).toFixed(2); fpsAcc = fpsN = 0; }
+  window.__lab.frames++;
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', resize); resize();
+requestAnimationFrame(frame);
+if ('serviceWorker' in navigator && window.top === window && location.protocol === 'https:') {
+  try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+}
+window.__labAPI = {go, variant, set, load};
+}
+</script>
+</body>
+</html>

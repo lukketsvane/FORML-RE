@@ -1,0 +1,78 @@
+% Who pays for form? Set in the pilot's own house style (bokstil.tex), XeLaTeX, three runs.
+\documentclass[twoside]{article}
+\input{bokstil-en.tex}
+\usepackage{tikz}
+\usepackage{xurl}
+\renewcommand{\korttittel}{Who pays for form?}
+\hypersetup{pdftitle={Who pays for form?}, pdfauthor={Iver Raknes Finne}, pdflang={en}}
+\urlstyle{same}
+
+\makeatletter
+% section heading as \bolktittel, with the section number kept for the cross-references in the text
+\newcommand\Sec[3]{\trengplass{7\baselineskip}\addvspace{36.9pt}%
+  \ifx\relax#1\relax\markboth{#2}{#2}\else\if A\@car#1\@nil\markboth{#1}{#1}\else\markboth{#2}{#2}\fi\fi
+  {\noindent\raggedright\tittelstorleik\ifx\relax#1\relax\else#1\enspace\fi#2\strut\par}\label{#3}%
+  \nobreak\vskip 6.2pt\nobreak\hrule height 0.35pt\nobreak\vskip 5.9pt\nobreak\@afterindentfalse\@afterheading}
+\newcommand\Sub[1]{\undertittel{#1}}
+\newcommand\Runin[1]{\par\if@nobreak\else\vskip 6pt\fi\noindent\textit{#1}\ }
+% lists as in the pilot: hanging by 6 mm, 4 pt between items
+\newcommand\listset{\leftmargin6mm\labelwidth6mm\labelsep0pt\itemsep4pt\parsep0pt\topsep0pt\partopsep0pt\listparindent0pt\def\makelabel##1{##1\hfil}}
+\newenvironment{bulllist}{\list{\textbullet}{\listset}}{\endlist}
+\newenvironment{numlist}{\list{\arabic{enumi}.}{\usecounter{enumi}\listset}}{\endlist}
+% full-page plates, captioned like \figtekst
+\newcommand\Plate[4][.86]{\begin{figure}[p]\centering\includegraphics[width=\textwidth,height=#1\textheight,keepaspectratio]{figs/#2.pdf}%
+  \par\vskip 9pt{\raggedright\noindent\begin{minipage}[t]{\linewidth}\raggedright\textit{Plate #3.}\enspace #4\end{minipage}\par}\end{figure}}
+% tables as in the pilot
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
+\renewcommand\arraystretch{1.1}\setlength\arrayrulewidth{0.35pt}\setlength\tabcolsep{3pt}
+\setlength\LTpre{4pt}\setlength\LTpost{4pt}\setlength\LTleft{0pt}\setlength\LTright{0pt plus 1fill}
+\newcommand\TabCap[3]{\multicolumn{#1}{@{}p{\textwidth}@{}}{\raggedright\textit{Table #2.}\enspace#3}\\[2pt]}
+% end matter set ragged like the pilot's methods; references with a 6 mm hang
+\newcommand\EndMatter{\par\rightskip=0pt plus 1fil\relax}
+\newcommand\Bib{\par\vskip 0.5pt\noindent\hangindent=6mm\hangafter=1\relax}
+\makeatother
+
+\begin{document}
+% ---------- title ----------
+\thispagestyle{empty}
+\vspace*{-2mm}
+\noindent\hspace*{-15.9mm}\includegraphics[width=165mm]{figs/hero_swarm.pdf}\par
+\vspace{6mm}
+{\noindent\raggedright\fontsize{30pt}{30.5pt}\selectfont\bfseries Who pays\\ for form?\par}
+\vskip 7pt\hrule height 0.35pt\vskip 12pt
+{\noindent\raggedright Grammar, landscape and bounded agents\\ in a minimal model of made things\par}
+\vskip 18.45pt
+{\raggedright\noindent Iver Raknes Finne\\ 14~December 2026\par
+\vskip 12.3pt
+\noindent Why do made things have the forms they have? FORMLÆRE answers with three layers: a grammar that
+generates the possible, a landscape of pressures that weights it, and bounded agents who navigate it.
+Together they form a ledger that books every regularity to one layer and leaves a residual. FORMLÆRE
+carries Levin’s model of ingression over to made things: the residual measures ingression, and
+FORMLÆRE expects one. In a minimal model, preference strata and a tool swap find a planted residual where naive
+simplicity tests flag one in every corpus, and on 23\,501 rock-art figures the ledger closes without one.
+The decisive test is offered to Levin’s group as a joint test.\par}
+\clearpage
+
+% ---------- contents ----------
+\renewcommand{\bolk}{Contents}\markboth{Contents}{Contents}\thispagestyle{berrehovud}
+\vspace*{-2pt}
+\innhaldsrad{\innhaldscelle{thumb1}{Introduction}{Why do made things have the forms they have?}{sec:1}}{\innhaldscelle{thumb2}{Lineage}{Nine traditions: what is taken, what is added.}{sec:2}}
+\innhaldsrad{\innhaldscelle{thumb3}{The model}{Grammar, landscape and agents in one kernel.}{sec:3}}{\innhaldscelle{thumb4}{The ledger}{Every regularity booked to one payer.}{sec:4}}
+\innhaldsrad{\innhaldscelle{thumb5}{A minimal model}{A tile world where every term is known.}{sec:5}}{\innhaldscelle{thumb6}{Real material}{Ships on granite, chairs in a catalogue.}{sec:6}}
+\innhaldsrad{\innhaldscelle{thumb7}{The decisive test}{Ornament built to show a residual.}{sec:7}}{\innhaldscelle{thumb8}{Discussion}{Where it meets other accounts, and eight limits.}{sec:8}}
+\innhaldsrad{\innhaldscelle{thumb9}{Conclusion}{What follows from each answer.}{sec:9}}{\innhaldsliste{\innhaldspost{Data and code availability}{sec:10}\innhaldspost{References}{sec:refs}\innhaldspost{Appendix A. Derivations}{sec:A}\innhaldspost{Appendix B. Experiment catalogue}{sec:B}}}
+\clearpage
+
+% ---------- body ----------
+\input{body.tex}
+
+% ---------- end page ----------
+\clearpage\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}\includegraphics[width=250bp]{figs/cover.pdf}\end{center}
+\vspace{3\baselineskip}
+\noindent\rule{\textwidth}{0.35pt}\par\nobreak
+{\raggedright\noindent\textit{Colophon.}\enspace Set in Crimson Pro and Latin Modern Math with XeLaTeX, in the
+house style of \textit{Ei armlengd og tre hundre år}, black ink on white. Every figure and plate is drawn
+from the simulation code of the supplement, the Petroglyf database or stolar-db.\par}
+\end{document}

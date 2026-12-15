@@ -1,0 +1,36 @@
+{
+ "test": "test1_rom",
+ "resultat": {
+  "skip, skipsliknande": {
+   "utval": "skip, skipsliknande",
+   "spor": 1894,
+   "observert": 7.63,
+   "null": 8.727,
+   "høve": 0.874,
+   "null_min": 8.698,
+   "p": 0.005
+  },
+  "skip, alle skjerma": {
+   "utval": "skip, alle skjerma",
+   "spor": 3665,
+   "observert": 6.537,
+   "null": 8.479,
+   "høve": 0.771,
+   "null_min": 8.463,
+   "p": 0.005
+  },
+  "menneske, alle skjerma": {
+   "utval": "menneske, alle skjerma",
+   "spor": 1219,
+   "observert": 9.189,
+   "null": 10.389,
+   "høve": 0.885,
+   "null_min": 10.339,
+   "p": 0.005
+  }
+ },
+ "krav": {
+  "krav": "høve < 0,90 og under alle 200 stokkingar",
+  "dom": "bestått"
+ }
+}

@@ -1,0 +1,597 @@
+{
+ "skip v2, direkte avtrykk (primær)": {
+  "ark": 115,
+  "figurar": 724,
+  "lokalitetar": 92,
+  "par": 2616,
+  "b": -0.0383,
+  "b_ki95": [
+   -0.0564,
+   -0.0195
+  ],
+  "b_null95": [
+   -0.0326,
+   0.0317
+  ],
+  "p_einsidig": 0.0095,
+  "cos_alle_par": 0.365,
+  "ramme_null": 0.353,
+  "ramme_null95": [
+   0.312,
+   0.393
+  ],
+  "bolkar": [
+   {
+    "avstand_lengder": "1–2",
+    "par": 607,
+    "cos": 0.42,
+    "ki95": [
+     0.316,
+     0.514
+    ]
+   },
+   {
+    "avstand_lengder": "2–4",
+    "par": 864,
+    "cos": 0.374,
+    "ki95": [
+     0.256,
+     0.495
+    ]
+   },
+   {
+    "avstand_lengder": "4–8",
+    "par": 842,
+    "cos": 0.35,
+    "ki95": [
+     0.241,
+     0.474
+    ]
+   },
+   {
+    "avstand_lengder": "8–16",
+    "par": 286,
+    "cos": 0.277,
+    "ki95": [
+     0.11,
+     0.481
+    ]
+   },
+   {
+    "avstand_lengder": "16+",
+    "par": 17,
+    "cos": 0.162,
+    "ki95": [
+     -0.26,
+     0.801
+    ]
+   }
+  ]
+ },
+ "skip v2, kalkering (sekundær)": {
+  "ark": 351,
+  "figurar": 1630,
+  "lokalitetar": 323,
+  "par": 3447,
+  "b": -0.0182,
+  "b_ki95": [
+   -0.057,
+   0.0166
+  ],
+  "b_null95": [
+   -0.0243,
+   0.0234
+  ],
+  "p_einsidig": 0.0715,
+  "cos_alle_par": 0.6,
+  "ramme_null": 0.459,
+  "ramme_null95": [
+   0.428,
+   0.49
+  ],
+  "bolkar": [
+   {
+    "avstand_lengder": "1–2",
+    "par": 922,
+    "cos": 0.596,
+    "ki95": [
+     0.491,
+     0.697
+    ]
+   },
+   {
+    "avstand_lengder": "2–4",
+    "par": 1273,
+    "cos": 0.611,
+    "ki95": [
+     0.502,
+     0.711
+    ]
+   },
+   {
+    "avstand_lengder": "4–8",
+    "par": 972,
+    "cos": 0.618,
+    "ki95": [
+     0.519,
+     0.715
+    ]
+   },
+   {
+    "avstand_lengder": "8–16",
+    "par": 277,
+    "cos": 0.511,
+    "ki95": [
+     0.375,
+     0.657
+    ]
+   },
+   {
+    "avstand_lengder": "16+",
+    "par": 3,
+    "cos": 0.349,
+    "ki95": [
+     -0.948,
+     0.997
+    ]
+   }
+  ]
+ },
+ "skip strengt utval, kalkering": {
+  "ark": 247,
+  "figurar": 1103,
+  "lokalitetar": 230,
+  "par": 2221,
+  "b": -0.0329,
+  "b_ki95": [
+   -0.0823,
+   0.0041
+  ],
+  "b_null95": [
+   -0.0269,
+   0.0269
+  ],
+  "p_einsidig": 0.0115,
+  "cos_alle_par": 0.599,
+  "ramme_null": 0.434,
+  "ramme_null95": [
+   0.4,
+   0.472
+  ],
+  "bolkar": [
+   {
+    "avstand_lengder": "1–2",
+    "par": 563,
+    "cos": 0.625,
+    "ki95": [
+     0.494,
+     0.743
+    ]
+   },
+   {
+    "avstand_lengder": "2–4",
+    "par": 776,
+    "cos": 0.616,
+    "ki95": [
+     0.497,
+     0.727
+    ]
+   },
+   {
+    "avstand_lengder": "4–8",
+    "par": 666,
+    "cos": 0.595,
+    "ki95": [
+     0.47,
+     0.715
+    ]
+   },
+   {
+    "avstand_lengder": "8–16",
+    "par": 213,
+    "cos": 0.481,
+    "ki95": [
+     0.318,
+     0.648
+    ]
+   },
+   {
+    "avstand_lengder": "16+",
+    "par": 3,
+    "cos": 0.349,
+    "ki95": [
+     -0.948,
+     0.997
+    ]
+   }
+  ]
+ },
+ "alle avlange utan skip, direkte": {
+  "ark": 372,
+  "figurar": 4030,
+  "lokalitetar": 256,
+  "par": 25394,
+  "b": -0.0326,
+  "b_ki95": [
+   -0.0488,
+   -0.0167
+  ],
+  "b_null95": [
+   -0.0126,
+   0.0121
+  ],
+  "p_einsidig": 0.0005,
+  "cos_alle_par": 0.107,
+  "ramme_null": 0.003,
+  "ramme_null95": [
+   -0.005,
+   0.012
+  ],
+  "bolkar": [
+   {
+    "avstand_lengder": "1–2",
+    "par": 5348,
+    "cos": 0.147,
+    "ki95": [
+     0.106,
+     0.184
+    ]
+   },
+   {
+    "avstand_lengder": "2–4",
+    "par": 8692,
+    "cos": 0.117,
+    "ki95": [
+     0.088,
+     0.148
+    ]
+   },
+   {
+    "avstand_lengder": "4–8",
+    "par": 8437,
+    "cos": 0.086,
+    "ki95": [
+     0.06,
+     0.114
+    ]
+   },
+   {
+    "avstand_lengder": "8–16",
+    "par": 2756,
+    "cos": 0.063,
+    "ki95": [
+     0.027,
+     0.103
+    ]
+   },
+   {
+    "avstand_lengder": "16+",
+    "par": 161,
+    "cos": 0.05,
+    "ki95": [
+     -0.086,
+     0.199
+    ]
+   }
+  ]
+ },
+ "alle avlange utan skip, kalkering": {
+  "ark": 939,
+  "figurar": 6342,
+  "lokalitetar": 730,
+  "par": 28083,
+  "b": -0.0394,
+  "b_ki95": [
+   -0.0555,
+   -0.0231
+  ],
+  "b_null95": [
+   -0.0122,
+   0.0131
+  ],
+  "p_einsidig": 0.0005,
+  "cos_alle_par": 0.159,
+  "ramme_null": 0.014,
+  "ramme_null95": [
+   0.005,
+   0.023
+  ],
+  "bolkar": [
+   {
+    "avstand_lengder": "1–2",
+    "par": 4909,
+    "cos": 0.193,
+    "ki95": [
+     0.154,
+     0.235
+    ]
+   },
+   {
+    "avstand_lengder": "2–4",
+    "par": 8289,
+    "cos": 0.171,
+    "ki95": [
+     0.125,
+     0.224
+    ]
+   },
+   {
+    "avstand_lengder": "4–8",
+    "par": 9197,
+    "cos": 0.159,
+    "ki95": [
+     0.114,
+     0.206
+    ]
+   },
+   {
+    "avstand_lengder": "8–16",
+    "par": 4769,
+    "cos": 0.132,
+    "ki95": [
+     0.076,
+     0.181
+    ]
+   },
+   {
+    "avstand_lengder": "16+",
+    "par": 919,
+    "cos": 0.023,
+    "ki95": [
+     -0.042,
+     0.183
+    ]
+   }
+  ]
+ },
+ "menneske, alle medium": {
+  "ark": 190,
+  "figurar": 972,
+  "lokalitetar": 171,
+  "par": 2812,
+  "b": -0.048,
+  "b_ki95": [
+   -0.0867,
+   -0.014
+  ],
+  "b_null95": [
+   -0.026,
+   0.0249
+  ],
+  "p_einsidig": 0.0005,
+  "cos_alle_par": 0.571,
+  "ramme_null": 0.562,
+  "ramme_null95": [
+   0.53,
+   0.596
+  ],
+  "bolkar": [
+   {
+    "avstand_lengder": "1–2",
+    "par": 619,
+    "cos": 0.625,
+    "ki95": [
+     0.527,
+     0.741
+    ]
+   },
+   {
+    "avstand_lengder": "2–4",
+    "par": 1042,
+    "cos": 0.581,
+    "ki95": [
+     0.448,
+     0.721
+    ]
+   },
+   {
+    "avstand_lengder": "4–8",
+    "par": 928,
+    "cos": 0.536,
+    "ki95": [
+     0.363,
+     0.74
+    ]
+   },
+   {
+    "avstand_lengder": "8–16",
+    "par": 212,
+    "cos": 0.508,
+    "ki95": [
+     0.32,
+     0.713
+    ]
+   },
+   {
+    "avstand_lengder": "16+",
+    "par": 11,
+    "cos": 0.68,
+    "ki95": [
+     0.467,
+     0.847
+    ]
+   }
+  ]
+ },
+ "plansjekontroll: unimus, alle avlange": {
+  "ark": 184,
+  "figurar": 1566,
+  "lokalitetar": 59,
+  "par": 7685,
+  "b": -0.0578,
+  "b_ki95": [
+   -0.1225,
+   -0.0444
+  ],
+  "b_null95": [
+   -0.0226,
+   0.022
+  ],
+  "p_einsidig": 0.0005,
+  "cos_alle_par": 0.122,
+  "ramme_null": 0.072,
+  "ramme_null95": [
+   0.054,
+   0.09
+  ],
+  "bolkar": [
+   {
+    "avstand_lengder": "1–2",
+    "par": 1945,
+    "cos": 0.204,
+    "ki95": [
+     0.133,
+     0.452
+    ]
+   },
+   {
+    "avstand_lengder": "2–4",
+    "par": 3052,
+    "cos": 0.104,
+    "ki95": [
+     0.053,
+     0.369
+    ]
+   },
+   {
+    "avstand_lengder": "4–8",
+    "par": 2292,
+    "cos": 0.074,
+    "ki95": [
+     0.034,
+     0.266
+    ]
+   },
+   {
+    "avstand_lengder": "8–16",
+    "par": 395,
+    "cos": 0.124,
+    "ki95": [
+     0.045,
+     0.341
+    ]
+   },
+   {
+    "avstand_lengder": "16+",
+    "par": 1,
+    "cos": 0.102,
+    "ki95": [
+     0.0,
+     0.102
+    ]
+   }
+  ]
+ },
+ "dom": "bestått: lokal binding",
+ "robustheit_side_om_side": {
+  "merk": "lagt til etter registrering: par der forskyvinga står meir enn 45 grader på aksen til den største figuren; kan ikkje vere bitar av same linje",
+  "skip v2, direkte avtrykk": {
+   "par": 1077,
+   "ark": 114,
+   "b": -0.0638,
+   "b_ki95": [
+    -0.099,
+    -0.0169
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 248,
+     "cos": 0.406
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 388,
+     "cos": 0.381
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 343,
+     "cos": 0.276
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 95,
+     "cos": 0.207
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 3,
+     "cos": 0.222
+    }
+   ]
+  },
+  "skip v2, kalkering": {
+   "par": 1721,
+   "ark": 355,
+   "b": -0.0254,
+   "b_ki95": [
+    -0.071,
+    0.0168
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 448,
+     "cos": 0.642
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 668,
+     "cos": 0.613
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 475,
+     "cos": 0.631
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 129,
+     "cos": 0.437
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 1,
+     "cos": -0.948
+    }
+   ]
+  },
+  "alle avlange utan skip, direkte": {
+   "par": 12661,
+   "ark": 375,
+   "b": -0.0351,
+   "b_ki95": [
+    -0.0565,
+    -0.0148
+   ],
+   "bolkar": [
+    {
+     "avstand_lengder": "1–2",
+     "par": 2432,
+     "cos": 0.123
+    },
+    {
+     "avstand_lengder": "2–4",
+     "par": 4342,
+     "cos": 0.117
+    },
+    {
+     "avstand_lengder": "4–8",
+     "par": 4438,
+     "cos": 0.077
+    },
+    {
+     "avstand_lengder": "8–16",
+     "par": 1368,
+     "cos": 0.042
+    },
+    {
+     "avstand_lengder": "16+",
+     "par": 81,
+     "cos": 0.047
+    }
+   ]
+  }
+ }
+}

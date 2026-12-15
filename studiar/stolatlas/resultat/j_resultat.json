@@ -1,0 +1,397 @@
+{
+ "liner": {
+  "Rietveld, raud-blå": [
+   {
+    "id": "O142927",
+    "aar": 1918.0,
+    "namn": "The Red Blue Chair"
+   },
+   {
+    "id": "O171808",
+    "aar": 1870.0,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O129657",
+    "aar": 1800.0,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O1154717",
+    "aar": 1764.5,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O129653",
+    "aar": 1712.5,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O232826",
+    "aar": 1680.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O183932",
+    "aar": 1675.0,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O119190",
+    "aar": 1655.0,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O130512",
+    "aar": 1597.5,
+    "namn": "Armchair (ukjent)"
+   }
+  ],
+  "Breuer, B32": [
+   {
+    "id": "O114123",
+    "aar": 1928.0,
+    "namn": "Model B32"
+   },
+   {
+    "id": "O372141",
+    "aar": 1850.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O111968",
+    "aar": 1800.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O369450",
+    "aar": 1790.0,
+    "namn": "Windsor chair (ukjent)"
+   },
+   {
+    "id": "O119848",
+    "aar": 1730.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O371906",
+    "aar": 1720.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O60657",
+    "aar": 1708.5,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "OK-07253",
+    "aar": 1700.0,
+    "namn": "Stol (OK-07253)"
+   },
+   {
+    "id": "O76472",
+    "aar": 1690.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O131744",
+    "aar": 1680.0,
+    "namn": "Chair (ukjent)"
+   }
+  ],
+  "Aalto, Paimio": [
+   {
+    "id": "O121394",
+    "aar": 1932.0,
+    "namn": "Paimio Armchair"
+   },
+   {
+    "id": "O372099",
+    "aar": 1891.5,
+    "namn": "Armchair"
+   },
+   {
+    "id": "O7881",
+    "aar": 1845.0,
+    "namn": "Rocking chair"
+   },
+   {
+    "id": "O128816",
+    "aar": 1765.0,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O235510",
+    "aar": 1695.0,
+    "namn": "Chair (unknown)"
+   },
+   {
+    "id": "O7969",
+    "aar": 1625.0,
+    "namn": "Armchair (Clein, Francis)"
+   },
+   {
+    "id": "O131683",
+    "aar": 1610.0,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O133203",
+    "aar": 1580.0,
+    "namn": "Armchair (ukjent)"
+   }
+  ],
+  "Eames, LCW": [
+   {
+    "id": "O144157",
+    "aar": 1945.5,
+    "namn": "LCW"
+   },
+   {
+    "id": "O129437",
+    "aar": 1932.0,
+    "namn": "Armchair (Aalto, Alvar)"
+   },
+   {
+    "id": "O1135253",
+    "aar": 1870.0,
+    "namn": "Armchair (Johnstone and Jeanes)"
+   },
+   {
+    "id": "O372105",
+    "aar": 1808.0,
+    "namn": "Armchair (Jacob-Desmalter)"
+   },
+   {
+    "id": "O73923",
+    "aar": 1762.0,
+    "namn": "Armchair (Stuart, James 'Athenian')"
+   },
+   {
+    "id": "O53184",
+    "aar": 1755.0,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "O53300",
+    "aar": 1750.0,
+    "namn": "Armchair (Elwick, Edward)"
+   },
+   {
+    "id": "O80358",
+    "aar": 1732.0,
+    "namn": "Chair"
+   },
+   {
+    "id": "O372226",
+    "aar": 1722.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O370262",
+    "aar": 1715.0,
+    "namn": "Chair (ukjent)"
+   }
+  ],
+  "Jacobsen, 3107": [
+   {
+    "id": "O51416",
+    "aar": 1955.0,
+    "namn": "3107"
+   },
+   {
+    "id": "O301108",
+    "aar": 1927.0,
+    "namn": "Chair (Bath Cabinet Makers)"
+   },
+   {
+    "id": "O303262",
+    "aar": 1914.0,
+    "namn": "Set of chairs (William Jones)"
+   },
+   {
+    "id": "O109862",
+    "aar": 1838.0,
+    "namn": "Chair (Salvin, Anthony)"
+   },
+   {
+    "id": "O301126",
+    "aar": 1774.5,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "OK-08608B",
+    "aar": 1700.0,
+    "namn": "Stol (OK-08608B)"
+   },
+   {
+    "id": "O133449",
+    "aar": 1680.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O372250",
+    "aar": 1650.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O131304",
+    "aar": 1575.0,
+    "namn": "Armchair (ukjent)"
+   }
+  ],
+  "Panton": [
+   {
+    "id": "O120564",
+    "aar": 1960.0,
+    "namn": "Panton Chair"
+   },
+   {
+    "id": "O301108",
+    "aar": 1927.0,
+    "namn": "Chair (Bath Cabinet Makers)"
+   },
+   {
+    "id": "O303262",
+    "aar": 1914.0,
+    "namn": "Set of chairs (William Jones)"
+   },
+   {
+    "id": "O109862",
+    "aar": 1838.0,
+    "namn": "Chair (Salvin, Anthony)"
+   },
+   {
+    "id": "O301126",
+    "aar": 1774.5,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "OK-08608B",
+    "aar": 1700.0,
+    "namn": "Stol (OK-08608B)"
+   },
+   {
+    "id": "O133449",
+    "aar": 1680.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O372250",
+    "aar": 1650.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O131304",
+    "aar": 1575.0,
+    "namn": "Armchair (ukjent)"
+   }
+  ],
+  "Opsvik, Tripp Trapp": [
+   {
+    "id": "O21623",
+    "aar": 1972.0,
+    "namn": "Tripp Trapp"
+   },
+   {
+    "id": "O130991",
+    "aar": 1913.0,
+    "namn": "Chair (Fry, Roger Eliot)"
+   },
+   {
+    "id": "O111434",
+    "aar": 1880.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O131530",
+    "aar": 1815.0,
+    "namn": "Sgabello chair (ukjent)"
+   },
+   {
+    "id": "O123539",
+    "aar": 1785.0,
+    "namn": "Hall chair (ukjent)"
+   },
+   {
+    "id": "O372179",
+    "aar": 1715.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O127527",
+    "aar": 1710.0,
+    "namn": "Armchair (ukjent)"
+   },
+   {
+    "id": "OK-11529B",
+    "aar": 1700.0,
+    "namn": "Stol (OK-11529B)"
+   },
+   {
+    "id": "O370280",
+    "aar": 1695.0,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "O192594",
+    "aar": 1690.0,
+    "namn": "Chair (ukjent)"
+   }
+  ],
+  "Morrison, Ply-Chair": [
+   {
+    "id": "O72604",
+    "aar": 1989.0,
+    "namn": "Ply-Chair"
+   },
+   {
+    "id": "O156932",
+    "aar": 1957.0,
+    "namn": "Superleggera"
+   },
+   {
+    "id": "O1223755",
+    "aar": 1951.5,
+    "namn": "Leggera"
+   },
+   {
+    "id": "O304883",
+    "aar": 1936.0,
+    "namn": "Chair (Ravilious, Eric)"
+   },
+   {
+    "id": "O33751",
+    "aar": 1902.0,
+    "namn": "Armchair (Lutyens, Edwin Landseer (Sir))"
+   },
+   {
+    "id": "O98777",
+    "aar": 1840.0,
+    "namn": "Windsor armchair (Simpson, Thomas)"
+   },
+   {
+    "id": "O372199",
+    "aar": 1790.0,
+    "namn": "Windsor chair (ukjent)"
+   },
+   {
+    "id": "O141880",
+    "aar": 1767.5,
+    "namn": "Windsor armchair (ukjent)"
+   },
+   {
+    "id": "O60660",
+    "aar": 1742.5,
+    "namn": "Chair (ukjent)"
+   },
+   {
+    "id": "OK-05406",
+    "aar": 1700.0,
+    "namn": "Stol (OK-05406)"
+   }
+  ]
+ },
+ "median_steg_i_nabosteg": 1.2442567348480225,
+ "maks_steg": 2.445207357406616
+}

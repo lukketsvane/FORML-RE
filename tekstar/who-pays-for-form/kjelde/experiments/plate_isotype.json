@@ -1,0 +1,39 @@
+{
+ "stamp_the corpus": {
+  "meanK": 5.431,
+  "grammar": 4.202,
+  "landscape": 0.348,
+  "agents": 0.607
+ },
+ "stamp_care withdrawn": {
+  "meanK": 5.604,
+  "grammar": 4.202,
+  "habit": 0.782
+ },
+ "stamp_planted ingression": {
+  "meanK": 4.742,
+  "grammar": 4.202,
+  "landscape": 0.348,
+  "agents": 0.607,
+  "residual": 0.689
+ },
+ "stitch_the corpus": {
+  "meanK": 10.034,
+  "grammar": 0.0,
+  "landscape": -0.035,
+  "agents": 0.588
+ },
+ "stitch_care withdrawn": {
+  "meanK": 9.982,
+  "grammar": 0.0,
+  "habit": 0.606
+ },
+ "stitch_planted ingression": {
+  "meanK": 8.548,
+  "grammar": 0.0,
+  "landscape": -0.035,
+  "agents": 0.588,
+  "residual": 1.486
+ },
+ "ref": 10.588
+}

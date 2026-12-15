@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formlære-laboratoriet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a plate book from a natural-history atlas, quiet and exact, every figure working.
+   IDEA: the plates of FORMLÆRE: proposition number in the margin, a live experiment as the plate.
+   PICTURE: each plate is a running model drawn in black ink: ship swarms, a trap, a sorting kymograph, granite algebra, tile walls, seats.
+   COLOUR and TYPE: black ink on white paper only (svartblekk); white on near black at night. Crimson Pro throughout, old-style figures.
+   LAYOUT: one column of plates, number left of title, figure full width, controls and the prediction beneath. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121211);--ink:light-dark(#141414,#efede6);--soft:light-dark(rgba(20,20,20,.55),rgba(239,237,230,.6));--hair:light-dark(rgba(20,20,20,.16),rgba(239,237,230,.2))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Crimson Pro",Georgia,serif;font-variant-numeric:oldstyle-nums;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;font-weight:600;margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;font-weight:600;margin:0;text-wrap:balance}
+p{margin:0 0 .7em}
+.lead{font-size:clamp(19px,2vw,23px);max-width:46em;margin-bottom:22px}
+.scroll{display:flex;gap:6px 22px;flex-wrap:wrap;border-top:1.5px solid var(--ink);padding-top:12px}
+.scroll a{color:var(--ink);text-decoration:none;font-size:17px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.scroll a b{font-weight:600;font-variant-numeric:lining-nums tabular-nums}
+.scroll a:hover span{text-decoration:underline}
+.plate{border-top:1.5px solid var(--ink)}
+.ph{display:grid;grid-template-columns:7.2rem 1fr;gap:4px 18px;align-items:start;margin-bottom:18px}
+.num{font-size:clamp(34px,4vw,52px);line-height:1;font-weight:600;font-variant-numeric:lining-nums}
+.thesis{max-width:44em;margin-top:8px;font-size:19px}
+.fig{position:relative;min-height:440px;height:min(62vh,560px);border:1px solid var(--hair);touch-action:none}
+.fig.short{height:min(48vh,420px);min-height:340px}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:16px;color:var(--soft);margin:8px 0 14px;max-width:62em}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:flex-end;margin:6px 0 18px}
+.ctl label{display:grid;gap:0;font-size:16px;min-width:180px;flex:1 1 180px;max-width:300px}
+.ctl label span{display:flex;justify-content:space-between;gap:10px}.ctl .nm{font-style:normal}
+.ctl output{font-variant-numeric:lining-nums tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1.5px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:1.5px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);margin-top:-7.25px;border:0}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:0}
+input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:0;min-height:44px;padding:6px 14px;cursor:pointer}
+select{padding-right:28px}
+button:hover{background:var(--ink);color:var(--bg)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 40px}
+.two h3{font-size:17px;font-weight:600;margin:0 0 6px;border-bottom:1px solid var(--hair);padding-bottom:4px}
+.two ul{margin:0;padding-left:1.1em}.two li{margin-bottom:.35em}
+.read{font-variant-numeric:lining-nums tabular-nums}
+.read div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hair);padding:5px 0}
+.read b{font-weight:600}
+.verdict{margin-top:10px;font-size:19px;font-style:italic}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
+.ledger{font-size:16px;font-variant-numeric:lining-nums tabular-nums}
+.ledger h4{font-size:17px;margin:12px 0 4px;font-weight:600}
+.lrow{display:grid;grid-template-columns:7.5em 1fr 4.2em;align-items:center;gap:10px;min-height:28px}
+.lbar{position:relative;height:14px;border-left:1px solid var(--soft)}
+.lbar i{position:absolute;top:0;height:14px;background:var(--ink)}
+.lbar i.o{background:transparent;border:1.5px solid var(--ink)}
+.lrow em{text-align:right;font-style:normal}
+.atlas{display:flex;flex-direction:column;gap:4px;font-size:16px;font-variant-numeric:lining-nums tabular-nums;margin-top:10px}
+.atlas div{display:grid;grid-template-columns:4.5em 1fr 3em;gap:10px;align-items:center}
+.atlas i{display:block;height:12px;background:var(--ink)}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.formula{font-size:22px;font-style:italic;min-height:1.6em;font-variant-numeric:lining-nums}
+.msg{font-size:16px;min-height:1.5em;font-style:italic}
+.sv{position:relative;height:190px;border:1px solid var(--hair)}
+.sv svg{position:absolute;inset:0;width:100%;height:100%}
+footer{border-top:1.5px solid var(--ink);font-size:16px;color:var(--soft)}
+footer a{color:var(--ink)}
+html{scroll-padding-top:16px}
+@media(max-width:760px){.two,.grid2{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:1fr}.fig{height:380px;min-height:340px}.ctl label{max-width:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Formlære-laboratoriet</h1>
+<p class="lead">Seks forsøk der læra arbeider framfor auga dine. Kvart byggjer på ein proposisjon i FORMLÆRE eller eit forsøk frå Michael Levin, og kvart har ein spådom som kan slå feil. Alt vert rekna i nettlesaren medan du ser på.</p>
+<nav class="scroll" aria-label="Plansjar">
+<a href="#sverm"><b>3.3</b><span>Svermen</span></a>
+<a href="#kjegle"><b>5.22</b><span>Lyskjegla</span></a>
+<a href="#sortering"><b>Levin</b><span>Tal som sorterer seg</span></a>
+<a href="#granitt"><b>1.6</b><span>Granitten</span></a>
+<a href="#rekneskap"><b>4</b><span>Rekneskapen</span></a>
+<a href="#omhug"><b>6.674</b><span>Omhugen</span></a>
+</nav>
+</div></header>
+
+<section id="sverm" class="band plate"><div class="wrap">
+<div class="ph"><div class="num">3.3</div><div><h2>Stilarten er ein sverm</h2>
+<p class="thesis">Kvart skip er eit punkt i formrommet, og kvart steg er grammatikken sitt utfall under agenten sin politikk (5.7). Svermen er alt ein stil er: ingen kategori, berre stolar, eller skip, som liknar kvarandre.</p></div></div>
+<div class="fig" id="fig-sverm"><canvas id="cv-sverm" aria-label="Formrommet for skip med ein sverm av skipsfigurar"></canvas></div>
+<p class="cap">Formrommet etter Raup: stamnreising mot kjølboge, sju gonger sju celler. Ramma held dei ni cellene der 94 % av dei 706 skipa i Bohuslän ligg. Prikkane er arkivet, kvar posisjon som har vore busett. Dra over rommet for å forby eit område.</p>
+<div class="ctl">
+<label><span>Seleksjonsstyrke β <output id="o-beta"></output></span><input id="s-beta" type="range" min="0" max="30" step="0.5" value="10"></label>
+<label><span><i class="nm">Omhug for vasslina ω<sub>κ</sub></i> <output id="o-wk"></output></span><input id="s-wk" type="range" min="0" max="1" step="0.05" value="1"></label>
+<label><span><i class="nm">Omhug for stamnane ω<sub>ρ</sub></i> <output id="o-wr"></output></span><input id="s-wr" type="range" min="0" max="1" step="0.05" value="1"></label>
+<label><span>Stamnforma i tida ρ* <output id="o-rs"></output></span><input id="s-rs" type="range" min="0.04" max="0.4" step="0.01" value="0.1"></label>
+<button id="b-fase" type="button">Ny fase</button>
+<button id="b-vfri" type="button">Fjern forbodet</button>
+<button id="b-sreset" type="button">Nytt berg</button>
+</div>
+<div class="two">
+<div><h3>Sjå etter</h3><ul>
+<li>Set omhugen for vasslina til null: skipa spreier seg langs kjølbogen mot grunnfordelinga, medan stamnane står (7.02).</li>
+<li>Ta omhugen frå stamnane: då betaler berre handa, og stamnane søkk mot det billegaste.</li>
+<li>Flytt stamnforma eller trykk «Ny fase»: svermen vandrar, og arkivet hugsar vegen (4.3).</li>
+<li>Forby området der svermen står: det som var busett, vert forbode under dei nye vilkåra (1.4).</li></ul></div>
+<div><h3>Spådom: variansloven (6.672)</h3>
+<div class="read" id="r-sverm"></div>
+<p class="verdict" id="v-sverm"></p></div>
+</div>
+</div></section>
+
+<section id="kjegle" class="band plate"><div class="wrap">
+<div class="ph"><div class="num">5.22</div><div><h2>Lyskjegla og fella</h2>
+<p class="thesis">Eit problem som ikkje kan setje agenten i spenning, er ikkje hans problem (5.272). Agenten startar på botnen av ei felle der kvar veg ut går bort frå målet før han går mot det (5.132).</p></div></div>
+<div class="fig" id="fig-kjegle"><canvas id="cv-kjegle" aria-label="Rutenett med ei felle, ein agent og lyskjegla hans"></canvas></div>
+<p class="cap">Det grå feltet er lyskjegla: alle celler agenten kan sjå h steg fram. Ringen er målet. Kurva nedst er spenninga, avstanden til målet, steg for steg.</p>
+<div class="ctl">
+<label><span>Armlengd på fella L <output id="o-L"></output></span><input id="k-L" type="range" min="1" max="9" step="1" value="4"></label>
+<label><span>Lyskjegle h (steg) <output id="o-h"></output></span><input id="k-h" type="range" min="1" max="36" step="1" value="14"></label>
+<button id="b-krun" type="button">Køyr på nytt</button>
+</div>
+<div class="grid2">
+<div class="two" style="grid-template-columns:minmax(0,1fr)">
+<div><h3>Sjå etter</h3><ul>
+<li>Med for lita kjegle står agenten fast på botnen: alle nabosteg går oppover i spenning.</li>
+<li>Gjer kjegla så stor som terskelen: agenten går bort frå målet ei stund for å kome nærare seinare. Det er den utsette gevinsten Levin fann i sorteringsalgoritmane.</li>
+<li>Diagrammet viser terskelen for kvar armlengd, rekna med same agent.</li></ul></div>
+<div><h3>Spådom: terskelen veks lineært med fella</h3><div class="read" id="r-kjegle"></div><p class="verdict" id="v-kjegle"></p></div>
+</div>
+<div><div class="sv" id="sv-kjegle"><svg id="svg-kjegle" role="img" aria-label="Naudsynt lyskjegle mot armlengd"></svg></div>
+<p class="cap">Naudsynt lyskjegle h* mot armlengda L. Kvar prikk er minste h der agenten kjem seg ut; lina er den beste rette lina.</p></div>
+</div>
+</div></section>
+
+<section id="sortering" class="band plate"><div class="wrap">
+<div class="ph"><div class="num">Levin</div><div><h2>Tal som sorterer seg sjølve</h2>
+<p class="thesis">Zhang, Goldstein og Levin lét kvart tal i ei rekkje vere ein agent med sin eigen algoritme. Med øydelagde celler går rekkja bort frå målet for å nå det, og i blanda rekkjer klumpar like algotypar seg, utan at nokon linje i koden ber om det.</p></div></div>
+<div class="fig" id="fig-sort"><canvas id="cv-sort" aria-label="Kymogram av sorteringa og algotypane over tid"></canvas></div>
+<p class="cap">Venstre: verdiane over tid, éi rad per tidssteg, mørkare er større. Sortert ser ut som ein jamn overgang frå lyst til mørkt. Høgre: algotypane over tid, svart og kvitt. Strek under ei kolonne: frosen celle. Nedst: sortertheit (heil), klumping (stipla) og klumping ved tilfeldig plassering (prikka).</p>
+<div class="ctl">
+<label><span>Algoritme</span><select id="q-alg"><option value="mix-bs" selected>Boble + utval</option><option value="mix-bi">Boble + innsetjing</option><option value="b">Boble</option><option value="i">Innsetjing</option><option value="s">Utval</option></select></label>
+<label><span>Tal celler N <output id="o-qn"></output></span><input id="q-n" type="range" min="20" max="100" step="2" value="50"></label>
+<label><span>Frosne celler <output id="o-qf"></output></span><input id="q-f" type="range" min="0" max="6" step="1" value="0"></label>
+<label><span>Frosen type</span><select id="q-ft"><option value="m">Flyttbar</option><option value="u">Uflyttbar</option></select></label>
+<label><span>Fart <output id="o-qs"></output></span><input id="q-s" type="range" min="0.25" max="4" step="0.25" value="1"></label>
+<button id="b-qrun" type="button">Køyr på nytt</button>
+</div>
+<div class="two">
+<div><h3>Sjå etter</h3><ul>
+<li>Med frosne celler fell sortertheita av og til før ho stig høgare enn før: utsett gevinst, ikkje koda nokon stad.</li>
+<li>I ei blanda rekkje stig klumpinga over sjansenivået midt i sorteringa og fell att når tala står i rekkje.</li>
+<li>Rekneskapen over 400 køyr per vilkår, i fire førehandsregistrerte steg: rørsle, tidspunkt, lyskjegle og minne. Lyskjegla lukkar han for innsetjing ved 30 til 80 celler. Med alle fire søkk resten likevel med storleiken og går under null ved 120 celler (utval −1,35, innsetjing −1,05 poeng). Ei femte prøve med éin modell for alle storleikar, frosen før 200 celler, gav same svar: resten var −1,5 og −1,4 poeng. Ein negativ rest er ingen gratislunsj, men rekneskapen går ikkje opp: han står som ei uløyst anomali.</li></ul></div>
+<div><h3>Målt i dette forsøket</h3><div class="read" id="r-sort"></div><p class="verdict" id="v-sort"></p></div>
+</div>
+</div></section>
+
+<section id="granitt" class="band plate"><div class="wrap">
+<div class="ph"><div class="num">1.6</div><div><h2>Formalgebra på granitt</h2>
+<p class="thesis">Granitten tek berre imot tillegg. Difor er eit langt skip eit kort skip med fleire slag, og difor må ein ring vere tenkt før det fyrste slaget.</p></div></div>
+<div class="fig short" id="fig-ship"><canvas id="cv-ship" aria-label="Skipet avleidd med fire reglar"></canvas></div>
+<p class="cap">Fire reglar: R1 legg kjølen, R2 reiser endane, R3 set ein mannskapsstrek kvar 5,1 cm til relinga er full, R4 set stamnane si tid. Takta står fast i centimeter frå 9 cm til 3,45 m, medan skroget vert slankare (høgd ∝ lengd<sup>0,75</sup>). Stamnformene er skjematiske.</p>
+<div class="ctl">
+<label><span>Lengd <output id="o-sl"></output></span><input id="g-len" type="range" min="0" max="1" step="0.005" value="0.55"></label>
+<label><span>Stamnar (R4)</span><select id="g-fase"><option value="0">Fase 1: opne</option><option value="1" selected>Fase 2: krølla</option><option value="2">Fase 3: høge</option><option value="3">Fase 4: doble</option><option value="4">Fase 5: dyrehovud</option></select></label>
+<button id="g-scale" type="button" aria-pressed="true">Same målestokk</button>
+</div>
+<div class="grid2">
+<div><div class="fig short" id="fig-wheel" style="min-height:0;height:auto;aspect-ratio:2.6/1"><canvas id="cv-wheel" aria-label="Hjulet som mengdealgebra"></canvas></div>
+<div class="ops">
+<button type="button" data-op="+S">+ skive S</button><button type="button" data-op="-I">− indre skive I</button><button type="button" data-op="+K">+ kross K</button><button type="button" data-op="+D">+ diameter</button><button type="button" data-op="+P">+ prikk</button><button type="button" data-op="+R">+ ring (S − I tenkt)</button><button type="button" data-op="clr">Tøm</button><button type="button" id="g-gran" aria-pressed="true">Granitt</button>
+</div>
+<div class="formula" id="g-form"></div><div class="msg" id="g-msg"></div></div>
+<div class="two" style="grid-template-columns:minmax(0,1fr)">
+<div><h3>Sjå etter</h3><ul>
+<li>Til venstre over: (S + K) − I gjev ein tom ring; (S − I) + K gjev hjulet. Rekkjefylgja tel når K og I skjer kvarandre.</li>
+<li>Med granitt på kan du ikkje trekkje frå etter fyrste slag. Ringen må hoggast som eitt tillegg som var tenkt på førehand: eit setpunkt.</li>
+<li>Den kortaste delinga av ringen er éin diameter, men krossen er 22 gonger vanlegare i atlaset. Vogna med fire eiker betaler.</li></ul></div>
+<div><h3>267 runde hjul i atlaset, etter talet på rom</h3>
+<div class="atlas" id="g-atlas"></div></div>
+</div></div>
+</div></section>
+
+<section id="rekneskap" class="band plate"><div class="wrap">
+<div class="ph"><div class="num">4</div><div><h2>Rekneskapen: kven betaler for symmetrien?</h2>
+<p class="thesis">Kvar regularitet vert ført på den som betaler: grammatikken, landskapet eller agentane. Innstiging er det som står att, og ho må stå att same kva verktøy som hogg.</p></div></div>
+<div class="fig short" id="fig-tile"><canvas id="cv-tile" aria-label="To veggar av fliser frå to verktøy"></canvas></div>
+<p class="cap">To korpus av 3 × 3-fliser frå same agentar, laga med to verktøy. Stempelet speglar, så symmetri er billeg. Stinget syr éi rad om gongen, så symmetri kostar fullt. Agentane føretrekkjer halvfylte fliser. Den verkelege prøva skal gjerast med folk, og fyrste utgåve av instrumentet er <a href="https://claude.ai/artifact/18DUDUf5mCxXarXFqBXTwD" style="color:inherit">Bandverkstaden</a>.</p>
+<div class="ctl">
+<label><span>Planta innstiging γ <output id="o-g"></output></span><input id="t-g" type="range" min="0" max="0.4" step="0.01" value="0"></label>
+<label><span>Seleksjonsstyrke β <output id="o-tb"></output></span><input id="t-b" type="range" min="0" max="3" step="0.1" value="1"></label>
+<label><span>Korpus per verktøy N <output id="o-tn"></output></span><input id="t-n" type="range" min="200" max="5000" step="100" value="2000"></label>
+<button id="b-tnew" type="button">Nytt korpus</button>
+</div>
+<div class="two">
+<div class="ledger" id="t-ledger"></div>
+<div><h3>Prøvene</h3><div class="read" id="r-tile"></div><p class="verdict" id="v-tile"></p>
+<ul style="margin-top:12px;padding-left:1.1em">
+<li>Med γ = 0 ropar den naive prøva «innstiging» for stempelet. Symmetrien er overrepresentert, men grammatikken har betalt for han.</li>
+<li>Plant γ over null: no står resten att i båe verktøy, med om lag same storleik. Det er det einaste kjenneteiknet innstiginga kan ha.</li></ul></div>
+</div>
+</div></section>
+
+<section id="omhug" class="band plate"><div class="wrap">
+<div class="ph"><div class="num">6.674</div><div><h2>Når meir omhug skadar</h2>
+<p class="thesis">Prioriteringa endrar styrken, estimatet avgjer kva retning styrken tener. Ein designar vel sete til ei vakt på åtte timar etter ei prøvesitjing (7.12, 7.142).</p></div></div>
+<div class="fig short" id="fig-seat"><canvas id="cv-seat" aria-label="Setevalet og venta smerte mot prioritering"></canvas></div>
+<p class="cap">Øvst: 21 sete frå hardt til mjukt, mørkare er meir sannsynleg å bli valt. Under: venta smerte etter åtte timar mot kor mykje smerta tel i valet, for prøvesitjing på 1, 4 og 8 timar. Den tjukke kurva er prøva du har valt.</p>
+<div class="ctl">
+<label><span>Kor mykje smerta tel, θ <output id="o-th"></output></span><input id="c-th" type="range" min="0" max="20" step="0.5" value="6"></label>
+<label><span>Prøvesitjing (timar) <output id="o-tt"></output></span><input id="c-tt" type="range" min="0.5" max="8" step="0.5" value="1"></label>
+</div>
+<div class="two">
+<div><h3>Sjå etter</h3><ul>
+<li>Etter éin times prøvesitjing verkar det mjuke setet best, og meir omhug gjer vondt verre. Sviktlatensen er ρ = 8.</li>
+<li>Sit lenger før du vel: kurva snur, og omhugen tener att.</li>
+<li>Talet til høgre, ∂E[e]/∂θ = −Cov(e, ê), er rekna eksakt over dei 21 seta.</li></ul></div>
+<div><h3>Spådom: forteiknet følgjer kovariansen</h3><div class="read" id="r-seat"></div><p class="verdict" id="v-seat"></p></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Bygd på <i>FORMLÆRE</i> (Finne 2026), <i>Ei armlengd og tre hundre år</i> (Finne 2026), <i>Who pays for form?</i> (utkast), Levin 2026, «Ingressing Minds», <i>Philosophies</i> 11(5): 161, Zhang, Goldstein og Levin om sjølvsorterande algoritmar, og Fields og Levin 2022 om kompetanse i vilkårlege rom. Modellane er minimale. Tala frå Bohuslän og atlaset er henta frå pilotartikkelen; stamnformer, setemodell og flisverd er skjematiske.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=rng(20261205);
+function gauss(){let u=0;while(!u)u=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*R())}
+const fmt=(x,d=2)=>(Number.isFinite(x)?x.toFixed(d):'–').replace('.',',').replace('-','−');
+let C={ink:'rgb(20,20,20)',paper:'rgb(255,255,255)'};
+function readColors(){const cs=getComputedStyle(document.body);C={ink:cs.color,paper:cs.backgroundColor}}
+function rgba(col,a){const m=col.match(/[\d.]+/g)||[0,0,0];return `rgba(${m[0]},${m[1]},${m[2]},${a})`}
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return{g,W:r.width,H:r.height}}
+function rows(el,list){el.innerHTML=list.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}
+function bindOut(inp,out,f){const u=()=>{out.textContent=f(+inp.value)};inp.addEventListener('input',u);u()}
+const loops=[];
+function addLoop(el,fn){const o={fn,on:false};loops.push(o);new IntersectionObserver(es=>{o.on=es[0].isIntersecting},{rootMargin:'120px'}).observe(el)}
+function tick(){for(const o of loops){if(o.on){try{o.fn()}catch(e){console.error(e);o.on=false}}}requestAnimationFrame(tick)}
+const themeObs=new MutationObserver(readColors);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readColors);
+readColors();
+
+/* A rock-art ship from the four rules: keel bow k, stem rise r (fractions of length w). */
+function ship(g,cx,cy,w,k,r,o={}){
+  const d=o.d??0.085, pts=36, top=[], bot=[];
+  for(let i=0;i<=pts;i++){const u=i/pts,x=cx+(u-.5)*w,e=Math.abs(2*u-1);
+    const rise=e>.55?r*w*((e-.55)/.45)**2:0, yk=cy+k*w*4*u*(1-u)-rise, tap=e>.72?1-(e-.72)/.28:1;
+    bot.push([x,yk]);top.push([x,yk-d*w*Math.max(0,tap)])}
+  g.beginPath();top.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));for(let i=pts;i>=0;i--)g.lineTo(bot[i][0],bot[i][1]);g.closePath();g.fill();
+  const lw=o.lw??Math.max(1,w/26);g.lineWidth=lw;g.lineCap='round';
+  const crew=o.crew??Math.max(2,Math.round(w/8)), ch=o.ch??w*.07;
+  g.beginPath();for(let j=0;j<crew;j++){const u=.2+.6*(crew===1?.5:j/(crew-1)),f=u*pts,i0=Math.min(pts-1,Math.floor(f)),q=f-i0,tx=top[i0][0]+(top[i0+1][0]-top[i0][0])*q,ty=top[i0][1]+(top[i0+1][1]-top[i0][1])*q;g.moveTo(tx,ty);g.lineTo(tx,ty-ch)}g.stroke();
+  const st=o.stem??1,sh0=w*(.05+r*.35),sh=o.top!=null?Math.max(4,Math.min(sh0,(Math.min(bot[0][1],bot[pts][1])-o.top)/1.7)):sh0;w*=sh/sh0;
+  for(const s of[-1,1]){const p=s<0?bot[0]:bot[pts];g.beginPath();g.moveTo(p[0],p[1]);
+    if(st===0){g.lineTo(p[0]+s*w*.02,p[1]-sh)}
+    else if(st===1){g.lineTo(p[0]+s*w*.015,p[1]-sh);g.arc(p[0]-s*w*.015,p[1]-sh,w*.03,s<0?Math.PI:0,s<0?Math.PI*1.9:Math.PI*-.9,s>0)}
+    else if(st===2){g.quadraticCurveTo(p[0]+s*w*.06,p[1]-sh*.8,p[0]+s*w*.01,p[1]-sh*1.7)}
+    else if(st===3){g.lineTo(p[0]+s*w*.03,p[1]-sh);g.moveTo(p[0],p[1]);g.lineTo(p[0]-s*w*.03,p[1]-sh*.8)}
+    else{g.quadraticCurveTo(p[0]+s*w*.05,p[1]-sh,p[0]+s*w*.01,p[1]-sh*1.25);g.lineTo(p[0]-s*w*.035,p[1]-sh*1.15)}
+    g.stroke()}
+}
+
+/* ---------- 3.3 Svermen ---------- */
+try{
+  const cv=$('#cv-sverm'),ui={b:$('#s-beta'),wk:$('#s-wk'),wr:$('#s-wr'),rs:$('#s-rs')};
+  bindOut(ui.b,$('#o-beta'),v=>fmt(v,1));bindOut(ui.wk,$('#o-wk'),v=>fmt(v));bindOut(ui.wr,$('#o-wr'),v=>fmt(v));bindOut(ui.rs,$('#o-rs'),v=>fmt(v));
+  const K0=-.10,K1=.25,P0=0,P1=.5,N=150,LK=1/.10**2,LR=1/.14**2;
+  let A=[],arch=[],V=null,drag=null,frames=0,geo=null;
+  const reset=()=>{A=Array.from({length:N},()=>({k:K0+R()*(K1-K0),r:P0+R()*(P1-P0)}));arch=[];frames=0};reset();
+  const P=()=>({b:+ui.b.value,wk:+ui.wk.value,wr:+ui.wr.value,rs:+ui.rs.value});
+  const phi=(k,r,p)=>p.wk*LK*k*k+p.wr*LR*(r-p.rs)**2+1.5*r;
+  const inV=(k,r)=>V&&k>=V.k0&&k<=V.k1&&r>=V.r0&&r<=V.r1;
+  function step(p){for(const a of A){for(let s=0;s<2;s++){const k2=a.k+gauss()*.012,r2=a.r+gauss()*.014;
+      if(k2<K0||k2>K1||r2<P0||r2>P1||inV(k2,r2))continue;const dp=phi(k2,r2,p)-phi(a.k,a.r,p);
+      if(dp<=0||R()<Math.exp(-p.b*dp)){a.k=k2;a.r=r2}}}
+    for(let j=0;j<2;j++){const a=A[(R()*N)|0];arch.push(a.k,a.r)}if(arch.length>7000)arch.splice(0,arch.length-7000);frames++}
+  const inNine=a=>(a.k>=-.05&&a.k<0&&a.r<3/7*.5)||(a.k>=0&&a.k<.05&&a.r<6/7*.5);
+  function draw(){const{g,W,H}=fit(cv),ml=58,mb=46,mt=14,mr=14,pw=W-ml-mr,phh=H-mt-mb;
+    const X=r=>ml+(r-P0)/(P1-P0)*pw,Y=k=>mt+(1-(k-K0)/(K1-K0))*phh;geo={X,Y,ml,mt,pw,phh};
+    g.clearRect(0,0,W,H);g.strokeStyle=rgba(C.ink,.16);g.lineWidth=1;
+    for(let i=0;i<=7;i++){const x=X(i/7*.5),y=Y(K0+i*.05);g.beginPath();g.moveTo(x,mt);g.lineTo(x,mt+phh);g.moveTo(ml,y);g.lineTo(ml+pw,y);g.stroke()}
+    g.strokeStyle=C.ink;g.lineWidth=1.6;g.beginPath();
+    g.moveTo(X(0),Y(.05));g.lineTo(X(6/7*.5),Y(.05));g.lineTo(X(6/7*.5),Y(0));g.lineTo(X(3/7*.5),Y(0));g.lineTo(X(3/7*.5),Y(-.05));g.lineTo(X(0),Y(-.05));g.closePath();g.stroke();
+    g.fillStyle=rgba(C.ink,.22);for(let i=0;i<arch.length;i+=2){g.fillRect(X(arch[i+1])-1,Y(arch[i])-1,2,2)}
+    if(V||drag){const v=V||drag;g.save();g.beginPath();g.rect(X(v.r0),Y(v.k1),X(v.r1)-X(v.r0),Y(v.k0)-Y(v.k1));g.clip();g.strokeStyle=rgba(C.ink,.5);g.lineWidth=1;
+      for(let t=-H;t<W;t+=7){g.beginPath();g.moveTo(t,H);g.lineTo(t+H,0);g.stroke()}g.restore();g.strokeStyle=C.ink;g.strokeRect(X(v.r0),Y(v.k1),X(v.r1)-X(v.r0),Y(v.k0)-Y(v.k1));
+      g.fillStyle=C.ink;g.font='italic 15px "Crimson Pro",serif';g.fillText('forbode, V',X(v.r0)+5,Y(v.k1)+16)}
+    g.fillStyle=C.ink;g.strokeStyle=C.ink;const w=clamp(pw/50,10,20);
+    for(const a of A)ship(g,X(a.r),Y(a.k),w,a.k,a.r,{crew:3});
+    g.fillStyle=C.ink;g.font='14px "Crimson Pro",serif';g.textAlign='center';
+    for(let i=0;i<=7;i+=1){if(W<520&&i%2)continue;g.fillText(fmt(i/7*.5),X(i/7*.5),mt+phh+18)}
+    g.fillText('stamnreising ρ, del av lengda',ml+pw/2,H-8);g.textAlign='right';
+    for(let i=0;i<=7;i++)g.fillText(fmt(K0+i*.05),ml-6,Y(K0+i*.05)+4);
+    g.save();g.translate(14,mt+phh/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText('kjølboge κ',0,0);g.restore();g.textAlign='left'}
+  function stats(){const p=P(),n=A.length,mk=A.reduce((s,a)=>s+a.k,0)/n,sd=Math.sqrt(A.reduce((s,a)=>s+(a.k-mk)**2,0)/(n-1));
+    const mr=A.reduce((s,a)=>s+a.r,0)/n,nine=A.filter(inNine).length/n;
+    const pred=p.b*p.wk>0?1/Math.sqrt(p.b*p.wk*2*LK):(K1-K0)/Math.sqrt(12),ratio=sd/Math.min(pred,(K1-K0)/Math.sqrt(12));
+    rows($('#r-sverm'),[['Målt sd for κ',fmt(sd,3)],['Spådd sd, 1/√(β ω<sub>κ</sub> Λ″)',fmt(pred,3)],['Forhold målt/spådd',fmt(ratio)],['Snitt ρ mot ρ*',fmt(mr,3)+' / '+fmt(p.rs,2)],['Skip i dei ni cellene',Math.round(nine*100)+' %']]);
+    $('#v-sverm').textContent=frames<90?'Svermen samlar seg …':(pred>(K1-K0)/Math.sqrt(12)*.9?'Utan omhug: spreiinga er grunnfordelinga i rommet.':(Math.abs(ratio-1)<.2?'Variansloven held: spreiinga er det produktet β ω Λ″ spår.':'Variansloven held ikkje akkurat no: svermen er ikkje i likevekt, eller rommet kuttar fordelinga.'))}
+  const pos=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const{ml,mt,pw,phh}=geo;return{r:clamp(P0+(x-ml)/pw*(P1-P0),P0,P1),k:clamp(K0+(1-(y-mt)/phh)*(K1-K0),K0,K1)}};
+  cv.addEventListener('pointerdown',e=>{if(!geo)return;const p=pos(e);drag={s:p,r0:p.r,r1:p.r,k0:p.k,k1:p.k};cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pos(e);Object.assign(drag,{r0:Math.min(drag.s.r,p.r),r1:Math.max(drag.s.r,p.r),k0:Math.min(drag.s.k,p.k),k1:Math.max(drag.s.k,p.k)})});
+  cv.addEventListener('pointerup',()=>{if(drag&&drag.r1-drag.r0>.02&&drag.k1-drag.k0>.015)V={r0:drag.r0,r1:drag.r1,k0:drag.k0,k1:drag.k1};drag=null});
+  $('#b-vfri').onclick=()=>{V=null};$('#b-sreset').onclick=()=>{reset();V=null};
+  $('#b-fase').onclick=()=>{const cur=+ui.rs.value;let n;do{n=.05+Math.round(R()*33)/100}while(Math.abs(n-cur)<.1);ui.rs.value=n;ui.rs.dispatchEvent(new Event('input'))};
+  let sc=0;addLoop(cv,()=>{const p=P();step(p);step(p);draw();if(++sc%10===0)stats()});
+  draw();stats();
+}catch(e){console.error('sverm',e)}
+
+/* ---------- 5.22 Lyskjegla ---------- */
+try{
+  const cv=$('#cv-kjegle'),uL=$('#k-L'),uh=$('#k-h');bindOut(uL,$('#o-L'),v=>v);bindOut(uh,$('#o-h'),v=>v);
+  const CC=46,RR=23,cy=11,hw=3,xw=27,gx=43,gy=11,start=[xw-1,cy];
+  const D4=[[1,0],[-1,0],[0,1],[0,-1]];
+  const makeWall=L=>{const w=new Uint8Array(CC*RR),set=(x,y)=>{if(x>=0&&x<CC&&y>=0&&y<RR)w[y*CC+x]=1};for(let y=cy-hw;y<=cy+hw;y++)set(xw,y);for(let x=xw-L;x<=xw;x++){set(x,cy-hw);set(x,cy+hw)}return w};
+  const dist=(x,y)=>Math.hypot(gx-x,gy-y);
+  function plan(wall,x0,y0,h){const prev=new Int32Array(CC*RR).fill(-2),dep=new Int16Array(CC*RR),s0=y0*CC+x0,q=[s0];prev[s0]=-1;let head=0,best=s0,bd=dist(x0,y0),bdep=0;
+    while(head<q.length){const c=q[head++],d=dep[c];if(d>=h)continue;const x=c%CC,y=(c/CC)|0;
+      for(const[dx,dy]of D4){const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=CC||ny>=RR)continue;const n=ny*CC+nx;if(wall[n]||prev[n]!==-2)continue;prev[n]=c;dep[n]=d+1;q.push(n);const dd=dist(nx,ny);if(dd<bd-1e-9){bd=dd;best=n;bdep=d+1}}}
+    if(best===s0)return{stuck:true,q};let c=best;while(prev[c]!==s0)c=prev[c];return{stuck:false,next:c,q}}
+  function run(L,h,cap=400){const wall=makeWall(L);let[x,y]=start,n=0;const path=[[x,y]];while(n<cap){if(x===gx&&y===gy)return{ok:true,n,path};const p=plan(wall,x,y,h);if(p.stuck)return{ok:false,n,path};x=p.next%CC;y=(p.next/CC)|0;path.push([x,y]);n++}return{ok:false,n,path}}
+  function blind(L,trials=24){const wall=makeWall(L),r=rng(7+L);let tot=0;for(let t=0;t<trials;t++){let[x,y]=start,n=0;while(!(x===gx&&y===gy)&&n<400000){const[dx,dy]=D4[(r()*4)|0],nx=x+dx,ny=y+dy;n++;if(nx<0||ny<0||nx>=CC||ny>=RR||wall[ny*CC+nx])continue;x=nx;y=ny}tot+=n}return tot/trials}
+  const thr={};function threshold(L){if(thr[L])return thr[L];let h=thr[L-1]||1;while(h<80&&!run(L,h).ok)h++;return thr[L]=h}
+  let wall,ag,path,series,stuck,done,cone,timer=0,blindCache={};
+  function restart(){const L=+uL.value;wall=makeWall(L);ag=[...start];path=[[...ag]];series=[dist(...ag)];stuck=false;done=false;cone=plan(wall,ag[0],ag[1],+uh.value).q;timer=0;readout()}
+  function stepAgent(){if(stuck||done)return;const h=+uh.value,p=plan(wall,ag[0],ag[1],h);cone=p.q;if(p.stuck){stuck=true;readout();return}ag=[p.next%CC,(p.next/CC)|0];path.push([...ag]);series.push(dist(...ag));if(ag[0]===gx&&ag[1]===gy){done=true;readout()}if(path.length>400){stuck=true;readout()}}
+  function draw(){const{g,W,H}=fit(cv),sh=78,cs=Math.min((W-20)/CC,(H-sh-24)/RR),ox=(W-cs*CC)/2,oy=10;g.clearRect(0,0,W,H);
+    g.fillStyle=rgba(C.ink,.11);for(const c of cone){g.fillRect(ox+(c%CC)*cs,oy+((c/CC)|0)*cs,cs,cs)}
+    g.strokeStyle=rgba(C.ink,.07);g.lineWidth=1;g.beginPath();for(let i=0;i<=CC;i++){g.moveTo(ox+i*cs,oy);g.lineTo(ox+i*cs,oy+RR*cs)}for(let j=0;j<=RR;j++){g.moveTo(ox,oy+j*cs);g.lineTo(ox+CC*cs,oy+j*cs)}g.stroke();
+    g.strokeStyle=C.ink;g.lineWidth=1.2;g.strokeRect(ox,oy,CC*cs,RR*cs);
+    g.fillStyle=C.ink;for(let i=0;i<wall.length;i++)if(wall[i])g.fillRect(ox+(i%CC)*cs,oy+((i/CC)|0)*cs,cs,cs);
+    const cx=x=>ox+(x+.5)*cs,cyy=y=>oy+(y+.5)*cs;
+    g.lineWidth=1.6;g.beginPath();g.arc(cx(gx),cyy(gy),cs*.42,0,7);g.stroke();g.beginPath();g.arc(cx(gx),cyy(gy),cs*.18,0,7);g.fill();
+    g.lineWidth=1.5;g.beginPath();path.forEach((p,i)=>i?g.lineTo(cx(p[0]),cyy(p[1])):g.moveTo(cx(p[0]),cyy(p[1])));g.stroke();
+    g.beginPath();g.arc(cx(ag[0]),cyy(ag[1]),cs*.38,0,7);g.fill();
+    const sy=H-sh+6,sx0=ox,sw=CC*cs,shh=sh-30,mx=Math.max(dist(...start)+12,...series),n=Math.max(60,series.length);
+    g.strokeStyle=rgba(C.ink,.3);g.lineWidth=1;g.beginPath();g.moveTo(sx0,sy+shh);g.lineTo(sx0+sw,sy+shh);g.stroke();
+    const yS=v=>sy+shh-(v/mx)*shh;g.setLineDash([3,4]);g.beginPath();g.moveTo(sx0,yS(series[0]));g.lineTo(sx0+sw,yS(series[0]));g.stroke();g.setLineDash([]);
+    g.strokeStyle=C.ink;g.lineWidth=1.6;g.beginPath();series.forEach((v,i)=>{const x=sx0+i/n*sw;i?g.lineTo(x,yS(v)):g.moveTo(x,yS(v))});g.stroke();
+    g.fillStyle=C.ink;g.font='14px "Crimson Pro",serif';g.fillText('spenning, avstand til målet',sx0,sy+shh+18);g.textAlign='right';g.fillText('steg',sx0+sw,sy+shh+18);g.textAlign='left';
+    g.font='italic 15px "Crimson Pro",serif';const msg=stuck&&!done?'fanga: lyskjegla rekk ikkje over ryggen':done?'ute: målet nådd på '+(path.length-1)+' steg':'';if(msg)g.fillText(msg,ox+6,oy+RR*cs-8)}
+  function readout(){const L=+uL.value,h=+uh.value,t=threshold(L),bl=blindCache[L]??(blindCache[L]=blind(L));const steps=done?path.length-1:NaN;
+    rows($('#r-kjegle'),[['Terskel h* for L = '+L,t+' steg'],['Di kjegle h',h+' steg'],['Steg til målet',done?String(steps):(stuck?'fanga':'…')],['Blind leiting, snitt av 24',String(Math.round(bl)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')],['Kompetanse ν = log₁₀(N<sub>blind</sub>/N<sub>A</sub>)',done?fmt(Math.log10(bl/steps)):'–']]);
+    $('#v-kjegle').textContent=h<t?'Kjegla er '+(t-h)+' steg for kort: utsett gevinst er utanfor rekkjevidd.':'Kjegla rekk over ryggen: agenten tek omvegen.'}
+  function chart(){const s=$('#svg-kjegle'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const Ls=[1,2,3,4,5,6,7,8,9],ts=Ls.map(threshold);
+    const n=Ls.length,mx=Ls.reduce((a,b)=>a+b)/n,my=ts.reduce((a,b)=>a+b)/n,b1=Ls.reduce((a,L,i)=>a+(L-mx)*(ts[i]-my),0)/Ls.reduce((a,L)=>a+(L-mx)**2,0),b0=my-b1*mx;
+    const ml=40,mb=32,mt=14,mr=12,X=L=>ml+(L-1)/8*(W-ml-mr),Y=v=>mt+(1-v/Math.max(...ts,10)*.92)*(H-mt-mb);
+    const ink=C.ink;let o=`<line x1="${ml}" y1="${H-mb}" x2="${W-mr}" y2="${H-mb}" stroke="${ink}" stroke-width="1"/><line x1="${ml}" y1="${mt}" x2="${ml}" y2="${H-mb}" stroke="${ink}" stroke-width="1"/>`;
+    o+=`<line x1="${X(1)}" y1="${Y(b0+b1)}" x2="${X(9)}" y2="${Y(b0+9*b1)}" stroke="${ink}" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+    o+=Ls.map((L,i)=>`<circle cx="${X(L)}" cy="${Y(ts[i])}" r="4" fill="${ink}"/><text x="${X(L)}" y="${H-mb+17}" font-size="13" text-anchor="middle" fill="${ink}">${L}</text>`).join('');
+    o+=`<text x="${ml}" y="${H-4}" font-size="13" fill="${ink}">armlengd L</text><text x="${ml+6}" y="${mt+10}" font-size="14" font-style="italic" fill="${ink}">h* ≈ ${fmt(b1,1)} L + ${fmt(b0,1)}</text>`;
+    s.innerHTML=o}
+  uL.addEventListener('input',()=>{restart();chart()});uh.addEventListener('input',restart);$('#b-krun').onclick=restart;
+  addLoop(cv,()=>{if(++timer%5===0)stepAgent();draw()});
+  restart();draw();setTimeout(chart,60);new ResizeObserver(chart).observe($('#sv-kjegle'));
+}catch(e){console.error('kjegle',e)}
+
+/* ---------- Levin: sjølvsorterande tal ---------- */
+try{
+  const cv=$('#cv-sort'),ua=$('#q-alg'),un=$('#q-n'),uf=$('#q-f'),ut=$('#q-ft'),us=$('#q-s');
+  bindOut(un,$('#o-qn'),v=>v);bindOut(uf,$('#o-qf'),v=>v);bindOut(us,$('#o-qs'),v=>fmt(v)+'×');
+  let cells,hist,typeHist,sorted,agg,chance,T,acc=0,finished,dgEvents,maxT;
+  function init(){const N=+un.value,mode=ua.value,types=mode==='mix-bs'?['b','s']:mode==='mix-bi'?['b','i']:[mode,mode];
+    const vals=Array.from({length:N},(_,i)=>i+1);for(let i=N-1;i>0;i--){const j=(R()*(i+1))|0;[vals[i],vals[j]]=[vals[j],vals[i]]}
+    cells=vals.map(v=>({v,t:types[R()<.5?0:1],f:0,ideal:0}));const nf=+uf.value;const idx=[...cells.keys()].sort(()=>R()-.5).slice(0,nf);idx.forEach(i=>cells[i].f=ut.value==='u'?2:1);
+    hist=[];typeHist=[];sorted=[];agg=[];chance=[];T=0;finished=false;dgEvents=0;maxT=Math.min(320,Math.max(120,N*4));record()}
+  const mix=()=>ua.value.startsWith('mix');
+  function aggOf(tt){const N=tt.length;let c=0;for(let i=0;i<N;i++){const l=i>0?tt[i-1]===tt[i]:true,r=i<N-1?tt[i+1]===tt[i]:true;if(l&&r)c++}return c/N}
+  function record(){const N=cells.length;hist.push(Uint8Array.from(cells,c=>c.v));typeHist.push(Uint8Array.from(cells,c=>c.t==='b'?1:0));
+    sorted.push(cells.filter((c,i)=>c.v===i+1).length/N);const tt=cells.map(c=>c.t);agg.push(aggOf(tt));
+    let ch=0;for(let k=0;k<6;k++){const s=tt.slice();for(let i=s.length-1;i>0;i--){const j=(R()*(i+1))|0;[s[i],s[j]]=[s[j],s[i]]}ch+=aggOf(s)}chance.push(ch/6)}
+  const canMove=c=>c.f!==2;
+  function swap(i,j){if(!canMove(cells[j])||!canMove(cells[i]))return false;[cells[i],cells[j]]=[cells[j],cells[i]];return true}
+  function act(i){const N=cells.length,c=cells[i];if(c.f)return;
+    if(c.t==='b'){if(i>0&&c.v<cells[i-1].v)swap(i,i-1);else if(i<N-1&&c.v>cells[i+1].v)swap(i,i+1)}
+    else if(c.t==='i'){if(i>0&&c.v<cells[i-1].v){let ok=true;for(let k=0;k<i-1;k++)if(cells[k].v>cells[k+1].v){ok=false;break}if(ok)swap(i,i-1)}}
+    else{if(c.ideal<i){if(c.v<cells[c.ideal].v){if(!swap(i,c.ideal))c.ideal++}else c.ideal++}}}
+  function stepOnce(){const N=cells.length,order=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=(R()*(i+1))|0;[order[i],order[j]]=[order[j],order[i]]}
+    const ids=cells.slice();for(const k of order){const cell=ids[k];const i=cells.indexOf(cell);act(i)}
+    T++;record();const s=sorted;if(s.length>3){const a=s[s.length-3],b=s[s.length-2],c=s[s.length-1];if(b<a&&c>a)dgEvents++}
+    let mono=0;for(let i=0;i<N-1;i++)if(cells[i].v>cells[i+1].v)mono++;if(mono===0||T>=maxT)finished=true}
+  function draw(){const{g,W,H}=fit(cv),N=cells.length,showT=mix(),gap=18,chH=Math.min(120,H*.26),kh=H-chH-gap-14;
+    const kw=showT?(W-gap)*.62:W,tw=showT?W-gap-kw:0,TV=Math.max(40,hist.length),rh=kh/TV,cw=kw/N;g.clearRect(0,0,W,H);
+    const ink=C.ink.match(/[\d.]+/g).map(Number),pap=C.paper.match(/[\d.]+/g).map(Number);
+    for(let t=0;t<hist.length;t++){const row=hist[t];for(let i=0;i<N;i++){const f=row[i]/N,c=pap.map((p,j)=>Math.round(p+(ink[j]-p)*f));g.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;g.fillRect(i*cw,t*rh,cw+.6,rh+.6)}}
+    g.strokeStyle=rgba(C.ink,.6);g.lineWidth=1;g.strokeRect(.5,.5,kw-1,kh);
+    cells.forEach((c,i)=>{if(c.f){g.fillStyle=C.ink;g.fillRect(i*cw,kh+3,cw,4)}});
+    if(showT){const ox=kw+gap,cw2=tw/N;for(let t=0;t<typeHist.length;t++){const row=typeHist[t];g.fillStyle=C.ink;for(let i=0;i<N;i++)if(row[i])g.fillRect(ox+i*cw2,t*rh,cw2+.6,rh+.6)}g.strokeStyle=rgba(C.ink,.6);g.strokeRect(ox+.5,.5,tw-1,kh)}
+    const cy0=kh+gap,X=t=>t/TV*W,Y=v=>cy0+chH-v*chH;g.strokeStyle=rgba(C.ink,.25);g.beginPath();g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.moveTo(0,Y(1));g.lineTo(W,Y(1));g.stroke();
+    const line=(arr,dash,lw)=>{g.setLineDash(dash);g.lineWidth=lw;g.strokeStyle=C.ink;g.beginPath();arr.forEach((v,t)=>t?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v)));g.stroke();g.setLineDash([])};
+    line(sorted,[],1.8);if(showT){line(agg,[6,4],1.4);line(chance,[1.5,3],1.2)}
+    g.fillStyle=C.ink;g.font='13px "Crimson Pro",serif';g.fillText('1',W-10,Y(1)+12);g.fillText('tid →',4,H-2)}
+  function readout(){const s=sorted.at(-1),mA=agg.reduce((a,b)=>a+b,0)/agg.length,cm=chance.reduce((a,b)=>a+b,0)/chance.length,ex=(mA-cm)*100;
+    const list=[['Tidssteg',String(T)],['Sortertheit no',Math.round(s*100)+' %'],['Utsette gevinstar (fall, så høgare)',String(dgEvents)]];
+    if(mix())list.push(['Klumping i snitt over køyret',Math.round(mA*100)+' %'],['Over sjansen, prosentpoeng',fmt(ex,1)],['Klumping ved tilfeldig plassering',Math.round(cm*100)+' %']);
+    rows($('#r-sort'),list);
+    $('#v-sort').textContent=!finished?'Rekkja sorterer seg …':(mix()?(ex>2?'Klumpinga låg over sjansen i dette køyret. Eitt køyr er støyande: over 400 køyr ligg ho 4,7 poeng over for boble og utval og 7,0 for boble og innsetjing.':'Klumpinga låg ikkje klart over sjansen i dette køyret. Over 400 køyr ligg ho 4,7 poeng over for boble og utval og 7,0 for boble og innsetjing.'):(s<1?'Rekkja nådde så langt dei frosne cellene let ho.':'Rekkja er sortert.'))}
+  [ua,un,uf,ut].forEach(el=>el.addEventListener('change',init));[un,uf].forEach(el=>el.addEventListener('input',init));$('#b-qrun').onclick=init;
+  let rc=0;addLoop(cv,()=>{if(!finished){acc+=+us.value*.5;while(acc>=1&&!finished){stepOnce();acc-=1}}draw();if(++rc%8===0)readout()});
+  init();draw();readout();
+}catch(e){console.error('sortering',e)}
+
+/* ---------- 1.6 Granitten: skipet og hjulet ---------- */
+try{
+  const cv=$('#cv-ship'),ul=$('#g-len'),uf=$('#g-fase'),bs=$('#g-scale');
+  const lenOf=v=>9*Math.pow(345/9,v);bindOut(ul,$('#o-sl'),v=>Math.round(lenOf(v))+' cm');
+  function drawShip(){const{g,W,H}=fit(cv),L=lenOf(+ul.value),same=bs.getAttribute('aria-pressed')==='true',fase=+uf.value;g.clearRect(0,0,W,H);
+    const crew=Math.max(1,Math.round(.91*L/5.1)),d=.085*Math.pow(L/50,-.25),r=.08,k=.006;
+    const cy=H*.66,pxcm=same?(W-60)/360:Math.min((W-80)/L,(cy-112)/(.2*L)),w=L*pxcm,cx=W/2;g.fillStyle=C.ink;g.strokeStyle=C.ink;
+    const lw=Math.max(.8,1.6*pxcm*.6);ship(g,cx,cy,w,k,r,{d,crew,ch:Math.min(w*.09,6*pxcm+4),lw,stem:fase,top:W>560?104:8});
+    const sx=30,sy=H-22,bar=same?100*pxcm:Math.min(W-60,50*pxcm);g.lineWidth=1.5;g.beginPath();g.moveTo(sx,sy);g.lineTo(sx+bar,sy);g.moveTo(sx,sy-5);g.lineTo(sx,sy+5);g.moveTo(sx+bar,sy-5);g.lineTo(sx+bar,sy+5);g.stroke();
+    g.font='14px "Crimson Pro",serif';g.fillText(same?'1 m':'50 cm',sx+bar+8,sy+5);
+    g.font='16px "Crimson Pro",serif';g.fillText(Math.round(L)+' cm · '+crew+' mannskapsstrekar · takt 5,1 cm · høgd '+fmt(d*100,1)+' % av lengda',30,26);
+    const steps=[{t:'R1 kjøl',f:(x,y,ww)=>{g.lineWidth=1.6;g.beginPath();g.moveTo(x-ww/2,y);g.lineTo(x+ww/2,y);g.stroke()}},{t:'R2 endar',f:(x,y,ww)=>{g.lineWidth=1.6;g.beginPath();g.moveTo(x-ww/2,y-ww*.08);g.quadraticCurveTo(x-ww*.3,y,x,y);g.quadraticCurveTo(x+ww*.3,y,x+ww/2,y-ww*.08);g.stroke()}},{t:'R3 strekar',f:(x,y,ww)=>ship(g,x,y,ww,k,r,{d:.08,crew:5,stem:0,ch:ww*.08})},{t:'R4 stamnar',f:(x,y,ww)=>ship(g,x,y,ww,k,r,{d:.08,crew:5,stem:fase,ch:ww*.08})}];
+    if(W>560){const ww=Math.min(110,(W-120)/5),gx0=W-4*(ww+22)-6;steps.forEach((s,i)=>{const x=gx0+i*(ww+22)+ww/2;s.f(x,62,ww);g.font='italic 14px "Crimson Pro",serif';g.textAlign='center';g.fillText(s.t,x,90);g.textAlign='left'})}}
+  ul.addEventListener('input',drawShip);uf.addEventListener('change',drawShip);bs.onclick=()=>{bs.setAttribute('aria-pressed',bs.getAttribute('aria-pressed')==='true'?'false':'true');bs.textContent=bs.getAttribute('aria-pressed')==='true'?'Same målestokk':'Same lengd';drawShip()};
+  new ResizeObserver(drawShip).observe($('#fig-ship'));
+
+  const wc=$('#cv-wheel'),M=180,ops=[];let gran=true;
+  const disk=(r)=>{const a=new Uint8Array(M*M),c=(M-1)/2;for(let y=0;y<M;y++)for(let x=0;x<M;x++)a[y*M+x]=(x-c)**2+(y-c)**2<=r*r?1:0;return a};
+  const S=disk(80),I=disk(64),Pd=disk(13),Kc=(()=>{const a=new Uint8Array(M*M),c=(M-1)/2;for(let y=0;y<M;y++)for(let x=0;x<M;x++)a[y*M+x]=(Math.abs(x-c)<7||Math.abs(y-c)<7)&&S[y*M+x]?1:0;return a})(),Dm=(()=>{const a=new Uint8Array(M*M),c=(M-1)/2;for(let y=0;y<M;y++)for(let x=0;x<M;x++)a[y*M+x]=Math.abs(y-c)<7&&S[y*M+x]?1:0;return a})();
+  const Rg=S.map((v,i)=>v&&!I[i]?1:0),shapes={S,I,K:Kc,D:Dm,P:Pd,R:Rg};
+  const apply=seq=>{let a=new Uint8Array(M*M);for(const o of seq){const s=shapes[o[1]];for(let i=0;i<a.length;i++)a[i]=o[0]==='+'?(a[i]|s[i]):(a[i]&!s[i]?1:0)}return a};
+  const names={S:'S',I:'I',K:'K',D:'D',P:'P',R:'(S − I)'};
+  function paint(g,a,x0,y0,size,label){const img=g.createImageData(M,M),ink=C.ink.match(/[\d.]+/g).map(Number);for(let i=0;i<a.length;i++){img.data[i*4]=ink[0];img.data[i*4+1]=ink[1];img.data[i*4+2]=ink[2];img.data[i*4+3]=a[i]?255:0}
+    const oc=document.createElement('canvas');oc.width=M;oc.height=M;oc.getContext('2d').putImageData(img,0,0);g.imageSmoothingEnabled=true;g.drawImage(oc,x0,y0,size,size);
+    g.strokeStyle=rgba(C.ink,.25);g.lineWidth=1;g.beginPath();g.arc(x0+size/2,y0+size/2,size*80/M,0,7);g.stroke();
+    g.fillStyle=C.ink;g.font='italic 16px "Crimson Pro",serif';g.textAlign='center';g.fillText(label,x0+size/2,y0+size+20);g.textAlign='left'}
+  function drawWheel(){const{g,W,H}=fit(wc);g.clearRect(0,0,W,H);const sz=Math.min((W-60)/3,H-50);
+    paint(g,apply([['+','S'],['+','K'],['-','I']]),12,10,sz,'(S + K) − I');paint(g,apply([['+','S'],['-','I'],['+','K']]),24+sz,10,sz,'(S − I) + K');
+    paint(g,apply(ops),36+2*sz,10,sz,ops.length?'di form':'tom flate');
+    $('#g-form').textContent=ops.length?ops.map((o,i)=>(i?(o[0]==='+'?' + ':' − '):(o[0]==='-'?'− ':''))+names[o[1]]).join(''):'Vel operasjonar under.'}
+  document.querySelectorAll('[data-op]').forEach(b=>b.addEventListener('click',()=>{const op=b.dataset.op,msg=$('#g-msg');msg.textContent='';
+    if(op==='clr'){ops.length=0}else if(op[0]==='-'&&gran&&ops.some(o=>o[0]==='+')){msg.textContent='Granitten tek berre imot tillegg. Differansen må vere gjord i tanken før fyrste slag: hogg ringen som eitt tillegg.'}else ops.push([op[0],op[1]]);drawWheel()}));
+  $('#g-gran').onclick=e=>{gran=!gran;e.currentTarget.setAttribute('aria-pressed',gran);$('#g-msg').textContent=gran?'Granitt: berre tillegg.':'Papir: tillegg og fråtrekk.'};
+  new ResizeObserver(drawWheel).observe($('#fig-wheel'));
+  const at=[['1 rom',149],['2 rom',4],['4 rom',88],['8 rom',8],['anna',18]];$('#g-atlas').innerHTML=at.map(([k,n])=>`<div><span>${k}</span><i style="width:${n/149*100}%"></i><span>${n}</span></div>`).join('');
+  drawShip();drawWheel();
+}catch(e){console.error('granitt',e)}
+
+/* ---------- 4 Rekneskapen ---------- */
+try{
+  const cv=$('#cv-tile'),ug=$('#t-g'),ub=$('#t-b'),un=$('#t-n');bindOut(ug,$('#o-g'),v=>fmt(v));bindOut(ub,$('#o-tb'),v=>fmt(v,1));bindOut(un,$('#o-tn'),v=>String(v).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009'));
+  const T=[(r,c)=>[r,c],(r,c)=>[c,2-r],(r,c)=>[2-r,2-c],(r,c)=>[2-c,r],(r,c)=>[r,2-c],(r,c)=>[2-r,c],(r,c)=>[c,r],(r,c)=>[2-c,2-r]];
+  const tf=(x,f)=>{let y=0;for(let r=0;r<3;r++)for(let c=0;c<3;c++)if(x>>(r*3+c)&1){const[a,b]=f(r,c);y|=1<<(a*3+b)}return y};
+  const pop=x=>{let n=0;while(x){n+=x&1;x>>=1}return n};
+  const tiles=[...Array(512).keys()].map(x=>{const stab=T.filter(f=>tf(x,f)===x),Sx=stab.length;
+    const seen=new Set();let orbits=0;for(let p=0;p<9;p++){if(seen.has(p)||!(x>>p&1))continue;orbits++;for(const f of stab){const[a,b]=f((p/3)|0,p%3);seen.add(a*3+b)}}
+    let runs=0;for(let r=0;r<3;r++){let prev=0;for(let c=0;c<3;c++){const b=x>>(r*3+c)&1;if(b&&!prev)runs++;prev=b}}
+    return{x,S:Sx,stamp:orbits+(Sx>1?1:0),stitch:runs,dens:pop(x)/9}});
+  const cost=1.2;
+  function model(tool,beta,gamma){const w=tiles.map(t=>Math.exp(-cost*t[tool]-beta*((t.dens-.5)/.2)**2+gamma*t.S));const Z=w.reduce((a,b)=>a+b,0);return w.map(v=>v/Z)}
+  function sample(p,n,r){const cdf=[];let s=0;for(const v of p){s+=v;cdf.push(s)}const out=[];for(let i=0;i<n;i++){const u=r()*s;let lo=0,hi=cdf.length-1;while(lo<hi){const m=(lo+hi)>>1;if(cdf[m]<u)lo=m+1;else hi=m}out.push(lo)}return out}
+  function mle(tool,beta,obsMean){let g=0;for(let it=0;it<40;it++){const p=model(tool,beta,g);const m=p.reduce((a,v,i)=>a+v*tiles[i].S,0),v=p.reduce((a,q,i)=>a+q*(tiles[i].S-m)**2,0);const st=(obsMean-m)/Math.max(v,1e-9);g=clamp(g+st,-3,3);if(Math.abs(st)<1e-7)return{g,v}}const p=model(tool,beta,g),m=p.reduce((a,v,i)=>a+v*tiles[i].S,0);return{g,v:p.reduce((a,q,i)=>a+q*(tiles[i].S-m)**2,0)}}
+  const uni=tiles.map(()=>1/512),mU=tiles.reduce((a,t)=>a+t.S,0)/512,sdU=Math.sqrt(tiles.reduce((a,t)=>a+(t.S-mU)**2,0)/512);
+  let corpus={},seed=11;
+  function compute(){const gamma=+ug.value,beta=+ub.value,n=+un.value,r=rng(seed);const res={};
+    for(const tool of['stamp','stitch']){const p=model(tool,beta,gamma),smp=sample(p,n,r),mean=smp.reduce((a,i)=>a+tiles[i].S,0)/n;
+      const z=(mean-mU)/(sdU/Math.sqrt(n)),{g,v}=mle(tool,beta,mean),se=1/Math.sqrt(n*Math.max(v,1e-9));
+      const isA=i=>tiles[i].S>=4,share=q=>q.reduce((a,v,i)=>a+(isA(i)?v:0),0),lo=q=>Math.log(q/(1-q));
+      const pg=model(tool,0,0),pl=model(tool,beta,0),pA=smp.filter(isA).length/n||1/(2*n);
+      res[tool]={smp,mean,z,g,se,uA:share(uni),gA:share(pg),lA:share(pl),pA,lo}}
+    corpus=res;render()}
+  function render(){const{g,W,H}=fit(cv),half=(W-30)/2,sz=Math.min((half-10)/8,(H-40)/8),cell=sz*.84;g.clearRect(0,0,W,H);g.fillStyle=C.ink;
+    [['stamp','Stempel: speglar'],['stitch','Sting: éi rad om gongen']].forEach(([tool,lab],k)=>{const ox=k*(half+30)+(half-sz*8)/2,oy=30;g.font='italic 16px "Crimson Pro",serif';g.fillText(lab,ox,20);
+      const smp=corpus[tool]?.smp||[];for(let j=0;j<64&&j<smp.length;j++){const x=tiles[smp[j]].x,cx=ox+(j%8)*sz,cy=oy+((j/8)|0)*sz,px=cell/3;g.strokeStyle=rgba(C.ink,.18);g.lineWidth=1;g.strokeRect(cx+.5,cy+.5,cell,cell);
+        for(let p=0;p<9;p++)if(x>>p&1)g.fillRect(cx+.5+(p%3)*px,cy+.5+((p/3)|0)*px,px+.2,px+.2)}});
+    const L=$('#t-ledger'),blk=[];const scale=v=>Math.min(48,Math.abs(v)*22);
+    for(const[tool,lab]of[['stamp','Stempel'],['stitch','Sting']]){const r=corpus[tool],gr=r.lo(r.gA)-r.lo(r.uA),la=r.lo(r.lA)-r.lo(r.gA),re=r.lo(r.pA)-r.lo(r.lA);
+      const bar=(v,cls='')=>`<div class="lbar"><i class="${cls}" style="left:${v>=0?50:50-scale(v)}%;width:${scale(v)}%"></i><i style="left:50%;width:1px;background:var(--soft)"></i></div>`;
+      blk.push(`<h4>${lab}: symmetriske fliser, log-odds mot uniform</h4>`,`<div class="lrow"><span>Grammatikk</span>${bar(gr)}<em>${fmt(gr)}</em></div>`,`<div class="lrow"><span>Landskap</span>${bar(la,'o')}<em>${fmt(la)}</em></div>`,`<div class="lrow"><span>Rest</span>${bar(re)}<em>${fmt(re)}</em></div>`)}
+    L.innerHTML='<h3 style="font-size:17px;font-weight:600;margin:0 0 6px;border-bottom:1px solid var(--hair);padding-bottom:4px">Rekneskapen: kven betaler</h3>'+blk.join('');
+    const a=corpus.stamp,b=corpus.stitch,ci=r=>`${fmt(r.g)} ± ${fmt(1.96*r.se)}`;
+    rows($('#r-tile'),[['Naiv prøve, stempel (z mot uniform)',fmt(a.z,1)+(a.z>2?' · «innstiging»':'')],['Naiv prøve, sting',fmt(b.z,1)+(b.z>2?' · «innstiging»':'')],['Rest γ̂, stempel',ci(a)],['Rest γ̂, sting',ci(b)],['Planta γ',fmt(+ug.value)]]);
+    const zero=r=>Math.abs(r.g)<1.96*r.se,agree=Math.abs(a.g-b.g)<1.96*Math.hypot(a.se,b.se);
+    $('#v-tile').textContent=zero(a)&&zero(b)?'Rekneskapen går opp: resten er null i båe verktøy'+(a.z>2||b.z>2?', sjølv om den naive prøva ropte innstiging.':'.'):(!zero(a)&&!zero(b)&&agree?'Resten står att i båe verktøy, med same storleik: kandidat for innstiging.':'Verktøya er usamde om resten: grammatikken er feil skildra, eller korpuset er for lite.')}
+  [ug,ub,un].forEach(el=>el.addEventListener('change',compute));$('#b-tnew').onclick=()=>{seed++;compute()};
+  new ResizeObserver(()=>{if(corpus.stamp)render()}).observe($('#fig-tile'));compute();
+}catch(e){console.error('rekneskap',e)}
+
+/* ---------- 6.674 Omhugen ---------- */
+try{
+  const cv=$('#cv-seat'),uth=$('#c-th'),utt=$('#c-tt');bindOut(uth,$('#o-th'),v=>fmt(v,1));bindOut(utt,$('#o-tt'),v=>fmt(v,1)+' t');
+  const S=[...Array(21).keys()].map(i=>i/20),pain=(s,T)=>(1-s)*(.55+.01*T)+s*(.05+.11*T),SHIFT=8,costOf=s=>.6*s;
+  function dist(th,tt){const w=S.map(s=>Math.exp(-th*pain(s,tt)-costOf(s)));const Z=w.reduce((a,b)=>a+b,0);return w.map(v=>v/Z)}
+  const expect=(th,tt)=>dist(th,tt).reduce((a,p,i)=>a+p*pain(S[i],SHIFT),0);
+  function draw(){const{g,W,H}=fit(cv),th=+uth.value,tt=+utt.value,p=dist(th,tt);g.clearRect(0,0,W,H);
+    const top=96,sw=(W-40)/21;g.font='13px "Crimson Pro",serif';
+    S.forEach((s,i)=>{const x=20+i*sw+sw/2,y=58,u=Math.min(sw*.8,40),a=.1+.9*Math.min(1,p[i]*6);g.strokeStyle=rgba(C.ink,a);g.fillStyle=rgba(C.ink,a);g.lineWidth=1.6;
+      g.beginPath();g.moveTo(x-u*.4,y+u*.5);g.lineTo(x-u*.4,y);g.lineTo(x+u*.4,y);g.lineTo(x+u*.4,y+u*.5);g.moveTo(x-u*.4,y);g.lineTo(x-u*.45,y-u*.7);g.stroke();g.fillRect(x-u*.4,y-2-s*u*.25,u*.8,2+s*u*.25)});
+    g.fillStyle=C.ink;g.textAlign='left';g.fillText('hardt',20,18);g.textAlign='right';g.fillText('mjukt',W-20,18);g.textAlign='left';
+    const ml=52,mr=16,mb=36,pw=W-ml-mr,ph=H-top-mb,X=t=>ml+t/20*pw,ys=[.5,1],Y=v=>top+(1-(v-ys[0])/(ys[1]-ys[0]))*ph;
+    g.strokeStyle=rgba(C.ink,.25);g.lineWidth=1;g.beginPath();g.moveTo(ml,top);g.lineTo(ml,top+ph);g.lineTo(ml+pw,top+ph);g.stroke();
+    for(const T of[1,4,8,tt]){const cur=T===tt;g.strokeStyle=C.ink;g.lineWidth=cur?2.4:1;g.setLineDash(cur?[]:[3,4]);g.beginPath();for(let t=0;t<=20;t+=.25){const v=expect(t,T);t?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v))}g.stroke();g.setLineDash([]);
+      if(!cur){g.font='italic 13px "Crimson Pro",serif';g.fillStyle=C.ink;g.fillText(T+' t',X(20)-26,Y(expect(20,T))-6)}}
+    const v=expect(th,tt);g.beginPath();g.arc(X(th),Y(v),5,0,7);g.fill();
+    g.font='13px "Crimson Pro",serif';g.fillText(fmt(ys[1],1),8,top+6);g.fillText(fmt(ys[0],1),8,top+ph);g.textAlign='center';g.fillText('θ, kor mykje smerta tel i valet',ml+pw/2,H-8);g.textAlign='left';
+    g.save();g.translate(14,top+ph/2+40);g.rotate(-Math.PI/2);g.fillText('smerte etter 8 t',0,0);g.restore();
+    const pr=p,ee=S.map(s=>pain(s,SHIFT)),eh=S.map(s=>pain(s,tt)),me=pr.reduce((a,q,i)=>a+q*ee[i],0),mh=pr.reduce((a,q,i)=>a+q*eh[i],0),cov=pr.reduce((a,q,i)=>a+q*(ee[i]-me)*(eh[i]-mh),0);
+    rows($('#r-seat'),[['Sviktlatens ρ = 8 t / prøvetid',fmt(SHIFT/tt,1)],['Venta smerte etter 8 t',fmt(v,3)],['∂E[e]/∂θ = −Cov(e, ê)',fmt(-cov,4)],['Mest valde sete',S[pr.indexOf(Math.max(...pr))]<.5?'hardt':'mjukt']]);
+    $('#v-seat').textContent=th===0?'Utan omhug for smerta vel kostnaden åleine.':(-cov>0?'Estimatet peikar feil veg: meir omhug gjer smerta verre.':'Estimatet peikar rett veg: meir omhug lindrar.')}
+  [uth,utt].forEach(el=>el.addEventListener('input',draw));new ResizeObserver(draw).observe($('#fig-seat'));draw();
+}catch(e){console.error('omhug',e)}
+
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

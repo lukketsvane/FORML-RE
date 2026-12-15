@@ -1,0 +1,54 @@
+{
+ "duplikat_arkpar": 335,
+ "duplikat_arkpar_null": 0,
+ "duplikatark_droppa": 280,
+ "ark": 3849,
+ "figurpar": 2236,
+ "uavhengige_gjentak_kryss_medium": 0,
+ "kryss_medium_arkpar_provd": 522,
+ "redigitalisert (mc<=0,97)": {
+  "n_figurpar": 707,
+  "akse_avvik_grader_median": 1.91,
+  "akse_avvik_grader_p90": 7.87,
+  "akse_cos2_snitt": 0.983,
+  "storleik_log_sd": 0.089,
+  "proporsjon_icc": 0.938,
+  "strek_icc": 0.678,
+  "detalj_icc": 0.673,
+  "n_skipspar": 25,
+  "opp_ned_likt": 0.96,
+  "chi_likt_alle": 0.6,
+  "n_skipspar_tydeleg": 7,
+  "chi_likt_tydeleg": 0.857
+ },
+ "kopi (mc>0,97)": {
+  "n_figurpar": 1529,
+  "akse_avvik_grader_median": 0.29,
+  "akse_avvik_grader_p90": 1.83,
+  "akse_cos2_snitt": 0.995,
+  "storleik_log_sd": 0.04,
+  "proporsjon_icc": 0.983,
+  "strek_icc": 0.826,
+  "detalj_icc": 0.661,
+  "n_skipspar": 31,
+  "opp_ned_likt": 1.0,
+  "chi_likt_alle": 0.839,
+  "n_skipspar_tydeleg": 10,
+  "chi_likt_tydeleg": 1.0
+ },
+ "krav_chi": 0.8,
+ "chi_godkjend": true,
+ "chi_under_dreiing": {
+  "merk": "lagt til etter registrering: kvart skip dreidd ein tilfeldig vinkel 0-360 grader, punkta flytta med støy 0,4 einingar av 100, heile målinga køyrd på nytt",
+  "tydeleg halvdel": {
+   "n": 600,
+   "chi_lik_etter_dreiing_og_støy": 0.967,
+   "chi_lik_etter_berre_dreiing": 0.985
+  },
+  "utydeleg halvdel": {
+   "n": 600,
+   "chi_lik_etter_dreiing_og_støy": 0.862,
+   "chi_lik_etter_berre_dreiing": 0.932
+  }
+ }
+}

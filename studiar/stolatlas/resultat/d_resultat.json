@@ -1,0 +1,13 @@
+{
+ "p_attkomst": 0.0015868498814922791,
+ "n": 1938,
+ "median_gap": 27.0,
+ "median_gap_tilfeldig": 114.0,
+ "median_gap_stokka": 115.00375,
+ "del_innan_25": 0.4938080495356037,
+ "del_innan_25_tilfeldig": 0.13411764705882354,
+ "n_lange": 296,
+ "del_lange": 0.15273477812177502,
+ "attkomst_obs": 0.20608108108108109,
+ "attkomst_venta": 0.14171168020311145
+}

@@ -1,0 +1,486 @@
+% Å snakke om form. Skriven om frå grunnen 15. desember 2026 (fyrste utgåve 3. desember 2026).
+% XeLaTeX, tre gjennomkøyringar. Krev bokstil.tex, mappa figurar/ og skrifta Crimson Pro.
+\documentclass[twoside]{article}
+\input{bokstil.tex}
+\usepackage{wrapfig}
+\setmainfont{Crimson Pro}[Numbers={OldStyle,Proportional}, BoldFont={Crimson Pro SemiBold}, BoldItalicFont={Crimson Pro SemiBold Italic}]
+\renewcommand{\korttittel}{Å snakke om form}
+\newcommand{\fl}{\textit{formlære}}
+\hypersetup{pdftitle={Å snakke om form}, pdfauthor={Iver Raknes Finne}, pdflang={nn}}
+% avvik frå bokstil i denne utgåva
+\newcommand{\smalltekst}{\fontsize{11.8pt}{12.24pt}\selectfont}
+\renewcommand{\tittelstorleik}{\fontsize{20.3pt}{22pt}\selectfont\bfseries}
+\makeatletter
+\renewcommand{\bolktittel}[2][]{\trengplass{7\baselineskip}\addvspace{36.9pt}\refstepcounter{bolk}\markboth{#2}{#2}%
+  {\noindent\raggedright\tittelstorleik #2\par}\nobreak\vskip 11pt\nobreak\@afterindentfalse\@afterheading}
+\renewcommand{\bolktitteluten}[1]{\trengplass{7\baselineskip}\addvspace{36.9pt}\markboth{#1}{#1}%
+  {\noindent\raggedright\tittelstorleik #1\par}\nobreak\vskip 11pt\nobreak\@afterindentfalse\@afterheading}
+\makeatother
+\renewcommand{\undertittel}[1]{\trengplass{4\baselineskip}\addvspace{18.45pt}{\noindent\itshape #1\par}\nobreak\noindent\ignorespaces}
+\renewcommand{\figtekst}[1]{\par\vskip 9pt{\smalltekst\leftskip=61.5pt\raggedright\noindent\refstepcounter{figur}\textit{Figur \thefigur.}\enspace #1\par}}
+\newcommand{\notemerke}[1]{\textsuperscript{#1}}
+\makeatletter\newdimen\sn@off\newbox\sn@box\newcount\sn@n\newcommand{\sidenote}[2]{\setbox\sn@box\vbox{\hsize=129pt\smalltekst\raggedright\noindent\textsuperscript{\bfseries #1}\,#2\par}\par\sn@off=-16pt\dimen@=\pagegoal\advance\dimen@ by-\pagetotal\ifdim\pagegoal=\maxdimen\sn@off=0pt\fi\ifdim\dimen@<\dimexpr\ht\sn@box+\dp\sn@box+3\baselineskip\relax\sn@off=0pt\fi\global\sn@n=\numexpr(\dimexpr\ht\sn@box+\dp\sn@box+4pt+\sn@off+16pt\relax+\baselineskip/2)/\baselineskip\relax\trengplass{\dimexpr\ht\sn@box+\dp\sn@box+3\baselineskip\relax}\@nobreakfalse\everypar{}\edef\sn@go{\noexpand\begin{wrapfigure}[\the\sn@n]{r}{129pt}}\sn@go\vspace{\sn@off}{\smalltekst\raggedright\noindent\textsuperscript{\bfseries #1}\,#2\par}\vspace{-14pt}\end{wrapfigure}}\makeatother
+\newenvironment{ordliste}{\par\vskip 14pt\begingroup\smalltekst\leftskip=61.5pt\raggedright\setlength{\parindent}{0pt}}{\par\endgroup\vskip 8pt}
+\newcommand{\ordpost}[1]{\noindent #1\par\vskip 3pt}
+\newcommand{\referanse}[1]{\hangindent=17pt\hangafter=1\noindent #1\par\vskip 4.5pt}
+\renewcommand{\innhaldsrad}[3]{\noindent\hbox to\textwidth{\hspace*{28.9pt}\makebox[43.9pt][l]{\raisebox{-5pt}[0pt][0pt]{\includegraphics{figurar/#1}}}{\fontsize{12.9pt}{14pt}\selectfont #2\hfill\pageref{#3}}}\par\vskip 10pt\hrule height 0.35pt\vskip 13pt}
+\newcommand{\innhaldsradutan}[2]{\noindent\hbox to\textwidth{\hspace*{72.8pt}{\fontsize{12.9pt}{14pt}\selectfont #1\hfill\pageref{#2}}}\par\vskip 8pt\hrule height 0.35pt\vskip 9.5pt}
+\renewcommand{\undertittel}[1]{\trengplass{4\baselineskip}\addvspace{18.45pt}{\noindent\itshape #1\par}\nobreak}
+\begin{document}
+
+% ---------- tittel ----------
+\thispagestyle{empty}
+\vspace*{-0.5pt}
+\noindent\includegraphics{figurar/tittel.pdf}\par
+\vspace{14pt}
+{\noindent\raggedright\fontsize{30pt}{30.5pt}\selectfont\bfseries Å snakke om form\par}
+\vskip 7pt\hrule height 0.35pt\vskip 8pt
+{\noindent\raggedright Skipet i nordisk bergkunst som fyrste prøve\par}
+\vskip 18pt
+{\smalltekst\raggedright\noindent Iver Raknes Finne\\ 15. desember 2026\par
+\vskip 12.2pt
+\noindent Designfaget har aldri gjort form til noko det forskar på. Det har ingen mål for form som andre kan rekne etter, og difor ingen funn som byggjer på kvarandre. Denne artikkelen prøver å gjere det. Han låner tre reiskapar frå andre fag, formrommet frå paleontologien, rekneskapen frå biologien og grammatikken frå arkitekturen, og brukar dei på skipet i nordisk bergkunst: 23\,501 figurar frå 2\,106 stader, hogne gjennom ni tusen år. Ingen veit kva skipa var til, så forma må forklarast utan funksjon. Skipa brukar 9 av 49 moglege former. Handa set streken og takta, berget set retninga, og likskapen mellom skip rekk ei armlengd i rommet og tre hundre år i tida. Ein tredel til halvparten av variasjonen kjem frå dei som teikna skipa av. Når den delen er trekt frå, ligg skipa så tett at kopiering åleine ikkje held dei der. Det står att ein rest som båten eller eit felles mønster må betale. Av elleve prøver med domen skriven på førehand gav åtte ein klår dom, og tre vart uavgjorde.\par
+\vskip 8pt
+\noindent \textit{Framsida.} Skip på Aspeberget, Tanum 12:1, 148 cm langt. Grå flate er versjonen frå fase 1, svart strek omarbeidinga frå fase 2.\par}
+\clearpage
+
+% ---------- innhald ----------
+\renewcommand{\bolk}{Innhald}\markboth{Innhald}{Innhald}\thispagestyle{berrehovud}
+\vspace*{8pt}
+\innhaldsrad{ikon01.pdf}{Spørsmål om form}{b1}
+\innhaldsrad{ikon02.pdf}{Tre reiskapar frå andre fag}{b2}
+\innhaldsrad{ikon04.pdf}{Materialet og spørsmåla}{b3}
+\innhaldsrad{ikon05.pdf}{Kor mykje av det moglege er brukt?}{b4}
+\innhaldsrad{ikon06.pdf}{Kva set handa?}{b5}
+\innhaldsrad{ikon07.pdf}{Kva set berget?}{b6}
+\innhaldsrad{ikon08.pdf}{Kor langt rekk eitt skip?}{b7}
+\innhaldsrad{ikon09.pdf}{Kor lenge varer eit skip?}{b8}
+\innhaldsrad{ikon_reg.pdf}{Kven teikna?}{b9}
+\innhaldsrad{ikon10.pdf}{Korleis er forma bygd?}{b10}
+\innhaldsrad{ikon11.pdf}{Rekneskapen}{b11}
+\innhaldsrad{ikon03.pdf}{Kva andre fag kan bruke}{b12}
+\innhaldsrad{ikon12.pdf}{Arkivet}{b13}
+\innhaldsradutan{Data og framgangsmåte}{b14}
+\innhaldsradutan{Referansar}{b15}
+\clearpage
+
+\bolktittel{Spørsmål om form}\label{b1}%
+
+\noindent På Aspeberget i Tanum i Bohuslän står eit skip som er hogge to gonger. Den fyrste hoggaren gav det ein rett kjøl, to stamnar og ei rad med korte strekar for mannskapet. Om lag tre hundre år seinare kom ein annan hoggar til same stein. Den andre hogg nye stamnar på det gamle skipet, i den forma den nye tida brukte, og let resten stå. Tjueein skip på same berg er hogne om på same vis.
+
+\begin{figure}[t]\noindent\hspace*{4.97pt}\includegraphics{figurar/f01.pdf}%
+\figtekst{48 av dei 746 skipa i Bohuslän-tabellen til Moyano Di Carlo, trekte tilfeldig, dreidde med kjølen ned og teikna i same lengd. Talet er verkeleg lengd.\label{fig:f01}}\end{figure}
+
+Kvifor vart berre stamnane endra? Kvifor fekk kjølen stå? Og kvifor er skip frå Bohuslän og båtar frå Alta så like, når dei som hogg dei, levde tusenvis av år og over hundre mil frå kvarandre?
+
+Dette er spørsmål om form. Designfaget har aldri gjort form til noko det forskar på. Faget har ingen mål for form som andre kan rekne etter, og difor ingen funn som byggjer på kvarandre. Denne artikkelen prøver å måle form slik at andre kan rekne etter og byggje vidare.
+
+\undertittel{Kva som trengst}
+
+\noindent Ei lære om form som andre kan byggje på, må halde fire krav.
+
+\begin{ordliste}
+\ordpost{\textbf{1. Mål.} Forma må kunne målast, med tal som ein annan kan måle på nytt.}
+\ordpost{\textbf{2. Prøve.} Påstandane må kunne slå feil. Kravet må skrivast ned før svaret er rekna.}
+\ordpost{\textbf{3. Samanlegging.} Måla må vere dei same frå studie til studie, så funna kan leggjast saman.}
+\ordpost{\textbf{4. Bruk.} Måla må gje meining i andre fag, så dei kan bruke funna og prøve dei.}
+\end{ordliste}
+
+\sidenote{1}{Finne (2026). Proposisjonane er siterte med nummer.}
+\fl{} er ei lære som prøver å halde dei fire krava.\notemerke{1} Ho er ei lære om form og gjev ingen metode for å designe. Ho seier kva form er, kva som held ei form på plass, og korleis ein kan sjå det i eit arkiv.
+
+I \fl{} er form ei ordning av skilnader (1). Forma til ein ting er strukturen hans, teken uavhengig av dei eigenskapane analysen ser bort frå (1.212). For eit skip i berget er forma det som står att når storleiken, staden og handa er trekte frå.
+
+Også ordet designar får ein definisjon som kan prøvast (6.8). Ein designar endrar vilkåra for ein annan, tek avviket hjå den andre inn som mål, og rettar arbeidet etter det som held eller sviktar. Kriteriet spør etter verknad, omsorg og retting. Det spør ikkje etter yrke, medvit eller intensjon (6.82), og det er eit spørsmål om grad (6.83).
+
+\trengplass{11\baselineskip}
+\undertittel{Kvifor helleristingar}
+
+\sidenote{2}{Ling og Cornell (2010), etter Gell (1998). Båe \textit{ikkje lesne i fulltekst}.}
+\noindent Ein kan spørje om helleristingar er kunst eller design.\notemerke{2} For \fl{} gjer det ingen skilnad. Eit skip i berget er ei form, og forma kan målast same kva ein kallar henne.
+
+Helleristingane er den hardaste prøva ei lære om form kan få. Ingen veit kva skipa var til. Det finst ingen bestillar, inga kravliste og ingen brukar å spørje. Ei forklaring som treng funksjonen, har ingenting å gripe i. Det som står att, er 23\,501 figurar hogne gjennom ni tusen år, av hender som aldri møttest, i ein stein som held på kvart avvik. Held måla her, har dei ikkje lånt noko frå funksjonen.
+
+\bolktittel{Tre reiskapar frå andre fag}\label{b2}%
+
+\noindent \fl{} låner tre reiskapar frå fag som alt brukar dei, og set dei saman. Formrommet kjem frå paleontologien, rekneskapen frå biologien og grammatikken frå arkitekturen. Då kan funna lesast i dei faga reiskapane kjem frå.
+
+\trengplass{11\baselineskip}
+\undertittel{Formrommet}
+
+\sidenote{3}{Raup og Michelson (1965). Gerber (2017) åtvarar mot å måle avstand i slike rom (\textit{ikkje lesen i fulltekst}); me tel celler.}
+\noindent I 1965 teikna David Raup og Aaron Michelson skjel som ingen snigel har bygd.\notemerke{3} Fire tal styrte forma, og ein maskin teikna kvar kombinasjon. Poenget var dei tomme områda. Formene som er moglege, men som ingen har laga, fortel kvifor dei som finst, er som dei er.
+
+\fl{} deler formrommet på same vis (1.4). Ei form er \textbf{busett} når ho er laga. Ho er \textbf{forboden} når materialet ikkje tillet henne. Ho er \textbf{open} når ho kunne vore laga, men ikkje er det. Dei opne formene er dei som krev forklaring.
+
+\trengplass{11\baselineskip}
+\undertittel{Rekneskapen}
+
+\sidenote{4}{Levin og Resnik (2026); Levin (2019, 2022).}
+\noindent Biologen Michael Levin studerer korleis celler veit kva form dei skal byggje.\notemerke{4} Ein salamander som misser ein fot, veks ut ein ny fot og stansar når foten er ferdig. Vev som stansar ved rett form, må jamføre det som er, med det som skal vere. Levin kallar eit system som gjer det, ein agent. Ein agent måler, jamfører med eit mål og handlar for å minske avviket. Definisjonen bryr seg ikkje om kva agenten er laga av. Løkka kan gå i celler, i nerver, i eit verkstadlag eller i ein flokk hoggarar.
+
+Kor langt ein agent kan sjå og styre, kallar Levin den kognitive \textbf{lyskjegla} (figur \ref{fig:f02}). Ho har ei breidd i rommet og ei høgd i tida. Ei einsleg celle held surleiken sin. Ein flokk celler kan byggje ein heil fot.
+
+\begin{figure}[t]\noindent\hspace*{78.96pt}\includegraphics{figurar/f02.pdf}%
+\figtekst{Lyskjegla. Tida går loddrett og rommet vassrett. Breidda er kor langt borte ei hending kan målast og styrast her og no; høgda er kor langt minnet rekk attende og måla fram.\label{fig:f02}}\end{figure}
+
+Ei form som går att frå hand til hand, kan gå att av to grunnar. Nokon kan halde henne: sjå avviket og rette det. Eller ho kan vere stabil utan at nokon held henne, av di materialet, verktøyet og vanen ikkje gjev rom for anna. I eit arkiv ser dei to like ut. Ei forstyrring skil dei (5.011).
+
+\sidenote{5}{Levin (2026): sikadane s.~3, tapsvilkåret s.~4, peikarane s.~21, betalinga s.~24.}
+Levin går lenger.\notemerke{5} Somme system får meir ut enn nokon har lagt inn. Ein klump av froskeceller, teken ut av kroppen, får form og åtferd som ingen har valt ut, teikna eller øvd inn. Levin meiner at slike former kjem frå eit rom av mønster, slik ei matematisk sanning kan styre noko i naturen utan å vere laga av noko. Periodesikadane kjem opp av jorda med eit primtal år imellom, og primtala er ikkje laga av noko. Levin seier at mønsteret \textbf{stig inn} i kroppen. Han held dette som ein hypotese som skal prøvast. Prøva er ein rekneskap. Ein fører kvar del av forma på den som har betalt for henne, og ser om noko står att.
+
+\fl{} tek heile modellen og fører han over på laga ting. Forma er mønsteret. Den einskilde figuren er kroppen. Hoggaren, hoggsteinen og berget er grensesnittet mellom dei, og arkivet er den som observerer. \fl{} avviser ingenting i modellen. Ho legg til tre ting: eit nytt felt, som er laga ting; kopieringa, som må reknast frå før noko kan seiast om eit mønster; og mål i meter og år.
+
+Rekneskapen for skipet har fem postar. \textbf{Handa} betaler for det kroppen og hoggsteinen set. \textbf{Berget} betaler for det flata, hellinga og figurane som alt står der, set. \textbf{Naboen} betaler for det eit skip har frå skipet attmed. \textbf{Båten} betaler for det biletet har frå det det er bilete av. \textbf{Arkivet} betaler for det som kjem frå den som teikna figuren av. Det som står att når dei fem har fått sitt, er \textbf{resten}. Resten er målet på innstiging.
+
+\fl{} ventar ein rest. Ho kan tape på Levin sitt eige vilkår. Vert resten null i prøve etter prøve, og kjem det ingen nye funn, legg ho bort påstanden om at mønster stig inn i laga ting.
+
+\undertittel{Grammatikken}
+
+\noindent Den tredje reiskapen er formgrammatikken.
+
+\sidenote{6}{Stiny og Gips (1972), \textit{ikkje lesen i fulltekst}.}
+George Stiny og James Gips skildra i 1972 korleis former kan byggjast av reglar.\notemerke{6} Ein regel kjenner att ein del i ei form og byter han ut med ein annan. Ein grammatikk er eit sett slike reglar og ei startform (1.61). Formrommet seier kvar formene ligg. Grammatikken seier korleis dei er bygde.
+
+\bolktittel{Materialet og spørsmåla}\label{b3}%
+
+\noindent Atlaset er bygt frå databasen Petroglyf (huggingface.co/datasets/lukketsvane/petroglyf). Kvar figur er eit omriss teikna av eit dokumentasjonsark, med lenkje til arket og til staden. Atlaset held 23\,501 figurar frå 2\,106 stader: 16\,886 frå Sverige, 6\,600 frå Noreg, 13 frå Danmark og 2 frå Finland. 17\,966 er kalkeringar, 3\,725 frottasjar og 1\,807 tredimensjonale opptak. Arkiva daterer dei eldste til 9000 f.Kr. og dei yngste til 200 f.Kr. (figur \ref{fig:f05}). Figur \ref{fig:f04} syner kva slags former atlaset held. Skipa er éin familie mellom mange, og dei finst over heile Skandinavia (figur \ref{fig:f03}).
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f03.pdf}%
+\figtekst{Kvar skipet finst, i fire målestokkar. a: Skandinavia med 17 regionar; den største held 73 \% av dei 4\,681 figurane atlaset merkjer som skip. b: den regionen, 15 distrikt, det største 15 \%. c: det distriktet, 19 felt, det største 16 \%. d: det feltet, 8 flater, den største 21 \%. Kvar kjegle er ei eining: breidda held 90 \% av figurane, høgda er dateringsspennet arkiva gjev, og di mørkare, di fleire skip. Dette er eit fotavtrykk. Ei lyskjegle krev at eit avvik éin stad set arbeid i gang ein annan.\label{fig:f03}}\end{figure}
+
+\begin{figure}[t]\noindent\hspace*{18.97pt}\includegraphics{figurar/f04.pdf}%
+\figtekst{Formfamiliar i atlaset. 78 kalkeringar valde med auga etter synleg formstruktur, kvar i den orienteringa arket har og skalert til ruta. Utvalet seier kva slags former atlaset held, ikkje kor mange.\label{fig:f04}}\end{figure}
+
+\sidenote{7}{Moyano Di Carlo (2025), datasett og kodebok.}
+Det djupaste materialet kjem frå arkeologen Julián Moyano Di Carlo.\notemerke{7} Han har lagt ut alle figurane på Aspeberget og 746 skip frå 141 felt i Bohuslän som kartomriss i meter. På Aspeberget er 1\,235 figurar på 28 felt bestemte éin for éin: 352 skip, 145 menneske, 78 dyr og 530 skålgroper. Kvar figur har ei retning, og ein terrengmodell gjev hellinga under han. Skipa har fase, fem fasar frå 1700 til 300 f.Kr. 24 figurar er merkte som omarbeidingar av ein eldre figur på same stad.
+
+\begin{figure}[t]\noindent\hspace*{14.97pt}\includegraphics{figurar/f05.pdf}%
+\figtekst{Arkivet etter tid. 2\,464 av dei 23\,501 figurane, trekte tilfeldig innan kvart tidsband og teikna slik dei ligg på arket. Banda følgjer dateringsspenna i arkiva; 76 figurar manglar datering.\label{fig:f05}}\end{figure}
+
+Målingane brukar berre kalkeringane. Frottasjar og 3D-opptak vert til flekkar når dei vert gjorde om til omriss. Kva som er opp og ned på eit skip, vert lese av malar lærte på kalkeringane. Malane trefte retninga til Moyano innan 90 grader på 93,8 \% av 320 skip. Kravet var 85 \%.
+
+\undertittel{Seks spørsmål}
+
+\noindent Resten av artikkelen stiller seks spørsmål til skipet. Kvart av dei svarar til ein post i rekneskapen.
+
+\begin{ordliste}
+\ordpost{\textbf{1.} Kor mykje av det moglege skipet er brukt? \textit{Formrommet, og båten.}}
+\ordpost{\textbf{2.} Kva set handa? \textit{Streken og takta.}}
+\ordpost{\textbf{3.} Kva set berget? \textit{Ramma og naboen.}}
+\ordpost{\textbf{4.} Kor langt rekk eitt skip? \textit{Likskapen i rommet.}}
+\ordpost{\textbf{5.} Kor lenge varer eit skip? \textit{Likskapen i tida.}}
+\ordpost{\textbf{6.} Kven teikna? \textit{Arkivet.}}
+\end{ordliste}
+
+Etter dei seks kjem grammatikken, som seier korleis forma er bygd, og til sist rekneskapen. Elleve av prøvene hadde domen skriven ned før svaret var rekna. Dei står samla i tabell 2.
+
+\bolktittel{Kor mykje av det moglege er brukt?}\label{b4}%
+
+\noindent Skipa brukar 9 av 49 moglege former. Kvart skip er lese med tre tal (figur \ref{fig:f06}). \textbf{Kjølbogen} er kor mykje kjølen bøyer seg, i del av lengda. \textbf{Stamnreisinga} er kor høgt endane reiser seg. \textbf{Skrogdjupna} er kor djupt skroget er. Rutenettet på sju gonger sju celler vart fastlagt før teljinga. Det går frå ein kjøl som kvelver seg oppover, til ein som heng ein fjerdedel ned, og frå ingen stamn til ein som reiser seg halve lengda. I kvar celle let det seg teikne eit skip.
+
+\begin{figure}[b]\noindent\hspace*{0pt}\includegraphics{figurar/f06.pdf}%
+\figtekst{Formrommet til skipet, etter Raup. Kvar celle syner eit teoretisk skip med cella sin kjølboge og si stamnreising. Svart: minst tre av 706 skip i Bohuslän ligg i cella; under står det verkelege skipet som ligg nærast midten, og talet på skip. Grått og prikka: forma let seg teikne og hogge, men finst ikkje. Ramma held dei ni busette cellene; 34 skip ligg utanfor rutenettet.\label{fig:f06}}\end{figure}
+
+Dei 706 skipa i Bohuslän fyller 9 av dei 49 cellene. Kjølen er så godt som rett: på ein halv meter bøyer han seg tre millimeter i median. Stamnane reiser seg 0,079 av lengda i median og sjeldan over 0,22. Eit skip med boga kjøl, slik born teiknar ein båt, finst ikkje i Bohuslän.
+
+Dei førti andre cellene er ikkje forbodne. Granitten tek like gjerne mot ein boge som mot ei rett line, og på same flatene står hundrevis av runde skålgroper. Cellene er opne, og dei står tomme gjennom fjorten hundre år.
+
+Skipa dannar heller ingen typar. Delte i to, tre eller fire klynger skil dei seg ikkje betre enn kunstige utval med same fordeling. Det var domen me hadde skrive ned for dette utfallet: skipet er eitt samanhengande felt, tettast i midten (figur \ref{fig:f07}). Over dei fem fasane flyttar det seg lite.
+
+\begin{figure}[b]\noindent\hspace*{2.97pt}\includegraphics{figurar/f07.pdf}%
+\figtekst{Treet av former, utsnitt. Kvar figur er bunden til den han liknar mest, utan sløyfer: ringar og hjul øvst, dyr i midten, skip nedst. Tala er greiner som møtest i eit knutepunkt.\label{fig:f07}}\end{figure}
+
+\undertittel{Tretti mil unna}
+
+\noindent Hjørnet er ikkje eit særmerke for Bohuslän. Før me rekna, skreiv me eit krav: minst 70 \% av skipa lenger unna skulle falle i dei same ni cellene, og dyr skulle liggje minst 15 prosentpoeng lågare. 78 \% av skipa fem til tretti mil unna fall der, og 84 \% av dei som låg lenger unna (figur \ref{fig:f08}). Dyra fall der i 23 til 29 \% av tilfella. Eitt atterhald står att: 302 av dei 335 skipa ligg i det same svenske arkivet. Alle 335 står bak i heftet.
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f08.pdf}%
+\figtekst{Same hjørne i tre landskap. Gråtonen er delen av figurane som fell i kvar celle; ramma merkjer dei ni cellene som held skipa til Moyano. a: skipsliknande figurar innan fem mil frå Aspeberget. b: fem til tretti mil unna. c: lenger unna. d: firbeinte dyr frå same arkiv.\label{fig:f08}}\end{figure}
+
+\undertittel{Tre tusen år før}
+
+\noindent Den strengaste prøva er eit motiv som ikkje kan vere kopiert. I Alta hogg fangstfolk båtar i berget mellom 5200 og 4200 f.Kr., etter dateringa i arkivet. Det er minst to og eit halvt tusen år før det fyrste skipet i Bohuslän, og 137 mil lenger nord. Me merkte båtane for hand før eitt formtal var rekna, og kravet var det same: minst 70 \% i dei ni cellene. Alle 22 båtane fall der (figur \ref{fig:f09}). Tjue av dei kjem frå Alta og to frå Nämforsen.
+
+\begin{figure}[t]\noindent\hspace*{10.97pt}\includegraphics{figurar/f09.pdf}%
+\figtekst{Fangstbåtane. Øvst: kjølboge mot stamnreising for 22 båtar frå Alta og Nämforsen (svart) og dei 706 skipa i Bohuslän (grått); ramma er dei ni cellene. Nedst: alle 22 båtane og 24 skip frå Bohuslän trekte tilfeldig, i same lengd.\label{fig:f09}}\end{figure}
+
+Fangstbåten og bronsealderskipet er same figur i dei tre tala: ei rett line på vatnet, to endar som reiser seg og ei rad strekar. Hjørnet er eldre enn tradisjonen i Bohuslän. Tre atterhald høyrer med. Tjue av båtane kjem frå éin stad. Båtane er merkte av eit auga som kjende skipa frå før. Og andre langstrekte figurar frå same tid fell i hjørnet i 39 til 62 \% av tilfella.
+
+Kven betaler for hjørnet? Den enklaste forklaringa er båten sjølv. To folk som hogg kvar sin båt utan å vite om kvarandre, hadde framleis båten og vatnet felles. «Uavhengig konvergens kan vere eit spor av den verda dei deler» (5.026). Til anna er synt, fører me hjørnet på båten.
+
+\bolktittel{Kva set handa?}\label{b5}%
+
+\noindent Handa set streken og takta. Skipa er frå 9 centimeter til 3,45 meter lange, 42 centimeter i median. Eit langt skip kunne vore eit kort skip forstørra. Det var det me venta, og me skreiv det ned: forma skulle ikkje endre seg med storleiken. Kravet slo feil. Lange skip er meir langstrekte enn korte (figur \ref{fig:f10}).
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f10.pdf}%
+\figtekst{Øvst: seks skip i same målestokk. Nedst: kor fort kvart mål veks med lengda. Strekavstand og strekbreidd ligg nær null og er faste; mannskapstalet følgjer lengda. Strekane er 95 \% intervall.\label{fig:f10}}\end{figure}
+
+Grunnen er handa. Streken er om lag like brei på alle skip, 1,6 centimeter i median. Avstanden mellom mannskapsstrekane er òg den same, 5,1 centimeter i median, kor langt skipet enn er. Eit skip på to meter har difor fleire strekar enn eit skip på tjue centimeter, men strekane er berre litt breiare og står like tett. Høgda veks seinare enn lengda, og difor vert lange skip langstrekte. Målt som potensar av lengda veks høgda i 0,75, talet på mannskap i 0,91 og strekbreidda i 0,15. Avstanden mellom strekane veks i 0,09, som ikkje skil seg frå null.
+
+Breidda på eit hogg og avstanden til det neste er mål som høyrer til kroppen og hoggsteinen. Handa betaler for dei. Det er den fyrste posten i rekneskapen, og han er betalt i centimeter.
+
+\bolktittel{Kva set berget?}\label{b6}%
+
+\noindent Berget set retninga på figurane, og figurane som alt står der, trekkjer til seg figurar av same slag. Me skreiv tre krav før me rekna, og alle tre fekk ein klår dom.
+
+\undertittel{Skip søkjer skip}
+
+\noindent Skip ligg oftare attmed skip enn tilfeldig. Mellom figurane på Aspeberget har 203 av 304 skip eit anna skip som næraste nabo. Tilfeldig plassering innan kvart felt gjev 174, og forholdet er 1,17. Menneske ligg attmed menneske 1,64 gonger så ofte som venta, og dyr attmed dyr 3,13 gonger (figur \ref{fig:f12}a). Skipa samlar seg minst av alle slaga. Den typiske avstanden til næraste nabo er 23 centimeter.
+
+\undertittel{Figurane peikar ned bakken}
+
+\noindent Skipa på Aspeberget ligg med kjølen ned bakken. Menneska står med føtene ned bakken, og dyra med beina. Av 316 skip på flater med minst fem graders helling ligg 93 \% innan 45 grader frå fallretninga (figur \ref{fig:f11} og \ref{fig:f12}b). Målt som cosinus er samsvaret 0,90, mot 0,58 når felta byter helling seg imellom. Di brattare berget er, di betre held det.
+
+\begin{figure}[b]\noindent\hspace*{0pt}\includegraphics{figurar/f11.pdf}%
+\figtekst{Feltet Tanum 25:1 på Aspeberget, 317 figurar, nord opp. Svart: skip. Open strek: andre figurative motiv. Grått: skålgroper og ubestemte merke. Pila syner fallretninga i terrengmodellen. Kjølane vender ned bakken.\label{fig:f11}}\end{figure}
+
+Figurane står altså rett for den som står nedanfor berget og ser opp. Det er lettast å forstå om dei som hogg og dei som såg på, stod nedanfor. Hellinga er ramma for alt som står på berget, ikkje berre for skipa. Ho er ingen fast regel: sju av hundre skip ligg meir enn 45 grader ut av fallretninga. I det breie arkivet finst same ramme, veikare, heilt attende til tida før 4000 f.Kr.
+
+\undertittel{Fartsretninga er fri}
+
+\noindent Moyano har sett fartsretning på 166 skip: 93 fer mot venstre og 73 mot høgre. Fer naboskip same veg? Før me rekna, sette me ei grense. Låg samsvaret innan 15 prosentpoeng frå det tilfeldige, skulle retninga kallast fri. Det næraste skipet fer same veg i 58,0 \% av tilfella, og tilfeldig stokking gjev 56,6 \% (figur \ref{fig:f12}c). Retninga er fri. Berget avgjer kva veg kjølen ligg. Kva veg skipet fer, står hoggaren fritt til å velje.
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f12.pdf}%
+\figtekst{a: Kor ofte næraste nabo er av same slag, mot forventa ved tilfeldig merking innan felt. b: Vinkelen mellom kjølretning og fallretning for 316 skip. c: Samsvar i fartsretning mellom naboskip, minus forventa; dei prikka linene er grensa for «fri», sett på førehand.\label{fig:f12}}\end{figure}
+
+Berget betaler for ramma. Naboen betaler for at slag dreg slag.
+
+\bolktittel{Kor langt rekk eitt skip?}\label{b7}%
+
+\noindent Eitt skip rekk ei armlengd. Lærte hoggarane forma av skipa dei såg rundt seg, skulle skipa ha målføre. To skip skulle då vere likare di nærare dei ligg, slik ord er likare i grannebygder enn i grannefylke. Me målte kor ulike to skip er, og sette ulikskapen mellom skip meir enn ei mil frå kvarandre lik 1.
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f13.pdf}%
+\figtekst{Kjegla, målt. Ulikskapen i form mellom to skip, sett mot ulikskapen mellom skip langt frå kvarandre, etter avstanden mellom dei. Fylte og opne sirklar: tre formtal og silhuett for par frå same fase i Bohuslän; strekane er 95 \% intervall, og dei grå strekane nedst syner avstandsklassane. Firkantar: heile arkivet. Ruta: eldre og nyare versjon av dei 21 omarbeidde skipa.\label{fig:f13}}\end{figure}
+
+Svaret er ei trapp med eitt trinn (figur \ref{fig:f13}). Innan ein halv meter er to skip frå same fase ein femdel likare enn skip ei mil unna. Talet er 0,81 i dei tre tala og 0,80 i omrisset, målt på 148 par frå 45 felt. Frå ein halv til ti meter er det 0,92 til 0,96. Lenger ute er det om lag 1.
+
+Ein halv meter er ei armlengd. Det er så langt ei hand rekk utan at kroppen flyttar seg. Innanfor den avstanden liknar skipa kvarandre slik ting gjer når same hand lagar dei etter kvarandre. Utanfor er kvart skip hogge som om det var det fyrste.
+
+To ting må seiast om denne målinga. Trinnet ved ein halv meter vart funne då me såg på dei korte avstandane etter at prøva var rekna, og det er difor ei skildring. Prøva me skreiv før, galdt avstandar mellom felt, frå hundre meter til ti kilometer, og ho enda uavgjort. Dei tre tala synte ingen målføre der. Omrisset synte eit svakt, 0,93 og 0,98. Det var for svakt til domen «målføre», og intervallet var for breitt til domen «ingen målføre».
+
+Ei prøve til spurde om to naboskip deler avviket frå det vanlege skipet. Korrelasjonen var 0,13 (0,00 til 0,24), og òg den prøva enda uavgjort.
+
+Det breie arkivet seier det same med grovare mål. To skipsliknande kalkeringar frå same stad er 0,97 så ulike som to frå stader meir enn tretti mil frå kvarandre.
+
+Kva held så skipa like frå felt til felt og frå landsdel til landsdel? Skipa på berget verkar berre ei armlengd, så det kan ikkje vere dei. Det må vere noko hoggarane ber med seg.
+
+\bolktittel{Kor lenge varer eit skip?}\label{b8}%
+
+\noindent Eit skip kan verke i tre hundre år, av di berget held på det. Av 244 skip med fase ligg 54,9 \% attmed eit skip frå same fase, mot 43,8 \% venta. Skipa kjem i bolkar. Likevel ligg nær halvparten attmed eit skip frå ei anna tid.
+
+Omarbeidingane syner kor lenge eit skip kan verke. 24 figurar på Aspeberget er hogne om: 21 skip, to dyr og eitt menneske (figur \ref{fig:f15}). Av dei 22 som har fase på båe versjonane, kryssar 19 ei fasegrense (figur \ref{fig:f14}). Mellom dei to versjonane ligg 300 år i median og 800 på det meste.
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f14.pdf}%
+\figtekst{Øvst: fire omarbeidde skip. Grå flate er den eldre versjonen, svart strek den seinare. Nedst: kvar boge bind fasen til den eldre versjonen til fasen til den seinare. Talet er omarbeidingar; prikkane er omarbeidingar innan same fase.\label{fig:f14}}\end{figure}
+
+Midtpunktet til den nye versjonen ligg 1,3 centimeter frå det gamle i median. I alle dei 21 skipa ligg minst 98,97 \% av den gamle flata inne i den nye. Det nye er 5,1 \% av flata i median, og 83 \% av det sit i dei ytste femdelane av skipet. Den som kom tilbake, rørte stamnane, og det er stamnane som skil éi tid frå den neste. I dei tre tala er den nye versjonen framleis det gamle skipet. Ulikskapen mellom dei er 0,19 av ulikskapen mellom skip som aldri vart rørte.
+
+\begin{figure}[b]\noindent\hspace*{0pt}\includegraphics{figurar/f15.pdf}%
+\figtekst{Alle omarbeidingane på Aspeberget. Grå flate er den eldre versjonen, svart strek den nyare. Kvart par er skalert til same ramme; streken er 20 cm. Talet er feltet i Tanum, så fasen til den eldre og den nyare versjonen.\label{fig:f15}}\end{figure}
+
+Stein kan ikkje viskast ut. Berget heldt det gamle skipet i tre hundre år, til ein ny hoggar tok det opp att og gav det si eiga tid. \fl{} skildrar akkurat dette: ein gjenstand kan bevare eit omsyn ingen lenger arbeider med (7.041). Tida i kjegla til skipet er lånt av steinen. Berget betaler for minnet.
+
+Me spurde òg på førehand om omarbeidinga flytta skipet mot det vanlege skipet på berget. Den prøva enda uavgjort.
+
+\bolktittel{Kven teikna?}\label{b9}%
+
+\noindent Den som teikna skipet av, står for ein tredel til halvparten av variasjonen mellom skipa i atlaset. Kvar figur i atlaset er teikna av nokon, og arkivet er difor den femte posten i rekneskapen. Han vart målt 15. desember, etter dei andre postane. Målinga er ikkje førehandsregistrert, og tala er ikkje etterprøvde enno.
+
+\sidenote{8}{Horn mfl. (2018) om kor ulikt same berg vert dokumentert (\textit{ikkje lesen i fulltekst}).}
+Mange berg er dokumenterte meir enn éin gong.\notemerke{8} Der står same skip teikna av to personar. Av 7\,708 arkpar frå same berg let 144 seg leggje oppå kvarandre, og dei gjev 1\,233 figurar som er teikna to gonger. 27 av dei er skip teikna av to registratorar som sikkert arbeidde kvar for seg. Med dei uklare para er det 67.
+
+\begin{figure}[p]\noindent\hspace*{29pt}\includegraphics[height=530pt]{figurar/r1-to-hender.pdf}%
+\figtekst{Same skip, to registratorar. a: 14 av dei 27 sikkert uavhengige para, frå minst til mest like; talet er korrelasjonen mellom dei to silhuettane. b: ulikskapen mellom glatta omriss, delt på ulikskapen mellom skip frå berg meir enn 10 km frå kvarandre. Strek: 95 \% intervall, bootstrap over berg. Målt 15. desember, ikkje førehandsregistrert.\label{fig:r1}}\end{figure}
+
+Skilnaden er stor (figur \ref{fig:r1}). To teikningar av same skip ligg 0,62 til 0,75 gonger så langt frå kvarandre som teikningar av to ulike skip. Registratoren står for 31 \% av variasjonen i profilen til skipa med dei uklare para, og 50 \% med berre dei sikre. Same teikning lagd inn to gonger gjev 0 til 3 \%. Katalogen til SHFA har namn på arka, og namna stadfester målet. To ulike personar er usamde om 44 \% av profilen. Same person same år er usamd med seg sjølv om 9 \%.
+
+Når registratoren er trekt frå, kan resten av variasjonen førast på eigarar (figur \ref{fig:r4}a). Naboskipet eig 6 \%, berget 3 \% og grenda 1 \%. Landskapet eig under 2 \%. Resten, 40 til 59 \%, høyrer skipet sjølv til. To skip under éi skipslengd frå kvarandre deler 13 \% av avviket i profilen, og ein kopi skulle gjeve 80 til 100 \% (figur \ref{fig:r4}b). Frå ti kilometer og ut over tre hundre deler to skip ingenting ut over snittskipet.
+
+\begin{figure}[t]\noindent\includegraphics{figurar/r4-rekneskap.pdf}%
+\figtekst{Kven eig variasjonen? a: variansen i profilen til eit skip, delt på eigarar, med to mål på registratoren. Naboskipet, berget og grenda er lesne av korrelasjonen mellom formavvika til skip på ulik avstand. b: delen av avviket som to skip deler, retta for registratoren, mot det ein kopi ville gjeve. Strek: 95 \% intervall, bootstrap over berg. Målt 15. desember, ikkje førehandsregistrert.\label{fig:r4}}\end{figure}
+
+\undertittel{For like til å vere kopiar av kopiar}
+
+\noindent Det viktigaste talet er spreiinga. Innan eitt berg skil stamnreisinga seg med 4,1 til 5,6 centimeter per meter skipslengd. Ein registrator som kalkerer, bommar med 4,7 centimeter. Skipa ligg altså berre 1,0 til 1,5 registratorfeil frå kvarandre.
+
+Kan hoggarar som kopierer kvarandre, halde skipa så tett? Me prøvde det på ein modell av ein kyst med 60 berg og seks skip på kvart. Der lærer kvar hoggar av skip som alt står der, og feila legg seg oppå kvarandre frå kopi til kopi. Kopierer hoggaren like presist som ein registrator kalkerer, spreier skipa seg 13 til 15 centimeter. Lat i staden éi felles form dra kvar kopi ein femdel mot seg. Då spreier dei seg 6,6 centimeter, nær det målte (figur \ref{fig:r6}b). Utan ei felles form må hoggarane kopiere fem til åtte gonger så presist som ein registrator.
+
+\begin{figure}[p]\noindent\includegraphics[height=520pt]{figurar/r6-presisjon.pdf}%
+\figtekst{Kor presist må hoggaren kopiere? a: korrelasjonen mellom avvika i stamnreisinga, mot avstanden mellom berga. Opne sirklar: berget, retta for registratoren. Linjer: modellkysten med sverm, båt og éi form. b: spreiinga innan eitt berg i modellen, mot kopifeilen. Vassrette liner: den målte spreiinga. Skravert: feilen til ein registrator, 95 \% intervall. Målt 15. desember, ikkje førehandsregistrert.\label{fig:r6}}\end{figure}
+
+I rekneskapen er dette ein rest etter kopieringa. Noko felles har drege kopiane mot same form. Det kan vere båten, som alle hoggarane hadde sett. Det kan vere eit mønster som stig inn. Målinga skil ikkje dei to.
+
+Namna gav eit funn til. Dei same to registratorane teikna skroget som to liner i 65 til 66 \% av skipa i Mälardalen og Östergötland, og i 32 \% i Bohuslän. Skilnaden held òg for ark dei teikna same året, 1992. Skiftet sit difor i hoggingane og ikkje i teikningane. Det kan vere ein dialekt eller ein periode. Berre 67 skip har periodemerke, så me kan ikkje skilje dei enno.
+
+Fire atterhald høyrer med. Registratoren er målt på 27 til 67 skip frå 10 til 25 berg. Naboskip kan vere hogne med hundreår imellom. Hoggaren såg ei fersk hogging og kunne kopiere med mål eller mal, og ein mal er òg ei felles form. Kravet til presisjon kjem frå ein enkel modell.
+
+\bolktittel{Korleis er forma bygd?}\label{b10}%
+
+\noindent Tre familiar i berget kan skrivast som reglar: skipet, mennesket og sirkelen. Formrommet seier kvar skipa ligg. Grammatikken seier korleis dei er bygde, og kva for reglar som var i bruk.
+
+\undertittel{Skipet}
+
+\noindent Skipet er fire reglar (figur \ref{fig:f18}a). Den fyrste legg ein rett kjøl. Den andre bøyer endane opp. Den tredje set ein mannskapsstrek og ein til fem centimeter bortanfor, og han vert gjenteken langs kjølen. Den fjerde set ein stamn på kvar ende. Reglane er målte. Talet på strekar gonger takta er 0,91 av lengda i median, så den tredje regelen vert gjenteken til kjølen er full. Difor veks skipet som det gjer. Eit langt skip er eit kort skip med fleire steg (figur \ref{fig:f18}b).
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f18.pdf}%
+\figtekst{Grammatikken for skipet. a: fire reglar, venstre side blir til høgre side: kjøl, oppbøyg, mannskapsstrek med fast takt, stamn. b: til venstre skip avleidde med R1 til R3 for 25, 50 og 100 cm, med strekbreidd 1,6 cm og takt 5,1 cm; til høgre dei verkelege skipa i Bohuslän som ligg nærast dei lengdene, i same målestokk. Stamnen (R4) er ikkje målt og er utelaten i dei avleidde skipa. c: omarbeidinga på Tanum 12:1. Den eldre versjonen (grå) er ein del av den nyare (strek); skilnaden mellom dei (svart) sit i stamnane.\label{fig:f18}}\end{figure}
+
+Omarbeidingane er den fjerde regelen brukt på nytt. Det gamle skipet står, og nye stamnar vert lagde til (figur \ref{fig:f18}c). Det grammatikken kan nå, er hjørnet i formrommet. Dei førti tomme cellene ligg utanfor. Berget forbyr dei ikkje, men reglane lagar dei ikkje.
+
+\undertittel{Mennesket}
+
+\noindent Mennesket er òg fire reglar (figur \ref{fig:f17}a): ein kropp som ein loddrett strek, to bein, armar på tvers og eit hovud. Dei 461 menneska i databasen er 1,9 gonger så høge som breie i median. Armane kan sitje kvar som helst på kroppen, frå 0,21 til 0,51 av høgda frå toppen for den midtre halvparten (figur \ref{fig:f17}b). Regelen for armane er fri, slik stamnen er fri på skipet.
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f17.pdf}%
+\figtekst{Mennesket. a: fire reglar, frå eit punkt til kropp, bein, armar og hovud; til høgre H3 med armane 0,21, 0,36 og 0,51 av høgda frå toppen, kvartilane i b. b: dei 461 menneska som er plukka ut i databasen, ordna etter kor høgt armane sit, frå dei høgaste øvst til venstre til dei lågaste nedst til høgre.\label{fig:f17}}\end{figure}
+
+Mannskapsstreken på skipet er kroppen til mennesket åleine, utan bein, armar og hovud. 592 av dei 746 skipa i Bohuslän har mannskap. Det heile mennesket står sjeldan om bord. Av dei 139 menneska på Aspeberget rører 23 eit skip, og fire står på dekket (figur \ref{fig:f19}a).
+
+Ein regel kan gå mellom familiane. På fire stader i Bohuslän har eit menneske eit hjul der kroppen skulle vore (figur \ref{fig:f19}b). Regelen er å finne kroppsstreken, ta han bort og setje hjulet inn der han låg.
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f19.pdf}%
+\figtekst{Samansetjingar på Aspeberget, etter kartomrissa til Moyano Di Carlo. Grått er skip og dyr, svart menneske og hjul; kvar scene er dreidd slik at opp i figuren er opp. a: dei fire menneska som står på dekket av eit skip. b: Tanum 12:1, der hjulet er kroppen til krigaren og ligg ved enden av skipet; til høgre tre menneske med hjul i kroppen frå atlaset. c: hjulet på 81 cm over tre skip, og sola på 73 cm mellom to hjortar. Strekane er 20 cm.\label{fig:f19}}\end{figure}
+
+\undertittel{Sirkelen}
+
+\noindent Den vanlegaste figuren på Aspeberget er skålgropa, 530 av 1\,235. Same berg har ringar, hjul, spiralar og soler. Alle kan byggjast av skiver med tre operasjonar: å leggje til, å trekkje frå og å ta det to former har felles (figur \ref{fig:f16}). Ei mindre skive trekt frå skiva gjev ein ring. Ein kross lagd i ringen gjev eit hjul.
+
+Rekkjefylgja tel. Ein kross lagd på den fulle skiva forsvinn når innsida vert teken bort, og att står ein ring (figur \ref{fig:f16}a). På berget kjem eit krav til. Hogget tek stein bort og kan ikkje fyllast att. Ein ring er difor ei skive handa let vere å fylle, og ei skålgrop kan verte djupare, men aldri ein ring. Rekkjefylgja må vere tenkt før det fyrste slaget.
+
+\begin{figure}[t]\noindent\hspace*{0pt}\includegraphics{figurar/f16.pdf}%
+\figtekst{Sirkelen som formalgebra. Grått er rekna med sum (+), differanse (−) og produkt (·, det to former har felles) på skiver, band og halvplan; svart er figurar i atlaset. a: same to operasjonar i to rekkjefylgjer. b: dei 267 hjula i atlaset med rundt omriss, etter talet på rom kring midten; svart er rekkja 1, 2, 4, 8. c: frå skiva til lysestakane på Borg 176:1; i den nedre er den ytste ringen heil, av di han kom etter snittet. d: familien, kvar form med ein figur frå atlaset som har same struktur.\label{fig:f16}}\end{figure}
+
+Hjula syner kva for reglar som faktisk var i bruk. Atlaset har 267 hjul: 149 utan eiker, 88 med kross og 8 med åtte eiker (figur \ref{fig:f16}b). Ein, to, fire og åtte er rekkja ein får ved å halvere. Seks eiker krev tre strekar med like vinklar, og det hogg nesten ingen. Grammatikken kunne delt ringen i kva tal som helst. Den grammatikken hoggarane brukte, delte han i to og to (1.62).
+
+\bolktittel{Rekneskapen}\label{b11}%
+
+\noindent Tabell 1 fører funna på dei som betaler. Handa betaler for streken, takta og likskapen innan ei armlengd. Berget betaler for ramma og for minnet. Naboen betaler for at slag dreg slag og for bolkane i tid. Arkivet betaler for ein tredel til halvparten av variasjonen mellom skipa. Fartsretninga er fri, og ingen betaler for likskap mellom felt.
+
+\begin{table}[t]
+{\smalltekst\noindent\textit{Tabell 1.}\enspace Rekneskapen for skipet: kvart trekk, målet og den som betaler.\par}\vskip 6pt
+{\smalltekst\renewcommand{\arraystretch}{1.15}\setlength{\arrayrulewidth}{0.35pt}\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{92pt}>{\raggedright\arraybackslash}p{188pt}>{\raggedright\arraybackslash}p{108pt}@{}}\hline
+\textit{Trekk} & \textit{Mål} & \textit{Kven betaler}\\\hline
+Strek og takt & 1,6 cm og 5,1 cm, om lag same på alle lengder & handa\\\hline
+Likskap på flata & 0,81 innan ein halv meter; 0,92 til 0,96 ut til ti meter & handa, ei armlengd\\\hline
+Ramme & 0,90 mot fallretninga, alle slag & berget\\\hline
+Slag og fase & skip 1,17, dyr 3,13; fase 1,25 gonger venta & naboen, 23 cm\\\hline
+Fartsretning & 0,015 over venta, innanfor ±0,15 & fri\\\hline
+Likskap mellom felt & 1,04 og 1,01 (tre tal); 0,93 og 0,98 (omriss) & ingen\\\hline
+Minne & 21 skip hogne om; 1,3 cm; 300 år; stamnane & berget og ei seinare hand\\\hline
+Teikninga & 31 til 50 \% av variasjonen i profilen; 44 \% mellom registratorar med namn & arkivet\\\hline
+Hjørnet & 9 av 49 celler; 78 til 84 \% utanfor Bohuslän; 22 av 22 fangstbåtar & båten, til anna er synt\\\hline
+Rest & spreiinga er 1,0 til 1,5 registratorfeil; ein sverm må kopiere 5 til 8 gonger så presist & ei felles form: båten eller eit mønster\\\hline
+\end{tabular}\par}
+\end{table}
+
+Det som står att, sit i hjørnet. Skipa har ein rett kjøl og to stamnar på 141 felt, gjennom fem fasar, tretti mil frå Tanum og tre tusen år før Tanum. Når registratoren er trekt frå, ligg dei så tett at hoggarar som berre kopierte kvarandre, ikkje kunne halde dei der. Noko felles drog dei mot same form.
+
+To ting kan betale for denne resten. Det eine er båten, for alle hoggarane hadde sett ein båt. Det andre er eit mønster som stig inn, slik Levin skildrar. Rekneskapen kan ikkje skilje dei så lenge motivet har eit førebilete.
+
+\sidenote{9}{Fauvelle mfl. (2024); Crumlin-Pedersen og Trakadas (2003). Båe \textit{ikkje lesne i fulltekst}.}
+To prøver kan skilje dei. Den fyrste er ein annan båt.\notemerke{9} Fangstfolket i nord brukte truleg skinnbåtar. Skipa i sør var truleg sydde plankebåtar av same slag som Hjortspringbåten frå jernalderen. Er båtane ulike i dei tre tala, medan bileta av dei er like, kan ikkje båten betale for hjørnet. Ingen av båtane er målte enno. Den andre prøva er ei form utan førebilete. Bergkunsten har slike, og grammatikken har alt skrive reglane deira: skålgropa, ringen, spiralen og hjulet som vart delt i to og to.
+
+Skal skipet kallast eit sinn, er det eit sinn utan eiga hinne og utan eige minne. «Eit system med mål som vert halde heilt av andre, lever ikkje» (5.6). Men ikkje kvar agent er eit sjølv (5.116), og kva slag agent eit mønster utan eiga hinne kan vere, står ope.
+
+\undertittel{Elleve dommar skrivne på førehand}
+
+\noindent Elleve prøver hadde domen skriven ned før svaret var rekna (tabell 2). Åtte gav ein klår dom, og éin av dei gjekk imot det me venta: forma endrar seg med storleiken. Tre enda uavgjort. Dei uavgjorde prøvene står i tabellen saman med dei andre.
+
+\begin{table}[t]
+{\smalltekst\noindent\textit{Tabell 2.}\enspace Elleve prøver med domen skriven ned før svaret var rekna, i den rekkjefylgja dei står i teksten.\par}\vskip 6pt
+{\smalltekst\renewcommand{\arraystretch}{1.15}\setlength{\arrayrulewidth}{0.35pt}\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{100pt}>{\raggedright\arraybackslash}p{192pt}>{\raggedright\arraybackslash}p{96pt}@{}}\hline
+\textit{Prøve} & \textit{Kravet, skrive før} & \textit{Dom}\\\hline
+Opp og ned & malane les retninga innan 90° på minst 85 \% av skipa & godkjend: 93,8 \%\\\hline
+Typar & typar om klyngene skil skipa betre enn alle 499 kunstige utval & eitt felt\\\hline
+Hjørnet lenger unna & minst 70 \% i dei ni cellene, og dyr minst 15 poeng lågare & same hjørne: 78 og 84 \%\\\hline
+Fangstbåtane & minst 70 \% i dei ni cellene & same hjørne: 22 av 22\\\hline
+Storleik & proporsjonen endrar seg ikkje med lengda (innan ±0,15) & ikkje bestått: 0,36\\\hline
+Slag dreg slag & skip har oftare skip som nabo enn tilfeldig & bestått: 1,17\\\hline
+Berget som ramme & kjølen følgjer fallretninga betre enn tilfeldig & bestått: 0,90\\\hline
+Fartsretning & «fri» om samsvaret ligg innan ±0,15 frå det tilfeldige & fri: 0,015\\\hline
+Målføre mellom felt & skip 100 m til 10 km frå kvarandre er minst ein tidel likare & uavgjort\\\hline
+Delt avvik & naboskip deler avviket frå snittskipet, r minst 0,15 & uavgjort: 0,13\\\hline
+Omarbeiding & den nye versjonen ligg nærare snittskipet enn den gamle & uavgjort\\\hline
+\end{tabular}\par}
+\end{table}
+
+\bolktittel{Kva andre fag kan bruke}\label{b12}%
+
+\noindent Måla krev berre eit arkiv der kvar ting har ei form, ein stad og ei tid. Dei passar difor like godt på stolar, skrifter og verktøy som på stein. Kvart fag som har eit slikt arkiv, kan rekne på nytt med same mål.
+
+\textbf{Arkeologien} får mål på kva handa, berget og registratoren gjer med ein figur. Registratoren åleine står for ein tredel til halvparten av variasjonen i skipa. Det gjeld alle studiar som samanliknar kalkeringar, kva dei så spør om.
+
+\textbf{Kulturell evolusjon} får ei rekkjevidd for kopiering: ei armlengd i rommet, og tre hundre år i tida når berget held på figuren. Ho får òg eit krav til presisjon. Ein tradisjon som berre kopierer, kan ikkje halde ei form så smal som skipet.
+
+\textbf{Biologien} får eit grensetilfelle. Levin spør kva som held ei form når ingen gen kodar henne. Skipet er ei form utan eiga hinne og utan eige minne, følgd gjennom ni tusen år. Rekneskapen er den same som Levin ber om, og resten kan målast.
+
+\textbf{Designfaget} får eit omgrep om form som let seg telje, ein grammatikk som let seg skrive, og ein rekneskap som let seg prøve. Same rutenett, same grammatikk og same rekneskap kan leggjast over stolar like godt som over skip.
+
+Funna kan leggjast saman, av di krava er skrivne ned og koden ligg open. Neste studie kan rekne på nytt, leggje til eit arkiv eller felle ein påstand.
+
+På Aspeberget rakk handa ei armlengd og berget tre hundre år. Det som held skipet likt over heile Skandinavia, står att som ein rest.
+
+\bolktittel{Arkivet}\label{b13}%
+
+\noindent Dei neste sidene er arkivet sjølv. Fyrst kjem dei 335 skipsliknande kalkeringane frå stader meir enn fem mil frå Aspeberget, med kjølen ned og ordna etter stamnreising (figur \ref{fig:f20} og \ref{fig:f21}). Så kjem alle dei 17\,966 kalkeringane i atlaset, frå 1\,877 stader i Sverige, Noreg, Danmark og Finland, kvar i si eiga rute og slik han ligg på arket (figur \ref{fig:f22}). Ordninga er rekna, ikkje vald. Figurane er samla i 96 grupper etter form, og gruppene er lagde ut langs den aksen som skil dei mest. Formene som liknar kvarandre, hamnar difor attmed kvarandre: fotsolar ved fotsolar, ringar ved ringar, skip ved skip.
+
+\begin{figure}[t]\noindent\hspace*{4.98pt}\includegraphics{figurar/f20.pdf}%
+\figtekst{Alle 143 skipsliknande kalkeringar frå stader fem til tretti mil frå Aspeberget, 36 stader, ordna på same vis.\label{fig:f20}}\end{figure}
+\begin{figure}[t]\noindent\hspace*{4.97pt}\includegraphics{figurar/f21.pdf}%
+\figtekst{Alle 192 skipsliknande kalkeringar frå stader meir enn tretti mil frå Aspeberget, 56 stader, med kjølen ned og i same lengd, ordna etter stamnreising. Utvalet er rekna, ikkje plukka, og tek med somt som ikkje er skip.\label{fig:f21}}\end{figure}
+\begin{figure}[p]\noindent\hspace*{14.98pt}\includegraphics{figurar/f22.pdf}%
+\figtekst{Arkivet etter form, side 1 av 8. 17\,966 kalkeringar frå 1\,877 stader, 40 i kvar rad.\label{fig:f22}}\end{figure}
+\begin{figure}[p]\noindent\hspace*{14.97pt}\includegraphics{figurar/f23.pdf}%
+\figtekst{Arkivet etter form, side 2 av 8.\label{fig:f23}}\end{figure}
+\begin{figure}[p]\noindent\hspace*{14.98pt}\includegraphics{figurar/f24.pdf}%
+\figtekst{Arkivet etter form, side 3 av 8.\label{fig:f24}}\end{figure}
+\begin{figure}[p]\noindent\hspace*{14.97pt}\includegraphics{figurar/f25.pdf}%
+\figtekst{Arkivet etter form, side 4 av 8.\label{fig:f25}}\end{figure}
+\begin{figure}[p]\noindent\hspace*{14.98pt}\includegraphics{figurar/f26.pdf}%
+\figtekst{Arkivet etter form, side 5 av 8.\label{fig:f26}}\end{figure}
+\begin{figure}[p]\noindent\hspace*{14.97pt}\includegraphics{figurar/f27.pdf}%
+\figtekst{Arkivet etter form, side 6 av 8.\label{fig:f27}}\end{figure}
+\begin{figure}[p]\noindent\hspace*{14.98pt}\includegraphics{figurar/f28.pdf}%
+\figtekst{Arkivet etter form, side 7 av 8.\label{fig:f28}}\end{figure}
+\begin{figure}[p]\noindent\hspace*{14.97pt}\includegraphics{figurar/f29.pdf}%
+\figtekst{Arkivet etter form, side 8 av 8.\label{fig:f29}}\end{figure}
+
+\clearpage
+
+\bolktitteluten{Data og framgangsmåte}\label{b14}%
+
+{\smalltekst
+\textit{Kva som er endra.} Ei fyrste utgåve av denne artikkelen kom 3. desember 2026 med tittelen «Ei armlengd og tre hundre år». Denne utgåva er skriven om frå grunnen 15. desember 2026. Tala frå 3. desember er dei same. Tre ting er nye. Stillinga til Levin er endra: den fyrste utgåva sette \fl{} opp mot den dristigaste greina av programmet hans og venta at resten skulle vere null. Sidan 14. desember tek \fl{} heile modellen og ventar ein rest (6.301). Alle prøvene vart skrivne ned under den gamle spådomen. Dei kan difor ikkje reknast som stadfesting av den nye; dei er fyrste målingar. Kapittelet «Kven teikna?» er nytt. Tabell 2 er ny og samlar domane frå preregistreringane.
+
+Krava til prøvene er skrivne i \textit{preregistrering-3.json} til \textit{-7.json} før utfalla vart rekna. Slag, ramme og retning innfridde sine krav; p-verdiane er Holm-justerte til 0,0008, 0,0003 og 0,39, og retninga er ei ekvivalensprøve med grense ±0,15. Opp-ned-malane, hjørnet i det breie arkivet og fangstbåtane innfridde sine. Usikkerheit er 95 \% intervall ved omtrekking av heile felt eller stader. Nullane er omstokking innan felt eller innan fase. Frø 20261203.
+
+Fangstbåtane er merkte for hand av KI-assistenten (Claude) på småbilete, før formtala vart rekna; lista står i preregistreringa. Dublettkontrollen (same stad og silhuettlikskap minst 0,94) og kontrollen med umerkte kandidatar er lagde til etter fyrste utfall og er skildrande. I målinga av likskap mot avstand er klassane under hundre meter, det breie arkivet og omarbeidingane skildrande.
+
+Kapittelet «Kven teikna?» er målt 15. desember og er ikkje førehandsregistrert. Eit arkpar er to scener med same RAÄ-nummer eller stadnamn, ulik kjelde og minst tre figurar kvar. Topunkts-RANSAC finn likskapstransformen, og ein figur stemmer når plassen ligg innan 0,2 figurlengder, storleiken innan 1,3 gonger og retninga innan 25°. Eit par er «same teikning» når dei andre para på arkparet har median silhuettkorrelasjon minst 0,985, og «uavhengig» når medianen er under 0,93 og ingen er over 0,98. Feildelen er halve den kvadrerte skilnaden mellom to teikningar, delt på variansen i korpuset. Namna er henta frå SHFA-katalogen. Modellkysten har 60 berg på 300 km og seks skip på kvart. Kode og resultat ligg i mappa \textit{utforskingar/hender}. Analysane og det fyrste utkastet er gjorde med KI-assistanse, og tala er ikkje etterprøvde enno.
+
+Alle tal står i \textit{helleristingar-som-sinn-resultat-runde3.json} til \textit{-runde7.json}, formalgebraen i \textit{helleristingar-som-sinn-resultat-grammatikk.json}. Prøvene av skjult kant, spesifisitet, feltminne, omarbeidingsgeometri og registratorpar ligg med plan, kode og resultat i mappa \textit{research} i repoet lukketsvane/petroglyf.iverfinne.no. Utrekningane er gjorde med KI-assistanse; all kode ligg i \textit{notatbok.ipynb}.
+
+Trykte merke frå dokumentasjonen (målestavar, tal, bokstavar, piler, rammer og liner) er tekne ut av databasen, og alle tal i artikkelen er rekna utan dei; dei 974 som vart funne under dette arbeidet, står i \textit{stoy-fjerna.json}.\par}
+
+\bolktitteluten{Referansar}\label{b15}%
+
+{\smalltekst\raggedright\setlength{\parindent}{0pt}
+\referanse{Crumlin-Pedersen, O. og Trakadas, A. (red.) 2003. \textit{Hjortspring: A Pre-Roman Iron Age Warship in Context}. Roskilde: Vikingeskibsmuseet. (\textit{ikkje lesen i fulltekst})}
+\referanse{Fauvelle, M., Horn, C., Alvå, J. og Artursson, M. 2024. Skin Boats in Scandinavia? Evaluating the Maritime Technologies of the Neolithic Pitted Ware Culture. \textit{Journal of Maritime Archaeology} 19 (3): 489–515. doi:10.1007/s11457-024-09408-4 (\textit{ikkje lesen i fulltekst})}
+\referanse{Finne, I. R. 2026. \textit{formlære. Ei traktatform om form for design og estetiske fag}. Oslo: Arkitektur- og designhøgskolen i Oslo. Manuskript.}
+\referanse{Gell, A. 1998. \textit{Art and Agency: An Anthropological Theory}. Oxford: Clarendon Press. (\textit{ikkje lesen i fulltekst})}
+\referanse{Gerber, S. 2017. The geometry of morphospaces: lessons from the classic Raup shell coiling model. \textit{Biological Reviews} 92 (2): 1142–1155. doi:10.1111/brv.12276 (\textit{ikkje lesen i fulltekst})}
+\referanse{Horn, C., Ling, J., Bertilsson, U. mfl. 2018. By All Means Necessary – 2.5D and 3D Recording of Surfaces in the Study of Southern Scandinavian Rock Art. \textit{Open Archaeology} 4 (1): 81–96. doi:10.1515/opar-2018-0005 (\textit{ikkje lesen i fulltekst})}
+\referanse{Levin, M. 2019. The Computational Boundary of a “Self”: Developmental Bioelectricity Drives Multicellularity and Scale-Free Cognition. \textit{Frontiers in Psychology} 10: 2688. doi:10.3389/fpsyg.2019.02688 (\textit{lesen i utdrag})}
+\referanse{Levin, M. 2022. Technological Approach to Mind Everywhere: An Experimentally-Grounded Framework for Understanding Diverse Bodies and Minds. \textit{Frontiers in Systems Neuroscience} 16: 768201. doi:10.3389/fnsys.2022.768201 (\textit{lesen i utdrag})}
+\referanse{Levin, M. 2026. Ingressing Minds: Causal, Non-Physical Patterns In-Form Natural, Synthetic, and Hybrid Embodiments. \textit{Philosophies} 11 (5): 161. doi:10.3390/philosophies11050161}
+\referanse{Levin, M. og Resnik, D. 2026. Mind Everywhere: A Framework for Conceptualizing Goal-Directedness in Biology and Other Domains, del to. \textit{Biological Theory} 21 (3): 263–277. doi:10.1007/s13752-025-00524-5}
+\referanse{Ling, J. og Cornell, P. 2010. Rock Art as Secondary Agent? Society and Agency in Bronze Age Bohuslän. \textit{Norwegian Archaeological Review} 43 (1): 26–43. doi:10.1080/00293652.2010.489800 (\textit{ikkje lesen i fulltekst})}
+\referanse{Moyano Di Carlo, J. 2025. \textit{Masters of Water and Stone. Exploring the Role of Rock Art Carvers in Nordic Bronze Age Societies}. Datasett, kode og kodebok. Zenodo. doi:10.5281/zenodo.22644490}
+\referanse{Raup, D. M. og Michelson, A. 1965. Theoretical Morphology of the Coiled Shell. \textit{Science} 147 (3663): 1294–1295. doi:10.1126/science.147.3663.1294}
+\referanse{Stiny, G. og Gips, J. 1972. Shape Grammars and the Generative Specification of Painting and Sculpture. I C. V. Freiman (red.), \textit{Information Processing 71}, 1460–1465. Amsterdam: North-Holland. (\textit{ikkje lesen i fulltekst})}\par}
+
+\end{document}

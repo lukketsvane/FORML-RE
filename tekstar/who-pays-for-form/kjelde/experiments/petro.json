@@ -1,0 +1,46 @@
+{
+ "n": 28657,
+ "n_excluded": 5150,
+ "mark_cells": 205,
+ "cells_any": 1260,
+ "excl_in_markcells": 0.728,
+ "G": 46,
+ "occupied": 1146,
+ "half_in_share_of_cells": 0.319,
+ "ship_cells_94": 660,
+ "ship_cells": 899,
+ "shares": {
+  "Bronze Age ships": [
+   4678,
+   0.94
+  ],
+  "Stone Age boats": [
+   121,
+   0.86
+  ],
+  "human figures": [
+   1867,
+   0.642
+  ],
+  "quadrupeds": [
+   1568,
+   0.653
+  ],
+  "elks": [
+   255,
+   0.702
+  ],
+  "footprints": [
+   238,
+   0.639
+  ],
+  "sun wheels": [
+   102,
+   0.637
+  ],
+  "unclassified": [
+   14026,
+   0.623
+  ]
+ }
+}

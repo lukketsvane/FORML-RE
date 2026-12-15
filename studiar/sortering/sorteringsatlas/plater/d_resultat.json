@@ -1,0 +1,74 @@
+{
+"b+s (Levin) 30": {
+"rørsle": 2.75,
+"tidspunkt": -0.33,
+"lyskjegle": 0.13,
+"minne": -0.43,
+"konstant": -0.66,
+"E": 3.36,
+"rest": 1.9
+},
+"b+s (Levin) 50": {
+"rørsle": 4.9,
+"tidspunkt": -0.91,
+"lyskjegle": 0.13,
+"minne": 0.26,
+"konstant": -0.47,
+"E": 4.0,
+"rest": 0.09
+},
+"b+s (Levin) 80": {
+"rørsle": 5.27,
+"tidspunkt": 0.02,
+"lyskjegle": 0.06,
+"minne": 0.37,
+"konstant": -0.28,
+"E": 5.37,
+"rest": -0.07
+},
+"b+s (Levin) 120": {
+"rørsle": 6.39,
+"tidspunkt": 0.4,
+"lyskjegle": 0.03,
+"minne": 0.74,
+"konstant": -0.2,
+"E": 6.01,
+"rest": -1.35
+},
+"b+i (Levin) 30": {
+"rørsle": 5.04,
+"tidspunkt": 0.24,
+"lyskjegle": 1.48,
+"minne": -0.0,
+"konstant": -0.66,
+"E": 6.61,
+"rest": 0.51
+},
+"b+i (Levin) 50": {
+"rørsle": 5.7,
+"tidspunkt": -0.22,
+"lyskjegle": 2.79,
+"minne": 0.0,
+"konstant": -0.47,
+"E": 7.13,
+"rest": -0.68
+},
+"b+i (Levin) 80": {
+"rørsle": 4.36,
+"tidspunkt": 1.84,
+"lyskjegle": 2.14,
+"minne": 0.0,
+"konstant": -0.28,
+"E": 7.28,
+"rest": -0.78
+},
+"b+i (Levin) 120": {
+"rørsle": 4.23,
+"tidspunkt": 2.6,
+"lyskjegle": 1.5,
+"minne": 0.0,
+"konstant": -0.2,
+"E": 7.08,
+"rest": -1.05
+}
+}
