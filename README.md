@@ -101,6 +101,6 @@ Desse ligg for seg sjølve, fordi dei er store, er nettstader i drift eller har 
 ## Reglar for repoet
 
 - Eitt verk har éi gjeldande utgåve. Eldre utgåver ligg i git-historia, ikkje som eigne filer.
-- Artiklar og bøker av andre ligg ikkje her. Kjeldene står i `references/references.bib` og i `traktat/kjelder.json`.
-- Store data ligg i repoa dei høyrer til (`petroglyf.iverfinne.no`, `stolar-db`), ikkje her.
+- Artiklar og bøker av andre skal ikkje leggjast inn her. Kjeldene står i `references/references.bib` og i `traktat/kjelder.json`.
+- Store data skal liggje i repoa dei høyrer til (`petroglyf.iverfinne.no`, `stolar-db`). Unntaket er `figures/stolar-nn/`, 2 031 datakort på 915 MB, som ikkje finst i `stolar-db`.
 - Byggjefiler frå LaTeX (`.aux`, `.log`, `.out`, `.bbl`, `.blg`) vert ikkje sjekka inn.
