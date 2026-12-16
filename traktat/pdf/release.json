@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "8265ba3c70decfbae797ba1198582ed30711e0c6f75e12dab896374595e6f359",
+  "sourceHash": "0a5d0204bc8a4f3ab8e9d2ffdbe0b59c76576c9799df9d7bfefb5ce700d03e40",
   "inputs": {
     "edition.json": "d5af50384e1bb28881f3fda669dd86108fafab4c8320be4e7e5ec3f302053615",
     "figurar.json": "90acc772fc900a229770312c7ae371fbc792d81d7a2c45068bd2384f9af32c99",
@@ -51,15 +51,15 @@
     "scripts/migrate_published.py": "7efb66855e457797c72f4172e7c2b5dd50ceedc206753bb506cc9426982ed019",
     "scripts/render_kortversjon.py": "57f9e72a91b212cecfe3658ce2eedeca0b019e4986bde4a9a8f826d204acc8b4",
     "scripts/render_latex.py": "21431855b2973542de527718fc82a3a23f33564b59f02b663c6b6916f481a892",
-    "tekst/formlaere.tex": "9c2b726eeda212f628a5ca11d8155f29fea8b7ac14607b50115a1a69dee57e0e",
+    "tekst/formlaere.tex": "9eba37789c12393ae0a2b1b833dea7d9e94f0a3b8ea22003ba11701612fd39f9",
     "vercel.json": "486eb3b93b98cf6c8795127bed0822161e4dc062cf56da247f049964430574f8"
   },
   "outputs": {
-    "formlaere.pdf": "cd9de5d31566cae3b2a569e0b52cd789805c9e725e75eceb62f1f90419f4b572",
-    "formlaere-latex.zip": "3ec4a97879d438ec99588d60839bd4d1e9134ea3fe293b063376d655f8152c69"
+    "formlaere.pdf": "70493efe0bf5d18039644c50f62ebde5f63c9552048988831cd337596a074a76",
+    "formlaere-latex.zip": "f57b6484818592dc08a32220d7c76ece348c88c5469de193ef87d95864b52c93"
   },
   "quality": {
-    "pages": 105,
+    "pages": 106,
     "destinations": 787,
     "propositions": 490,
     "notes": 107,
