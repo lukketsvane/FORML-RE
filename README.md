@@ -32,6 +32,7 @@ Ei prøvbar lære om form. Alt arbeidet ligg her: traktaten, tekstane som byggje
 | *Atlas over FORMLÆRE. Ei grafisk grammatikk over traktaten.* 16 s. | [`tekstar/formskrift-atlas/`](tekstar/formskrift-atlas/) |
 | *Grunnlaust. Ei kritisk historie og teori om designfaget.* 312 s., manus. | [`tekstar/grunnlaust/`](tekstar/grunnlaust/) |
 | *FORMLÆRE. A tractatus on form.* Engelsk omsetjing, 44 s. Eldre enn den gjeldande traktaten. | [`tekstar/traktat-en/`](tekstar/traktat-en/) |
+| *Growing a jigsaw. How a network bends a figure and a neighbour grows to meet it.* Engelsk, 117 s., tredje utgåve, 16.12.2026. Puslespel der brikkene veks rundt helleristingsskip. | [`tekstar/growing-a-jigsaw/`](tekstar/growing-a-jigsaw/) |
 | *Formlære: eit forskingsprogram for designfaget.* Programartikkel, utkast. | [Claude Doc](https://claude.ai/artifact/UpePiLWAVSxecVitnVRy1R) |
 
 ## Studiar
