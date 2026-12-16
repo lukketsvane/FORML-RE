@@ -165,6 +165,85 @@ class ClaimConsistency(unittest.TestCase):
         self.assertIn("kapasitet og faktiske vilkår", p668)
         self.assertIn("mønstera av vern og skade", p668)
 
+    def test_prediction_5_equilibrium_preconditions_and_additive_weight_scope(self):
+        root = Path(__file__).resolve().parents[1]
+        short_tex = (root / "nettstad" / "kortversjon.tex").read_text(encoding="utf-8")
+        notes = {
+            n["id"]: n
+            for n in json.loads((root / "kjelder.json").read_text(encoding="utf-8"))["notes"]
+        }
+
+        self.assertIn(r"For éin agent og $r_A=1$", short_tex)
+        self.assertIn(
+            r"føreseiingane som nyttar likevektsfordelinga $P$, føreset at vilkåra står faste og overgangane er reversible og når $P$",
+            short_tex,
+        )
+        self.assertIn(
+            r"Innanfor denne additive modellen med endeleg $\beta$",
+            short_tex,
+        )
+        self.assertNotIn(r"må forma vere stengd ute frå $D$", short_tex)
+
+        p7174 = notes["prop-7-174"]["note"]
+        self.assertIn("(v) For éin agent og r_A = 1", p7174)
+        self.assertIn(
+            "Ved samrøystes godkjenning av mange agentar (6.633) er aksepten eit produkt av minimum",
+            p7174,
+        )
+        self.assertIn(
+            "føreset faste vilkår, reversible steg og blanding fram til P (6.64, 6.641)",
+            p7174,
+        )
+
+    def test_formspace_point_formtype_and_observation_unit(self):
+        p131 = proposition("1.31")
+        self.assertIn("som lèt seg skildre innanfor ein klasse", p131)
+
+        p132 = proposition("1.32")
+        self.assertIn("formtype", p132)
+        self.assertIn("eigenskapar analysen ser bort frå, fell i same punkt", p132)
+
+        p6601 = proposition("6.601")
+        self.assertIn(r"Kva som tel som éi eining i \(P\), må fastsetjast før prøva", p6601)
+
+        root = Path(__file__).resolve().parents[1]
+        short_tex = (root / "nettstad" / "kortversjon.tex").read_text(encoding="utf-8")
+        notes = {
+            n["id"]: n
+            for n in json.loads((root / "kjelder.json").read_text(encoding="utf-8"))["notes"]
+        }
+        self.assertIn("som lèt seg skildre i klassen", short_tex)
+        self.assertIn("formtype", short_tex)
+        self.assertIn("observasjonseining i P", notes["prop-6-6"]["note"])
+
+    def test_epistemic_expansion_loss_and_collective_agency_scope(self):
+        p154 = proposition("1.54")
+        self.assertIn("Utvidinga av det tenkte og det kjende har fire retningar", p154)
+        self.assertIn("Tap og gløymsle flyttar grensene motsett veg", p154)
+
+        p61231 = proposition("6.1231")
+        self.assertIn("Felles avvik eller delt spenning gjer ikkje åleine", p61231)
+        self.assertIn("halde målet som heilskap under forstyrring", p61231)
+        self.assertNotIn("Delt spenning er nødvendig for at mange skal telje som éin", p61231)
+
+        p728 = proposition("7.28")
+        self.assertIn("Eit fag utan overordna styring er éin agent berre", p728)
+        self.assertNotIn("Eit fag er éin agent berre", p728)
+
+        root = Path(__file__).resolve().parents[1]
+        short_tex = (root / "nettstad" / "kortversjon.tex").read_text(encoding="utf-8")
+        notes = {
+            n["id"]: n
+            for n in json.loads((root / "kjelder.json").read_text(encoding="utf-8"))["notes"]
+        }
+        self.assertIn("utenkjeleg", short_tex)
+        self.assertNotIn("utenkt", short_tex)
+        self.assertIn("Utvidinga av det tenkte og det kjende har fire retningar", short_tex)
+        self.assertIn(
+            "Dei fire retningane skildrar utviding i C og K; tap av kunnskap eller merksemd går motsett veg",
+            notes["prop-1-54"]["note"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

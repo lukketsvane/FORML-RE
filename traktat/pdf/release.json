@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "0e070d0d37e60d62e6eb209c47245061bbde916ccfe57f4fe2c496a1cce9137a",
+  "sourceHash": "5a9304cad1a335d06d07f04dd7c2abe87e334d8ba51898a0885e0b91e1cbf6a1",
   "inputs": {
     "edition.json": "d5af50384e1bb28881f3fda669dd86108fafab4c8320be4e7e5ec3f302053615",
     "figurar.json": "90acc772fc900a229770312c7ae371fbc792d81d7a2c45068bd2384f9af32c99",
-    "kjelder.json": "1f3d5fa9d1a32dd4da76511fa2aca265d0db8868d5a9191d4e0338ac02f0e746",
+    "kjelder.json": "28216e14c9943f45f52e0d3009a146d6f1023293dbf7ccc16be92eb1484c2149",
     "layout/authoring.tex": "0ac14df9ba935c57df5270b10ed30ddb61be09016c483f7966e7315360031279",
     "layout/cover-stolar.png": "d36c004dc82d20f8897adacea5f2a0ad6846dba151e4d581ec44bc24c838545f",
     "layout/fonts/EBGaramond08-Italic.otf": "c9717f40d3d87bbcd874cbd31fca568f9e27cbaf68ac1d8886ad9c2122fc488f",
@@ -32,8 +32,8 @@
     "nettstad/illustrations/verknadskjegle-20261111.svg": "e3175e9b8a6973922739c914d54f78991f9d5b921199bee95a1e82fa008c63aa",
     "nettstad/kort.html": "c75834292ae917b0a6498e3181ebf6a019695127247ddef34bed46bfb3e0a94a",
     "nettstad/kortversjon.css": "17eb5d6ef95e2e9deab9917f6da4e19fd65575702f8e6434754ba367863573a2",
-    "nettstad/kortversjon.html": "f6b77b66c31f88ed84f0ef55e413183b771990e61a0c7dac3359e141ed7cd20d",
-    "nettstad/kortversjon.tex": "c2a37bd5ea3bbfadb82c9c9a4741f2eecb7d860add0856565c7ca2ceed09d49b",
+    "nettstad/kortversjon.html": "efc7c41222a6747908c2ce1cc8aca78a9b41cab30d075e4f0d4baa562710639f",
+    "nettstad/kortversjon.tex": "7001c49d34525688113a644dcd2f604be7d7444807d59ec290d4fc50b5206deb",
     "nettstad/pwa/apple-touch-icon.png": "367810fbf52e87c0a9955c5cf384147f13e0d66801e5e0bdaff5963d2350e17b",
     "nettstad/pwa/icon-192.png": "459090bc3e9a669ebd4f06ff2a2adbf135621d1facd1aba83f16fa379ff6bef9",
     "nettstad/pwa/icon-512.png": "f2c16a0c685455ed685114e895250269fe0c7d1d019dd6b2e0371663a4b450ea",
@@ -43,7 +43,7 @@
     "nettstad/reader.html": "0f1e3841240d7a39b1d9968e2b794b70d89d9bf0bf0c8e551e195fe5c8203891",
     "nettstad/reader.js": "d14a48ef68f42362c45b8b36f762c3c30be0e8a0faaee6ad3c0d3fbd2d8087a1",
     "nettstad/stol-db.html": "d9b728dc6c7408a8e1558d26c6388d2ba0432a7a7f3d0f0876755f1125becde9",
-    "ordliste.json": "cc835152cc2ce4480754038453185e1994ba30e4afe4ae450c6d832ad706c5bb",
+    "ordliste.json": "970f3520f0d749cfd300f8bc8ee7f18cd9076c749768f3b4c488cf561137fc5c",
     "requirements-build.txt": "6633e5ad1401cc1fbaae9f7b40640a441778946f653eba6b99486219e470c248",
     "scripts/build.py": "55f3c3f057dbb2d3b3f8982d039aa205fb62a107f2f0ac9cc92b4f6e05c4701d",
     "scripts/content.py": "9302578fed48d62ed1e8cf9a6fa0ed3fd70e094b4830322fb2dd16e615620365",
@@ -51,15 +51,15 @@
     "scripts/migrate_published.py": "7efb66855e457797c72f4172e7c2b5dd50ceedc206753bb506cc9426982ed019",
     "scripts/render_kortversjon.py": "57f9e72a91b212cecfe3658ce2eedeca0b019e4986bde4a9a8f826d204acc8b4",
     "scripts/render_latex.py": "21431855b2973542de527718fc82a3a23f33564b59f02b663c6b6916f481a892",
-    "tekst/formlaere.tex": "9eba37789c12393ae0a2b1b833dea7d9e94f0a3b8ea22003ba11701612fd39f9",
+    "tekst/formlaere.tex": "e0d00f92a690a9966629456b96f00a1b8c8656eb6bcd807c0031a87eeaa1dfdf",
     "vercel.json": "486eb3b93b98cf6c8795127bed0822161e4dc062cf56da247f049964430574f8"
   },
   "outputs": {
-    "formlaere.pdf": "e3fec9c30b39091ac20ba5be87150c431cd262a6926cce60adac763f9b8679b7",
-    "formlaere-latex.zip": "e334827c6fa133437edf8418dcfe2ef43900ad0124e42724e92b8ab3f27e8557"
+    "formlaere.pdf": "6135b1d05f62efd46a1ade6b58cb1e3bfe9a30b85ff6080a2b85550c31d419e6",
+    "formlaere-latex.zip": "777897c0ffb34c381fcd97511169146e5e4f65b37ec751f0c146d598db9b8d43"
   },
   "quality": {
-    "pages": 106,
+    "pages": 107,
     "destinations": 787,
     "propositions": 490,
     "notes": 107,
@@ -639,6 +639,41 @@
       "display": false,
       "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>μ</mi><mrow><mi>S</mi><mi>G</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>∝</mo><mi>N</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\mu_{SG}(x)\\propto N(x)</annotation></semantics></math>"
     },
+    "0fcec9d4f0df9e8e0bab660b": {
+      "tex": "\\Pi",
+      "display": false,
+      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi mathvariant=\"normal\">Π</mi><annotation encoding=\"application/x-tex\">\\Pi</annotation></semantics></math>"
+    },
+    "c27e2bb281b48768ad58229b": {
+      "tex": "q_A(x,x')>0",
+      "display": false,
+      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>q</mi><mi>A</mi></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">q_A(x,x&#39;)&gt;0</annotation></semantics></math>"
+    },
+    "5b108cd02a7b93a7f0e5ff34": {
+      "tex": "K\\cup C",
+      "display": false,
+      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi><mo>∪</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">K\\cup C</annotation></semantics></math>"
+    },
+    "178ea5d9ef8860f994cc2b14": {
+      "tex": "K_{A,k}",
+      "display": false,
+      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>K</mi><mrow><mi>A</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding=\"application/x-tex\">K_{A,k}</annotation></semantics></math>"
+    },
+    "ea03206392b8fd89394628fc": {
+      "tex": "\\hat e_{A,k}",
+      "display": false,
+      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mover><mi>e</mi><mo accent=\"true\">̂</mo></mover><mrow><mi>A</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding=\"application/x-tex\">\\hat e_{A,k}</annotation></semantics></math>"
+    },
+    "7c982422c292ecc57cc587b0": {
+      "tex": "K_{A,k}^{+}",
+      "display": false,
+      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msubsup><mi>K</mi><mrow><mi>A</mi><mo>,</mo><mi>k</mi></mrow><mo>+</mo></msubsup><annotation encoding=\"application/x-tex\">K_{A,k}^{+}</annotation></semantics></math>"
+    },
+    "86b34ba4c87c32042a710ca8": {
+      "tex": "C_{A,k}",
+      "display": false,
+      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mi>C</mi><mrow><mi>A</mi><mo>,</mo><mi>k</mi></mrow></msub><annotation encoding=\"application/x-tex\">C_{A,k}</annotation></semantics></math>"
+    },
     "beac944aa864b23980ab5cc4": {
       "tex": "\\mathbb M",
       "display": false,
@@ -648,11 +683,6 @@
       "tex": "(\\mathbb M,\\Pi,SG,\\Lambda,\\{A_i\\})",
       "display": false,
       "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>𝕄</mi><mo>,</mo><mi mathvariant=\"normal\">Π</mi><mo>,</mo><mi>S</mi><mi>G</mi><mo>,</mo><mi mathvariant=\"normal\">Λ</mi><mo>,</mo><mo stretchy=\"false\" form=\"prefix\">{</mo><msub><mi>A</mi><mi>i</mi></msub><mo stretchy=\"false\" form=\"postfix\">}</mo><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><annotation encoding=\"application/x-tex\">(\\mathbb M,\\Pi,SG,\\Lambda,\\{A_i\\})</annotation></semantics></math>"
-    },
-    "0fcec9d4f0df9e8e0bab660b": {
-      "tex": "\\Pi",
-      "display": false,
-      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi mathvariant=\"normal\">Π</mi><annotation encoding=\"application/x-tex\">\\Pi</annotation></semantics></math>"
     },
     "da265305528d8d1cec247682": {
       "tex": "|",
@@ -718,6 +748,11 @@
       "tex": "\\hat\\Lambda_i",
       "display": false,
       "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msub><mover><mi mathvariant=\"normal\">Λ</mi><mo accent=\"true\">̂</mo></mover><mi>i</mi></msub><annotation encoding=\"application/x-tex\">\\hat\\Lambda_i</annotation></semantics></math>"
+    },
+    "12402e4c841160a6368b5f66": {
+      "tex": "P",
+      "display": false,
+      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>P</mi><annotation encoding=\"application/x-tex\">P</annotation></semantics></math>"
     },
     "656a7a762b1d1fbb4cbc90a6": {
       "tex": "\\Phi_{A_i}",
@@ -803,11 +838,6 @@
       "tex": "\\begin{aligned}\n\\alpha(x,x')={}&\\min\\bigl\\{1,\\\\\n& r(x,x')e^{-\\beta[\\Phi(x')-\\Phi(x)]}\\bigr\\},\\\\\nr(x,x')={}&\\frac{\\mu_{SG}(x')q(x',x)}{\\mu_{SG}(x)q(x,x')}.\n\\end{aligned}",
       "display": true,
       "mathml": "<math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mtable><mtr><mtd columnalign=\"right\"><mi>α</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mrow></mrow></mtd><mtd columnalign=\"left\"><mrow><mi>min</mi><mo>&#8289;</mo></mrow><mo minsize=\"120%\" maxsize=\"120%\" stretchy=\"true\" form=\"prefix\">{</mo><mn>1</mn><mo>,</mo></mtd></mtr><mtr><mtd columnalign=\"right\"></mtd><mtd columnalign=\"left\"><mi>r</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>β</mi><mo stretchy=\"false\" form=\"prefix\">[</mo><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>−</mo><mi mathvariant=\"normal\">Φ</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mo stretchy=\"false\" form=\"postfix\">]</mo></mrow></msup><mo minsize=\"120%\" maxsize=\"120%\" stretchy=\"true\" form=\"postfix\">}</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign=\"right\"><mi>r</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mo>=</mo><mrow></mrow></mtd><mtd columnalign=\"left\"><mfrac><mrow><msub><mi>μ</mi><mrow><mi>S</mi><mi>G</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>q</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><msup><mi>x</mi><mo>′</mo></msup><mo>,</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow><mrow><msub><mi>μ</mi><mrow><mi>S</mi><mi>G</mi></mrow></msub><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo stretchy=\"false\" form=\"postfix\">)</mo><mi>q</mi><mo stretchy=\"false\" form=\"prefix\">(</mo><mi>x</mi><mo>,</mo><msup><mi>x</mi><mo>′</mo></msup><mo stretchy=\"false\" form=\"postfix\">)</mo></mrow></mfrac><mi>.</mi></mtd></mtr></mtable><annotation encoding=\"application/x-tex\">\\begin{aligned}\n\\alpha(x,x&#39;)={}&amp;\\min\\bigl\\{1,\\\\\n&amp; r(x,x&#39;)e^{-\\beta[\\Phi(x&#39;)-\\Phi(x)]}\\bigr\\},\\\\\nr(x,x&#39;)={}&amp;\\frac{\\mu_{SG}(x&#39;)q(x&#39;,x)}{\\mu_{SG}(x)q(x,x&#39;)}.\n\\end{aligned}</annotation></semantics></math>"
-    },
-    "12402e4c841160a6368b5f66": {
-      "tex": "P",
-      "display": false,
-      "mathml": "<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>P</mi><annotation encoding=\"application/x-tex\">P</annotation></semantics></math>"
     },
     "15a5233375ed9cca971961e7": {
       "tex": "p_{t+1}(x')=\\sum_x p_t(x)T_t(x,x').",
