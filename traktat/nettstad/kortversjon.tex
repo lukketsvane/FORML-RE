@@ -70,9 +70,9 @@ Ei mengd konfigurasjonar som tillèt same operasjonar (delt \emph{affordansestru
 \end{definisjon}
 
 \begin{definisjon}[Materiell og epistemisk deling]
-Ved tidspunkt $t$ skil me mellom ei materiell og ei epistemisk deling av det oppgjevne formrommet $\mathbb{M}$:
+Ved tidspunkt $t$ skil me mellom ei historisk og materiell deling og ei epistemisk deling av det oppgjevne formrommet $\mathbb{M}$:
 \begin{enumerate}
-\item \textbf{Materiell (ontologisk) deling:} Gjeven ved lovene i feltet brukte på materiala og operasjonane som er for handa ved $t$:
+\item \textbf{Historisk og materiell deling:} Gjeven ved formhistoria og ved lovene i feltet brukte på materiala og operasjonane som er for handa ved $t$:
 \begin{itemize}
 \item \emph{Busette regionar} $B_t \subset \mathbb{M}$: posisjonar som er eller har vore realiserte (\emph{formhistoria}). Naboar er posisjonar skilde med eitt tillate steg.
 \item \emph{Forbodne regionar} $V_t \subset \mathbb{M}$: logisk skildra posisjonar som er materielt utelukka under vilkåra ved $t$.
@@ -163,7 +163,7 @@ Lat $q_A(x,x')$ vere sannsynet for at agenten føreslår eit tillate grammatikks
 \[
 T_A(x,x') = q_A(x,x')\min\bigl\{1,\; r_A(x,x')\,e^{-\beta[\Phi_A(x')-\Phi_A(x)]}\bigr\},\qquad x'\neq x,
 \]
-med vurderinga $\Phi_A(x)=\sum_{k}\omega_k(A)\,\hat e_{A,k}(x)/\varepsilon_{A,k}$ over aksane i lyskjegla, estimert mål-avvik $\hat e_{A,k}$, toleranse $\varepsilon_{A,k}>0$ og seleksjonsstyrke $\beta\geq 0$. Ved reversibel utforsking med grunnfordeling $\mu_{SG}$ er $r_A(x,x')=\mu_{SG}(x')q_A(x',x)/\bigl(\mu_{SG}(x)q_A(x,x')\bigr)$. For små symmetriske forslag med kovarians $\Sigma_q$ er drifta per steg $-\tfrac{\beta}{2}\Sigma_q\nabla\Phi_A$ til første orden.
+med vurderinga $\Phi_A(x)=\sum_{k}\omega_k(A)\,\hat e_{A,k}(x)/\varepsilon_{A,k}$ over aksane i lyskjegla, estimert mål-avvik $\hat e_{A,k}$, toleranse $\varepsilon_{A,k}>0$ og seleksjonsstyrke $\beta\geq 0$. Ved reversibel utforsking med grunnfordeling $\mu_{SG}$ er $r_A(x,x')=\mu_{SG}(x')q_A(x',x)/\bigl(\mu_{SG}(x)q_A(x,x')\bigr)$. For små symmetriske forslag med kovarians $\Sigma_q$ er drifta per steg $-\tfrac{\beta}{2}\Sigma_q\nabla\Phi_A$ til første orden. Kunnskapsstanden $\Pi$ avgrensar kjernen: $q_A(x,x')>0$ krev $x'\in K\cup C$, uskilde omsyn står utan vekt, og i $K_{A,k}$ følgjer $\hat e_{A,k}$ grensa til $K_{A,k}^{+}$ under prøvevilkåra.
 \end{definisjon}
 
 \begin{teorem}[Valmodellen]
@@ -179,7 +179,7 @@ For $x,y\in D$ er
 \[
 \log\frac{P(x)}{P(y)}=\log\frac{\mu_{SG}(x)}{\mu_{SG}(y)}-\beta[\Phi(x)-\Phi(y)],
 \]
-uavhengig av dei andre formene i $D$. Med grunnvekta $\mu_0$ frå additivitetsvilkåret er $\Lambda=\beta\Phi-\log(\mu_{SG}/\mu_0)+c$: landskapet har ein del agentane ber gjennom vurderinga, og ein del grammatikken og substratet ber utan vurdering.
+så lenge forholdet mellom grunnvektene står fast, uavhengig av dei andre formene i $D$. Med grunnvekta $\mu_0$ frå additivitetsvilkåret er $\Lambda=\beta\Phi-\log(\mu_{SG}/\mu_0)+c$: i valfordelinga har landskapet ein del agentane ber gjennom vurderinga, og ein del grammatikken og substratet ber utan vurdering.
 \end{folgje}
 
 \begin{teorem}[Kovarians]
@@ -240,7 +240,7 @@ Vurderinga $\Phi$ er ein sum, og i ein sum kan små gevinstar hos mange vege opp
 
 Læra er eit forskingsprogram. Den harde kjernen er femtuppelet og påstandane som ber det: at generering, vekting og gjennomføring er ulike ledd; at prioritering, estimat og kapasitet er ulike årsaker som sviktar på kvar sin måte; at val og følgje krev kvar si prøve; og at alt dette gjeld same kva agenten er laga av, og på kvar skala. Hjelpehypotesane (formrom og aksar, additivitet, kjernelikninga, grunnfordelinga og den eksponentielle valmodellen, måla for omhug, omsorg, kapasitet og avvik) kan fellast utan at kjernen fell. Eit skifte er framgang når det føreseier eit nytt utfall som så vert funne; eit skifte som berre bergar kjernen, vert ført opp som tap. Programmet står på desse føreseiingane, kvar fastsett før utfallet:
 \begin{enumerate}
-\item Forholdet mellom sannsyna for to former endrar seg ikkje når andre alternativ kjem til eller fell bort.
+\item Når forholdet mellom grunnvektene står fast, endrar ikkje forholdet mellom sannsyna for to former seg når andre alternativ kjem til eller fell bort.
 \item Når éi fri vekt aukar litt, flyttar kvart estimert avvik seg i middel så mykje som kovariansen målt før endringa seier, agent for agent.
 \item Forteiknet på kovariansen mellom estimat og faktisk avvik, målt før valet, føreseier om meir fri vekt på estimatet minskar eller aukar den faktiske skaden.
 \item Spreiinga langs ein akse fell med prioriteringa etter ein eksponent som følgjer av avviksmålet og er oppgjeven før prøva.
@@ -249,7 +249,7 @@ Læra er eit forskingsprogram. Den harde kjernen er femtuppelet og påstandane s
 \item Blindskap, likegyldigheit og avmakt vert retta av ulike inngrep: meir kapasitet rettar ikkje likegyldigheit, og meir prioritering rettar ikkje avmakt.
 \item Svarkurva flyttar seg ikkje når berre vekta til biletet vert endra. Stig ho, minskar meir fri vekt på biletet det faktiske avviket hos den andre.
 \item Der spenninga er delt, endrar ikkje forma seg med kven som avgjer. Der kanalen mellom delane vert broten, held kvar del sitt eige medan det felles haldet fell.
-\item Når steg, vurdering og hald er fastsette kvar for seg, gjev ikkje eit fjerde ledd betre føreseiingar om nye tilfelle.
+\item Når steg, vekting og hald er fastsette kvar for seg, gjev ikkje eit fjerde ledd betre føreseiingar om nye tilfelle.
 \item Stilkategoriar som er fastsette utan å sjå på formmåla, føreseier nye former betre enn materialet, med like mange parametrar.
 \item Tradisjonar utan overføring, men under same vilkår, ligg nærare kvarandre enn tilfeldig vandring frå same start gjev.
 \end{enumerate}

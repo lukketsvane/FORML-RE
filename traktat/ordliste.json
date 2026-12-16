@@ -666,7 +666,7 @@
         "Valteori",
         "Statistikk"
       ],
-      "connection": "Valmodellen i 6.6 har denne eigenskapen. Teksten gjer han til ei prøve modellen kan falle på."
+      "connection": "Ved fast forhold mellom grunnvektene har valmodellen i 6.6 denne eigenskapen. Teksten gjer han til ei prøve modellen kan falle på."
     },
     {
       "id": "variasjonell-inferens",
