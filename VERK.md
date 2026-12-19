@@ -56,7 +56,7 @@ Start med [Å snakke om form](studiar/helleristingar/a-snakke-om-form/a-snakke-o
 
 ## Kritikk, forteljingar og lyd
 
-Kven vert ståande i regnet, og kven kan kvile i byen? [Leskuret som ikkje gjev le](https://github.com/lukketsvane/design/blob/main/writing/case-01-leskuret.md) og [Benken du ikkje kan liggje på](https://github.com/lukketsvane/design/blob/main/writing/case-02-benken.md) er utkast i [programmet for norsk industridesign](https://github.com/lukketsvane/design).
+Kven kan kvile i byen? [Benken du ikkje kan liggje på](https://github.com/lukketsvane/design/blob/main/writing/case-02-benken.md) er eit utkast i [programmet for norsk industridesign](https://github.com/lukketsvane/design).
 
 | Tekst | Opptak eller manus |
 | --- | --- |
