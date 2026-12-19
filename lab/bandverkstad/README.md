@@ -1,7 +1,7 @@
 # Bandverkstaden
 
 Fyrste utgåve (0.1, 14. desember 2026) av instrumentet for ornamentprøva i «Who pays for form?», kapittel 7.
-Sida ligg på https://claude.ai/artifact/18DUDUf5mCxXarXFqBXTwD og er privat til eigaren deler henne. Kjelda er `index.html` i denne mappa.
+Opne [index.html](index.html) lokalt i ein nettlesar. [Artikkelen](../../tekstar/who-pays-for-form/who-pays-for-form.pdf) forklarer kvifor reiskapen vert bytt.
 
 Instrumentet avgjer ingenting. Det spør berre om det står att ein rest i banda når verktøyet og smaken til makaren er trekte frå. Éi økt gjev 16 band. Den registrerte prøva krev om lag 8 000 per verktøy.
 

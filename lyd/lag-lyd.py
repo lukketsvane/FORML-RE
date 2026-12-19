@@ -133,7 +133,6 @@ TEKSTAR = {
     "gravgaaver": ("Charon", NARRATOR),
     "saken": ("Puck", HOYRESPEL),
     "oneida": ("Charon", MORK),
-    "grunnlaget": ("Puck", KOMITE),
     "disputasen": ("Puck", DISPUTAS),
     "detevigemotet": ("Puck", KOMITE),
 }

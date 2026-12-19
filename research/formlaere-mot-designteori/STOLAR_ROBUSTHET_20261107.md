@@ -4,7 +4,7 @@ Utforskande arbeid, 7. november 2026. Dette er ikkje direkte testing av valmodel
 
 **Kjelde:** STOLAR api.json, generert 2026-03-19T17:22:14Z. SHA-256 for den analyserte fila: 29e478099eaf1b707fbd327a72396db7ba290677ba85993736ab2bbec12a73e6.
 
-Råarkiv: https://drive.google.com/drive/folders/1Bb11vGgjzpk-kNcuegjqYK7hHOtJsrP2
+Råarkivet er privat. Den [opne databasen](https://github.com/lukketsvane/stolar-db) kan ha ei anna utgåve av fila. Kontroller SHA-256 før samanlikning.
 
 Utgangspunkt: 2 300 registreringar, 2 048 ulike objekt-ID-ar, 1 598 i målegyldig utval. Av desse har 663 registrert produksjonsteknikk og 326 registrert stil. Før 1900 er det 1 048 objekt (1 041 V&A, 7 Nasjonalmuseet), frå 1900 er det 550 (500 V&A, 50 Nasjonalmuseet).
 
