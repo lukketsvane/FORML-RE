@@ -1,0 +1,53 @@
+{
+ "all": {
+  "steps": 2821,
+  "sketches": 1581,
+  "w": 0.4271176345399159,
+  "m1": 0.5920184896893596,
+  "gain": 39.95011347010177,
+  "alpha": 0.49400000000000005,
+  "carvings": 27691,
+  "law": 0.9320314908995789,
+  "from_strokes": 0.9904244316669265,
+  "misplaced": 0.02656086537616368,
+  "misplaced_law": 0.08004408773723563
+ },
+ "1.0": {
+  "steps": 992,
+  "sketches": 652,
+  "w": 0.5414018074085828,
+  "m1": 0.7777327579368613,
+  "gain": 21.366154175255815,
+  "alpha": 0.48400000000000004,
+  "carvings": 7944,
+  "law": 0.8191189617233667,
+  "from_strokes": 0.9901492240483473,
+  "misplaced": 0.029903620955784364,
+  "misplaced_law": 0.13909441956428753
+ },
+ "1.5": {
+  "steps": 777,
+  "sketches": 497,
+  "w": 0.5797715047024037,
+  "m1": 0.7943263287758073,
+  "gain": 18.164504566532173,
+  "alpha": 0.47400000000000003,
+  "carvings": 4954,
+  "law": 0.779004330873151,
+  "from_strokes": 0.9845690414891537,
+  "misplaced": 0.03185569514832285,
+  "misplaced_law": 0.1618876489962931
+ },
+ "after": {
+  "elsewhere": 0.1594309824598455,
+  "beside": 0.41537819620199645
+ },
+ "verdict": {
+  "G the figure": true,
+  "H it stays": true,
+  "I anywhere, joints clear": true,
+  "J strokes to stones": true,
+  "K strict to strict": true,
+  "L half the misplaced": true
+ }
+}
