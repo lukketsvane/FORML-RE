@@ -1,0 +1,23 @@
+{
+ "mammals": 546,
+ "kin": 12,
+ "names": [
+  "Budorcas taxicolor",
+  "Capra aegagrus hircus",
+  "Capra aegagrus hircus",
+  "Capra ibex",
+  "Capra nubiana",
+  "Nilgiritragus hylocrius",
+  "Oreamnos americanus",
+  "Ovis aries",
+  "Ovis aries",
+  "Ovis canadensis",
+  "Rupicapra pyrenaica",
+  "Rupicapra rupicapra"
+ ],
+ "clear": 3,
+ "on_one_line": 4,
+ "carved_would_give": 9.225600038770382,
+ "p": 0.0007859040915445052,
+ "carved": 3101
+}
