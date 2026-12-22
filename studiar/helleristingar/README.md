@@ -9,7 +9,7 @@ Prøvene på skipa i nordisk bergkunst. Data og atlas ligg i [petroglyf.iverfinn
 | `utforskingar/` | *Fem utforskingar* (U1–U5): PDF, plater, resultat og `kode/`. |
 | `utforskingar/hender/` | *For like til å vere kopiar av kopiar*: registratorprøva. `kode/bygg_hender.py` byggjer PDF-en. |
 | `utforskingar/levin/` | *Det Levin ville ha gjort*, med den avgjerande prøva (kap. 9–10, `d1_*`, `d2_*`). |
-| `ein-regel-tre-tal/` | *Form comes first* (på engelsk): éin regel, 82 former og åtti tusen figurar på berg. PDF, `kjelde/`, dei fem førehandsregistreringane, `resultat/` og `kode/`. |
+| `ein-regel-tre-tal/` | *Form comes first* (på engelsk): éin regel, 82 former og åtti tusen figurar på berg. PDF, `kjelde/`, dei seks førehandsregistreringane, `resultat/` og `kode/`. |
 
 ## Køyre koden
 
@@ -31,3 +31,4 @@ Kopier `ein-regel-tre-tal/kode/` til ei tom mappe under namnet `work`, og køyr 
 - Skripta ventar dei to repoa i `/home/user/`. Ligg dei ein annan stad, køyr fyrst `sed -i 's#/home/user/#/sti/til/#' work/*.py`.
 - Samanlikningane treng to mapper til ved sida av `work/`. `ext/quickdraw/` og `ext/phylopic/` lagar du tomme, og fyller med `qd_get.py`, `phylo.py`, `phylo2.py` og `phylo_plant.py`. I `icons/` ligg seks pakkar med ikon og ei skrift med hieroglyfar frå npm, og `signs.py` seier kva dei heiter.
 - `former.csv.gz` seier korleis kvar figur er lesen, `lesingar.csv` kva dei tre som såg etter namna, svara, og `figurar.csv` kva figur som er teikna kvar i artikkelen. Identifikatorane er dei same som i Petroglyf-databasen.
+- `hus-prova.txt` er utskrifta frå den eine køyringa på dei 42 byane i den sjette førehandsregistreringa, og `hus.csv.gz` seier korleis kvar bygningsplan er lesen. Omrissa er frå OpenStreetMap: © OpenStreetMap contributors, ODbL 1.0.

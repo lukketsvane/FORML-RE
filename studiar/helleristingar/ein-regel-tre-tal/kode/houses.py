@@ -1,5 +1,5 @@
 """What buildings are for, weighed. Plans with six to twelve limbs from OpenStreetMap, read by city.py. usage: houses.py <file with one city a line> ; prints the outcome of each prediction."""
-import sys;sys.path.insert(0,'work')
+import sys,os;sys.path.insert(0,'work')
 from joints import *
 from function import table
 from joblib import Parallel,delayed
