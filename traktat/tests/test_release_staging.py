@@ -197,6 +197,38 @@ class ReleaseStaging(unittest.TestCase):
         self.assertIn("ressursar", published)
         self.assertIn("/stolen-i-profil/", (self.dist / "service-worker.js").read_text())
 
+    def test_standalone_edition_keeps_the_chair_pages_but_not_the_short_readers(self):
+        (self.root / "edition.json").write_text('{"traktatform": true}')
+        (self.root / "ressursar.json").write_text(
+            '[{"tittel": "stolen i profil", "url": "/stolen-i-profil/"}, {"tittel": "stol-db", "url": "/stol-db/"}]')
+        pages = self.root / "ressurssider"
+        pages.mkdir()
+        for path in (self.site / "reader.html", self.site / "stol-db.html", pages / "stolen-i-profil.html"):
+            path.write_text('<!doctype html>@@SOURCE_HASH@@<a href="/kortversjon/">tl;dr</a>')
+        with zipfile.ZipFile(self.pdf / "formlaere-latex.zip", "w") as archive:
+            archive.writestr("merknader.pdf", b"Companion.")
+        self.doc.update(traktatform=True, sourceHash=source_hash(self.root))
+        outputs = {name: build.digest(self.pdf / name) for name in ("formlaere.pdf", "formlaere-latex.zip")}
+        with patch.object(build, "require_fresh_pdf", return_value={"outputs": outputs}):
+            build.build_web(self.doc)
+        front = (self.dist / "index.html").read_text()
+        worker = (self.dist / "service-worker.js").read_text()
+        for name in ("stol-db", "stolen-i-profil"):
+            with self.subTest(name=name):
+                target = self.dist / name / "index.html"
+                self.assertTrue(target.is_file(), "The page is no longer published")
+                published = target.read_text()
+                self.assertIn(self.doc["sourceHash"], published)
+                self.assertIn('href="/stol-db/"', published)
+                self.assertIn('href="/stolen-i-profil/"', published)
+                self.assertNotIn("/kortversjon/", published)
+                self.assertIn('"/' + name + '/"', worker)
+                self.assertNotIn("/" + name + "/", front)
+        for name in ("kort", "kortversjon", "kortversjon.css"):
+            with self.subTest(name=name):
+                self.assertFalse((self.dist / name).exists())
+                self.assertNotIn("/" + name, worker)
+
     def test_resource_page_without_source_placeholder_is_rejected(self):
         pages = self.root / "ressurssider"
         pages.mkdir()

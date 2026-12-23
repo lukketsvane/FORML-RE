@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceHash": "cd681f95439b89ff01ab8c608c084d02e1f9da61f635b4a99d3119183b67e8a0",
+  "sourceHash": "9a6385a0f916cce840c1063f0d7d53cc1566349f7500c1833e61d4374e56d30b",
   "inputs": {
     "edition.json": "00f4a31a6dbe016c41bc6c9b5a5efe4cdc1bcf47c2f08241a0276b9c358b246b",
     "engelsk/afterword.tex": "d173843cc0fb1a05050300127e0510e89028ad3e62569464fc14c0edde5f2971",
@@ -46,7 +46,7 @@
     "nettstad/reader.js": "a2c43099f20b7e059415bd05bd57d4da1c24f34e8dced6dba9682dd264cc8475",
     "ordliste.json": "076551a96e6ade3f55fa5147fd156bcda264ec8ce631d7762ddc6c9c4e04f7ed",
     "requirements-build.txt": "6633e5ad1401cc1fbaae9f7b40640a441778946f653eba6b99486219e470c248",
-    "scripts/build.py": "33287c6a1aa2ab01ae802d5af2d3c1d73d826caafa9484df5d924595bf4e7935",
+    "scripts/build.py": "c72689188e393c5a5198563c8a18dc836717802fc2e89d4a0c0ab36ddb3d676c",
     "scripts/content.py": "51b82c68e3e0f6e3398bba82c40635522db9e95d9a0fed563958681ae5cd78a8",
     "scripts/latex_source.py": "fd85ad1588ff2ea808040784c92b6ae89181ed1c3cd01e048552fb77a0390c7d",
     "scripts/render_latex.py": "e41512fa5fbe162592164634747cd2f0855f8a6e98341b3127eae0325be8c09f",
@@ -58,13 +58,13 @@
     "vercel.json": "486eb3b93b98cf6c8795127bed0822161e4dc062cf56da247f049964430574f8"
   },
   "outputs": {
-    "formlaere.pdf": "aba0e888ebadf0df03752fae1135a6090023136d01680e66f9ed7521828f8b51",
-    "formlaere-latex.zip": "f9e82aebb639107fb5170c3eacb62ce4f31b0dbba08794a7b591414f7bc4a618",
-    "merknader.pdf": "ca53c2060739e9e042df7d373914ad584a7d2ad428487278d1f36e638a6f5192",
-    "formlaere-samla.pdf": "7fed0375303f62eb877ac7cf263beb47a03fa5a87cc2c2de39b440eb7876cd51",
-    "formlaere-en.pdf": "8c0724452a5bbd97afa841ff2058ef3fbec132c4b0df07d54058ff31936e522c",
-    "formlaere-en-notes.pdf": "be2e1ecad88db3e1406bed5335a53b29b89cf8fbd19e0dd03658462a6ed78209",
-    "formlaere-parallell.pdf": "279a7fec24bf0f29304a542272dd2fbc936d222b8a2e4cd6216c2bd37cbd2fcd"
+    "formlaere.pdf": "173367391912829baee71f79ebe03666765ca43d3318be3321871f91963c2e46",
+    "formlaere-latex.zip": "b58b8c65a0977ee0d55f0a647de6300ad3a9b85a91d58f676a3112ac89d412b4",
+    "merknader.pdf": "700b9f32b40f112ae914ff8180ec7cfee8e4c52d769b6a418d483e7da0742126",
+    "formlaere-samla.pdf": "a66db6cf4e7336387740b6d694c0e85758469deaf4b90eb264706008c4e25b90",
+    "formlaere-en.pdf": "63cb97f419e5c76f343619c4127546391919fd2538296299f9404a77815fe02c",
+    "formlaere-en-notes.pdf": "f4d32fa1e6f6cd4765d7a83df6fafa2bbd0fbed5e2496c70569dcd23709c3eac",
+    "formlaere-parallell.pdf": "e25c7f517b1ab78d2f7f2ea38e7601adc0abdd3b7f7a42e47e9f90c9c0c401d4"
   },
   "quality": {
     "pages": 64,

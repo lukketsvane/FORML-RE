@@ -504,8 +504,8 @@ def require_fresh_pdf(doc: dict) -> dict:
     return manifest
 
 
-def page(template: str, doc: dict) -> str:
-    if doc.get("traktatform"):
+def page(template: str, doc: dict, resource: bool = False) -> str:
+    if doc.get("traktatform") and not resource:
         import re
         notes = '<a href="/traktat/merknader.pdf" type="application/pdf">Merknader</a>'
         title = '<a href="/traktat/' + JOINED + '" type="application/pdf">formlære</a>'
@@ -521,7 +521,10 @@ def page(template: str, doc: dict) -> str:
     )
     pdf = '<a href="/traktat/formlaere.pdf" download="formlære.pdf" type="application/pdf">formlære.pdf</a>'
     menu = '<details class="resources"><summary>ressursar</summary><span class="resources-list">' + pdf + links + "</span></details>"
-    return template.replace("@@SOURCE_HASH@@", doc["sourceHash"]).replace(">tl;dr</a>", ">tl;dr</a>" + menu, 1)
+    text = template.replace("@@SOURCE_HASH@@", doc["sourceHash"])
+    if doc.get("traktatform"):  # The standalone edition has no short reader to link to.
+        return text.replace('<a href="/kortversjon/">tl;dr</a>', menu, 1)
+    return text.replace(">tl;dr</a>", ">tl;dr</a>" + menu, 1)
 
 
 def build_web(doc: dict) -> None:
@@ -534,7 +537,6 @@ def build_web(doc: dict) -> None:
         if template.count("@@SOURCE_HASH@@") != 1:
             raise ValueError("Reader source-hash placeholder is missing or duplicated")
         (stage / "index.html").write_text(page(template, doc), encoding="utf-8")
-        resource_pages = []
         if not doc.get("traktatform"):
             short_template = (ROOT / "nettstad" / "kort.html").read_text(encoding="utf-8")
             if short_template.count("@@SOURCE_HASH@@") != 1:
@@ -546,22 +548,23 @@ def build_web(doc: dict) -> None:
                 raise ValueError("MathML short reader source hash placeholder missing or duplicated")
             (stage / "kortversjon").mkdir()
             (stage / "kortversjon" / "index.html").write_text(page(math_template, doc), encoding="utf-8")
-            chair_template = (ROOT / "nettstad" / "stol-db.html").read_text(encoding="utf-8")
-            if chair_template.count("@@SOURCE_HASH@@") != 1:
-                raise ValueError("Chair database page source hash placeholder missing or duplicated")
-            (stage / "stol-db").mkdir()
-            (stage / "stol-db" / "index.html").write_text(page(chair_template, doc), encoding="utf-8")
-            # Resource pages live outside the fingerprinted source tree: they are not part of the edition,
-            # so their data can be refreshed without a new print release. Each becomes /<file stem>/.
-            resource_directory = ROOT / "ressurssider"
-            for resource_template in sorted(resource_directory.glob("*.html")) if resource_directory.is_dir() else []:
-                resource_text = resource_template.read_text(encoding="utf-8")
-                if resource_text.count("@@SOURCE_HASH@@") != 1:
-                    raise ValueError("Resource page source hash placeholder missing or duplicated: " + resource_template.name)
-                (stage / resource_template.stem).mkdir()
-                (stage / resource_template.stem / "index.html").write_text(page(resource_text, doc), encoding="utf-8")
-                resource_pages.append("/" + resource_template.stem + "/")
             shutil.copyfile(ROOT / "nettstad" / "kortversjon.css", stage / "kortversjon.css")
+        chair_template = (ROOT / "nettstad" / "stol-db.html").read_text(encoding="utf-8")
+        if chair_template.count("@@SOURCE_HASH@@") != 1:
+            raise ValueError("Chair database page source hash placeholder missing or duplicated")
+        (stage / "stol-db").mkdir()
+        (stage / "stol-db" / "index.html").write_text(page(chair_template, doc, resource=True), encoding="utf-8")
+        # Resource pages live outside the fingerprinted source tree: they are not part of the edition,
+        # so their data can be refreshed without a new print release. Each becomes /<file stem>/.
+        resource_pages = []
+        resource_directory = ROOT / "ressurssider"
+        for resource_template in sorted(resource_directory.glob("*.html")) if resource_directory.is_dir() else []:
+            resource_text = resource_template.read_text(encoding="utf-8")
+            if resource_text.count("@@SOURCE_HASH@@") != 1:
+                raise ValueError("Resource page source hash placeholder missing or duplicated: " + resource_template.name)
+            (stage / resource_template.stem).mkdir()
+            (stage / resource_template.stem / "index.html").write_text(page(resource_text, doc, resource=True), encoding="utf-8")
+            resource_pages.append("/" + resource_template.stem + "/")
         for name in ("reader.css", "reader.js"):
             shutil.copyfile(ROOT / "nettstad" / name, stage / name)
         data = stage / "traktat"
@@ -597,7 +600,7 @@ def build_web(doc: dict) -> None:
                     "/traktat/formlaere.pdf", *["/icons/" + p.name for p in sorted((stage / "icons").glob("*.png"))],
                     *["/traktat/illustrations/" + figure["file"] for figure in doc["figures"]]]
         if doc.get("traktatform"):
-            precache = [item for item in precache if item not in {"/kort/", "/kortversjon/", "/stol-db/", "/kortversjon.css"}]
+            precache = [item for item in precache if item not in {"/kort/", "/kortversjon/", "/kortversjon.css"}]
             precache += ["/traktat/merknader.pdf", "/traktat/" + JOINED]
         worker = (pwa / "service-worker.template.js").read_text(encoding="utf-8")
         worker = worker.replace("__SOURCE_HASH__", doc["sourceHash"]).replace("__PRECACHE_ASSETS__", json.dumps(precache))
