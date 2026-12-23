@@ -52,7 +52,7 @@ class Element {
 
 function descendants(element) { return [element, ...element.children.flatMap(descendants)]; }
 
-async function reader({ mathText, mathematics = {}, extraSource = false, status = 't', figures = [] } = {}) {
+async function reader({ mathText, mathematics = {}, extraSource = false, status = 't', figures = [], tractate = false } = {}) {
   const props = [
     { n: '1', status: 'd', paragraphs: ['Form med kjelde.[[kjelde:7]] Sjå (1.1).'], notes: ['note-one'] },
     { n: '1.1', status, paragraphs: ['Ein utfyllande proposisjon.'], notes: [] },
@@ -75,6 +75,15 @@ async function reader({ mathText, mathematics = {}, extraSource = false, status 
     data.props[0].paragraphs[0]+='[[kjelde:110]]';
     data.notes[0].sources.push('110');
     data.glossary[0].sources.push('110');
+  }
+  if(tractate){
+    data.traktatform=true;
+    data.apparatusPropositions=['1.1111'];
+    for (const token of data.tokens.slice(0, 2)) token.part = 'foreword';
+    data.tokens.push({ kind: 'heading', text: 'Etterord', part: 'afterword' },
+      { kind: 'paragraph', text: 'Eit ord attpå.[[kjelde:7]]', part: 'afterword' },
+      { kind: 'heading', text: 'Nedst på arket', part: 'afterword' },
+      { kind: 'paragraph', text: 'Den siste lina.', part: 'afterword' });
   }
   const document = new Element('document'); document.body = new Element('body');
   const read = new Element('main'); read.id = 'read'; read.scrollTop = 0;
@@ -391,4 +400,25 @@ test('shared figure captions remain visible and original images can be opened at
   assert.equal(link.rel, 'noopener noreferrer');
   assert.match(link.getAttribute('aria-label'), /full storleik/);
   assert.equal(visible.textContent, caption);
+});
+
+test('tractate form shows foreword, propositions and afterword, with sources in the companion', async () => {
+  const app = await reader({ tractate: true });
+  const blocks = app.stream.children;
+  assert.deepEqual(blocks.slice(0, 2).map(node => [node.tagName, node.className, node.id]), [
+    ['H2', 'section-title', 'introduksjon'], ['P', 'plain-paragraph', undefined]]);
+  assert.ok(blocks[2].classList.contains('proposition-section'), 'The reading code belongs to the companion');
+  assert.deepEqual(blocks.slice(3).map(node => [node.tagName, node.className, node.id]), [
+    ['H2', 'section-title', 'del-etterord'], ['P', 'plain-paragraph', undefined],
+    ['H3', 'essay-title', 'del-nedst-på-arket'], ['P', 'plain-paragraph', undefined]]);
+  assert.equal(app.byId('ordliste'), undefined);
+  assert.equal(app.byId('notat'), undefined);
+  assert.equal(app.note, undefined, 'Note numbers belong to the companion');
+  assert.deepEqual(app.nodes.filter(node => node.classList.contains('prop')).map(node => node.id), ['1', '1.1', '1.11', '1.111'],
+    'Proofs and examples belong to the companion');
+  assert.equal(descendants(app.byId('1')).some(node => node.classList.contains('source-ref')), false);
+  const source = descendants(blocks[4]).find(node => node.tagName === 'A');
+  assert.equal(source.href, '/traktat/merknader.pdf#nameddest=referanse-7');
+  source.dispatch('pointerenter', { pointerType: 'mouse' });
+  assert.ok(app.preview.children[1].textContent.includes('Ei fullstendig bibliografisk kjelde.'));
 });

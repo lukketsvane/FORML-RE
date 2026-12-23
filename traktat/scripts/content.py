@@ -82,6 +82,12 @@ def _number_key(number: str) -> tuple[int, str]:
 def input_manifest(root: Path) -> dict[str, str]:
     root = root.resolve()
     paths = {root / name for name in (*CANONICAL, "vercel.json", "requirements-build.txt")}
+    edition_path = root / "edition.json"
+    tract = edition_path.is_file() and json.loads(edition_path.read_text(encoding="utf-8")).get("traktatform")
+    for name in ("foreord.tex", "merknader.tex", "etterord.tex"):
+        if (root / "tekst" / name).is_file():
+            paths.add(root / "tekst" / name)
+    paths.update(path for path in (root / "engelsk").glob("*") if path.suffix in {".tex", ".json"})
     for folder in ("scripts", "layout", "nettstad"):
         directory = root / folder
         if not directory.exists():
@@ -94,6 +100,17 @@ def input_manifest(root: Path) -> dict[str, str]:
                 continue
             if path.suffix in {".pyc", ".pyo", ".log", ".aux", ".pdf", ".tex~"} or path.name.startswith("."):
                 continue
+            if tract:
+                # The separate edition uses just the reader and the published
+                # illustrations listed below. Historical resources stay in git.
+                if relative.parts[:2] == ("nettstad", "illustrations"):
+                    continue
+                if relative.as_posix() in {
+                    "nettstad/kort.html", "nettstad/kortversjon.tex", "nettstad/kortversjon.css",
+                    "nettstad/kortversjon.html", "nettstad/stol-db.html", "scripts/render_kortversjon.py",
+                    "scripts/migrate_published.py",
+                }:
+                    continue
             paths.add(path)
     figure_path = root / "figurar.json"
     if figure_path.exists():
@@ -117,6 +134,25 @@ def source_hash(root: Path) -> str:
     return manifest_hash(input_manifest(root))
 
 
+def proposition_partition(document: dict) -> tuple[list[dict], list[dict]]:
+    """Partition presentation only; the canonical manuscript remains complete."""
+    selected = document.get("apparatusPropositions", [])
+    if (not isinstance(selected, list) or any(not isinstance(n, str) for n in selected)
+            or len(selected) != len(set(selected))):
+        raise ValueError("Apparatus proposition addresses must be a unique list of strings")
+    props = document["props"]
+    numbers = {prop["n"] for prop in props}
+    if set(selected) - numbers:
+        raise ValueError("Unknown apparatus proposition address")
+    if selected and not document.get("traktatform"):
+        raise ValueError("Apparatus propositions require the separate tractate edition")
+    if any("." not in n for n in selected):
+        raise ValueError("A main proposition cannot be relocated to the apparatus")
+    moved = set(selected)
+    return ([prop for prop in props if prop["n"] not in moved],
+            [prop for prop in props if prop["n"] in moved])
+
+
 def load_document(root: Path) -> dict:
     root = root.resolve()
     # A model may only carry the fingerprint of the files it actually read.
@@ -131,6 +167,40 @@ def load_document(root: Path) -> dict:
         raise ValueError("Unsupported glossary schema")
     from latex_source import parse_latex
     tokens, props, mathematics = parse_latex(source)
+    if edition.get("traktatform"):
+        # The numbered manuscript must be independently readable. The editor's
+        # apparatus has its own source and may never inject or renumber a thesis.
+        if ([t["kind"] for t in tokens[:2]] != ["title", "paragraph"]
+                or any(t["kind"] != "prop" for t in tokens[2:])):
+            raise ValueError("Only title, byline and propositions belong to the tractate")
+        companion = (root / "tekst" / "merknader.tex").read_text(encoding="utf-8")
+        extra, forbidden, additional_math = parse_latex(companion)
+        if forbidden or any(t["kind"] == "title" for t in extra):
+            raise ValueError("The apparatus cannot contain a second manuscript")
+        split = next(i for i, t in enumerate(extra)
+                     if t["kind"] == "heading" and t["text"] == "Teikn i modellen")
+        essays = {"foreword": [], "afterword": []}
+        for part, title, name in (("foreword", "Føreord", "foreord.tex"),
+                                  ("afterword", "Etterord", "etterord.tex")):
+            path = root / "tekst" / name
+            if not path.is_file():
+                continue
+            # The essays before and after the theses are printed in the tractate,
+            # but are no theses: they carry their own mark and can hold no address.
+            essay, numbered, essay_math = parse_latex(path.read_text(encoding="utf-8"))
+            if (numbered or not essay or essay[0] != {"kind": "heading", "text": title}
+                    or any(t["kind"] not in {"heading", "paragraph"} for t in essay)):
+                raise ValueError(f"The {part} holds one title, subheadings and paragraphs")
+            for token in essay:
+                token["part"] = part
+            additional_math.update(essay_math)
+            essays[part] = essay
+        tokens = (tokens[:2] + essays["foreword"] + extra[:split] + tokens[2:]
+                  + essays["afterword"] + extra[split:])
+        for k, item in additional_math.items():
+            if k in mathematics and mathematics[k] != item:
+                raise ValueError("Mathematics identifier collision")
+            mathematics[k] = item
     prop_order = {prop["n"]: index for index, prop in enumerate(props)}
     raw_notes = deepcopy(catalog.get("notes", []))
     ordered_notes = sorted(enumerate(raw_notes), key=lambda pair: (-1 if pair[1].get("section") == "foreword" else prop_order.get(pair[1].get("proposition"), len(props)), pair[0]))
@@ -168,6 +238,11 @@ def load_document(root: Path) -> dict:
                 "tokens": tokens, "props": props, "sources": sources, "notes": notes,
                 "figures": deepcopy(figures["assets"]), "glossary": deepcopy(glossary["entries"]),
                 "sourceAliases": deepcopy(catalog.get("aliases", {})), "mathematics": mathematics}
+    if edition.get("traktatform"):
+        document["traktatform"] = True
+    if "apparatusPropositions" in edition:
+        document["apparatusPropositions"] = deepcopy(edition["apparatusPropositions"])
+    proposition_partition(document)
     # Placement markers are only used for section notes. Proposition notes
     # already have a stable target and must not acquire duplicate placements.
     for note_id in explicit_note_occurrences:
@@ -196,11 +271,19 @@ def validate_document(document: dict, root: Path) -> None:
         raise ValueError("Propositions are not in logical address order")
     if any(prop.get("status") not in {"d", "a", "t", "i", "o"} or not prop.get("paragraphs") for prop in props):
         raise ValueError("Invalid proposition status or empty proposition")
+    before = set()
+    for prop in props:
+        if set(prop.get("grounds", [])) - before:
+            raise ValueError(f"{prop['n']} may rest only on propositions that stand before it")
+        before.add(prop["n"])
     token_props = [token for token in document.get("tokens", []) if token.get("kind") == "prop"]
     if token_props != props:
         raise ValueError("Proposition list and document stream disagree")
     headings = [token.get("text") for token in document["tokens"] if token.get("kind") == "heading"]
-    if headings.count("Føreord") != 1 or headings.count("Lesekode") != 1:
+    # The tractate may open on its first thesis, without a foreword.
+    forewords = headings.count("Føreord")
+    if (headings.count("Lesekode") != 1 or forewords > 1
+            or forewords == 0 and not document.get("traktatform")):
         raise ValueError("The shared foreword or reading code is missing or duplicated")
     glossary = document.get("glossary")
     if not isinstance(glossary, list):

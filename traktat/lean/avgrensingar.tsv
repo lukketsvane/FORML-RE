@@ -1,0 +1,637 @@
+1	Her fastset forfattaren kva ordet form skal gjelde. Eit prov kan undersøkje følgjene av dette valet.
+1.01	Gjeld skilnad mellom to ledd i same samanlikning. Ein relasjon kan òg knyte eit ledd til seg sjølv, men det gjev ingen skilnad.
+1.011	Den som dreg ein strek der ingenting var skilt, har laga ein skilnad og ikkje synt nokon. Kva ein bestemt strek gjer, må prøvast på staden.
+1.012	Det som vert halde utanfor, treng ingen ha nemnt. Er ingenting utanfor, er ingenting skilt ut (1.01).
+1.02	Ein funksjon som skil to tilfelle, er berre den enklaste utgåva av ei ordning.
+1.021	Kva som skal telje som del, må kunne finnast att i den valde strukturen.
+1.0211	Dei to trekantane er dei diagonalen deler kvadratet i. Oppdelinga av den fylte flata er ikkje formalisert.
+1.1	Formverda er her det realiserte. Det som berre er mogleg, kjem inn i 1.222.
+1.11	Eit ombyte av to ledd er vitnet: lista er uendra, og ordninga er ei anna.
+1.12	Dette er kriteriet for kva som skal telje som same konfigurasjon i ei bestemt skildring.
+1.121	Todelinga brukar klassisk logikk etter at tidspunkt og kriterium er fastsette. Ho avgjer ikkje kva som er ferdig.
+1.13	Operasjonen er her overgangen frå éin konfigurasjon til ein annan. Kva som driv han og kor lang tid han tek, seier definisjonen ikkje.
+1.131	Gjeld når alt er med, også det me måler frå. Flyttar me ein del og lèt resten stå, er konfigurasjonen ein annan.
+1.14	Eit krav til ei forklaring. Prøva er om forklaringa òg bind kva som kunne ha hendt.
+1.141	Gjeld forklaring i den tydinga 1.14 gjev ordet. Å gjere greie for ein einskild konfigurasjon utan alternativ er å skildre han.
+1.142	Nødvendig gjeld her berre under dei oppgjevne vilkåra. Kvifor vilkåra gjeld, krev si eiga forklaring.
+1.2	Udelt tyder ikkje udeleleg. Valet av nivå seier ingenting om kva nivå som er det rette.
+1.201	Berre følgja av at kvart nivå kan delast vidare er kontrollert. Fysisk delbarheit er ein eigen føresetnad.
+1.202	Påstanden om kva ei endeleg eller uendeleg oppdeling kan forklare, krev ei filosofisk grunngjeving.
+1.203	Ordet substans får her ei særskild tyding. Dette set ingen målbar verdi på den indre naturen.
+1.21	Definisjonen gjer det naudsynt å oppgje kva samband ein samanliknar.
+1.211	Gjeld på det valde nivået. Vel ein eit lågare nivå, kan det som bind to delar, sjølv vere ein del.
+1.2111	På ei orientert line er breidd og midtpunkt bestemte av dei to koordinatane. Tillet me kryssing, må me skilje retta og absolutt breidd.
+1.212	Kva som tel som samanheng og kva som tel som eigenskap ved delane, følgjer av nivået me har valt.
+1.2121	Ombytet krev at dei to delane står i ulike tilhøve til resten. Utbytet krev at kvar ny del går inn i dei same relasjonane som den gamle.
+1.2122	Eit eintydig svar lèt seg føre gjennom eit mål nett når det er konstant på kvar mengd med same måleverdi. Kva årsaka er, krev meir.
+1.213	For å bruke definisjonen må ein seie kva som tel som attkjenning mellom to forløp.
+1.2131	Gjeld mønsteret i heile konfigurasjonen. Ein del kan ha eit mønster for seg på eit lågare nivå, slik ein tone med indre puls har.
+1.2132	Summen er ein verknad som ikkje kviler på rekkjefølgja. Ulike forløp kan difor gje same tal.
+1.21321	Reknar sommaren som ein fjerdedel av året. Tretten veker med førti timar og femtito veker med ti timar er begge 520.
+1.214	Kva som er kroppen til eit bestemt mønster, må visast gjennom den materielle verkemåten.
+1.2141	Same ledd kan ha kvar si rolle i to relasjonar. Materiell realisering krev ei uavhengig undersøking.
+1.22	I den formelle modellen krev valensen eit svar for kvar mogleg utfylling av alle dei andre plassane. Å kjenne berre para er svakare.
+1.221	Platene i 1.2215 er vitnet: kvart par slepp lyset gjennom, og alle tre i lag kan stengje det ute.
+1.2211	Eitt døme er nok til å vise at det kan hende. Når to byte er rette i lag, må prøvast i kvart tilfelle.
+1.22111	I dømet er diametrane til tapp og hol først 1 og 4, sidan 3 og 2. Kvar ny del lèt det stå att eit spelerom på 1 saman med den gamle motparten.
+1.2212	Når det finst minst éin plass, avgjer ei fullstendig liste over prøver på kvar plass kva kombinasjonar som duger. Det er ikkje krav om at lista er endeleg eller kjend.
+1.2213	Same svar gjeld kvart endeleg framhald, også der andre delar alt er bytte. Provet for ei heil oppbygging gjeld ei endeleg rekkje parvise samanføyingar med valfri rekkjefølgje teken inn i sjølve forma.
+1.2214	Når svaret skal vere nøyaktig, finst ei grovaste inndeling som gjev rett svar no og etter kvart mogleg steg. Ho treng ikkje ha endeleg mange delar. For valet av eit brukande grep, sjå 6.1237.
+1.2215	Gjeld eitt stengt hol i kvar plate. Stengjer alle det same holet, slepp lyset gjennom. Stengjer dei kvar sitt, er kvart par framleis ope og heile stabelen stengd.
+1.2216	Gjeld når kvar plate har nett eitt tett hol og det er like mange plater som hol. Med ei fjerde plate kan det vere stengt også etter at éi er teken ut.
+1.222	Dette er ein hypotese om det moglege. Vinkelhalveringa i 1.2224 gjev eitt tilfelle der me kjenner ei slik ordning.
+1.2221	Å følgje av er her å vere sann i kvar konfigurasjon der den valde relasjonen er med.
+1.2222	Følgja gjeld mellom relasjonane. Medvitet til den som vel, inngår ikkje i henne.
+1.2223	Seier at somme mønster verkar slik, ikkje kva for nokre. Kva dei verkar gjennom, er ikkje sagt her.
+1.2224	Vinkelmålet er det euklidiske. I begge hjørna vert π/2 delt i to vinklar på π/4.
+1.223	Gjeld kva som er mogleg, ikkje kva som kan nåast. Nye operasjonar kan opne vegar til former som alt låg i rommet.
+1.2231	Ei deling held somme former udelte og lèt andre gå tvers over delane. Kva deling som er den rette, seier setninga ikkje.
+1.22311	Kravet om hjørna gjer at sidene vert parallelle. Talet tre gjeld kvadrat som er teikna heilt ut av strekane.
+1.23	Postulatet seier kva substansen er, og kva ordet oppleving tyder her. At alt som finst, har medvit eller eit sjølv, følgjer ikkje (1.2333, 5.116).
+1.231	Måling er her eit samband mellom to ledd, det som måler, og det som vert målt. Val av storleik og målemetode høyrer til kvar einskild måling.
+1.2311	Ledda i ei måling har ein indre natur som alle andre ledd (1.203). At han er oppleving, er sett i 1.23. Målinga viser det ikkje.
+1.232	At ein storleik er utleidd, er noko anna enn at han kan målast direkte. Kva han står for, krev ei tolking av den fysiske teorien.
+1.2321	Ingen rekning på to like samlingar av måleresultat kan skilje dei. Kva som kan målast, står som vilkår.
+1.233	Ei måling har to ledd (1.231). Det som er kjent ved å vere det, har ikkje noko anna ledd å målast av.
+1.2331	Følgjer av 1.233: eit måleresultat er skilt frå den som les det. Om noko bestemt er ei oppleving, seier setninga ikkje.
+1.2332	Den som meiner at kvar oppleving òg har seg sjølv til innhald, eller at to kan ha kvarandre, treng ikkje endå eit ledd. Då fell slutninga i 1.2333.
+1.2333	Slutninga krev at ei oppleving av ei oppleving er ei ny oppleving. Kan ei oppleving ha seg sjølv til gjenstand, stoggar rekkja.
+1.2334	Rytmen er ein relasjon mellom tonar, og han er høyrd. At oppleving kan bere alle relasjonane i fysikken, følgjer ikkje av dette. Byggjer på 1.2131.
+1.234	Dette er eit prinsipp for å velje mellom tolkingar når dei målbare følgjene er like.
+1.2341	Gjeld kva eg kan kjenne. At ein ikkje-opplevande indre natur er umogleg, følgjer ikkje av at eg ikkje kjenner han.
+1.2342	Gjeld den indre naturen, ikkje åtferda. At den som måler, kjenner si eiga oppleving ved å vere henne, er ikkje ei måling.
+1.23421	Gjeld målinga åleine, for eg kan finne kva eg er ved å halde henne opp mot det eg kjenner. Steget frå denne eine tingen til alt anna er postulatet i 1.23, og 1.234 er grunnen til at eg tek det.
+1.2343	Dei to grensene høyrer til kvar sitt standpunkt. Setninga avgjer ikkje kva standpunkt som er rett.
+1.235	Innanfrå og utanfrå er to tilgangar til det same. At alt har ei innside nokon kjenner, følgjer ikkje av definisjonen.
+1.2351	Utsegna om materie som oppleving sett utanfrå brukar uttrykkeleg 1.23. Ein formell modell av samband eller sams substans provar ikkje denne ontologien eller ei grense for eitt opplevande sjølv.
+1.2352	Eit kjenneteikn ved alle ledd kan vere sams medan tilhøyrsla skiftar. Kvar eit sjølv tek slutt, er ikkje avgjort her.
+1.24	Eit felles domene kan romme åtskilde mønster. Modellen illustrerer eit skilje mellom felles grunn og åtskild tilgang, men etablerer korkje feltpostulatet eller eitt sams subjekt.
+1.241	Følgjer av 1.24. At ei bestemt omordning faktisk gjer to opplevingar til éi, er ikkje vist nokon stad i boka.
+1.242	Kviler på begge postulata, 1.23 og 1.24. Kvifor lovene er akkurat desse, er eit anna spørsmål.
+1.2421	Setninga følgjer av at ingenting er utanfor feltet. Korleis eit mogleg mønster får verknad, seier ho ikkje. Byggjer på 1.2223.
+1.243	Følgjer når ingenting er utanfor feltet. Å vere utan utside er ikkje det same som å vere tom. Byggjer på 1.242.
+1.2431	Føreset at dei to tilgangane i 1.235 er alle. Om nokon kjenner feltet slik, seier proposisjonen ingenting om.
+1.3	Operasjonane avgrensar klassen. Spør ein etter andre operasjonar, får ein andre klassar av dei same tinga.
+1.301	Korkje stoffet, opphavet eller spørsmålet om forma er realisert, avgjer kva som høyrer til klassen. Byggjer på 1.13.
+1.302	Med ein annan operasjon kan dei hamne i kvar sin klasse. Skal me tenne bål, duger berre pinnen.
+1.31	For å få eit bestemt rom må me seie kva former som høyrer til klassen.
+1.32	To konfigurasjonar med same struktur på det valde nivået (1.212) er eitt punkt. På eit anna nivå kan dei vere to.
+1.321	Ein projeksjon kan slå fleire posisjonar saman til éin. Då er skilnaden mellom dei ikkje lenger med.
+1.322	Forma er posisjonen i heile rommet. Å måle færre eigenskapar endrar ikkje henne, berre kva me kan skilje henne frå.
+1.3221	Spørsmålet er avgjort av målinga nett når alle tilfelle ho slår saman, gjev same svar på det.
+1.3222	Projeksjonen er vår, og forma er den same som før (1.322). Kor mykje det utelatne har å seie, må målast langs ein annan akse. Byggjer på 1.3221.
+1.3223	Breidd åleine slettar felles forskyving av kantane. Eit mål på midten vil skilje dei.
+1.323	Kva ein kan lese av måla er modellert. Slutninga om ein annan tilgang til det målte nyttar 1.235. Byggjer på 1.231.
+1.3231	Talet vert målt gjennom det folk seier og gjer. Setninga nektar ikkje at drag ved forma kan henge saman med talet.
+1.324	Same målte verdi kan liggje innanfor eitt krav og utanfor eit anna, så kriteriet høyrer med. Korleis avstanden vert målt, må vere oppgjeve for kvar akse.
+1.4	Historie og materiell tilgang er ulike opplysningar. Tilhøvet mellom dei kan skifte med tida.
+1.41	Arkivet kan skildrast som unionen av posisjonar som har vore realiserte fram til ei tid.
+1.411	Arkivet tek vare på kva som har vore realisert. Tidspunkt, opphav og rekkjefølgje krev eigne opplysningar.
+1.412	Arkivet er posisjonane som er eller har vore realiserte, ikkje det nokon har teke vare på.
+1.42	Ein forboden posisjon er logisk mogleg og materielt stengd. At me ikkje veit om nokon veg til ei form, gjer henne ikkje forboden.
+1.421	Ein forboden posisjon er med i formrommet. At me ikkje kan realisere han, kjem av vilkåra og ikkje av ordninga.
+1.422	At me har eit steg den eine vegen, seier ikkje at me har eitt attende. Kva steg me har, skiftar med reiskapen og med dei som kan bruke han. Byggjer på 1.13.
+1.4221	Gjeld når knusing er eitt av stega, og ingen av stega set skalet i hop att.
+1.423	Gjeld det forbodne som kjem av stoffet og energien me har for handa. Strir forma mot ei naturlov, hjelper korkje verktøy, energi eller stoff.
+1.43	Ein open posisjon er aldri realisert og har inga materiell sperre under dei oppgjevne vilkåra.
+1.431	Vegen har ei retning og gjeld under dei vilkåra som rår no. Kor lang tid eller kva kostnad stega har, seier definisjonen ikkje.
+1.4311	Den første overgangen inn er nødvendig. Samanheng inne i regionen gjev ikkje i seg sjølv ein slik overgang.
+1.5	At spørsmålet er stilt langs eitt omsyn, seier ingenting om dei andre. Kva som er kjent for ein, kan vere utenkt for ein annan.
+1.501	Oppfylling er eit tilhøve mellom form og kriterium. Ho avheng ikkje av kva nokon veit.
+1.502	Ein utegløymd akse kan ikkje fangast av ei inndeling som berre brukar dei valde aksane.
+1.51	Tanke og materiell tilgang kan variere kvar for seg. Dei to skilja er tilordna uavhengig av kvarandre.
+1.511	Gjeld den som lèt dei to skilja falle heilt saman. Ein kan òg blande dei berre langs somme omsyn.
+1.512	At ein støyter mot det forbodne, krev at ein prøver å gå dit. At grensa for det utenkte har flytt seg, ser ein først i ettertid.
+1.52	Det urealiserte kan vere kjent ved slutning når premissa gjeld i alle tilfella agenten held opne. Ei måling av det realiserte kan sjølv vere feil.
+1.521	Forma kan vere realisert utan at nokon har lese av resultatet. Då er spørsmålet framleis ope. Byggjer på 1.12.
+1.522	Kriteria kan ha ulike svar og ulik kunnskapsstatus på same form.
+1.53	Å vite at noko finst, gjev ikkje av seg sjølv eit døme på det.
+1.531	Gjeld det ein agent har tenkt ved eitt tidspunkt.
+1.54	Lista skil nokre grunnar til fråvær. Ho er inga uttømmande inndeling av faktiske årsaker.
+1.541	Fråværet åleine seier ikkje kva årsak det har. Då må ein vite kva som er prøvd, og under kva vilkår (1.522).
+1.55	Overgangane gjeld spørsmål som kan skifte status. Prov av ein mogleg overgang seier ikkje kor ofte han skjer.
+1.6	Kvart steg kan skrivast som ein regel som tek ut heile den eine forma og set inn den andre (1.61). Ein regel som skal gjelde fleire former, krev at dei har delforma sams.
+1.61	Ein starttilstand, ei mengd posisjonar og reglar er data for grammatikken.
+1.6101	Ei delform kan gå tvers over ei tidlegare deling. I den valde algebraen får me heile forma att om me set den same delen inn på same stad.
+1.6102	Startforma er sjølv med, for null steg er òg endeleg mange. Kor mange steg ei form krev, seier språket ikkje.
+1.6103	Dette gjeld reglar som berre les den noverande geometrien. Materialminne kan krevje ein rikare tilstand.
+1.611	Ein del kan gå tvers over skøyten mellom to som vart lagde saman. Forma hugsar ikkje kvar dei møttest.
+1.6111	Dei to strekane er rette og ligg på same line.
+1.62	Samanhengen mellom tilgjenge og språk gjeld den valde grammatikken. Kva reglar som historisk var i bruk, krev kjelder.
+1.621	Gjeld innanfor same klasse (1.3). Ein ny regel treng ikkje gje nokon ny form, og gjer han det, låg ho alt i rommet. Byggjer på 1.223.
+1.63	Vegen til ei form og kjennskapen til kva ho kan bere, kan vere uavhengige.
+1.64	Modellen brukar regulært lukka mengder. Han viser at dei tre operasjonane held seg i denne klassen. Kva flyttingar som er tillatne, må veljast i tillegg.
+1.641	Gjeld summen av former, der det som fell saman, vert eitt. Tal og vekter summerer seg på vanleg vis.
+2	Følgjer av dømet med opninga: dei same to kantane ber både rørsla som held breidda, og rørsla som held midten (1.2111, 1.213, 1.214). Kor mange mønster ein kropp ber, er ikkje sagt.
+2.001	Kva som tel som same kropp og same mønster, må vere fastsett først. Notasjonen seier ikkje at mønsteret alt verkar.
+2.002	Me held det første leddet i relasjonen fast og samlar alle mønster som svarar til det.
+2.0021	Det som verkar no, er ei nedre grense for det kroppen kan bere. Kor mykje meir han kan, seier setninga ikkje.
+2.0022	Flatmakkane i 2.00221 er vitnet. Kva som skil to bestemte kroppar, må prøvast i kvart tilfelle.
+2.00221	Skilnaden gjeld kor ofte det hender, ikkje kvart einskilt dyr.
+2.003	Innstiging er ei føreslått tolking av korleis eit mønster får verknad. Ein relasjon mellom mønster og kropp avgjer ikkje opphavet til mønsteret. Å finne vilkåra kan vere det meste av arbeidet.
+2.0031	Rekneskapen må vere rett for det eine forløpet. At mønsteret gjer ein skilnad, vert ikkje hevda. Det må prøvast mot eit anna mønster. Byggjer på 1.14.
+2.0032	Å kjenne delane og samanbindinga er ikkje å kjenne alt kroppen kan bere (2.0021).
+2.004	Fridomen er dei endringane som held alle dei valde mønstera fast. Kvart nytt krav vel ut ei delmengd av dei.
+2.0041	To uavhengige koordinatar bestemmer kantane eintydig. Held me begge fast, står det ingen fri forskyving att.
+2.01	At sannsyna er ulike, er eit postulat. Kva for ei av dei tillatne formene som er vanlegast, følgjer ikkje.
+2.011	At ei form aldri har vorte til, viser ikkje at ho er forboden (2.01). At nokre går att, kan kome av felles vilkår, av overføring mellom tradisjonar eller av måten formrommet er valt på, og må undersøkjast for seg.
+2.0111	Tala gjeld den geometriske modellen av sniglehus. Kva materielle vilkår som stengjer for ei form, må undersøkjast for seg.
+2.02	Her ligg eit krav om kva det er verdt å forklare. Skeivskap kan berre målast mot ei oppgjeven fordeling. Byggjer på 1.01.
+2.021	Gjeld ei fordeling over former som er realiserte kvar for seg. Å sjå kvar form for seg er ikkje å sjå kor mange det er av kvar.
+2.1	Eit krav som stengjer for ei form, er ikkje eit trykk. Det høyrer til dei materielle vilkåra (1.42).
+2.101	Kva form som vert til i eit einskilt tilfelle, er ikkje avgjort av at sannsynet er forskove. Byggjer på 2.02.
+2.102	Setninga gjeld éin kropp. I klassen som heilskap kan eit anna mønster verte sjeldnare når trykket favoriserer det første. Byggjer på 2.002.
+2.11	Sannsyna har fast sum. Eitt kan ikkje vekse utan at minst eitt anna minkar. Dette må skiljast frå at tilgangen vert endra.
+2.12	Seier ikkje at trykka verkar uavhengig av kvarandre. Korleis dei verkar saman, vert fastsett først i 3.01.
+2.121	Gjeld når dei to får éin felles verdi for kvar form. Er dei alltid samde, har avveginga ingenting å avgjere.
+2.122	Kan eit omsyn ikkje oppfyllast åleine heller, er det ikkje dei andre som står i vegen. Reell gjeld vilkåra slik dei er no, for meir energi eller nytt stoff kan opne ein forboden region (1.423).
+2.1221	Gjeld formene me kan nå medan konflikten varer. Kva omsyn svikta ligg langs, kan skifte frå form til form. Byggjer på 1.324.
+2.13	Gjeld eit trykk som er likt i alle tilfella me jamfører. I kvart av dei kan det framleis tynne ut mange former (2.11).
+2.131	At vilkåra har skifta, er ikkje nok. Dei andre skilnadene mellom tilfella må det òg gjerast greie for.
+2.14	Ei felles oppgåve kan gje grunnlag for ein klasse sjølv når ein må nytte ulike operasjonar i ulike stillingar. Provet gjeld tilgjengelege steg. Kva som kjennest mogleg, står ope. Byggjer på 1.3.
+2.141	Har alle eit høve ingen framgangsmåte gjev alle, kan måten det er tilgjengeleg på, skilje kvar stilling frå minst éi anna. Byggjer på 2.13.
+2.1411	Å forklare ei form er å vise kva som førte til henne og ikkje til ei anna (1.14). Det som gjeld alle formene like mykje, gjer ikkje det. Byggjer på 2.13.
+2.2	Eigenskapar ved stoffet må skiljast frå operasjonane ein kjenner og har tilgang til. Byggjer på 1.42 og 2.13.
+2.21	Skil bruken av ein operasjon frå alt operasjonen fører med seg. Kva som vart oppdaga når, må formhistoria vise.
+2.211	Dømet skil eit grep frå oppdaginga av ein ny bruk av grepet. Det er inga tidfesting av ei oppfinning.
+2.22	Brua i 2.221 viser at det hender. Kor ofte, og kor lenge dei gamle formene held seg i det nye materialet, må formhistoria vise.
+2.221	Eitt tilfelle viser at skøyten kunne flyttast frå tre til jern. Kor lenge slike vanar varer, kan éi bru ikkje seie.
+3	Følgjer når alle delane kan bytast ut så forma står att, og verknaden berre kviler på forma (1.2121, 1.2122, 1.213, 1.214). At det finst slike mønster, viser svalehalen, som held både i tre og i støypejern (2.221).
+3.001	Me les den same relasjonen med andre argument fast. Fleire eller ingen kroppar kan svare til eitt mønster.
+3.002	Begge leseretningane er kontrollerte. Kva ein faktisk kan oppdage, kjem an på kva ledd og samband som er kjende. Byggjer på 2.002 og 3.001.
+3.003	Eit motdøme med to kroppar og to mønster er nok til å syne at ein eigen overføringsregel trengst.
+3.0031	Flyttbare og stivt samanbundne kantar er to kinematiske modellar. Kreftene som flyttar dei, er ikkje med.
+3.004	Kravet om minst ein berar hindrar at ein umogleg føresetnad gjer alle følgjer gyldige utan eit einaste tilfelle.
+3.0041	Det som ikkje vart brukt, kan enno ha vore tilgjengeleg. Eit motdøme må avgjere tilgangen.
+3.00411	Kor langt huda kan følgje med, kjem an på utslaget, trykket og kva som ligg under. Dømet gjeld eit blad som ikkje vert dradd langs huda.
+3.005	Det som er likt hos alle, kan ikkje åleine skilje ein av dei ut. Det kan verke saman med noko som er ulikt. Byggjer på 2.13.
+3.01	Den logaritmiske omskrivinga gjeld positive faktorar. At faktorar faktisk verkar multiplikativt, er føresett.
+3.1	Eit sams tillegg i spenning vert borte i normeringa. Grunnvektene må vere fastsette før ein tolkar tala.
+3.101	Eit sams tillegg i spenning vert delt bort når sannsyna vert normerte. Er grunnvektene ulike, kan ei form med høgare spenning likevel vere den mest sannsynlege.
+3.11	Kvart punkt får sin eigen frie parameter i eit endeleg rom. Eit landskap med færre fridomsgrader kan leggje band på tala.
+3.12	Eit lokalt minimum er avgjort av naboane, og eit nytt steg kan løyse det opp. Ei form som ligg der, er difor ikkje alltid den beste. Alberti krev at ingenting kan leggjast til, takast bort eller endrast utan at det vert verre.
+3.121	Det første steget går ikkje ned, for ingen nabo ligg lågare (3.12). Eit anna steg kan gje andre naboar og andre minimum (3.2). Opninga i 3.1231 har to slike minimum.
+3.1211	Regelen for rørsla er her at kvart steg går lågare. Under ein annan regel har same landskap andre dalar. Dalane kan overlappe der fleire vegar går ned (3.1212). Eit minimum som held rørsla fast, vert òg kalla ein attraktor.
+3.1212	Regelen for rørsla kjem i tillegg til høgdene. Han kan vere fast eller gje sannsyn for kvar veg.
+3.1213	Ein trong dal har få posisjonar å variere mellom utan å skifte dal. Kor trong han er, må målast. Byggjer på 3.1211.
+3.1214	Eit slikt drag kan kome av forma på dalen åleine. Kva årsaka er i eit bestemt utval, må prøvast mot andre forklaringar.
+3.1215	Eitt trykk kan ha to lokale minimum, og to trykk kan ha eitt sams. Talet på trykk er altså ikkje talet på dalar.
+3.122	Skiftar eitt av dei fire, kan ei anna form vere den beste. Kven som skal setje kriteriet, seier setninga ikkje.
+3.123	Dømet viser at to lokale minimum er moglege. Forma på eit faktisk landskap krev data.
+3.1231	Toppen på tre er den lågaste på nokon veg mellom dei to stillingane når berre éin kant vert flytt om gongen. Eit anna steg kan gje ein annan topp (3.21).
+3.2	Eit ekstra steg kan ta bort ein heil barriere utan å endre høgdene i landskapet.
+3.21	Bøylen kostar ikkje noko i dømet. Kva som er best å nå, kjem an på kvar me står, kva steg me har, og kor mange me får ta.
+3.3	Nærleik, varigheit og utval må fastsetjast før ein kan peike ut ein stil etter denne definisjonen.
+3.301	Følgjer av at stilen er eit mønster i ei samling (3.3). Den første forma kan ha hatt ein annan stil, og ho vert rekna med først i ettertid. Byggjer på 1.2131.
+3.302	Gjeld når formene ligg i ei kjede der kvar er nær den neste, og grensa deler kjeda i to. Kva som er nært, må vere oppgjeve.
+3.303	Vindauga i 3.3031 er vitnet: eitt lengdehøve er fast, og storleiken varierer.
+3.3031	Eitt lengdehøve er fast i dømet. Storleiken varierer.
+3.304	Stilen er eit mønster i samlinga, ikkje i nokon av formene. Å kjenne han att er noko anna enn å sjå han som ein ting for seg.
+3.31	Gjeld når trykka er gjevne ved perioden. Skiftar dei inne i perioden, kan trykka seie meir om forma enn namnet gjer.
+3.311	Å bruke stil som kjenneteikn og å tilskrive stilen verknad i neste steg er to ulike slutningar.
+3.4	Dei to opphava utelukkar ikkje kvarandre, og dei er ikkje dei einaste. Kva som førte til likskapen, krev formhistoria (1.411).
+3.401	At ei form òg kan endre kva nokon føretrekkjer, er ein eigen påstand som krev data. Kor lenge verknaden varer, er ikkje sagt. Byggjer på 1.431.
+3.41	Likskapen kan òg kome av tilfelle eller av aksane me har valt. Han er eit vitnemål om ein sams dal, ikkje eit prov.
+3.42	At dei eldre stod framfor den som laga den nye, er ikkje nok til å vise at dei verka inn. Kor mykje stilen avgjer, må undersøkjast i kvar samling. Byggjer på 3.401.
+4	Følgjer når ein stil er eit mønster i ei samling av former (3.3) og er med og avgjer kva former som kjem til å bere han (3.42). Seier ikkje at alle mønster gjer det.
+4.001	Gjeld bryning som tek stoff av eggen.
+4.002	Ein må kunne følgje eit mønster gjennom endringa før ein kan avgjere kva som vart endra.
+4.003	Kva som skal telje som same del, same form og same mønster, må vere oppgjeve. At overgangane heng saman, avgjer ikkje åleine om det er same ting. Byggjer på 1.2121.
+4.01	Dei to historiene i 4.0111 er vitnet: same arkiv, same teljingar og same sluttstilling, men ulik rekkjefølgje. Byggjer på 1.41.
+4.011	Lengda vert vald først. For kvar slik lengd finst eit nytt par historier. Tel me heile den gjevne historia som eitt utsnitt, kjenner me sjølvsagt rekkjefølgja.
+4.0111	Like teljingar av alle retta overgangar og lik sluttstilling kan skjule kva utslag som kom sist.
+4.0112	Lengda vert vald først. For kvar slik lengd finst eit nytt par historier.
+4.1	Tilbakeverknaden på landskapet er ei arbeidshypotese. Han må visast over fleire steg.
+4.101	Forma står stille medan høgdene kring henne skiftar. Kor fort dalane flyttar seg, må målast i kvart tilfelle.
+4.11	Kantane i 4.111 er vitnet: det lokale minimumet forsvinn når tillegget gjer det. Spranget føreset at rørsla følgjer dalen så lenge han finst.
+4.111	Utan tillegg kostar det første steget like mykje som å stå, og kantane tek det òg. Dei må få tid nok til å kome heilt fram.
+4.2	Forma må ha fått tid nok til å gå attende. Ei form som berre er sein, har ikkje skifta dal.
+4.21	Kantane i 4.211 er vitnet. Eit anna inngrep enn det som sende forma av stad, kan framleis hente henne.
+4.211	Gjeld for kvart tillegg som ikkje er mindre enn null, med same regel for rørsla som i 4.111. Andre inngrep, som å gjere det dyrt å stå ved éin, kan hente dei.
+4.3	Her er minne ein skilnad i seinare svar etter ulike forløp. Kor lenge trykket etter ei bestemt form står, må undersøkjast.
+4.31	Den universelle påstanden byggjer på at kvart arbeid har eit gjeve utgangspunkt. Han er ikkje ein sats om alle moglege grammatikkar. Byggjer på 1.431.
+4.4	Stega er haldne fast, og berre staden me tek til, er flytta. Eit gamalt tosteg kan verte eit nytt steg. Byggjer på 1.431.
+4.41	Følgjer av at ein veg er ei rekkje steg (1.431). Går det ein annan veg til same forma, er ho framleis tilgjengeleg. Om eit steg er tapt for godt, er ope.
+4.42	Høgdene og utgangspunktet er haldne fast, og berre utvalet av steg skiftar. Om ein bestemt reiskap mangla, må formhistoria vise. Byggjer på 3.2.
+4.43	Rommet står fast så lenge objekt og relasjonar gjer det. Kva som kan nåast, kjem an på kva som er busett, og kva steg ein har. Byggjer på 1.223, 1.431 og 4.41.
+4.5	Eit skjult minne kan vere utan verknad i ro og avgjere svaret når noko vert endra. Byggjer på 2.0022.
+4.51	Grensa gjeld absolutt feil for eitt sams svar. Midtpunktet mellom dei to sannsyna når grensa.
+4.52	Kanten i 4.521 er vitnet. Teljingar åleine avgjer ikkje kva som vil hende.
+4.521	Kva som gjentek seg, er valt i dømet. Teljingane åleine avgjer då ikkje kva som vil hende.
+5	Kva eit mønster må gjere for å telje som agent, er avgrensa i 5.11. Om nokon gjer det, krev observasjon.
+5.001	Slutninga gjeld når arbeidet går føre seg medan forma er borte. Å sjå noko kome att er ikkje nok til å avgjere om noko arbeider. Byggjer på 3.1211.
+5.01	Landskapet kan skifte (4.1), men eit skifte er ikkje eit mål. Ei høgd for kvar posisjon gjev heller ingen regel for rørsla (3.1212). Byggjer på 3.1.
+5.011	Setninga lovar ikkje at ein støyt skil dei. Ei stiv binding og ei regulering kan gje same rørsle.
+5.012	Også ei stiv binding held ved at krafta i henne skiftar med lasta. Kva som skiftar, må finnast i kvart tilfelle.
+5.0121	Gjeld det som vert halde. Avvik innanfor toleransen tel som halde, og sjølve arbeidet kan setje andre spor.
+5.0122	Dømet frå handverket krev uavhengige mål på motstand, kraft og snittdjupn dersom det skal tene som belegg.
+5.1	Tilbakeføring er her den føreslåtte mekanismen. For å påvise henne må ein skilje verknaden av signalet frå verknaden av sjølve avviket.
+5.11	Definisjonen seier kva ein skal leite etter. At noko har eit namn på mål, melding og svar, er ikkje nok til å vise at det eine verkar på det andre.
+5.1101	Det som verkar no, er avviket frå målet slik agenten har det. Forma sjølv treng aldri verte til. Byggjer på 1.2223.
+5.11011	At eitt krav fører med seg andre krav, er ein logisk relasjon. Opphavet til det første kravet står framleis ope.
+5.1102	Kva agenten kan merke, gjere og vente, må ha oppgjevne verdiområde før ein kan rekne med modellen.
+5.1103	Det største avviket er den minste øvre grensa når avvika kjem så nær ei grense dei vil utan å nå henne. Prøva må ikkje vere tom, og avvika må vere avgrensa oppover. Byggjer på 1.324.
+5.1104	Dei to kan vere store og små kvar for seg. Korleis prediksjonsfeilen skal målast, må vere oppgjeve før han kan setjast opp mot avviket.
+5.11041	Prediksjonsfeilen er rekna i ein endeleg modell med dei oppgjevne sannsynsvilkåra. Skade er eit eige mål på utfallet.
+5.11042	Same feil kan ha fleire kjelder. Skal me skilje dei, må me kunne variere handling, forventing og mål kvar for seg.
+5.111	Kva eit bestemt stoff tillèt, krev eigne data.
+5.112	Ein fast regel kan gje ulike svar når signalet skiftar. Dette er vist med to signalverdiar.
+5.1121	Gjeld når vilkåra skiftar og agenten ikkje får vite om anna enn avviket. Kor store avvik som må tolast, kjem an på agenten.
+5.11211	Gjeld når ulike forstyrringar krev ulike svar, og når eit svar må til. Ein kropp som held av seg sjølv, treng ikkje lese noko. Byggjer på 5.0121.
+5.113	Ei og same rekkje forstyrringar og krav skal liggje til grunn når tidene vert samanlikna. Den endelege grensa for tida treng ikkje vere oppnåeleg. Samanlikn 5.11311 til 5.11315.
+5.1131	Utsegna krev politikkar utan ei sams øvre grense for kor lenge dei held. Med endeleg mange er det uråd (5.11311).
+5.11311	Tida er delt i steg. For endeleg mange reglar held slutninga også når mengda av forstyrringar er uendeleg.
+5.11312	Lengda på snora er parameteren, og kvar lengd er endeleg. At klokka aldri vert trekt opp, er vilkåret som gjer at ingen regel held for alltid.
+5.11313	Tida er delt i steg. For endeleg mange reglar held slutninga også når mengda av forstyrringar er uendeleg.
+5.11314	Alle funksjonar frå mogleg informasjon til eit gjeve endeleg svarutval er tilgjengelege. Kvart brot må vere avgjort av endeleg mange svar. Provet lovar ingen endeleg konstruksjon av regelen.
+5.11315	Same vilkår som i 5.11314. Det finst òg ei endeleg mengd stader i svartabellen som til saman avgjer kva prøve som feller kvar regel. Satsen seier ikkje korleis me finn lista.
+5.1132	Eit krav til prediksjonsfeil kan nyttast på same måte som andre tidskrav når ein held modellen og prøvene fast. Kva modellen føreseier, må målast.
+5.1133	Den som rettar etter kvart, kan halde lenger enn han kan føreseie. Det motsette gjeld der eit venta avvik ikkje har noko tilgjengeleg svar. Byggjer på 5.1132.
+5.114	Provmodellen føreset at all verknad går gjennom ein oppgjeven kanal. Han kan ikkje oppdage ei oversett kopling.
+5.115	For diskrete tilstandar er faktoriseringa kontrollert der grensetilstanden har positivt sannsyn. Det krev ikkje ei fysisk hinne.
+5.1151	Graden krev eit mål på kor mykje av arbeidet som kjem innanfrå. Ein loge som berre brenn jamt, svarar ikkje på noko og held ikkje hinna si i denne tydinga.
+5.1152	To like bilete i ro kan skjule ulike reaksjonar på bortfall av hjelp. Sjølv alle svar på kva hinna toler, kan late den faktiske arbeidsdelinga stå open. Byggjer på 5.011.
+5.11521	At hinna held, seier at minst éin tilgjengeleg politikk kan halde henne under dei oppgjevne vilkåra. Nødvendig gjeld desse vilkåra og dei vegane som elles stod opne. Alle nye vegar må kunne stå ubruka utan at ein gamal politikk går tapt.
+5.11522	Når begge står opne, kan skaden bøtast heilt gjennom den eine eller heilt gjennom den andre utan at svara vert andre. Måler me òg sjølve arbeidet, kan me skilje dei.
+5.11523	Følgjer av at ein open veg kan stå ubrukt (5.11521). Meir er ikkje føresett om svara. Kjende mekanismar kan leggje til fleire krav.
+5.11524	Kvar lovleg utfylling må ha eit tilfelle der dei indre vegane kan gjere utslaget. Kva for eit tilfelle det er, kan skifte. Eit vellukka einskildforsøk seier åleine lite om kva som kunne ha halde.
+5.11525	Dei to svara er eit vitnemål. Det kan krevje mange prøver å finne dei. For å vite at ein veg aldri kan gjere utslaget, må alle svar vere avgjorde. I somme tilfelle følgjer mange av dei av svært få prøver.
+5.115251	Kvart utval som har denne eine vegen med, lukkast. Kvart utval utan han sviktar. Berre denne vegen kan då nokon gong gjere utslaget. Her er evna til å halde målt utan feil.
+5.116	Å kalle eit system eit sjølv er her knytt til korleis grensa vert halden. Tilknytinga til oppleving nyttar 1.24.
+5.1161	Skal ei regulering telje som sjølvhald, må det ho held oppe, sjølv vere nødvendig for at ho kan halde fram. Byggjer på 5.114.
+5.1162	Skiljet kan prøvast ved å følgje kven som held grensa ved like.
+5.1163	Graden er kor mykje av hinna det indre held sjølv. Kor høg han er i eit bestemt tilfelle, må målast. Byggjer på 5.1151 og 5.1161.
+5.117	Eit samband mellom opplevd avgrensing og ei verkande avgrensing utanfrå vert postulert. Sjølvhalden regulering er kandidaten til ei slik grense. At ho er nok, er ikkje vist.
+5.1171	Følgjer av at inga måling viser at noko er oppleving (1.2342). Avgrensinga er eit vilkår for to, ikkje ein garanti (5.117).
+5.1172	Føreset at det var oppleving der før avgrensinga (1.23). Om det då var éi eller to, seier setninga ikkje. Byggjer på 1.2343.
+5.1173	Den som minnest begge, er no éin. Eit slikt minne kan vere falskt, og vantar det, kan det likevel ha vore to. Byggjer på 1.235 og 1.241.
+5.118	Alle slutningar om tilgangen føreset at dei aktuelle innsignala kjem gjennom den oppgjevne grensa.
+5.1181	Det som to inngangar er heilt like i, kan ingen funksjon av desse inngangane skilje. Eit nytt signal kan endre dette.
+5.1182	Kva av dei to det er, seier likskapen ikkje. Det må prøvast med eit sjølv som er bygt på ein annan måte.
+5.119	Eit svar kan modellerast ved ei avgrensa utkopling. Kva ein vil, er ei eiga tolking av det som set svaret i gang.
+5.1191	Gjeld berre om sjølvet har eit innanfrå. Kroppen provar ikkje at det har det (5.117). Byggjer på 1.2351.
+5.12	Fleire samtidige svar kan òg kome frå éin politikk. Å telje agentar krev at ein kan skilje måla og reguleringane deira.
+5.121	Kor mange agentar det er, kjem an på kva avvik og svar ein kan følgje kvar for seg. Talet kan vere større eller mindre enn talet på kroppar.
+5.13	Dette er ei hypotese om kva som styrer eit val. Ho kan prøvast når både signal, mogleg handling og venta følgje er kjende uavhengig av valet.
+5.131	Den andre halvdelen krev at dei to måla har eit stykke veg sams.
+5.132	Høgda på hindringa avheng av kva steg ein får ta. Eitt nytt samband kan fjerne heile hindringa. Byggjer på 3.2.
+5.14	Indre spenning krev ei skildring av korleis avviket når agenten. Avstanden ein utanforståande måler, kan vere annleis.
+5.141	Ordet spenning har ulike mål og einingar her. Ei fysisk påkjenning åleine identifiserer ingen politikk.
+5.142	At målet er nådd, og at det er gløymt, gjev same stille svar. Dei to er ikkje dei einaste grunnane til at ei spenning opphøyrer.
+5.143	Eit stille signal kan skjule fare. Sambandet mellom signalet og det å kjenne uro er postulert.
+5.1431	Uroa følgjer det registrerte avviket og toleransen. Er registreringa feil, kjem uroa like fullt. Byggjer på 5.11.
+5.1432	Skal ein finne kva steg det var, må stega kunne takast attende eitt om gongen, og dommen vere den same begge vegar. Trongst det fleire steg for å kome til ro, finn ein berre det siste av dei.
+5.15	Kor ulike utgangspunkt og vegar skal vere, må avtalast før kompetansen kan samanliknast.
+5.151	At vegen er stengd, må vere prøvd. Finst det ingen annan veg, seier svikta ingenting om kompetansen.
+5.1511	Rekninga gjev tre rørsler for tre ulike krav. For å halde midten fast og framleis ha ei opning må forskyvinga vere mindre enn halve breidda.
+5.1512	Når opninga flyttar seg langs ein linjal med jamne mellomrom, kan eit mål på sjølve staden stå fast ved alle heile steg. Ved andre steg kan det endre seg.
+5.1513	Me held breidda fast og lèt venstre kant stå kvar som helst på den reelle lina. Målet må vere kontinuerleg ved kvar breidd og ha same verdi etter kvar av dei to flyttingane frå alle stader. Det kan òg vere konstant.
+5.1514	Me kan velje ei ny inndeling etter at steglengdene er valde. Spennet frå null til éin er fast, men det er ingen grense for kor raskt skalaen kan stige. Toleransen for endring er strengt positiv.
+5.1515	Utslaget er absoluttverdien av skilnaden mellom to reelle avlesingar. Flyttinga langs lina har kjend lengd. Begge grensene gjeld frå kvar einaste stad, også utanfor stykket me skal sikre.
+5.1516	Steglengda kan veljast blant alle positive reelle tal. Sytten gjeld grensa fem, eit utslag på høgst éin ved det prøvde steget og elles eit utslag på høgst lengda av kvar flytting.
+5.1517	Utslaget etter k steg er høgst k. Lengda som står att opp til grensa kan nyttast på kvar side av staden. Når steget er kortare enn éin, gjev det inga skjerping av det me alt veit.
+5.1518	For kvar stad tek me nedre grense over alle heile tal på steg, i begge retningar. Ho er sjølv oppnåeleg. Det same dømet når grensa overalt ved flytting frå null.
+5.1519	Samanlikninga ved sjølve endepunktet gjeld berre dei tre steglengdene fem, seks og sju. At kurva kan gå over fem mellom femten og seksten, tyder at garantien brest der. Ei bestemt måling kan liggje lågare.
+5.152	Meldinga må gjelde eit avvik ut over toleransen, elles teier agenten òg. Byggjer på 5.11.
+5.1521	Gjeld mål i tydinga i 5.11. Registreringa må vere ein annan tilstand enn avviket ho melder. Setninga seier kva som er naudsynt, ikkje kva som er nok. Kula er rekna slik mekanikken til vanleg skildrar henne. At ho kan ha ei veikare målretting i ei anna tyding, vert ikkje nekta.
+5.15211	Handa endrar meldinga og ikkje rommet. Termostaten svarar på meldinga.
+5.1522	Gjeld faste svar utan feil. Same melding under same vilkår gjev då same svar.
+5.15221	Hjulet får berre vite merket. Opninga får berre vite breidda og meldinga. Svara er faste og utan feil. Kvar prøve byrjar på nytt. Forsøka seier ikkje i seg sjølve om noko har eit eige mål.
+5.15222	Eitt og same merke utløyser ei fast melding. To merke som gjev ulike svar ved same breidd, må skiljast. Går det an å fylle ut alle svara deira likt, kan dei ha gjeve same melding.
+5.15223	Talet gjeld forsøk der me prøver eitt merke ved éi breidd og får eitt av to svar. Me kjenner ingen annan regel for korleis opninga reagerer. Fem er det minste som kan vere nok, også om me får velje undervegs.
+5.15224	Når ei melding fører til utviding, skal ho føre til utviding ved kvar mindre breidd. Me må ha grunn til å vite dette på førehand om fire forsøk skal vere nok. Me treng ingen føresetnad om rekkjefølgja på merka.
+5.15225	På teikninga står dei minste merka øvst. Dei fjorten svara avgjer alle rutene under føresetnaden i 5.15224. I den midtre teikninga kan kvar av dei uprøvde rutene få kva svar som helst utan at to merke kan gje same melding.
+5.15226	Dette er dei minste tala som kan vere nok. Ingen plan kan garantere at alle merke gjev ulike meldingar. Dei to grensene kan nåast med den same faste koplinga og med ulike val av ruter. I utrekninga er n positivt, k og l er heile og minst null.
+5.15227	Med to breidder kan eit varsel med to verdiar føre alt hjulet treng å vite attende. Då kan det avgjere svaret sjølv. Me har no endra kva sendaren kan få vite.
+5.15228	Opninga varslar først om breidda. Så svarar hjulet. For kvart mogleg varsel kan same utval av meldingar brukast om att. Kravet gjeld kvart merke ved kvar av dei sju breiddene, også der me ikkje har gjort noko forsøk.
+5.15229	Talet på ulike meldingar kan lesast av svara, slik det vert gjort med hjulet frå 5.15221. Kva kvar av dei har å seie, er ikkje spurt om.
+5.2	Omhugen er her knytt til det eit avvik set i gang. Skal vekter samanliknast på tvers av omsyn, trengst ein målestokk for kvar akse.
+5.201	Kvar akse har si vekt (5.2). To agentar kan ha same samla vekt og bry seg om heilt ulike ting. Byggjer på 1.321.
+5.202	Å kjenne eit avvik og å prioritere retting er to ulike forhold. Berre valet mellom arbeid som konkurrerer om tid eller middel, kan vise ei slik prioritering direkte.
+5.203	Første leddet gjeld berre der omhugen vert opplevd (5.117).
+5.21	For kvart omsyn skal éin tilgjengeleg politikk duge gjennom heile prøva. Politikken kan bruke det agenten får vite undervegs.
+5.2101	To ulike politikkar kan tene kvart sitt omsyn. Med tre krav strekk heller ikkje parvis semje til (5.21013).
+5.21011	Kvart kravpar har si eiga løysing. Det tredje kravet skiftar med kva par me vel.
+5.21012	Gjeld krav av det slaget 5.21013 viser: summen av avvika er fast, og kvar fordeling av han er mogleg.
+5.21013	Dei tre forskyvingane er krav i eit reknedøme. Kva som fysisk kan flyttast, er ein føresetnad.
+5.210131	Dei tre avvika med forteikn summerer seg til tre. Minst eitt har difor absoluttverdi minst éin, også når nokon av dei er negative.
+5.210132	Når ingen av dei tre kan overstige éin og summen er tre, må alle vere éin. Det fastset begge kantane.
+5.210133	Kvar røystar berre etter avstanden frå sitt eige krav, og to løysingar står mot kvarandre om gongen. Andre røystereglar kan gje eit anna svar.
+5.210134	Kvar røystar berre etter avstanden frå sitt eige krav, og to løysingar står mot kvarandre om gongen. Andre røystereglar kan gje eit anna svar.
+5.2102	Setninga gjeld svar som følgjer av det agenten registrerer. Kastar han terning, kan svara verte ulike utan å vere tilpassa skilnaden.
+5.21021	Ved éi avgjerd treng kvar samling av forstyrringar som ser like ut, minst eitt sams brukande svar. Ny informasjon før valet kan dele opp samlinga.
+5.22	Positive vekter fastset kva aksar som tel. Horisonten på kvar av dei må gjevast i tillegg.
+5.221	Ein akse som når fram til ei tid, når òg fram til kvar tid nærare no. Smalnar tyder her at talet på aksar aldri veks.
+5.222	Endane er valde for å vise spennet. Kor langt lyskjegla rekk hos ein bestemt agent, må målast.
+5.223	Utan vekt langs aksen set avviket ikkje i gang arbeid i tydinga i 5.2. Om det råkar agenten, må målast for seg.
+5.23	Dei to kryssa tilfella er moglege i same modell. Ingen av dei to eigenskapane følgjer av den andre.
+5.231	Dei fire kombinasjonane av to ja-eller-nei-spørsmål er uttømmande. Omhug og kapasitet må vurderast for same akse under same vilkår.
+5.2311	Grensa gjeld tider strengt etter øvste haldshorisont medan målet framleis gjeld. Ei øvre grense treng ikkje sjølv vere oppnåeleg. Byggjer på 5.113.
+5.2312	Følgjer av dei tre orda i 5.231, eitt omsyn om gongen. Kva nokon burde bry seg om, er ikkje sagt.
+5.23121	Agenten må ha minst eitt omsyn med vekt for å vere agent etter 5.11. Kva for eitt, og kor sterkt, seier ikkje setninga.
+5.2313	Halde tyder her halde av agenten sjølv. Omsynet kan likevel vere verna av noko anna.
+5.2314	At agenten korkje bryr seg om omsynet eller maktar å halde det, endrar ikkje kva former som vert sjeldne (2.1).
+5.232	Under elles like vilkår må ei utviding som løyser oppgåva for første gong, tilføre minst éin brukande politikk. Ein kan òg endre sjølve oppgåva.
+5.24	Gjeld omhugen som gav forma. Følgjene kan lindrast etterpå. At det hende, står. Byggjer på 1.121.
+5.25	Mål kan skifte medan dei same signala når ein agent. Kva som utgjer sjølvet innanfrå, høyrer til tolkinga i 5.117.
+5.251	Eit kjent avvik kan stå utanfor målet. Korleis det kjennest å oppdage det, ligg utanfor modellen.
+5.26	Intelligens vert her avgrensa til evna til å finne vegar i eit bestemt rom. Samanlikning krev at mål, stegrepertoar og vilkår er oppgjevne.
+5.261	Utan omhug langs aksen er det ikkje noko mål å finne ein veg til. Byggjer på 5.22.
+5.27	Føremålet med arbeidet høyrer med i definisjonen. Ei gunstig følgje for den andre identifiserer ikkje dette føremålet.
+5.271	Biletet kan ta feil av avviket også der målet er rett forstått. Vekta kan berre tolkast når ein veit kva biletet gjeld.
+5.272	At nokon ser avviket hos ein annan, viser ikkje kva for eit mål det tener. Det må prøvast i kvart tilfelle.
+5.273	Gjeld arbeidet slik det kan sjåast. Omsorg kan vere der før òg, men då skil ho seg ikkje ut.
+5.274	Formynderi gjeld arbeidet, ikkje verknaden: det kan gagne den andre likevel. At målet ikkje er hans, krev kunnskap om målet han har.
+5.2741	Avstanden minkar begge vegar. Berre den første er arbeid for det målet den andre hadde, og avstanden åleine seier ikkje kva veg det gjekk.
+5.275	Aksane til den andre kjem inn i lyskjegla til agenten (5.271). Då er det noko nytt å finne vegar til. Byggjer på 5.261.
+5.3	Utvalet av steg er gjeve av grammatikken agenten har i bruk og av staden han står. Eit steg som er tillate, kan likevel ha sannsyn null. Byggjer på 1.62 og 3.401.
+5.301	Krev eit mål å velje etter (5.11). Det som berre rører seg og set spor, er ikkje ein formgjevar.
+5.302	Følgjer av at kvart steg går frå ei form som alt er der (4.31). Utsegna er ikkje ein sats om alle moglege grammatikkar.
+5.303	Er berre éi form mogleg, er det ingenting å velje (1.142). Er alle like gode for agenten, svarar han ikkje på noko avvik (5.11). Byggjer på 5.301.
+5.31	Eit einskilt vellukka forsøk gjev ingen garanti for heile prøva. Når den gamle kapasiteten verkeleg var utilstrekkeleg, krevst ein ny brukande politikk eller andre vilkår.
+5.4	Kva som tel som arbeid og kva som tel som emne, kjem an på nivået og tidsrommet som vert granska.
+5.5	Slitasje og øving er to slag endring, og berre øvinga kan vere læring etter 5.51. Kor mykje eitt snitt gjer, er eit empirisk spørsmål. Byggjer på 4.
+5.51	Ei endring må kunne tilskrivast røynsle og vise seg i svaret neste gong. Ei endring som berre kjem av andre prøvevilkår, fell utanfor.
+5.511	Kvar kjelde gjeld si eiga prøve på læring eller minne. Likskap i namn gjev ingen sams biologisk mekanisme.
+5.5111	Kjelda gjeld si eiga prøve på minne. Likskap i namn gjev ingen sams biologisk mekanisme.
+5.52	Gjeld øving mot eit mål som står fast. Øving kan òg flytte målet (5.5).
+5.521	Å gje eit omsyn vekt null fjernar det frå vurderinga. Kva som går tapt i handling, kjem an på dei andre vektene og vala.
+5.5211	Å sakne tyder her at eit avvik set den som følgjer læra, i arbeid. Nokon utanfor læra kan framleis sjå kva som vantar. Byggjer på 5.223.
+5.5212	At handlaget går tapt når det ikkje vert øvt, er ein empirisk påstand og krev ei undersøking over tid. Overgangen til blindskap følgjer av definisjonen. Byggjer på 5.231.
+5.5213	Læra har berre eitt omsyn (5.521) og seier ingenting om korleis dei andre vart haldne. Det må finnast på nytt eller hentast ein annan stad. Byggjer på 5.5212.
+5.6	Dette er eit framlegg til livsomgrep. Eit grensehøve må undersøkjast for kva det sjølv held ved lag, og kva andre gjer for det.
+5.61	Åra og sekundet viser at lengda på målet ikkje tel i livsomgrepet i 5.6. Dei er ikkje målte på noko bestemt system.
+5.62	Slutninga brukar både livsomgrepet i 5.6 og avgrensinga av eit sjølv i 5.116. Kva delen til andre inneber, krev ei konkret vurdering. Byggjer på 5.114.
+5.63	Kva som er irreversibelt, kjem an på kva hjelp og kor lang tid ein reknar med. Det må òg vere fastsett kva som skal telje som den same avgrensinga.
+5.631	Gjeld ein prosess som står heilt stille. Om eit bestemt frø gjer det, er eit spørsmål om frøet.
+5.632	Seier kva som følgjer når skiljet mellom mitt og ditt fell. Om det fell saman med den levande avgrensinga, er ope (5.117). Om ei anna avgrensing av same form kan kome til seinare, seier setninga ingenting om. Byggjer på 1.241.
+5.64	Tolkinga føreset eitt felt. Korleis ei bestemt grense er halden, er eit eige spørsmål som kan undersøkjast. Byggjer på 1.24.
+5.65	At det alltid finst eit neste steg, gjeld så lenge systemet lever etter 5.6. Kor mange steg som står til val, seier setninga ikkje.
+5.7	Den valde regelen gjev ein overgang med ikkje-negative sannsyn som summerer til éin. Om ein bestemt agent brukar han, er ei hypotese.
+5.701	Avviket og toleransen må ha same eining og toleransen vere positiv. Då endrar ei sams omrekning ingen av forholdstala. Byggjer på 5.22.
+5.702	Forholdet vert brukt på framlegg med positivt sannsyn frå ei form med positiv grunnvekt. Eit manglande retursteg gjev aksept lik null i den reversible regelen.
+5.703	At utfallet kan vere eit anna, krev ei forstyrring eller ei gjennomføring som kan glippe (5.1103).
+5.7031	Å avstå tel her som å velje \(x\). Når val og gjennomføring har kvar si vilkårsfordeling, gjev summen over alle val ei normert fordeling av utfall.
+5.7032	Ei endring medan agenten avstår, krev at gjennomføringa òg er skildra for dette valet. Kva som då hender, seier kjernelikninga ikkje.
+5.704	Vert dei same stega føreslåtte for begge, kan ulik form framleis kome av slump i valet eller i gjennomføringa. Kva steg som vert føreslåtte, må undersøkjast for seg.
+5.71	Kva framlegg som kjem, og kor lett dei kjem, avgjer likevel kvar agenten går.
+5.711	Rommet må vere endeleg og henge saman, og kvar form må ha minst eitt steg. Kvar agenten er på eit bestemt tidspunkt, kan svinge utan å falle til ro.
+5.72	Grensa gjeld kvart steg for seg når styrken går mot uendeleg. Eit steg som er like godt, tek han framleis, så flat mark stengjer han ikkje (4.111).
+5.7201	Sjansen er den same berre når staden, vurderinga og styrken er som før. Den som lærer av å verte spurd, kan svare annleis neste gong.
+5.72011	Sjansen for sekstini nei på rad er 0,99 opphøgd i 69, som er like under ein halv. Kvart svar er uavhengig av dei førre.
+5.73	Skilja er logisk moglege. Om eit bestemt fråvær høyrer heime i eitt av ledda, kan krevje data frå heile forløpet. Byggjer på 1.54.
+5.731	Utsegna er ein hypotese om kva forklaringa treng. Dersom ein får tilpasse ledda fritt etter utfallet, kan ho miste alt prøvbart innhald.
+5.7311	Tre faste ledd føreseier ei fast utfallsfordeling. Eit anna observert einskildutfall er foreinleg med same fordeling.
+5.7312	Slutninga krev at dei ledda ingen rører, held seg når eit anna vert sett rett. Verkstadene i 5.73122 er rekna ut og ikkje prøvde. Byggjer på 4.51.
+5.73121	Skissa, merket og holet må kunne lesast kvar for seg. Verkstaden er tenkt ut for å vise dei tre ledda.
+5.73122	Dei tre verkstadene er tenkte ut, og tala er sette og ikkje målte. Dei viser at same utfall kan ha tre ulike grunnar.
+5.73123	Føreseiinga krev at dei ledda ingen rører, held seg når dei andre vert endra. Dømet er rekna ut og ikkje prøvd i nokon verkstad.
+5.732	Det eine gjeld kva som gjorde at forma vart vald, det andre kva som lèt henne stå. Diagonalen i 5.7321 er vitnet. Kor ofte dei to skil lag, er ikkje sagt. Byggjer på 5.731 og 1.2221.
+5.7321	Det eine gjeld kva som sette streken på tale, det andre vurderinga som lét han stå.
+5.74	Eit konstruert forløp får ein ny deltakar med innverknad. Modellen føreset eit kriterium for kven som deltek.
+6	Gjeld formgjevaren som mønster av verksemd (5.11). Kroppen han verkar gjennom, er ikkje sjølve formgjevaren (1.214). Byggjer på 5.301.
+6.001	At ein formgjevar er ein agent (5.301) og difor eit mønster (5.11), gjer han til ei form (1.213).
+6.01	Omgrepet er vidt. Kvart føreslått døme krev at ein kan peike ut både ei målretta regulering og det som vert realisert. Byggjer på 5.301 og 3.401.
+6.011	Grensa står så lenge nokon held vilkåret. At ho vert halden, syner seg først når noko rører henne (5.011).
+6.1	Gjeld former fleire har arbeidd med. Kor mange dei er, seier ikkje kven som rår. Ei form kan òg kome att utan nokon agent (5.001).
+6.101	Rollene er ulike. Kven som fyller dei, må avgjerast i kvart arbeid, og éin kan ha fleire. Byggjer på 5.31, 5.2 og 5.23.
+6.11	Planken er eit døme på eit mål som ikkje høyrer nokon av delane til. Om to som ber, faktisk held han i vater, må prøvast.
+6.111	Hypotesen krev eit inngrep som endrar sams vilkår og eit mål på korleis delane svarar på det.
+6.1111	Den første seier korleis avviket vart retta. Den andre seier kvifor nettopp dette avviket vart retta. Byggjer på 1.14.
+6.12	Dette er eit føreslått kriterium for å telje ein heilskap som agent. Lik rørsle kan også ha ei sams ytre årsak. Byggjer på 5.11.
+6.121	Oppgåva avgjer kva som kan utelatast frå signalet. Ein kan i somme tilfelle trenge staden for eit avvik og likevel sjå bort frå kven det gjeld. Byggjer på 5.14.
+6.1211	I omsorga veit agenten kven avviket høyrer til (5.27). Når spenninga er delt, set avviket arbeid i gang same kvar det oppstod.
+6.122	Frå skade til svar trengst både ein veg for signalet og ein verksam politikk. Kva som tener éin del, kan avvike frå det som tener heilskapen.
+6.1221	Målet seier kva delane skal halde saman. Kven det går ut over, kjem an på kva som vert ført attende (6.122). Byggjer på 6.11.
+6.123	Kva skilnader som trengst, kjem an på om svaret må lukkast på første forsøk. Får ein prøve og måle om att, kan ei grovare melding vere nok. Byggjer på 5.21021.
+6.1231	Same melding strekk til for eitt mål og er for grov for eit anna (6.1232). I dømet er forstyrringane dei same i begge tilfella.
+6.1232	Eitt grep etter éi melding er avgjerande. Får me prøve, måle igjen og rette endå ein gong, er det ei anna oppgåve.
+6.1233	Éin person veit kva enkeltkrav som gjeld. Dei kan avtale spørsmålet på førehand. Kva krav me vel å spørje om, er fritt.
+6.1234	Ved den kravde flyttinga på tre er éi eining på kvart krav den minste sams toleransen som kan erstatte meldinga. Ved denne grensa er grepet eintydig.
+6.1235	Kvar melding peikar ut eitt hol. Kravet er å treffe på første forsøk for kvar mogleg plate. Då er n + 1 ulike meldingar både nok og nødvendige.
+6.1236	Me vel eit par først og så ein avtale som duger for alle plater. Kvart par kan få same melding i ein slik avtale. Ingen einskild avtale kan samle alle para på ein gong når n er positiv.
+6.1237	Kvar melding utløyser eitt grep ved ei einskild avgjerd. Under dette vilkåret er det sams grepet i kvar samanhengande del både nødvendig og tilstrekkeleg. Om det finst fleire like små inndelingar, er eit anna spørsmål.
+6.124	Spørsmålet er kva delane held kvar for seg etter eit brot. Det krev ei prøve på det høgare og ei på det lågare nivået.
+6.125	Dei to må registrere og rette avviket saman (6.12). Sluttar dei å halde kvar sitt, er dei éin og ikkje tre. Byggjer på 5.11.
+6.126	Gjeld delar som frå før kan svare. Dømet i 6.1261 koplar dei om utan å leggje til nokon del.
+6.1261	Dømet er sett opp. Ei lagra avlesing vert referanse for ei ny regulering, og både avlesinga og halderegelen er valde av oss.
+6.1262	Den aktive svarvegen vert broten utan å endre mekanikk og minne. Ein passiv avstandslås kan etterlikne geometrien og må vere eigen kontroll.
+6.127	Prova i 6.1276 og 6.1277 føreset heile einingar og forstyrringar som går like gjerne inn som ut. Utsegna seier ikkje kor lang tid det tek, eller om nokon opplever noko.
+6.1271	Gjeld livsomgrepet i 5.6 og graden i 5.64. Det meste ei slik kopling treng, kjem utanfrå. Om ho opplever noko, seier setninga ingenting om.
+6.1272	Rett tyder her at målet lèt den som held det, halde fram. Dømet i 6.1278 viser at det kan svikte, ikkje at det er vanleg. Byggjer på 5.1161.
+6.1273	Noko kan verte ståande av slump (6.1279). Kva som faktisk er halde, må prøvast med eit inngrep (7.021).
+6.1274	Dømet forklarer korleis ein referanse får sin verdi og verknad, ikkje kvifor eit naturleg system tek regelen i bruk eller korleis oppleving oppstår.
+6.1275	Dømet krev heile einingar, forstyrringar som går like gjerne inn som ut same kva som har hendt før, og ein slutt som ikkje kan gjerast om att. Med brøkar av ei eining er to ikkje lenger eineståande.
+6.1276	Utsegna gjeld òg koplingar med minne og terning. Ho gjeld med sannsyn éin og seier ikkje når den tida kjem.
+6.1277	Målet er lese ut av svara til dei koplingane som held fram. Om nokon av dei opplever noko, seier prøva ingenting om.
+6.1278	Med ein gneiste som rekk lenger, kunne tre ha vore eit godt mål.
+6.1279	Talet er ei forventing når forstyrringane er uavhengige og like sannsynlege begge vegar. Ei anna rekkje kan gje ingen att eller fleire.
+6.13	Kven som rår over kva ledd i eit arbeid, må finnast i kvart tilfelle. Snittet og kvisten er eitt døme. Byggjer på 5.4 og 5.7031.
+6.131	At ei retting kjem tidsnok, krev eigne tidsgrenser. Kva heilskapen merkar, kjem an på kva avvik som når den felles reguleringa.
+6.1311	Gjeld avvik delane både merkar og maktar å rette. Kor mykje ein plan kan late stå ope, kjem an på dei og på emnet.
+6.1312	Det må finnast tid og middel til å rette før svikta når heilskapen. Kor store desse marginane er, krev ei måling.
+6.2	Dei føreslåtte grensene må undersøkjast på kvar sin skala. Innkapsling åleine er ikkje eit mål på sjølvhald.
+6.21	Avvik må nå over hinnene mellom dei om dei skal halde noko i lag. Utanfrå er det då eitt arbeid. Om opplevinga òg vert éi, er ope (5.117). Byggjer på 5.116.
+6.3	At ein stil går att, viser ikkje kven som har laga etter kva. Det må finnast i arbeidet.
+6.301	Gjeld når berre avviket mellom dei to er kjent. Eit fast merke utanfor begge gjer det mogleg å skilje dei (6.3012).
+6.3011	Me kjenner skilnaden med forteikn til kvar tid. Sjølv heile denne rekkja kan vere identisk ved to motsette fordelingar av rettinga.
+6.3012	Felles grunnline og eit fast merke gjev nettoendringa. Skal me finne ein fast del av rettinga frå eit anna lineært mål, må målet reagere på sams flytting og avviket ha endra seg.
+6.31	Eit uttrykk kan varsle ein bruksmåte så lenge sambandet held. Kor påliteleg dette er for ein brukar, må prøvast på ukjende tilfelle.
+6.311	Gjeld stilen brukt som teikn om neste steg (6.31). Kor mange som tek feil, krev ei måling.
+6.3111	Teiknet seier mest til den som har lært det (6.31). Når funksjonen har skifta, er det den lærdomen som villeier.
+6.4	At svaret finst hos den eine, gjev det ikkje vidare av seg sjølv. Har formgjevaren sjølv brukt forma, gjeld utsegna ikkje han.
+6.5	Gjeld når vilkåra har skifta så mykje at den gamle forma ikkje lenger oppfyller kriteriet. Gjer ho det framleis, slepp ingen noko ved å halde på henne. Byggjer på 4.1.
+6.501	Så lenge ingen har skilt ut omsynet, melder det inga svikt (1.502). Svikta kan ha vore der heile tida. Byggjer på 1.324.
+6.51	Eit uendra mål kan krevje stadig nye inngrep når forstyrringane held fram. Eit krav om uendeleg mange steg krev at arbeidet alltid kan takast opp att.
+6.6	Fordelinga er ei hypotese om kva som styrer vala. Normaliseringa og dei vidare matematiske følgjene kan prøvast uavhengig av om ein bestemt agent følgjer henne.
+6.601	Tilgjengelege former, grunnvekter og deltakarar er inndata. Det krev ein eigen metode å fastsetje dei i eit konkret arbeid. Byggjer på 5.701.
+6.6011	På ei endeleg ikkje-tom mengd med positiv grunnfordeling og styrke minst null er løysinga eintydig. Også samanlikningsfordelingar med null på somme former er med.
+6.61	Toleransane må vere positive. At vektene summerer seg til éin, er eit val av skala og seier ingenting om korleis dei kan målast. Byggjer på 5.701.
+6.6101	Produktet er koeffisienten i logaritmen av eit sannsynsforhold. Produktet åleine fastset ikkje dei tre faktorane.
+6.61011	Summen gjeld alle par av agent og omsyn, med normerte innverknader og omhugsvekter. Viktigare tyder her ein større del av den samla styrken.
+6.611	Grensa held for ei fast endeleg samling med positive grunnvekter. Har fleire former lågaste verdi, deler dei massen etter grunnvektene.
+6.612	Vanleg tyder her at forma har stort sannsyn i 6.6. Kor ofte ei form finst, er difor ikkje åleine eit mål på kor godt nokon likte henne. Byggjer på 6.611 og 5.711.
+6.613	Både skilnaden i vurdering, styrken og forholdet mellom grunnvektene må stå fast for at det gamle sannsynsforholdet skal stå fast av denne grunnen.
+6.6131	Gjeld når grunnvekta følgjer talet på steg (5.711). Held ein grunnvektene faste, skjer det ikkje.
+6.61311	Endeleg, samanhengande graf av gjensidige steg, like sannsynlege framlegg til alle naboar og r = 1. Den nye forma har steg berre til x. Går det frå N til N + 1 vegar, vert faktoren (N + 1)/N, altså høgst ei dobling. Held ein grunnvektene faste på annan måte, skjer det ikkje.
+6.6132	Gjeld grunnvekter rekna av talet på vegar. Er grunnvektene målte for seg, til dømes hos ein som vel utan styrke (6.611), er inndelinga ikkje lenger fri. Byggjer på 1.2.
+6.61321	Gjeld grunnvekter rekna av talet på vegar. Er grunnvektene målte for seg, til dømes hos ein som vel utan styrke (6.611), er inndelinga ikkje lenger fri.
+6.614	Rekninga avgjer kva ei sams vurdering ville krevje av vala. Om den same vurderinga faktisk verkar i ulike kroppar, er ei eiga hypotese. Byggjer på 3.
+6.6141	Alle fire storleikane under logaritmen og styrken må vere positive. Ei tom celle i eit endeleg utval er inga sikker opplysning om sannsyn null.
+6.6142	Grunnvektene og styrken må vere kjende kvar for seg. Når dei er det, kan valet fastsetje ein skilnad i vurdering.
+6.615	Det midtre alternativet må ha same tyding i begge vala. Når vurderinga er sams, fell bidraget frå dette alternativet bort i summen.
+6.6151	Stillingane og tala er valde for rekninga. At ei slik fordeling kan lagast, er inga måling av val i ein verkstad.
+6.6152	Seks sjudelar gjeld ved like grunnvekter, lik positiv styrke og den same vurderinga. Det gjeld sjølve valet før gjennomføringa.
+6.616	Lukka vegar må prøvast med forteikn. Når alle summane er null, finst ei vurdering med dei gjevne skilnadene. Ho er fri opp til ein konstant i kvar samanhengande del.
+6.6161	Rundt opninga er spriket tre. Dei tre krava er eit særtilfelle av same rekneregel som samanlikningane av val.
+6.6162	Vilkåret gjeld alle endelege lukka vegar, også i eit uendeleg nett. Det føreset reelle skilnader og ikkje-negative spelerom som gjeld i begge retningar.
+6.61621	Dette gjeld éi lukka kjede. Går fleire kjeder gjennom same krav, kan det avgrense kvar spelerommet kan liggje.
+6.617	Ein ny veg kan leggje eit vilkår på det den gamle lét stå ope. Kva som er same agent, er eit anna spørsmål enn om vala høver med ei sams vurdering.
+6.62	Detaljert balanse sikrar at fordelinga er stasjonær. For konvergens frå kvar start er det nok med samband begge vegar og positivt sannsyn for å verte ståande minst éin stad i det endelege rommet. Byggjer på 5.702.
+6.6201	Utforskinga er reversibel, og kvar av dei svarar for seg etter kjernelikninga med positiv styrke. Reknar meir enn éin av dei med faktoren for vegen attende, fell rekninga når han er ulik éin. Byggjer på 5.702.
+6.6202	Styrkane er like, og summen av dei to vurderingane er den same for alle former.
+6.62021	Med r lik éin og styrke null vert kvart framlegg teke. Eit framlegg som fall av andre grunnar, høyrer ikkje med i rekninga.
+6.6203	Har begge same vurdering og styrke, vert styrken dobla og sannsynsforholdet kvadrert. Det føreset at kvar av dei kan seie nei for seg.
+6.62031	Styrken vert dobla og sannsynsforholdet kvadrert. Det føreset at kvar av dei kan seie nei for seg.
+6.621	At eit steg ikkje kan takast attende, gjer at utfallet kan kome an på rekkjefølgja. Kva steg som er slike, må avgjerast for kvart emne. Byggjer på 5.702.
+6.6211	Gjeld val som kjem etter kvarandre. To som vel kvar for seg utan å vite om kvarandre, kan stå i same valet, og i skissa kan eit val takast om att (6.621).
+6.622	Gjeld når alle vegane til det beste går gjennom noko verre. Går det ein veg utan motbakke, hjelper styrken.
+6.6221	Tala gjeld eitt steg frå den nest beste stillinga mot den beste, utan bøyle. Kor lenge agenten vert ståande, kjem òg an på kor ofte steget vert føreslått.
+6.63	Sannsynet for forma går gjennom begge vala, også det som tok sikte på ei anna form. Byggjer på 5.7031.
+6.631	Med kjende gjennomføringssannsyn er forsterkinga av absolutt målefeil nøyaktig den oppgjevne faktoren. Uvisse om sjølve gjennomføringa kjem i tillegg.
+6.64	Vekt kan verne når formene er ulike langs omsynet og estimatet er rett. Utsegna seier berre at det eine ikkje følgjer av det andre.
+6.641	Like i alt med vekt vil seie at dei vurderte avvika har same verdi i begge formene. Kva stega la der, står i grunnfordelinga. Byggjer på 6.613.
+6.642	Gjeld vala. Toleransen kan målast på andre vis.
+6.643	Dette gjeld éin fri koeffisient om gongen, og berre langs det omsynet som får vekta. Ei overføring av vekt har to bidrag, og dei kan snu retninga.
+6.644	Det faktiske avviket må haldast fast som funksjon av alternativet under endringa. Endrar sjølve gjennomføringa seg, kjem eit nytt bidrag til.
+6.645	Dømet i 6.6451 er rekna ut. Vernet held når dei to omsyna set formene i same rekkjefølgje (6.712). Går dei mot kvarandre, gjer meir fri vekt på det andre det første verre.
+6.6451	Rekninga følgjer ei bestemt flytting mellom to vekter med sams sum. Ho gjeld så langt flyttinga er tillaten.
+6.7	Innverknaden til den andre er den same før og etter. Skal han få avgjere, må han få innverknad, og det er eit anna steg enn omsorg.
+6.701	Vektene er ikkje-negative, og det han gjev bort og det han held att, har ein fast sum. Tolkinga krev at ein kan skilje målet til den andre frå det agenten trur om det. Byggjer på 5.701.
+6.702	Direkte og overførte vekter kan summerast. For at summen også skal vere koeffisienten til eitt avvik, må dei ulike bileta gje same verdi.
+6.7021	Gjeld delane, som er sette til å summere seg til éin (6.61). I frie vekter er det ikkje slik. Stig styrken nok, held dei eigne omsyna det dei hadde, og det omsorga gjev, kjem i tillegg (6.61011).
+6.703	Eit null i den direkte innverknaden fjernar det eigne bidraget. Vekt via andre kan framleis stå att. Byggjer på 6.702.
+6.704	Éi samanlikning er nok når alle andre bidrag til skilnaden er kjende lik null og biletet skil alternativa. Skalaen på vurderinga må vere kjend. Byggjer på 6.6142.
+6.7041	Gjeld så lenge skilnaden i lette og skilnaden i biletet følgjest åt gjennom alle vala. Eitt par der dei skil lag, er nok til å finne vekta (6.704).
+6.7042	Gjeld når dei som rår, har like mykje innverknad og same bilete av kvart mål. Er vektene på måla hos kvar ulike nok, kan dei utelukke at nokon heldt noko att (6.7043).
+6.70421	Dei to nyttar same bilete av kvart mål. Grunnvektene og styrken er like i dei to tilfella. Vala er då like i fordeling, same korleis måla er sette opp mot kvarandre.
+6.7043	Vekta på kvart av dei fire måla er kjend for seg. Å kjenne summen for kvar person er ikkje nok. Dei to må halde fast ved korleis dei deler det dei held att.
+6.70431	Når den eine vekta vert halvert, er den minste moglege delen kvar har gjeve, ein halv. Den tilsvarande brøken gjeld for kvar flytting frå null til alt. Heile intervallet er oppnåeleg.
+6.70432	Summen på måla til kvar person er framleis ein halv. Den første kan i ulike døme gje det minste målet ein vilkårleg liten positiv del av det han held att. Provkravet er nøyaktig null i den endelege fordelinga på det målet.
+6.7044	Ved omsorg i eitt ledd kan kvar gje til alle andre sine mål. Både innverknad, eiga fordeling og samla vekt på kvart mål er kjende og normaliserte. Det må grunngjevast for seg om ei måling kan gje desse tala.
+6.7045	Overskotet i den eine rada som kan gå over éin, er den minste vekta som må vere halden att i alt, dersom tala er moglege. Å få plass til nett denne vekta er både nødvendig og nok.
+6.7046	Frådraget er ei øvre grense rekna for ei rad om gongen. Det treng ikkje gå å halde att alle frådraga samstundes. Difor må me sjå både på radsummane og på kolonnesummen. Grensene gjeld kor mykje vekt som går til andre, samla i eitt ledd.
+6.71	Gjeld når dei andre frie vektene står fast. Retninga kjem frå samvariasjonen mellom biletet og det faktiske avviket, og ho kan skifte når valfordelinga skiftar. Byggjer på 6.644.
+6.711	For kvar verdi biletet tek, er den relative fordelinga innanfor gruppa fast ved ei rein vektendring. Då er også svarkurva fast, så lenge dei faktiske verknadene står fast. Formene må skilje seg i biletet. Er kurva flat somme stader, seier provet at avviket ikkje går feil veg.
+6.712	Ei sams rekkjefølgje er nok for retninga på middelverdien. Storleiken på utslaget kan framleis avhenge sterkt av kor grove måla er. Byggjer på 6.711.
+6.713	To ulike verknader kan gje dei same tilgjengelege signala. Utan eit sjølvstendig haldepunkt om verknadene kan dei då ikkje skiljast. Byggjer på 5.1181.
+6.7131	Utsegna gjeld rekkjefølgja mellom former, ikkje kor store avvika er. At feilen er gjennomført, må prøvast på meir enn eitt par.
+6.7132	Retninga på endringa følgjer av dei gjevne rangeringane. Ingen person eller belastning på ei hand er målt i dømet.
+6.714	Utsegna gjeld eit bilete som ikkje byggjer på anna enn svaret. Nye sansingar eller anna kunnskap kan utvide grunnlaget. Byggjer på 5.2102.
+6.72	Gjeld i grensa der styrken veks utan ende, og berre estimerte avvik. To estimat av det same avviket tel kvar for seg. Byggjer på 6.611.
+6.721	Gjeld der omsyna er i konflikt og valet vert avgjort etter vekt. Om det den andre seier om seg sjølv, er rett, må prøvast for seg.
+6.73	Overføringa gjeld heile vurderinga til mottakaren. Det er eit nytt modellvilkår ut over å gje eit einskilt bilete av mottakaren vekt.
+6.731	Gjeld når han ikkje held att noka vekt til eigne omsyn.
+6.7311	Vandringa må ende med sannsyn éin frå alle startar. Då gjev fordelinga av endeplassar ei eintydig løysing.
+6.732	Når to sender all vekt vidare til kvarandre, er kvar sams verdi ei løysing. Ein treng eit eige haldepunkt for å fastsetje kva dei er samde om.
+6.7321	At skilnaden mellom dei minkar mot null, tyder ikkje at nokon av dei har ei grense. Dømet i 6.7412 viser det. Byggjer på 5.701.
+6.74	Lik vurdering gjev ingen skilnad i den samla summen ved ei overføring. Det er også nok at vurderingane skil seg med ein sams konstant.
+6.7401	Det er skilnadene mellom dei to alternativa for kvar agent som tel. Spennet er største minus minste av desse skilnadene.
+6.7402	Målet er total variasjonsavstand mellom to normerte fordelingar av kvar vekta endar. Ein halv hindrar at same flytta masse vert talt to gonger.
+6.7403	Grensa gjeld to alternativ, ei tillaten flytting av vekt og kjend, uendra gjennomføring. Dømet i 6.7404 syner at grensa kan nåast.
+6.7404	Alle brøkar og likskapen i grensa er kontrollerte med dei oppgjevne vektene og sannsynsforholda. Tala er konstruerte.
+6.7405	Eitt null i produktet er nok til å fjerne eit utslag. Eit lite observert utslag avgjer ikkje kva for eit ledd som var lite.
+6.741	I ein endeleg krins med faste vegar frå kvar til kvar går skilnaden mellom vurderingane mot null ved vilkårlege avtakande eigenvekter. Det gjeld òg skilnaden mellom valsannsyna for ei fast endeleg mengd alternativ med fast styrke. Sjå 6.7411 og 6.7412 for grensene.
+6.7411	Set delen dei sender kvarandre lik (2 − t)/(2 + t) med 0 < t ≤ 2. Når styrken er ln 2 delt på t, vert oddsa ståande sjølv om skilnaden minkar.
+6.7412	I steg n frå og med null er den minste eigenvekta ein tredel i potens n + 1. Ingen av dei to talfølgjene konvergerer. Differansen mellom dei konvergerer mot null.
+6.742	Provet brukar faste interne overgangar og faste satsar for vidareføring og eige hald, skalerte som i merknaden. Vegvilkåret gjer gruppeløysinga eintydig.
+6.75	Utsegna krev at det som vert halde for ein del, også er eit vilkår for sjølvhaldet i heilskapen. Det må undersøkjast på begge skalaer. Byggjer på 5.1161.
+6.751	At ingen treng merke det, følgjer av at målet dei heldt saman, ikkje er målet til nokon av dei. Om det hender i ein bestemt verkstad eller eit bestemt fag, må målast. Byggjer på 6.124 og 6.111.
+6.752	Eit mindre målrom er ei tolking som må skiljast frå endra tilgang til signal eller tapt evne til å svare.
+6.753	Påstanden gjeld bestemte undersøkingar av vev og celler. Ein modell av vekt eller val kan ikkje stadfeste dette funnet.
+6.8	Kvart av dei tre vilkåra kan mangle når dei to andre er oppfylte. Om dei er gode kriterium for design, er ei fagleg avgjerd. Byggjer på 5.272.
+6.8001	Grunngjevinga er omgrepsleg og normativ, og ikkje utleidd frå valmatematikken. Kva som i eit gjeve tilfelle tel mot påstanden, må avgjerast der. Byggjer på 5.274.
+6.8002	Ein veg ut til mottakaren krev ingen veg attende. Kven som kan endre forma etter bruk, må ein finne ut for kvart arbeid. Byggjer på 6.122.
+6.801	Eitt arbeid kan oppfylle vilkåra for éin mottakar og svikte for ein annan. Evna til å rette eit feilgrep kan vere til stades før feilen er retta.
+6.81	To ulike føremål kan lenge gje nøyaktig same åtferd. Dei kan skiljast når eigne føremoner og det som gagnar den andre, skil lag. Byggjer på 5.272.
+6.82	Bruk av kriteriet på celler er eit tenkt tilfelle. Ei faktisk tilordning ville krevje uavhengig støtte for kvar av dei tre føresetnadene.
+6.83	Gjeld når rettinga berre kan følgje svaret. At ho hamnar i middelet, er mogleg og ikkje naudsynt, og for somme omsyn kan midten vere god nok for begge. Byggjer på 6.714.
+6.84	Å ta feil av målet er noko anna enn å ta feil av avviket. Det siste står i 6.71. Byggjer på 5.274 og 6.713.
+6.841	Så lenge svaret og biletet tilrår det same, syner det seg ikkje. Skil dei lag éin gong, er det nok til å vise kva for eit av dei arbeidet følgjer.
+6.842	Det agenten har av den andre, er eit bilete (5.271). Å halde det opp mot seg sjølv prøver det ikkje. Byggjer på 6.713.
+6.8421	Seier ikkje at slik omsorg er formynderi, berre at ho sjølv ikkje har noko å avgjere det med. Byggjer på 5.274.
+6.85	Ei bestilling kan vere rett. Om ho er det, viser seg først når forma er i bruk.
+6.851	Arbeidet er her det som gav kvar av dei den forma han fekk. Vert forma teken opp att og endra for han, eller får han prøve medan arbeidet enno står ope, gjeld det ikkje.
+6.86	Eit utfall kan råke fleire enn dei som fekk vekt ved valet. Kven som faktisk vart råka, må kartleggjast. Byggjer på 3.401.
+6.861	I modellen kan utfallet gje ein ny deltakar høve til å verke. Om arbeidet skapte deltakaren, eller berre opna for deltaking, er to ulike påstandar. Byggjer på 5.74.
+6.8611	At målet kan kome av forma, er vist for ei kopling som les av det ho vert sett på (6.1261). Om det gjeld ein som kjem til på andre måtar, må granskast for seg. Byggjer på 5.2741.
+6.862	Ein seinare deltakar kan berre få innverknad gjennom ein skilnad som enno er mogleg. Eit ope alternativ er nødvendig, men sikrar ingen rett til å velje det.
+6.8621	Gjeld når det som står kring plassen, avgjer heilt kva som høver. At noko kan flyttast, sikrar ikkje at nokon får lov.
+6.8622	Gjeld ei form som svarar likt på same rørsla, kven som enn gjer henne. Også det å kjenne att den første som kjem, er eit kjennemerke valt på førehand.
+6.8623	Flyttar éin ein venstre kant, må den som treng breidda, flytte den høgre like langt (5.1511). Har han slakk, kan ei lita flytting gå han forbi.
+6.863	Gjeld ein som vert til ved arbeidet, og ikkje ein som alt lever og kan spørjast. Kva som kunne gjere ei slik avgjerd rett, seier setninga ikkje.
+7	Dømet i 7.01 viser at ei form kan råke eit omsyn som ikkje har vekt i valet. Kor vanleg det er, seier det ikkje. Byggjer på 2.102 og 5.22.
+7.001	Seier at han kan, ikkje at han gjer det. Dei som forma han, treng ikkje ha hatt han som mål. Byggjer på 6.
+7.01	Dømet syner éin verknad den som bygde, kan ha late vere å ta med. Kor mykje av verknaden som elles fell utanfor, må granskast for kvar form. Byggjer på 2.102.
+7.011	Den andre forma treng ikkje ha vore framlagd, for elles kunne ein krympe verknadskjegla ved å leggje fram færre (6.64). Kva som faktisk ligg i henne, må kartleggjast. Byggjer på 5.74.
+7.0111	Talet på aksar som når så langt fram, kan aldri vekse i lyskjegla (5.221). Verknadene kan verte fleire med tida, men må ikkje.
+7.012	Mål kan mangle verknad, og verknader kan liggje utanfor alle måla. Overlapp åleine gjev ikkje dei tre vilkåra i 6.8. Byggjer på 5.22.
+7.013	Det uhaldne kan likevel vere verna gjennom eit anna omsyn eller gjeve med kroppen (7.02).
+7.02	Dei tre første kan gjelde samstundes. Uverna er det utfallet som ingen av dei gjeld for. Same synlege resultat kan ha ulike forklaringar, så ein må endre eit vilkår som forklaringane gjev ulik verknad. Byggjer på 7.013 og 6.645.
+7.021	Flyttinga må vere større enn toleransen. Vern som sviktar no og då, viser prøva ikkje, og er utfallet verna, kan nokon òg halde det utan at det syner.
+7.0211	Prøva seier korleis utfallet står no, og flyttinga må vere større enn toleransen. Vern som sviktar no og då, eller som låg i kva former som stod til val (6.645), viser ho ikkje, og er utfallet verna, kan nokon òg halde det utan at det syner.
+7.03	For å lese omhug av eit hald treng me å vite kva som ville hendt om inngrepet eller signalet fall bort.
+7.04	Om ei form sjølv svarar på avvik, må visast ved ei verkande kopling frå avvik til svar. Berre då er omhugen hennar eigen. Å halde er her å rette det som kjem på avvegar, og ikkje å vare. Byggjer på 5.2.
+7.041	Spriket må vere større enn det toleransen gjev rom for. Er målet å høve til ulike menneske, kan formene sprikje nett fordi nokon heldt. Byggjer på 7.02.
+7.0411	Dømet gjeld a-ar som er skrivne for hand og faktisk vert lesne. At resten er ulik nok til å skilje to hender, er ei røynsle og ikkje ei følgje.
+7.1	Kva som er uverna, må vere avgjort med prøva i 7.0211 før ein tel sviktene. Elles er setninga sann ved 7.02. Mot henne talar former som sviktar like ofte langs det nokon heldt eller noko anna verna, som langs det uverna.
+7.101	Gjeld at former kan lesast som spor etter det som skilde dei ut. Kva dei fortel, kjem an på kva anna som kunne ha gjeve det same sporet (7.12).
+7.102	Uverna er det som korkje er halde, verna eller gjeve med kroppen. Kva av dette som gjeld, må prøvast (7.0211). Byggjer på 7.02.
+7.11	Eitt brot kan kome av ein mangel i fleire ulike ledd. Å velje mellom forklaringane krev inngrep som skil dei. Byggjer på 5.231 og 2.122.
+7.111	Gjeld ei svikt som kjem att, for ei tilfeldig (7.1) kan verte retta i første prøva utan at det var konflikt. Kapasiteten må vere stor nok, omhugen må vare, og dei andre omsyna må vere sleppte heile vegen (2.122). Kapasiteten må gjevast før omhugen, for omhugen kan ikkje takast attende. Manglar fleire ting, er dommen sann, men kan vere for kort.
+7.1111	Ein deterministisk modell med fire vilkår. Rørsle krev alle fire. Selektive, fullstendige rettingar, same opphavlege manglar og feilfri avlesing er eigne føresetnader.
+7.1112	Fem avgrensa mangelsett kan skiljast med den oppgjevne treprøveplanen. Nedregrensa kjem av fire moglege binære svarrekkjer på to prøver. Tala er kontrollerte eksakt i Python, ikkje i Lean.
+7.1113	Alle 15 ikkje-tomme delmengder av fire vilkår er tillatne. Fire einskildprøver når informasjonsgrensa, òg for adaptive planar. Eksakt Python-kontroll; ikkje ein Lean-kontroll av teljegrensa.
+7.1114	Dei to måtane å skrive prøvevilkåra på i Lean gjev same mengd forklaringar. Opphavleg ro må førast inn som ei mislukka prøve med alle vilkår urørte.
+7.1115	Svara høver nett når kvar rest etter ei mislukka prøve er ikkje-tom. Kandidatmengda er eit vitne. Følgja gjeld berre den idealiserte prøvemodellen.
+7.1116	Alle ikkje-tomme mangelsett er tillatne. Under foreinlege svar er kandidatar nett dei moglege manglane; ei einskild rest peikar ut nett dei nødvendige. Eit kjent tal på feil ville vere ein ekstra føresetnad.
+7.1117	Eit logisk brot avviser dei samla prøvevilkåra. Kva for ei måling, inngrepsføresetnad eller modellregel som sviktar, er ikkje avgjort av dette provet.
+7.1118	Dei gamle svara må vere foreinlege. Ei ny prøve kan skilje sams forklaringar nett når ho kan både lukkast og mislukkast. Dette vel ikkje ei optimal eller billegast prøve.
+7.1119	Eit syntetisk motdøme: kravet om minst éi svikt i eit par kan stå fast medan ingen av dei to er individuelt nødvendig. Ingen måling med folk er utført.
+7.12	Identiske utfall kan vere foreinlege med forskjellige handlingar. Kva alternativ som var opne, avgrensar kva ein kan slutte.
+7.13	Horisontane må gjelde det same omsynet med same presisjon. Å låne er her å spørje den som når lenger, og svaret hans kan òg vere feil. Byggjer på 5.1132.
+7.131	At ingen veit kor lenge plast vert liggjande, gjeld dei levetidene som vart granska i kjelda, og det kan endre seg.
+7.132	Tida til smerta melder seg, er vald for dømet. Kor lang tid det tek i eit bestemt arbeid, må målast.
+7.14	Ei forklaring som skal brukast før svikta kjem, må skilje mellom venta følgjer ved ulike vilkår for gjennomføringa. Byggjer på 5.7311.
+7.141	Å forklare er å vise kvifor det vart dette og ikkje noko anna (1.14). Det som høver med kvart utfall, viser ikkje det. Byggjer på 6.8001.
+7.142	Ei lære gjeld alle tilfelle, og kvar avgjerd gjeld berre dei prøvde (1.522). Ei utsegn om eitt tilfelle kan derimot vere avgjord. Byggjer på 7.141.
+7.2	Dømet gjeld ein som går i trapper og kan lære av det. Kva ei form lærer andre å vente, må granskast i bruk.
+7.201	At den som ikkje ventar noko av å svare, lèt vere, følgjer av 5.13. Fleire av grunnane kan gjelde samstundes. Kva som er tilfelle, kan ikkje lesast av stilla åleine.
+7.2011	Avviket må vere like stort som sist, og den som svarar, må få tid til det. Kjem det ikkje noko svar, står dei andre tydingane framleis opne.
+7.20111	Avviket må vere like stort som sist, og han må få tid til å svare. Har han gjeve seg, seier prøva ikkje om vegen i tillegg er broten.
+7.20112	Klokka må ha verka likt heile dagen, og nokon må ha vore heime. Dømet prøver vegen, ikkje den som skulle ha ringt.
+7.2012	Eit manglande tal og talet null er to ulike ting i rekneskapen. Var målet hans å halde fram, kan det at han er borte, sjølv vere svikta. Byggjer på 5.1103.
+7.2013	Gjeld middelet over dei som er att, når minst éin av dei har det betre enn han som vart borte, og alt anna er likt.
+7.21	Tilhøvet mellom eit synleg brot og det å leve med det, krev vitnemål eller andre sjølvstendige kjelder om den råka.
+7.211	Følgjer av at ei måling ikkje når det indre (1.2342), og av at innverknad og omhug er sette og ikkje målte fram. At noko er valt, seier ikkje at alle val er like gode.
+7.22	Gjeld summar der vinst hos éin vert rekna mot tap hos ein annan.
+7.23	Gjeld den som lever med forma utan innverknad på henne (6.703). Kven det er, må kartleggjast i kvart tilfelle.
+7.24	Når to ulike ønskje har same einaste moglege svar, kan svaret ikkje skilje dei. Om den som svara kunne seie nei, krev andre opplysningar. Byggjer på 7.12.
+7.241	Krev dei same menneska, eller to like utval, og at ingenting anna skifta. Skilnaden i talet på ja er ei nedre grense, for nokre kan ha sagt ja først då nei vart lett.
+7.25	Gjeld prøva som prøve. Arbeidet kan vere nyttig av andre grunnar. Kva som skal telje imot, må vere sett før utfallet er kjent.
+7.251	Idé tyder her noko som er tenkt og ikkje avgjort. Både svikta og suksessen må vere avlesne mot eit kriterium. Byggjer på 1.5.
+7.252	Dette er eit føreslått krav til felles etterprøving. Det må vere råd å få tilgang til framgangsmåten og det som avgjorde spørsmålet.
+7.253	Eit utfall som begge forklaringane gjev same sannsyn, skil dei ikkje. Ei anna prøve kan skilje dei sjølv om svaret er meir uvisst.
+7.254	Gjeld funn som ikkje toler at ordet vert bytt ut med ei skildring av det same arbeidet. At eit funn vart gjort i designfaget, gjer det ikkje til eit funn om ordet.
+7.26	Agentkriteriet er her føreslått på fagnivå. Sams ordbruk er utilstrekkeleg utan ein påviseleg veg frå oppdaga svikt til endra praksis. Byggjer på 6.12.
+7.3	Eit forsøk kan gøyme nett den skilnaden som skil to vurderingar. Rekninga med fest venstre kant i 7.3301 viser eit slikt tilfelle.
+7.31	Grunnvektene og styrken er positive, og alle alternativa som står til val, er med. Er det å la vere eitt av dei, gjeld det òg for det. Byggjer på 6.613.
+7.311	Å felle tyder her å gjere umogleg, ikkje å gjere lite truverdig. Er eit utfall umogleg under den eine vurderinga, kan éi einaste avlesing felle henne.
+7.32	Gjeld når alt ei prøve gjev, er valsannsyna mellom formene i henne. I kvar samanhengande del må konstanten vere den same heile vegen (7.3202). Byggjer på 7.31.
+7.3201	Streken krev tilgang til sannsyn, positive grunnvekter og positiv styrke. Eitt registrert val åleine fastset ingen slik strek.
+7.3202	Ein konstant kan veljast fritt i kvar del som heng saman. Han må vere den same langs heile delen fordi to nabostrekar deler ei form.
+7.321	Når ein tek ut éin strek i ei lukka kjede, bind dei andre framleis endane saman. Eit einskilt brot fortel ikkje kva strek som var feil.
+7.3211	Dei gamle krava må kunne møtast. Ei ny samanlikning mellom to skilde delar kan då alltid møtast ved å flytte den eine delen med ein konstant. Ein alt fastlagd skilnad lèt ingen slik fridom stå att.
+7.3212	Ein veg med eit reelt spelerom lèt somme verdiar stå opne og stengjer andre ute. Ei ny prøve må kunne vise skilnaden i utfallet for å tene begge føremåla.
+7.3213	Dei gamle krava skal gå ihop. Dei må binde endane saman og gje eit heilt lukka intervall av moglege skilnader. Valet har positiv styrke og gjennomføringa er kjend og fast.
+7.3214	Feilen er ein førehandsgjeven absolutt skranke på avlesinga av eit sannsyn. Spørsmålet er kva som kan skiljast ved alle tillatne feil. Ei einskild avlesing kan vere meir opplysande.
+7.3215	Den minste av dei tre lengdene vert størst ved tredeling. Andre mål på verdien av ei prøve kan gje andre plasseringar. Dette er ingen påstand om minste tal på observasjonar.
+7.3216	Heile prøva har ei skarp grense når styrken og forholdet mellom grunnvektene står fritt. Ho gjeld eksistensen av svar som skil, også i verste fall for kvar avlesingsfeil. Ho lovar ingen bestemt observasjon.
+7.3217	Her gjeld a = 1 og b = 0. I dei to frie innstillingane er både styrken og forholdet mellom grunnvektene sams. Dei to låste er eigne kontrollar utan val.
+7.32171	Me kjenner paret når me svarar og tel likt for begge innstillingane. Paret er ukjent når me utformar prøva. Loddtrekkinga skjer éin gong for heile rekkja.
+7.32172	Det er gjennomsnittet av to feilsjansar med lik vekt som vert minst mogleg. Provet omfattar òg avgjerder som brukar loddtrekking etter at rekkja er kjend.
+7.3218	Målet er å minske den største av tre parvise feil. Provet omfattar alle ordna plasseringar. Symmetrien følgjer av løysinga. Skal me peike ut éi av fire ukjende innstillingar på ein gong, får me ei anna oppgåve.
+7.32181	Samanlikninga føreset at me kan stille inn apparatet før første forsøk. I den eine utrekninga står merka frå eitt forsøk fast. I den andre står begge fritt.
+7.32182	Før me legg til eit forsøk, står merka best mogleg for det gamle talet. Prova gjev både retninga på flyttinga og skilnaden mellom å halde dei fast og å velje dei på nytt før heile prøva.
+7.32183	Grensa gjeld når kvar prøve er innretta for heile talet på forsøk. Intervallet frå L til U er fast og har positiv lengd. Det er styrken i valmodellen som går mot det doble.
+7.33	Rekninga i 7.3301 er vitnet: når venstre kant er fast i kvar prøve, skil dei to vurderingane seg berre med ein konstant.
+7.3301	Kvar akse måler kvadratet av ei flytting, med målet null og toleransen éin. Når venstre kant er fast i kvar prøve, skil vurderingane seg berre med ein konstant i den prøva. Resultatet gjeld også når denne konstanten skiftar mellom prøvene.
+7.34	Dømet i 7.3401 viser éi slik grense. Ei anna prøve kan skilje vurderingar som denne ikkje skil.
+7.3401	Dei to føreslåtte vurderingane bommar begge i den andre opninga. Det finst ei tredje som gjev alle dei tre forholda. Tala er føresetnader i dømet.
+7.4	Følgjer av 1 og 7. Kva dei fører til, er ikkje avgjort av kva dei var meinte til.
+7.401	At boka når lenger enn omhugen, forklarer at det finst feil i henne. Det rettar dei ikkje. Feilen må rettast i det leddet der slutninga sviktar. Byggjer på 7.102.
+7.41	Kravet er det som står i 7.14 og 7.25. Kva som ville felle boka, står i føreordet.
+7.411	Eit omgrep som ikkje held noko utanfor, forklarer ingen skilnad (2.141). Prøva gjeld agent, omhug og sjølv slik dei er brukte her. Byggjer på 7.26.
+7.412	Å lese er å bruke denne forma. Det som held eller sviktar for lesaren, er svaret. Byggjer på 6.85.
+7.42	Fell ein proposisjon, må alt som byggjer på han, granskast på nytt. Registeret viser kva det er.
+7.5	Kartet er formrommet slik det er målt (1.322). Den som les, er sjølv ei form i verda han les om (6).

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="nn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Provregister · formlære</title>
+<style>
+@font-face { font-family: Bok; src: url(@@FONT@@) format("opentype"); font-weight:400; font-style:normal; font-display:swap }
+@@CSS@@
+</style>
+<noscript><style>.app {display:none}body{overflow:auto}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M20 12H4 M11 5l-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16 M13 5l7 7-7 7"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="index" viewBox="0 0 24 24"><path d="M6 5h15M6 12h15M6 19h15M2 5h1M2 12h1M2 19h1"/></symbol>
+</defs></svg>
+<div class="app">
+<a class="skip" href="#leseflate">Gå til teksten</a>
+<header class="mast">
+  <button id="browse" class="icon" aria-expanded="false" aria-controls="panel" aria-label="Opne registeret"><svg><use href="#index"/></svg></button>
+  <a class="brand" href="#1">formlære</a>
+  <span class="division">Provregister</span>
+  <button class="about" id="about">Om kontrollen<svg><use href="#open"/></svg></button>
+</header>
+<div id="shade" hidden></div>
+<aside id="panel" aria-label="Register">
+  <div class="tools">
+    <div class="modes" aria-label="Vis i registeret">
+      <button id="bprops" aria-pressed="true">Proposisjonar</button>
+      <button id="bproofs" aria-pressed="false">Satsar</button>
+    </div>
+    <div class="search">
+      <svg><use href="#search"/></svg>
+      <input id="query" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Søk på nummer, ord eller sats" aria-label="Søk på nummer, ord eller sats">
+    </div>
+    <div class="filters">
+      <select id="group" aria-label="Vel hovudnummer"></select>
+      <select id="status" aria-label="Vel kva slag proposisjon"></select>
+    </div>
+    <select id="proof" aria-label="Vel kva slag prov"></select>
+    <div class="found"><span id="amount" role="status"></span><button id="reset">Nullstill</button></div>
+  </div>
+  <nav id="rows" aria-label="Søkjeresultat"></nav>
+</aside>
+<main id="leseflate" tabindex="-1">
+  <div id="reading">
+    <div class="turn">
+      <div id="position"></div>
+      <div class="arrows">
+        <button id="back" class="icon" aria-label="Førre treff" title="Førre treff"><svg><use href="#prev"/></svg></button>
+        <button id="forward" class="icon" aria-label="Neste treff" title="Neste treff"><svg><use href="#next"/></svg></button>
+      </div>
+    </div>
+    <div id="content"></div>
+    <footer><span id="edition"></span><button id="inspect">Sjå kontrollgrunnlaget</button></footer>
+  </div>
+</main>
+</div>
+<dialog id="method" aria-labelledby="aboutTitle">
+<header><h2 id="aboutTitle">Om kontrollen</h2><button class="icon" id="shut" aria-label="Lukk"><svg><use href="#close"/></svg></button></header>
+<div class="note">
+<div id="methodBody"></div>
+<details><summary>Lisens for EB Garamond</summary><pre class="licence">@@LICENSE@@</pre></details>
+</div>
+</dialog>
+<noscript><main class="fallback">@@DOCUMENT@@</main></noscript>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+@@JS@@
+</script>
+</body>
+</html>

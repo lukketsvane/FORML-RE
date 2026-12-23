@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="492" viewBox="0 26 1000 492" role="img" aria-labelledby="svarkurve-title svarkurve-desc">
+  <title id="svarkurve-title">Svarkurva</title>
+  <desc id="svarkurve-desc">To svarkurver. Langs den vassrette aksen ligg biletet, langs den loddrette avviket hos den andre i middel. Til venstre stig kurva, til høgre fell ho.</desc>
+  <rect x="0" y="0" width="1000" height="550" fill="#fff"/>
+  <g fill="none" stroke="#080808" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M120 380 H432"/>
+    <path d="M120 380 V108"/>
+    <path d="M600 380 H912"/>
+    <path d="M600 380 V108"/>
+  </g>
+  <g fill="#080808">
+    <path d="M450 380 l-19 -9 5 9 -5 9 Z"/>
+    <path d="M120 90 l-9 19 9 -5 9 5 Z"/>
+    <path d="M930 380 l-19 -9 5 9 -5 9 Z"/>
+    <path d="M600 90 l-9 19 9 -5 9 5 Z"/>
+  </g>
+  <g fill="none" stroke="#080808" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M140 350 C230 340 330 230 430 120"/>
+    <path d="M632 138 C725 240 820 340 910 350"/>
+  </g>
+  <g fill="#080808" font-family="DejaVu Serif, Georgia, serif" font-size="33">
+    <text x="146" y="104">avviket</text>
+    <text x="626" y="104">avviket</text>
+    <text x="450" y="422" text-anchor="end">biletet</text>
+    <text x="930" y="422" text-anchor="end">biletet</text>
+  </g>
+  <g fill="#080808" font-family="DejaVu Serif, Georgia, serif" font-size="33" text-anchor="middle">
+    <text x="285" y="486">svarkurva stig</text>
+    <text x="765" y="486">svarkurva fell</text>
+  </g>
+</svg>

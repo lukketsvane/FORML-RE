@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="421" viewBox="0 0 1000 421" role="img" aria-labelledby="forsok-tittel forsok-omtale">
+  <title id="forsok-tittel">Det nedre merket ved eitt til tolv forsøk</title>
+  <desc id="forsok-omtale">Det beste nedre merket ved eitt til tolv forsøk. Frå eit oddetal til neste partal fell det, frå eit partal til neste oddetal stig det. Dei fylte punkta står ved oddetala. Den stipla lina er grensa ved ein femdel.</desc>
+  <rect x="0" y="0" width="1000" height="421" fill="#fff"/>
+  <g fill="#111" font-family="DejaVu Serif, Georgia, serif" font-size="35" text-anchor="middle">
+    <text x="77" y="56" text-anchor="end">1/3</text>
+    <path d="M102 44H966" stroke="#a0a0a0" stroke-width="1.7"/>
+    <text x="77" y="241" text-anchor="end">1/4</text>
+    <path d="M102 229H966" stroke="#a0a0a0" stroke-width="1.7"/>
+    <text x="77" y="352" text-anchor="end">1/5</text>
+    <path d="M102 340H966" stroke="#202020" stroke-width="2.6" stroke-dasharray="10 9"/>
+    <text x="969" y="400" font-style="italic">n</text>
+    <text x="96" y="120" text-anchor="end" font-style="italic">p</text>
+    <polyline points="132,44 203,189.1528 274,167.6208 345,226.7974 416,210.8511 487,247.2899 558,234.4889 629,260.5721 700,249.8206 771,270.0303 842,260.7329 913,277.1783" fill="none" stroke="#151515" stroke-width="3.3" stroke-linejoin="round"/>
+    <g id="nedre-merke" stroke="#151515" stroke-width="3.4">
+      <circle cx="132" cy="44" r="7.8" fill="#151515"/>
+      <circle cx="203" cy="189.1528" r="7.8" fill="#fff"/>
+      <circle cx="274" cy="167.6208" r="7.8" fill="#151515"/>
+      <circle cx="345" cy="226.7974" r="7.8" fill="#fff"/>
+      <circle cx="416" cy="210.8511" r="7.8" fill="#151515"/>
+      <circle cx="487" cy="247.2899" r="7.8" fill="#fff"/>
+      <circle cx="558" cy="234.4889" r="7.8" fill="#151515"/>
+      <circle cx="629" cy="260.5721" r="7.8" fill="#fff"/>
+      <circle cx="700" cy="249.8206" r="7.8" fill="#151515"/>
+      <circle cx="771" cy="270.0303" r="7.8" fill="#fff"/>
+      <circle cx="842" cy="260.7329" r="7.8" fill="#151515"/>
+      <circle cx="913" cy="277.1783" r="7.8" fill="#fff"/>
+    </g>
+    <text x="132" y="400" font-size="33">1</text>
+    <text x="203" y="400" font-size="33">2</text>
+    <text x="274" y="400" font-size="33">3</text>
+    <text x="345" y="400" font-size="33">4</text>
+    <text x="416" y="400" font-size="33">5</text>
+    <text x="487" y="400" font-size="33">6</text>
+    <text x="558" y="400" font-size="33">7</text>
+    <text x="629" y="400" font-size="33">8</text>
+    <text x="700" y="400" font-size="33">9</text>
+    <text x="771" y="400" font-size="33">10</text>
+    <text x="842" y="400" font-size="33">11</text>
+    <text x="913" y="400" font-size="33">12</text>
+  </g>
+</svg>
