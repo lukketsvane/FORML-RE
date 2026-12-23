@@ -78,6 +78,17 @@ def figure(ax,fid,x,y,size,color=INK,rot=0.,z=3,flip=False,lw=0):
     if flip: P=[p*[-1,1] for p in P]
     if rot: R=np.array([[np.cos(rot),-np.sin(rot)],[np.sin(rot),np.cos(rot)]]);P=[p@R.T for p in P]
     q=compound([p*size+np.array([x,y]) for p in P]);ax.add_patch(PathPatch(q,facecolor=color,edgecolor='none' if lw==0 else color,lw=lw,zorder=z))
+def soft(ax,fid,x,y,size,color=INK,z=3):
+    """as figure, but an outline that was traced in steps of a pixel is drawn without the steps"""
+    from scipy.ndimage import gaussian_filter1d as g
+    P=[];O=outline(fid);L=[np.abs(np.diff(np.vstack([p,p[:1]]),axis=0)) for p in O];e=np.vstack(L);l=np.hypot(*e.T);k=l>1e-9;e,l=e[k],l[k];flat=(e.min(1)<1e-3*l)
+    if l[flat].sum()/l.sum()<.6: return figure(ax,fid,x,y,size,color,z=z)
+    px=np.percentile(l[flat],10)
+    for p in O:
+        q=np.vstack([p,p[:1]]);s=np.r_[0,np.cumsum(np.hypot(*np.diff(q,axis=0).T))]
+        if s[-1]<9*px: continue
+        t=np.arange(0,s[-1],px/4);P.append(np.c_[[g(np.interp(t,s,q[:,i]),5.,mode='wrap') for i in (0,1)]].T)
+    ax.add_patch(PathPatch(compound([p*size+np.array([x,y]) for p in P]),facecolor=color,edgecolor='none',lw=0,zorder=z))
 def page(w,h): return plt.figure(figsize=(w*MM,h*MM))
 def canvas(fig,rect=(0,0,1,1),w=None,h=None):
     """axes in millimetres"""
