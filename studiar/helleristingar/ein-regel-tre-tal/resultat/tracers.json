@@ -1,0 +1,345 @@
+{
+ "SE|Nordic Bronze Age|archive:shfa": {
+  "n": 328,
+  "sites": 221,
+  "w": 0.541691600314464,
+  "lo": 0.42731659780751075,
+  "hi": 0.6379156726392197
+ },
+ "SE|Nordic Bronze Age|baltzer-1911": {
+  "n": 208,
+  "sites": 6,
+  "w": 0.2498254758747949,
+  "lo": 0.057866355656436254,
+  "hi": 0.4180230064704096
+ },
+ "SE|Nordic Bronze Age|holmberg-1848": {
+  "n": 125,
+  "sites": 10,
+  "w": 0.6385575427019834,
+  "lo": 0.4490043656246534,
+  "hi": 0.8348844797827545
+ },
+ "SE|Nordic Bronze Age|shfa": {
+  "n": 115,
+  "sites": 50,
+  "w": 0.40160745656011815,
+  "lo": 0.18291039583885935,
+  "hi": 0.6128003179074915
+ },
+ "SE|Nordic Bronze Age|shfa-hi": {
+  "n": 56,
+  "sites": 28,
+  "w": 0.7235218493130998,
+  "lo": 0.4772783022456051,
+  "hi": 0.9390026923450189
+ },
+ "SE|Nordic Bronze Age|brunius-1868": {
+  "n": 37,
+  "sites": 1,
+  "w": 0.863975566594647,
+  "lo": 0.863975566594647,
+  "hi": 0.863975566594647
+ },
+ "SE|Nordic Bronze Age|stiftelsen-bohuslan": {
+  "n": 25,
+  "sites": 15,
+  "w": 0.9096105251253878,
+  "lo": 0.665624188203844,
+  "hi": 1.0
+ },
+ "NO|Nordic Bronze Age|nordic-unimus": {
+  "n": 58,
+  "sites": 21,
+  "w": 0.6634653439843992,
+  "lo": 0.49214353118183024,
+  "hi": 0.8567070684475823
+ },
+ "NO|Nordic Bronze Age|archive:unimus": {
+  "n": 34,
+  "sites": 19,
+  "w": 0.7212955305902365,
+  "lo": 0.434656844005654,
+  "hi": 1.0
+ },
+ "NO|Nordic Stone Age (Hunter-Gatherer)|archive:altarockart": {
+  "n": 84,
+  "sites": 44,
+  "w": 0.25903099131403495,
+  "lo": 0.000413892020037767,
+  "hi": 0.5148362207223804
+ },
+ "NO|Nordic Stone Age (Hunter-Gatherer)|archive:unimus": {
+  "n": 63,
+  "sites": 2,
+  "w": 4.200751260191064e-13,
+  "lo": 1.9564069259198307e-08,
+  "hi": 0.00022862200195649028
+ },
+ "NO|Nordic Stone Age (Hunter-Gatherer)|archive:shfa": {
+  "n": 32,
+  "sites": 27,
+  "w": 0.09127704070001313,
+  "lo": 2.361644281510394e-17,
+  "hi": 0.41004035850074777
+ },
+ "SE|Nordic Stone Age (Hunter-Gatherer)|namforsen-2011": {
+  "n": 54,
+  "sites": 3,
+  "w": 0.3825583241871775,
+  "lo": 0.24132432016247526,
+  "hi": 0.5498262464655596
+ },
+ "AM|Bronze Age \u2013 Early Iron Age|armenia-syunik": {
+  "n": 866,
+  "sites": 290,
+  "w": 0.6760838993580419,
+  "lo": 0.6117872953927807,
+  "hi": 0.7366163663519758
+ },
+ "AM|Bronze Age \u2013 Early Iron Age|armenia-geghama-1971": {
+  "n": 30,
+  "sites": 23,
+  "w": 0.35871443413923637,
+  "lo": 7.34422421362418e-05,
+  "hi": 0.7408751970926816
+ },
+ "RU|Bronze Age \u2013 Early Iron Age|altai-kyzyl-kel": {
+  "n": 372,
+  "sites": 87,
+  "w": 0.1675721211441317,
+  "lo": 0.028058554452800654,
+  "hi": 0.29920280824632683
+ },
+ "RU|Bronze Age \u2013 Early Iron Age|kalbak-tash-kubarev": {
+  "n": 319,
+  "sites": 1,
+  "w": 0.17000976078321928,
+  "lo": 0.17000976085886493,
+  "hi": 0.17000976085886493
+ },
+ "PK|Bronze Age \u2013 Historic|manp-indus": {
+  "n": 546,
+  "sites": 20,
+  "w": 0.3305994283138824,
+  "lo": 0.1497206151031105,
+  "hi": 0.44287585037279603
+ },
+ "US|Pre-Contact North America|owens-valley-werlhof1965": {
+  "n": 89,
+  "sites": 1,
+  "w": 0.3295593656926292,
+  "lo": 0.3295593656905515,
+  "hi": 0.3295593656905515
+ },
+ "US|Pre-Contact North America|mallery-1886-1893": {
+  "n": 86,
+  "sites": 16,
+  "w": 0.24268708509624146,
+  "lo": 0.1082949554365511,
+  "hi": 0.6533696684856033
+ },
+ "US|Pre-Contact North America|steward-1929": {
+  "n": 49,
+  "sites": 24,
+  "w": 0.2155650202679615,
+  "lo": 3.004857160149912e-08,
+  "hi": 0.5771386030032106
+ },
+ "US|Pre-Contact North America|north-america": {
+  "n": 42,
+  "sites": 2,
+  "w": 0.16713919729960697,
+  "lo": 0.08276715287280273,
+  "hi": 0.18421668136746525
+ },
+ "US|Pre-Contact North America|mallery-1893": {
+  "n": 39,
+  "sites": 11,
+  "w": 0.5861135283316669,
+  "lo": 0.3026380793111417,
+  "hi": 0.9485133935955138
+ },
+ "NA|Later Stone Age (Brandberg rock painting tradition)|brandberg-naib-circus-dome": {
+  "n": 157,
+  "sites": 52,
+  "w": 0.17487351161992704,
+  "lo": 0.00142019797018651,
+  "hi": 0.368282836165275
+ },
+ "NA|Later Stone Age (Brandberg rock painting tradition)|brandberg-amis": {
+  "n": 125,
+  "sites": 28,
+  "w": 2.033199854593836e-09,
+  "lo": 7.068926930825435e-14,
+  "hi": 0.1265632137337971
+ },
+ "NA|Later Stone Age (Brandberg rock painting tradition)|brandberg-southern": {
+  "n": 117,
+  "sites": 44,
+  "w": 0.06095214188748755,
+  "lo": 3.3660014778353157e-13,
+  "hi": 0.2619865684414294
+ },
+ "NA|Later Stone Age (Brandberg rock painting tradition)|brandberg-hungorob": {
+  "n": 105,
+  "sites": 42,
+  "w": 0.028525286651353086,
+  "lo": 1.0484184224859971e-10,
+  "hi": 0.24239487826598527
+ },
+ "NA|Later Stone Age (Brandberg rock painting tradition)|brandberg-naib-nw": {
+  "n": 102,
+  "sites": 30,
+  "w": 3.771512555039938e-09,
+  "lo": 2.4066396759562733e-17,
+  "hi": 0.13721673404447116
+ },
+ "NA|Later Stone Age (Brandberg rock painting tradition)|brandberg-umuab-karoab": {
+  "n": 83,
+  "sites": 35,
+  "w": 0.061546150808494994,
+  "lo": 1.4686601262090815e-13,
+  "hi": 0.3438499600463508
+ },
+ "IN|Mesolithic \u2013 Chalcolithic|india-neumayer": {
+  "n": 115,
+  "sites": 70,
+  "w": 6.75916300077056e-08,
+  "lo": 7.058279010517069e-20,
+  "hi": 0.14507929528254135
+ },
+ "AU|Holocene|australia-port-hedland": {
+  "n": 72,
+  "sites": 1,
+  "w": 0.3842094387037927,
+  "lo": 0.3842094387037927,
+  "hi": 0.3842094387037927
+ },
+ "AU|Holocene|australia-qld-sa-pilbara": {
+  "n": 26,
+  "sites": 4,
+  "w": 0.36493700059948153,
+  "lo": 0.22415543200781202,
+  "hi": 0.9999999999999999
+ },
+ "goats|AM|Bronze Age \u2013 Early Iron Age": {
+  "n": 388,
+  "sites": 210,
+  "w": 0.743307606540714,
+  "lo": 0.6614416842932864,
+  "hi": 0.8218064416089745
+ },
+ "goats|PK|Bronze Age \u2013 Historic": {
+  "n": 382,
+  "sites": 19,
+  "w": 0.45494947470651825,
+  "lo": 0.25952336080420935,
+  "hi": 0.6554280400753028
+ },
+ "goats|RU|Bronze Age \u2013 Early Iron Age": {
+  "n": 164,
+  "sites": 65,
+  "w": 0.19185535705561824,
+  "lo": 0.04976927746782268,
+  "hi": 0.47387453338716545
+ },
+ "goats|AM|Bronze Age \u2013 Iron Age": {
+  "n": 65,
+  "sites": 1,
+  "w": 0.6119720298992938,
+  "lo": 0.6119720298992908,
+  "hi": 0.6119720298992908
+ },
+ "four-legged|AM|Bronze Age \u2013 Early Iron Age": {
+  "n": 247,
+  "sites": 156,
+  "w": 0.8397700006997355,
+  "lo": 0.7435541771658967,
+  "hi": 0.9265066617075276
+ },
+ "four-legged|RU|Bronze Age \u2013 Early Iron Age": {
+  "n": 123,
+  "sites": 67,
+  "w": 0.01918320229254819,
+  "lo": 4.773688738386104e-09,
+  "hi": 0.3001206867193074
+ },
+ "four-legged|NA|Later Stone Age (Brandberg rock painting tradition)": {
+  "n": 76,
+  "sites": 53,
+  "w": 1.77815021933159e-13,
+  "lo": 9.60528654342773e-19,
+  "hi": 0.18110560264007605
+ },
+ "four-legged|NO|Nordic Stone Age (Hunter-Gatherer)": {
+  "n": 61,
+  "sites": 27,
+  "w": 9.869126450237648e-05,
+  "lo": 5.337021166015205e-12,
+  "hi": 0.5483984022056061
+ },
+ "four-legged|SE|Nordic Bronze Age": {
+  "n": 60,
+  "sites": 41,
+  "w": 0.7299496299765984,
+  "lo": 0.4876373826233577,
+  "hi": 0.9081031764402681
+ },
+ "four-legged|RU|Late Bronze Age (Karasuk\u2013Tagar)": {
+  "n": 45,
+  "sites": 31,
+  "w": 0.4163104115819839,
+  "lo": 0.034061191099905,
+  "hi": 0.7566784481507813
+ },
+ "four-legged|RU|Neolithic \u2013 Early Medieval": {
+  "n": 39,
+  "sites": 26,
+  "w": 3.335640158948283e-32,
+  "lo": 1.6217279290132178e-40,
+  "hi": 0.008805445196339924
+ },
+ "four-legged|US|Pre-Contact North America": {
+  "n": 25,
+  "sites": 10,
+  "w": 0.7059266099160351,
+  "lo": 0.47457963714654416,
+  "hi": 0.9999999999999999
+ },
+ "people|NA|Later Stone Age (Brandberg rock painting tradition)": {
+  "n": 359,
+  "sites": 175,
+  "w": 0.06571096818191315,
+  "lo": 0.0003272080909364076,
+  "hi": 0.1653341578654365
+ },
+ "people|IN|Mesolithic \u2013 Chalcolithic": {
+  "n": 45,
+  "sites": 36,
+  "w": 8.585045029730998e-42,
+  "lo": 3.5557659751163787e-47,
+  "hi": 0.008723078146939572
+ },
+ "people|PK|Bronze Age \u2013 Historic": {
+  "n": 39,
+  "sites": 11,
+  "w": 6.246390403664759e-25,
+  "lo": 1.4327468132353159e-33,
+  "hi": 0.06752468585314218
+ },
+ "people|SE|Nordic Bronze Age": {
+  "n": 34,
+  "sites": 30,
+  "w": 0.23640014647290486,
+  "lo": 3.264237122079995e-08,
+  "hi": 0.6281089702962075
+ },
+ "people|IN|Chalcolithic \u2013 Early Historic": {
+  "n": 27,
+  "sites": 22,
+  "w": 4.7963759246562255e-15,
+  "lo": 1.3717860478606184e-31,
+  "hi": 0.35273065569981843
+ }
+}

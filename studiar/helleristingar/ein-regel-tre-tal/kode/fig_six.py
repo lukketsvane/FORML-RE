@@ -9,5 +9,5 @@ if __name__=='__main__':
     for r,I in enumerate(P):
         y=H-9-(r+.5)*rh;f=D.cub_t33[I[0]];icon(ax,f,6.5,y,12.5,.8)
         for c,i in enumerate(I):
-            d=D.loc[i];assert d.cub_t33==f and d.continent==CO[c],(r,c,i,d.continent);ok=d['c1.0']==f;g+=not ok;figure(ax,d.id,17+(c+.5)*cw,y,s,color=INK if ok else '#9a9a9a')
+            d=D.loc[i];assert d.cub_t33==f and d.continent==CO[c],(r,c,i,d.continent);ok=d['c1.0']==f;g+=not ok;soft(ax,d.id,17+(c+.5)*cw,y,s,color=INK if ok else '#9a9a9a')
     print('with a joint in doubt:',g);fig.savefig('work/figs/six.pdf');fig.savefig('work/figs/six.png',dpi=150)

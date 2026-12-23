@@ -4,26 +4,43 @@
 \usepackage{tikz}
 \usepackage{xurl}
 \usepackage[strict]{changepage}
+\usepackage{multicol}
+\usepackage{afterpage}
 \renewcommand{\korttittel}{Form comes first}
-\hypersetup{pdftitle={Form comes first: One rule, eighty-two forms and eighty thousand figures on rock}, pdfauthor={Iver Raknes Finne}, pdflang={en}}
+\hypersetup{pdftitle={Form comes first: What was held, and what was let go, in eighty thousand figures on rock}, pdfauthor={Iver Raknes Finne}, pdflang={en}}
 \urlstyle{same}
 
 \makeatletter
-\newcommand\Sec[3]{\trengplass{7\baselineskip}\addvspace{36.9pt}\markboth{#2}{#2}%
-  {\noindent\raggedright\tittelstorleik\pdfbookmark[1]{#2}{#3}\ifx\relax#1\relax\else#1\enspace\fi#2\strut\par}\label{#3}%
+\newcommand\liten{\fontsize{10.5pt}{12.6pt}\selectfont\setlength\parindent{10pt}}
+\newcounter{avsn}
+% a section: the title at the left and, on the same line, the figure that gains a limb for every section
+\newcommand\Sec[2]{\trengplass{8\baselineskip}\addvspace{36.9pt}\refstepcounter{avsn}%
+  {\noindent\hbox to\textwidth{\pdfbookmark[1]{#1}{#2}\tittelstorleik\theavsn\enspace #1\strut\hfill\includegraphics[scale=.82]{figs/head-\two@digits{\value{avsn}}.pdf}}\par}\markboth{#1}{#1}\label{#2}%
+  \nobreak\vskip 4.2pt\nobreak\hrule height 0.35pt\nobreak\vskip 5.9pt\nobreak\@afterindentfalse\@afterheading}
+% the same without a figure, for what stands at the back
+\newcommand\Bak[3]{\trengplass{7\baselineskip}\addvspace{36.9pt}\ifx\relax#1\relax\else\refstepcounter{avsn}\fi
+  {\noindent\raggedright\tittelstorleik\pdfbookmark[1]{#2}{#3}\ifx\relax#1\relax\else\theavsn\enspace\fi#2\strut\par}\markboth{#2}{#2}\label{#3}%
   \nobreak\vskip 6.2pt\nobreak\hrule height 0.35pt\nobreak\vskip 5.9pt\nobreak\@afterindentfalse\@afterheading}
+% a cell of the contents
+\newcommand\Rad[3]{\noindent\hbox to\textwidth{\rule[-3pt]{0pt}{23pt}\hbox to 13mm{\includegraphics[scale=.30]{figs/head-#1.pdf}\hfil}\hskip 3mm\ref{#3}\enspace{\bfseries #2}\hfill\pageref{#3}}\par\nobreak\vskip 1pt\hrule height 0.35pt\vskip 3pt plus 1fil}
+\newcommand\Heilside[1]{\clearpage\thispagestyle{empty}\vspace*{-14.15mm}\vspace*{-4mm}\checkoddpage\noindent\ifoddpage\hspace*{-15.9mm}\else\hspace*{-8mm}\fi\rlap{\smash{\raisebox{-\height}{\includegraphics[width=165mm]{#1}}}}\par}
+% two full pages of pictures, left and right
+\newcommand\Spread[3]{\clearpage\thispagestyle{empty}\phantomsection\label{#3}\noindent\hspace*{-.5mm}\rlap{\includegraphics[width=150mm]{#1}}\par\vskip 5mm{\liten\raggedright\noindent 543 ships, laid level, those with the fewest strokes first, and drawn the larger the more strokes they have. The small numbers count the strokes. Each stands before the first ship with so many.\par}\clearpage\thispagestyle{empty}\phantomsection\label{#3b}\noindent\hspace*{-8.4mm}\rlap{\includegraphics[width=150mm]{#2}}\clearpage}
+% a full page never taller than the page: the picture gives way to its caption
+\newsavebox\capb
+\renewcommand{\plansje}[3][\textwidth]{\begin{figure}[p]\centering\setbox\capb=\vbox{\figtekst{#3}}\includegraphics[width=#1,height=\dimexpr\textheight-\ht\capb-\dp\capb-1pt\relax,keepaspectratio]{#2}\par\nointerlineskip\box\capb\end{figure}}
 \newcommand\Runin[1]{\par\if@nobreak\else\vskip 6pt\fi\noindent\textit{#1}\ }
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
 \renewcommand\arraystretch{1.1}\setlength\arrayrulewidth{0.35pt}\setlength\tabcolsep{3pt}
 \setlength\LTpre{11pt}\setlength\LTpost{11pt}\setlength\LTleft{0pt}\setlength\LTright{0pt plus 1fill}
 \newcommand\TabCap[3]{\multicolumn{#1}{@{}p{\textwidth}@{}}{\raggedright\textit{Table #2.}\enspace#3\strut}\\[4pt]}
-\newenvironment{tabell}[2]{\par\addvspace{11pt}\begingroup\parindent=0pt\setlength\tabcolsep{2pt}{\raggedright\textit{Table #1.}\enspace #2\par}\nobreak\vskip 5pt\nobreak\noindent\ignorespaces}{\par\endgroup\addvspace{11pt}}
+\newenvironment{tabell}[2]{\par\addvspace{11pt}\begingroup\parindent=0pt\setlength\tabcolsep{2pt}{\raggedright\interlinepenalty=10000 \textit{Table #1.}\enspace #2\par}\nobreak\vskip 5pt\nobreak\noindent\ignorespaces}{\par\endgroup\addvspace{11pt}}
 \newcommand\primin[1]{\@@input #1 }
 \newcommand\EndMatter{\par\rightskip=0pt plus 1fil\relax}
 \newcommand\Bib{\par\vskip 0.5pt\noindent\hangindent=6mm\hangafter=1\relax}
 \newcommand\sidebreidd[1]{\checkoddpage\ifoddpage\hspace*{-15.9mm}\else\hspace*{-8mm}\fi\rlap{#1}\par}
 \makeatother
-\setcounter{topnumber}{1}\renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
+\setcounter{topnumber}{1}\renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.6}
 \clubpenalty=10000 \widowpenalty=10000
 
 % the rules, drawn
@@ -31,46 +48,79 @@
 \newcommand\lem[1]{\draw(#1,0)--(#1,.62);}
 \newcommand\merke[1]{\fill(#1,.62)circle(2.1pt);}
 
-\begin{document}
+\setlength\columnsep{5.4mm}\begin{document}\thickmuskip=5mu\relax\medmuskip=4mu\relax
 \thispagestyle{empty}
 \vspace*{-14.15mm}\vspace*{-4mm}
 \noindent\hspace*{-15.9mm}\rlap{\includegraphics[width=165mm]{figs/cover.pdf}}\par
 \vspace{3mm}
 {\noindent\raggedright\fontsize{46pt}{44pt}\selectfont\bfseries Form comes first\par}
 \vskip 9pt\hrule height 0.35pt\vskip 12pt
-{\noindent\raggedright One rule, eighty-two forms\\ and eighty thousand figures on rock\par}
+{\noindent\raggedright What was held, and what was let go,\\ in eighty thousand figures on rock\par}
 \vskip 12pt
-{\raggedright\noindent Iver Raknes Finne\\ 22~December 2026\par}
+{\raggedright\noindent Iver Raknes Finne\\ 23~December 2026\par}
+\clearpage
+
+% every clear figure, over an opening
+\thispagestyle{empty}\noindent\hspace*{-.9mm}\rlap{\includegraphics[height=\textheight]{figs/ends_front1.pdf}}\clearpage
+\thispagestyle{empty}\noindent\hspace*{-8.1mm}\rlap{\includegraphics[height=\textheight]{figs/ends_front2.pdf}}\clearpage
+
+\thispagestyle{empty}
+{\raggedright\noindent\textit{Abstract.}\enspace How much of a form was chosen, and how much would have come anyway?
+We take the plainest rule there is, that a new limb, which is anything that sticks out, may be set on any part of a figure, and give every place the
+same chance. The rule makes every form that limbs can have if no more than three lines meet in a point, and it says how common
+each should be: as common as the number of ways to draw it. We call this the count. Nothing in it is fitted. Then we go to
+the rocks, to the hundred thousand tracings of the Petroglyf database. Among the painters the count comes true. Of their
+figures with six limbs one in seven has them in three pairs, as it should be. Where somebody holds on, one can see to what. In ships it
+is the step from one stroke to the next, while the crew goes with the length of the hull. In goats it is the leg, a third of
+the back from Siberia to Armenia, while the horn grows longer on the way. Nearly everywhere people hold their two arms alike, at
+any height. Rings go on as they began. A look is held, faintly, on one rock and lost on the next. In their joints at most 86 figures in a
+hundred would have come anyway. Of 57 predictions that we published before we tried them 49 held. Form comes first, for without it nobody can say what was held, and what was let go.\par}
+\vspace*{\fill}
+{\liten\raggedright\noindent\textit{On the title page.}\enspace One form, four times. A ship at Ystehedebruddene in Norway, an ibex at Ukhtasar in
+Armenia, a walker on the Brandberg in Namibia and a barbed weapon at Port Hedland in Australia. Each has seven limbs in a row.
+\textit{On the pages before this.}\enspace All clear figures from rock with six to twelve limbs, by the number of limbs, rows in grey.
+The last pages have as many, thrown by a computer. \textit{Beside the titles.}\enspace Eighteen figures from rock, each with one limb more than the last.\par}
 \clearpage
 
 \thispagestyle{empty}
-{\raggedright\noindent\textit{Abstract.}\enspace Form follows function, it is said, or meaning, or the maker. Then it must
-follow them from somewhere. Where is that? The answer is itself made of form, and so form is the
-primitive of design theory, the term in which the others are measured. One rule of a
-shape grammar, that a new limb can go anywhere, generates every form a figure can have. Give every place the same chance, and
-the rule also says how common each form should be: twice the ways to draw it, twice as common. We hold
-this count up against 7\,944 clear figures with six to twelve limbs, out of 100\,274 tracings from rock. We find at least 66 of the 82 forms with four to twelve limbs. Paintings keep close to the count, and human figures nearly so. Ships leave it for rows. Real
-animals leave it for limbs that fork at the ends, and so, it seems, do chairs. For figures on rock three rules, and
-so two numbers, are enough to place each kind, as Raup placed shells. Goats turn out to have an accent, strong in the south of
-Armenia and hardly heard in the Altai. The strokes of people who sketch on screens today foretell how common
-each form is on rock. The count is a zero, and with the toss of a coin for a unit it makes a scale for design.
-A painted figure stands at nothing, a ship at three quarters of a toss, and a villa by Palladio, as far as eight can tell, at a toss and a half. Function does not make form. It moves it.\par}
-\vspace*{\fill}
-{\raggedright\noindent\textit{On the title page.}\enspace One form, four times. A ship at Ystehedebruddene in Norway, an ibex at Hodar in
-Pakistan, a walker on the Brandberg in Namibia and a barbed weapon at Port Hedland in Australia. Each has seven limbs along
-one line. The white line is what we read.\par}
-\clearpage
+\Rad{01}{One in seven}{sec:seven}
+\Rad{02}{The missing zero}{sec:zero}
+\Rad{03}{The rocks}{sec:read}
+\Rad{04}{One rule}{sec:rule}
+\Rad{05}{Every figure there could be}{sec:space}
+\Rad{06}{What a pair weighs}{sec:pair}
+\Rad{07}{One joint at a time}{sec:joint}
+\Rad{08}{Held and let go}{sec:held}
+\Rad{09}{The ship}{sec:ship}
+\Rad{10}{The line}{sec:line}
+\Rad{11}{The goat}{sec:goat}
+\Rad{12}{The person}{sec:person}
+\Rad{13}{The ring and the wheel}{sec:ring}
+\Rad{14}{The edge of the rock}{sec:rock}
+\Rad{15}{What a likeness is worth}{sec:likeness}
+\Rad{16}{How much was chosen}{sec:questions}
+\Rad{17}{Off the rock}{sec:off}
+\Rad{18}{Form comes first}{sec:first}
+\vskip 2pt{\liten\noindent\hskip 16mm Places\enspace\pageref{fig:atlas-01}\hfill\ref{sec:methods}\enspace Methods\enspace\pageref{sec:methods}\hfill References\enspace\pageref{sec:refs}\hfill Every form\enspace\pageref{fig:plate}\par}
+\Heilside{figs/runner7.pdf}\clearpage
 
 \input{body.tex}
 
 \clearpage\thispagestyle{empty}
 \vspace*{\fill}
-\begin{center}\includegraphics[width=70mm]{figs/end.pdf}\end{center}
-\vspace{2\baselineskip}
+\begin{center}\includegraphics[width=110mm]{figs/last.pdf}\end{center}
+\vspace{1.5\baselineskip}
 \begin{center}Twelve limbs in three branches,\\ each forked and forked again.\\ Not found yet.\end{center}
 \vspace*{\fill}
+\clearpage
+% as many figures, thrown
+\thispagestyle{empty}\noindent\checkoddpage\ifoddpage\hspace*{-8.1mm}\else\hspace*{-.9mm}\fi\rlap{\includegraphics[height=\textheight]{figs/ends_back1.pdf}}\clearpage
+\thispagestyle{empty}\noindent\checkoddpage\ifoddpage\hspace*{-8.1mm}\else\hspace*{-.9mm}\fi\rlap{\includegraphics[height=\textheight]{figs/ends_back2.pdf}}\clearpage
+\thispagestyle{empty}\vspace*{\fill}
+{\raggedright\noindent\textit{Rocks in this book.}\enspace Shown whole, with every figure in its place: Arendal at Ekelid in Tanum~\pageref{fig:arendal}, Överby in Tossene~\pageref{fig:overby} and Rished in Askum~\pageref{fig:rished}. The ships of Överby~\pageref{fig:overbyfleet}. Recut at Aspeberget in Tanum~\pageref{fig:later}. Ten rocks from Hallind to Kalleby, with Vitlycke~\pageref{fig:tanum}. The wheels of Flyhov in Husaby~\pageref{fig:wheels}. The people of the Brandberg~\pageref{fig:everyone} and~\pageref{fig:sixth}. Goats from the Altai, the upper Indus, Geghama and Syunik~\pageref{fig:cloud}. Forty-eight places from Alta to the Hurtado Valley, from page~\pageref{fig:atlas-01}.\par}
+\vskip 12pt
 \noindent\rule{\textwidth}{0.35pt}\par\nobreak\vskip 6pt
 {\raggedright\noindent\textit{Colophon.}\enspace Set in Crimson Pro and Latin Modern Math with XeLaTeX, in the
 house style of \textit{Ei armlengd og tre hundre år}, black ink on white. All figures from rock are drawn from the
-Petroglyf database, except those in Figure~14.\par}
+Petroglyf database, except those in Figure~\ref{fig:later}.\par}
 \end{document}

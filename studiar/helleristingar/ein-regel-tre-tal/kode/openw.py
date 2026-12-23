@@ -1,6 +1,6 @@
 """What a pair weighs when no figure is left out. Close joints are left open: such a figure stands for every form it could come from, each inner stretch being equally likely to be the short one.
 Run alone it prints the weights of kinds, of drawings thrown at equal chance, and by the number of limbs."""
-import sys,json,pickle,glob;sys.path.insert(0,'work');sys.path.insert(0,'panel2/mirrors')
+import sys,json,pickle,glob;sys.path.insert(0,'work');sys.path.insert(0,'work')
 import mlib
 from weight import *
 from itertools import combinations
@@ -41,7 +41,7 @@ def sets():
     D=pd.read_parquet('work/D.parquet');E=D[usable(D)&~D.dup&D.k_t33.between(6,12)].copy();E['by']=E.source.astype(str)+'|'+E.site.astype(str);E['j']=oid(E);E=E[E.j>=0]
     M=pd.read_parquet('work/o_organisms_open.parquet');M=M[(M.share>=.8)&M.k_t33.between(6,12)].copy();M['j']=oid(M);M=M[M.j>=0]
     C=pd.read_parquet('work/o_chairs_open.parquet');C=C[C.k_t33.between(6,12)].copy();C['j']=oid(C);C=C[C.j>=0];S=pd.read_parquet('work/o_sketch_open.parquet');S=S[(S.share>=.8)&S.k_t33.between(6,12)].copy();S['j']=oid(S);S=S[S.j>=0]
-    cols=['al','k','true','kr','read','c10','c15','c20','maxr','asked'];R=pd.read_pickle('panel2/mirrors/more.pkl')[cols];c4=pd.DataFrame(pickle.load(open('work/crowd4.pkl','rb')),columns=cols);w1=pd.DataFrame(sum((list(pickle.load(open(f,'rb'))) for f in sorted(glob.glob('panel2/weight/drawn_*.pkl'))),[]),columns=cols)
+    cols=['al','k','true','kr','read','c10','c15','c20','maxr','asked'];R=pd.read_pickle('work/more.pkl')[cols];c4=pd.DataFrame(pickle.load(open('work/crowd4.pkl','rb')),columns=cols);w1=pd.DataFrame(sum((list(pickle.load(open(f,'rb'))) for f in sorted(glob.glob('work/drawn_*.pkl'))),[]),columns=cols)
     Z={};
     for n,q in (('thrown a',R),('thrown b',c4[c4.al==.5]),('thrown c',w1[w1.al==1])): q=q[q.kr.between(6,12)&q.c10.notna()].copy();q['k_t33']=q.kr;q['c1.0']=q.c10;q['j']=oid(q);Z[n]=q[q.j>=0]
     return E,M,C,S,Z

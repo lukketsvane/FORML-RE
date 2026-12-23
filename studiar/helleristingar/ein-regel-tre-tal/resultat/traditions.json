@@ -1,0 +1,434 @@
+{
+ "Bronze Age \u2013 Early Iron Age": {
+  "n": 1615,
+  "sites": 419,
+  "w": 0.4149385611000314,
+  "lo": 0.3229863677892074,
+  "hi": 0.5383390241865855,
+  "off": 5.6931731586217404,
+  "chance": 3.2108385381068283,
+  "off_count": 15.908902415626333,
+  "chance_count": 3.829621719177835,
+  "kinds": {
+   "caprid": 691,
+   "quadruped_other": 491,
+   "anthropomorph": 195
+  },
+  "countries": {
+   "AM": 896,
+   "RU": 714,
+   "IN": 5
+  },
+  "painted": 0.0
+ },
+ "Nordic Bronze Age": {
+  "n": 1016,
+  "sites": 384,
+  "w": 0.5163636820301524,
+  "lo": 0.4242035735218402,
+  "hi": 0.6121210140494363,
+  "off": 5.160732318131593,
+  "chance": 4.079068124791795,
+  "off_count": 19.613529454220803,
+  "chance_count": 5.464075513288111,
+  "kinds": {
+   "unclassified_motif": 643,
+   "quadruped_other": 167,
+   "anthropomorph": 100
+  },
+  "countries": {
+   "SE": 905,
+   "NO": 111
+  },
+  "painted": 0.0
+ },
+ "Later Stone Age (Brandberg rock painting tradition)": {
+  "n": 693,
+  "sites": 234,
+  "w": 0.04535564918725108,
+  "lo": 0.0010983549379089187,
+  "hi": 0.11505962042814144,
+  "off": 5.690859120447045,
+  "chance": 5.292049115332665,
+  "off_count": 4.9882098774382975,
+  "chance_count": 5.368788388570465,
+  "kinds": {
+   "anthropomorph": 459,
+   "quadruped_other": 148,
+   "scene_composite": 59
+  },
+  "countries": {
+   "NA": 693
+  },
+  "painted": 1.0
+ },
+ "Bronze Age \u2013 Historic": {
+  "n": 546,
+  "sites": 20,
+  "w": 0.3305994283138824,
+  "lo": 0.1497206151031105,
+  "hi": 0.44287585037279603,
+  "off": 6.755722124753599,
+  "chance": 4.683239469933506,
+  "off_count": 10.518981239901182,
+  "chance_count": 5.317412747242979,
+  "kinds": {
+   "caprid": 396,
+   "anthropomorph": 44,
+   "scene_composite": 35
+  },
+  "countries": {
+   "PK": 546
+  },
+  "painted": 0.0
+ },
+ "Bronze Age \u2013 Iron Age": {
+  "n": 426,
+  "sites": 10,
+  "w": 0.6909801411478719,
+  "lo": 0.20523227381950299,
+  "hi": 0.7612111013113626,
+  "off": 6.643633905467541,
+  "chance": 4.29306793456256,
+  "off_count": 24.812587907254983,
+  "chance_count": 7.115674314961368,
+  "kinds": {
+   "unclassified_motif": 275,
+   "caprid": 95,
+   "quadruped_other": 29
+  },
+  "countries": {
+   "AM": 409,
+   "KG": 11,
+   "TJ": 2,
+   "UZ": 2,
+   "KZ": 1
+  },
+  "painted": 0.0
+ },
+ "Pre-Contact North America": {
+  "n": 349,
+  "sites": 63,
+  "w": 0.31992553210926805,
+  "lo": 0.20988959939470578,
+  "hi": 0.455361741940415,
+  "off": 7.996445802066225,
+  "chance": 7.4079703170112055,
+  "off_count": 12.218313856785567,
+  "chance_count": 8.351464989315724,
+  "kinds": {
+   "geometric": 128,
+   "quadruped_other": 90,
+   "anthropomorph": 71
+  },
+  "countries": {
+   "US": 341,
+   "MX": 8
+  },
+  "painted": 0.04871060171919771
+ },
+ "Nordic Stone Age (Hunter-Gatherer)": {
+  "n": 311,
+  "sites": 119,
+  "w": 0.14783368587688914,
+  "lo": 0.005228496497002558,
+  "hi": 0.32291328591286705,
+  "off": 9.9304279133204,
+  "chance": 7.944929077581679,
+  "off_count": 12.271562005268315,
+  "chance_count": 8.247996786567063,
+  "kinds": {
+   "unclassified_motif": 119,
+   "quadruped_other": 97,
+   "elk_moose": 46
+  },
+  "countries": {
+   "NO": 192,
+   "SE": 93,
+   "FI": 26
+  },
+  "painted": 0.08360128617363344
+ },
+ "Holocene": {
+  "n": 127,
+  "sites": 14,
+  "w": 0.42871723785334137,
+  "lo": 0.3636395128616874,
+  "hi": 0.7044526839346498,
+  "off": 15.288309742311123,
+  "chance": 11.485394204881418,
+  "off_count": 24.270028826231748,
+  "chance_count": 14.01944679948629,
+  "kinds": {
+   "anthropomorph": 42,
+   "geometric": 38,
+   "weapon": 30
+  },
+  "countries": {
+   "AU": 105,
+   "VU": 22
+  },
+  "painted": 0.031496062992125984
+ },
+ "Mesolithic \u2013 Chalcolithic": {
+  "n": 115,
+  "sites": 70,
+  "w": 6.75916300077056e-08,
+  "lo": 7.058279010517069e-20,
+  "hi": 0.14507929528254135,
+  "off": 15.47135601347972,
+  "chance": 15.690433994061094,
+  "off_count": 15.471355942482608,
+  "chance_count": 15.661908311995806,
+  "kinds": {
+   "anthropomorph": 58,
+   "quadruped_other": 44,
+   "scene_composite": 12
+  },
+  "countries": {
+   "IN": 115
+  },
+  "painted": 0.0
+ },
+ "Neolithic to Iron Age (Valcamonica rock engraving tradition)": {
+  "n": 113,
+  "sites": 34,
+  "w": 0.13523335529602062,
+  "lo": 0.0019183423627988183,
+  "hi": 0.30057208508453054,
+  "off": 11.280532382195798,
+  "chance": 12.96742789283076,
+  "off_count": 12.114850272060057,
+  "chance_count": 13.920687011525114,
+  "kinds": {
+   "unclassified_motif": 113
+  },
+  "countries": {
+   "IT": 113
+  },
+  "painted": 0.0
+ },
+ "Neolithic \u2013 Early Medieval": {
+  "n": 100,
+  "sites": 52,
+  "w": 0.07307401058890706,
+  "lo": 3.744484789902155e-10,
+  "hi": 0.3470893452324052,
+  "off": 11.692261115903658,
+  "chance": 10.478455925096164,
+  "off_count": 10.643148389278421,
+  "chance_count": 11.042489321823687,
+  "kinds": {
+   "quadruped_other": 83,
+   "anthropomorph": 12,
+   "scene_composite": 4
+  },
+  "countries": {
+   "RU": 100
+  },
+  "painted": 0.0
+ },
+ "Neolithic \u2013 Eneolithic": {
+  "n": 100,
+  "sites": 24,
+  "w": 0.37741539234115706,
+  "lo": 0.042735360159316796,
+  "hi": 0.5842021007938323,
+  "off": 9.018559015372995,
+  "chance": 8.887919034060788,
+  "off_count": 10.184332695168605,
+  "chance_count": 10.177219787436508,
+  "kinds": {
+   "unclassified_motif": 100
+  },
+  "countries": {
+   "RU": 100
+  },
+  "painted": 0.0
+ },
+ "Late Bronze Age (Karasuk\u2013Tagar)": {
+  "n": 84,
+  "sites": 45,
+  "w": 0.4902350436014218,
+  "lo": 0.2507420809637634,
+  "hi": 0.70246681416491,
+  "off": 15.290737839055526,
+  "chance": 12.853277797360883,
+  "off_count": 23.473009618520454,
+  "chance_count": 17.773561506146642,
+  "kinds": {
+   "quadruped_other": 57,
+   "scene_composite": 19,
+   "anthropomorph": 8
+  },
+  "countries": {
+   "RU": 84
+  },
+  "painted": 0.0
+ },
+ "Holocene / Pleistocene Aboriginal Rock Art": {
+  "n": 81,
+  "sites": 30,
+  "w": 0.13663064860704424,
+  "lo": 5.232164706329267e-07,
+  "hi": 0.3358961912962759,
+  "off": 12.009456198199041,
+  "chance": 14.941753849267343,
+  "off_count": 14.886856063326649,
+  "chance_count": 14.941538530863147,
+  "kinds": {
+   "anthropomorph": 33,
+   "quadruped_other": 14,
+   "fish": 11
+  },
+  "countries": {
+   "AU": 81
+  },
+  "painted": 0.6049382716049383
+ },
+ "Copper to Early Bronze Age (Mont Bego rock engraving tradition)": {
+  "n": 74,
+  "sites": 5,
+  "w": 0.03709370703483943,
+  "lo": 2.052983400535812e-23,
+  "hi": 0.22676606246940315,
+  "off": 9.637807313549935,
+  "chance": 12.075355815528187,
+  "off_count": 9.748793030526775,
+  "chance_count": 12.01916332721286,
+  "kinds": {
+   "unclassified_motif": 24,
+   "weapon": 16,
+   "bovid": 12
+  },
+  "countries": {
+   "FR": 74
+  },
+  "painted": 0.0
+ },
+ "Buddhist / Historic (1st\u20138th c. CE)": {
+  "n": 72,
+  "sites": 4,
+  "w": 0.05854553809300717,
+  "lo": 1.1683306903118826e-20,
+  "hi": 0.2841101357647453,
+  "off": 18.02149009937948,
+  "chance": 14.713452857718638,
+  "off_count": 18.038796715267306,
+  "chance_count": 14.808592143150968,
+  "kinds": {
+   "stupa": 64,
+   "buddhist_figure": 4,
+   "floral_vase": 3
+  },
+  "countries": {
+   "PK": 72
+  },
+  "painted": 0.0
+ },
+ "Chalcolithic \u2013 Early Historic": {
+  "n": 69,
+  "sites": 50,
+  "w": 4.822526514652618e-31,
+  "lo": 1.517845415491822e-30,
+  "hi": 3.662316422912516e-06,
+  "off": 16.459415907524676,
+  "chance": 13.577697846441959,
+  "off_count": 16.459415907524676,
+  "chance_count": 14.071049586260246,
+  "kinds": {
+   "anthropomorph": 37,
+   "quadruped_other": 32
+  },
+  "countries": {
+   "IN": 69
+  },
+  "painted": 0.0
+ },
+ "Iron Age \u2013 Historic": {
+  "n": 65,
+  "sites": 15,
+  "w": 0.07472945244281116,
+  "lo": 1.0918390603060116e-14,
+  "hi": 0.3786441731338386,
+  "off": 22.849914093573926,
+  "chance": 11.91904039924175,
+  "off_count": 23.080087333480996,
+  "chance_count": 11.76393239741656,
+  "kinds": {
+   "tamga": 18,
+   "feline_predator": 15,
+   "horse": 13
+  },
+  "countries": {
+   "PK": 64,
+   "PT": 1
+  },
+  "painted": 0.0
+ },
+ "Neolithic \u2013 Bronze Age": {
+  "n": 60,
+  "sites": 52,
+  "w": 0.04566650743822382,
+  "lo": 1.8182702967240712e-16,
+  "hi": 0.32942905064671635,
+  "off": 21.418442210087132,
+  "chance": 18.156840011018303,
+  "off_count": 21.725575765823447,
+  "chance_count": 18.605038795054277,
+  "kinds": {
+   "quadruped_other": 33,
+   "anthropomorph": 16,
+   "elk_moose": 4
+  },
+  "countries": {
+   "RU": 54,
+   "IT": 3,
+   "GB": 3
+  },
+  "painted": 0.18333333333333332
+ },
+ "Nordic Stone Age (Hunter-Gatherer) solid": {
+  "n": 93,
+  "sites": 42,
+  "w": 0.3595759184291031,
+  "lo": 0.04530352678838213,
+  "hi": 0.6119055263602885,
+  "off": 9.529401630019581,
+  "chance": 8.421818344964361,
+  "off_count": 15.399654109331525,
+  "chance_count": 10.195503421309873,
+  "kinds": {
+   "unclassified_motif": 24,
+   "anthropomorph": 21,
+   "elk_moose": 21
+  },
+  "countries": {
+   "SE": 51,
+   "NO": 27,
+   "FI": 15
+  },
+  "painted": 0.16129032258064516
+ },
+ "Nordic Bronze Age solid": {
+  "n": 437,
+  "sites": 193,
+  "w": 0.7066030340698461,
+  "lo": 0.6056359821779899,
+  "hi": 0.7843760346473023,
+  "off": 5.7147704229126,
+  "chance": 4.688436202788684,
+  "off_count": 27.022637183387022,
+  "chance_count": 8.165044510819602,
+  "kinds": {
+   "unclassified_motif": 282,
+   "quadruped_other": 85,
+   "anthropomorph": 33
+  },
+  "countries": {
+   "SE": 389,
+   "NO": 48
+  },
+  "painted": 0.0
+ }
+}
