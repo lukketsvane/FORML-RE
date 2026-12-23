@@ -7,7 +7,7 @@
       "definition": "Wright sitt bilete av korleis genetiske samansetjingar heng saman med biologisk tilpassing. Toppane står for betre tilpassing, og mellomliggjande dalar kan hindre ein populasjon i å nå ein annan topp.",
       "propositions": [
         "3.1",
-        "3.12",
+        "3.123",
         "3.41"
       ],
       "sources": [
@@ -25,8 +25,7 @@
       "definition": "Ei handlingsmoglegheit i forholdet mellom omgjevnadene og evnene til ein organisme. Ei flate kan til dømes bere ein lett kropp og gje etter under ein tung; kva ho tilbyr, avheng av begge.",
       "propositions": [
         "2.14",
-        "2.2",
-        "5.223"
+        "2.2"
       ],
       "sources": [
         "12"
@@ -42,8 +41,7 @@
       "term": "Aktørnettverk",
       "definition": "Latour si tilnærming til sosial orden som samband mellom menneske, gjenstandar og teknologiar. Ein aktør er noko som gjer ein skilnad i sambanda; analysen følgjer korleis verknader vert sette saman gjennom nettverket.",
       "propositions": [
-        "6.1",
-        "6.14"
+        "6.1"
       ],
       "sources": [
         "66"
@@ -59,8 +57,7 @@
       "term": "Attraktor",
       "definition": "Ei mengd tilstandar som eit dynamisk system nærmar seg frå eit område av starttilstandar. Ho kan vere eit kvilepunkt, ei gjenteken rørsle eller eit meir samansett mønster.",
       "propositions": [
-        "3.121",
-        "4.5"
+        "3.1211"
       ],
       "sources": [
         "19"
@@ -81,7 +78,7 @@
       "definition": "Å oppdatere sannsyn for ukjende storleikar ved å kombinere ei førehandsfordeling med kor sannsynlege dei observerte data er under kvar forklaring.",
       "connection": "Ein modell som føreseier følgjene av ei handling, kan justerast med ein slik regel når nye observasjonar kjem til.",
       "propositions": [
-        "5.641"
+        "5.51"
       ],
       "sources": [
         "112"
@@ -92,9 +89,8 @@
       "term": "Bifurkasjon",
       "definition": "Ei kvalitativ endring i oppførselen til eit dynamisk system når ein styringsparameter passerer ein kritisk verdi. Til dømes kan ein stabil kviletilstand forsvinne eller verte ustabil.",
       "propositions": [
-        "4.12",
-        "4.21",
-        "6.641"
+        "4.11",
+        "6.621"
       ],
       "sources": [
         "111"
@@ -109,7 +105,7 @@
       "term": "Blandingstid",
       "definition": "Kor mange steg ein tilfeldig prosess treng før fordelinga over moglege tilstandar ligg tilstrekkeleg nær ei stasjonær fordeling. Ei slik fordeling held seg uendra når prosessen tek eitt steg til.",
       "propositions": [
-        "6.64"
+        "6.62"
       ],
       "sources": [
         "110"
@@ -126,8 +122,8 @@
       "definition": "Hatchuel og Weil sin designteori om samspelet mellom konsept og kunnskap. Eit konsept er eit forslag som den tilgjengelege kunnskapen enno ikkje kan avgjere; design utviklar både forslaga og kunnskapen som kan avgjere dei.",
       "propositions": [
         "1.5",
-        "1.54",
-        "5.72"
+        "1.55",
+        "6.613"
       ],
       "sources": [
         "16",
@@ -138,7 +134,7 @@
         "Designteori",
         "Innovasjonsforsking"
       ],
-      "connection": "Her får kvart spørsmål om ei form ein kunnskapsstatus relativ til agent, omsyn, prøvevilkår og tidspunkt. Same form kan vere kjend langs eitt omsyn og uavgjord langs eit anna; det utenkjelege U_k markerer at ein kunnskapsstand òg har ei grense han ikkje kan sjå innanfrå."
+      "connection": "Her får kvart spørsmål om ei form ein kunnskapsstatus relativ til agent, omsyn, prøvevilkår og tidspunkt. Same form kan vere kjend langs eitt omsyn og uavgjord langs eit anna; det utenkte markerer at ein kunnskapsstand òg har ei grense han ikkje kan sjå innanfrå."
     },
     {
       "id": "distribuert-kognisjon",
@@ -152,8 +148,7 @@
       "connection": "Kunnskap og kontroll kan vere fordelte medan ei form vert til; teksten spør vidare når slikt samspel også held noko som ingen av delane kan halde åleine.",
       "propositions": [
         "6.1",
-        "6.11",
-        "6.14"
+        "6.11"
       ],
       "sources": [
         "67"
@@ -165,10 +160,8 @@
       "definition": "Ein familie sannsynsfordelingar der parameterane vektar faste statistiske storleikar i ein eksponent, med ein normaliseringsfaktor som avheng av parameterane.",
       "propositions": [
         "6.6",
-        "6.673",
-        "6.674",
-        "7.1521",
-        "6.6711",
+        "6.643",
+        "6.644",
         "6.711"
       ],
       "sources": [
@@ -189,10 +182,10 @@
         "Statistisk fysikk"
       ],
       "definition": "Eit mål på uvissa i ei sannsynsfordeling, eller den gjennomsnittlege overraskinga ved eit utfall. I statistisk fysikk gjeld fordelinga fysiske mikrotilstandar.",
-      "connection": "Uvissa i 5.112 høyrer til informasjonsteorien; denne uvissa og den termodynamiske entropien gjeld ulike fordelingar og kan difor endre seg på ulike måtar.",
+      "connection": "I 6.6011 gjeld entropien kor langt ei fordeling over formene ligg frå grunnfordelinga. Han og den termodynamiske entropien gjeld ulike fordelingar og kan difor endre seg på ulike måtar.",
       "propositions": [
-        "5.112",
-        "6.6"
+        "6.6",
+        "6.6011"
       ],
       "sources": [
         "114"
@@ -226,8 +219,8 @@
       "connection": "Frå celle til vev og organisme går spørsmålet frå mange lokale reguleringar til eit felles hald; teksten les den nye sjølvhaldne hinna som ei ny avgrensing i det same opplevingsfeltet.",
       "propositions": [
         "6.12",
-        "6.123",
-        "6.211",
+        "6.125",
+        "6.21",
         "6.75"
       ],
       "sources": [
@@ -235,30 +228,11 @@
       ]
     },
     {
-      "id": "forskingsprogram",
-      "term": "Forskingsprogram",
-      "definition": "Lakatos sitt omgrep for ei rekkje teoriar som deler ein hard kjerne av grunnpåstandar, omgjevne av hjelpehypotesar som kan endrast. Programmet er progressivt når endringane føreseier nye fakta, og degenererande når dei berre vernar kjernen mot motdøme.",
-      "propositions": [
-        "7.17",
-        "7.171",
-        "7.172",
-        "7.173"
-      ],
-      "sources": [
-        "165"
-      ],
-      "fields": [
-        "Vitskapsteori"
-      ],
-      "connection": "Læra ordnar seg sjølv etter denne inndelinga og fører eit register over føreseiingar som kan fellast."
-    },
-    {
       "id": "fri-energi-prinsippet",
       "term": "Fri energi-prinsippet",
       "definition": "Friston sitt rammeverk for å skildre korleis tilpassande system held seg i eit avgrensa repertoar av tilstandar ved å minimere variasjonell fri energi. Denne storleiken er eit informasjonsteoretisk øvre tak på kor uventa observasjonane er ifølgje ein modell.",
       "propositions": [
-        "5.112",
-        "5.641"
+        "5.1104"
       ],
       "sources": [
         "19"
@@ -267,15 +241,14 @@
         "Teoretisk nevrovitskap",
         "Informasjonsteori"
       ],
-      "connection": "I 5.112 gjeld fri energi kor godt modellen forklarer det observerte, ikkje kor nær utfallet ligg målet."
+      "connection": "I 5.1104 gjeld prediksjonsfeilen kor godt modellen forklarer det observerte, ikkje kor nær utfallet ligg målet."
     },
     {
       "id": "generativ-modell",
       "term": "Generativ modell",
       "definition": "Ein sannsynsmodell som bind ukjende storleikar til observerbare data. Han kan lage føreseiingar og brukast til å slutte frå observasjonar til kva underliggjande storleikar som er sannsynlege.",
       "propositions": [
-        "5.11",
-        "5.112"
+        "5.1102"
       ],
       "sources": [
         "112"
@@ -294,13 +267,14 @@
         "Sannsynsteori",
         "Optimering"
       ],
-      "definition": "Ei sannsynsfordeling som gjev lågare energi eller kostnad større vekt gjennom ein eksponentialfunksjon. Ein normaliseringskonstant gjer at sannsyn til saman vert éin.",
-      "connection": "6.6 nyttar den same eksponentielle vektinga som statistisk mekanikk og stokastisk optimering, med grunnfordeling og toleranseskalerte avvik. β er her dimensjonslaus seleksjonsstyrke, medan han i den termiske fordelinga er knytt til invers temperatur. Den dynamiske tolkinga krev dei reversible utforskingsvilkåra i 6.64.",
+      "definition": "Ei sannsynsfordeling der kvar grunnvekt vert multiplisert med ein eksponentialfaktor som er størst ved lågast energi eller kostnad. Ein felles faktor gjer summen av sannsyna lik 1.",
+      "connection": "I 6.6 gjev den dimensjonslause seleksjonsstyrken β utslaget av ein skilnad i vurdering på vala. Når kvart val kan få fleire utfall, treng me også ei fordeling av desse.",
       "propositions": [
+        "5.7031",
         "6.6",
         "6.61",
-        "6.64",
-        "6.613"
+        "6.62",
+        "6.63"
       ],
       "sources": [
         "110",
@@ -315,7 +289,7 @@
       "propositions": [
         "2.1",
         "5.13",
-        "6.642"
+        "6.622"
       ],
       "sources": [
         "115"
@@ -338,8 +312,8 @@
       "connection": "Behov, føreseiing og handling møtest i ei regulering som både svarar på og førebur det som kjem; for eit sjølv les teksten dette innanfrå som at noko har noko å seie.",
       "propositions": [
         "5.14",
-        "5.114",
-        "5.261"
+        "5.113",
+        "5.203"
       ],
       "sources": [
         "118"
@@ -350,7 +324,7 @@
       "term": "Hysterese",
       "definition": "At tilstanden til eit system avheng av historia, slik at same påverknad kan gje ulike utfall. Ein termostat kan til dømes slå varmen på ved éin temperatur og av ved ein annan.",
       "propositions": [
-        "5.113"
+        "5.112"
       ],
       "sources": [
         "7",
@@ -363,12 +337,32 @@
       "connection": "Vegen inn i ein tilstand kan setje vilkåra for vegen ut, slik formhistoria i teksten legg føringar på det neste valet."
     },
     {
+      "id": "innstiging",
+      "term": "Innstiging",
+      "fields": [
+        "Formlære",
+        "Sinnsfilosofi"
+      ],
+      "definition": "Framlegget hjå Michael Levin om at eit mønster frå eit ordna rom av moglegheiter kan få verknad gjennom ein fysisk kropp. Mønsteret kan sjølv vere ein agent.",
+      "connection": "Læra skil spørsmålet om kvar mønsteret kjem frå, frå spørsmålet om kva som kan bere det. Ei prøve av det siste avgjer ikkje åleine det første.",
+      "propositions": [
+        "1.2223",
+        "2.003",
+        "4.002",
+        "2.0031"
+      ],
+      "sources": [
+        "180",
+        "182"
+      ]
+    },
+    {
       "id": "kanalisering",
       "term": "Kanalisering",
       "definition": "I utviklingsbiologi: at utviklinga endar i om lag same resultat trass i variasjon i gen eller miljø. Waddington brukte omgrepet om kor robuste utviklingsforløp er mot forstyrringar.",
       "propositions": [
         "3.2",
-        "6.672"
+        "3.1214"
       ],
       "sources": [
         "8"
@@ -384,8 +378,7 @@
       "term": "KL-divergens",
       "definition": "Eit retningsavhengig mål på skilnaden mellom to sannsynsfordelingar. Verdien er null når fordelingane er like, men å byte om rekkjefølgja kan gje ein annan verdi.",
       "propositions": [
-        "5.11",
-        "5.141"
+        "6.6011"
       ],
       "sources": [
         "19"
@@ -394,7 +387,7 @@
         "Informasjonsteori",
         "Statistikk"
       ],
-      "connection": "I 5.1103 måler divergensen skilnaden mellom observerte og føresagde fordelingar. Kor langt det observerte ligg frå målet, må målast for seg."
+      "connection": "I 6.6011 måler divergensen kor langt ei fordeling over formene ligg frå grunnfordelinga."
     },
     {
       "id": "konvergent-evolusjon",
@@ -406,8 +399,7 @@
       "definition": "At liknande trekk utviklar seg uavhengig i ulike utviklingslinjer. Likskap i resultatet kan oppstå gjennom ulike genetiske eller utviklingsmessige mekanismar.",
       "connection": "Uavhengige tradisjonar som nærmar seg liknande former, gjev teksten ein parallell til biologisk konvergens; felles resultat kan vise felles vilkår sjølv når vegane fram er ulike.",
       "propositions": [
-        "3.41",
-        "4.2"
+        "3.41"
       ],
       "sources": [
         "117"
@@ -425,7 +417,7 @@
       "connection": "Termostaten, cella og mennesket kan samanliknast gjennom mål, avvik og justering; teksten les denne strukturen vidare innanfrå når reguleringa høyrer til eit sjølv.",
       "propositions": [
         "5.1",
-        "5.113"
+        "5.112"
       ],
       "sources": [
         "4",
@@ -442,10 +434,10 @@
         "Inferens"
       ],
       "definition": "Ein metode for å velje sannsynsfordeling ut frå avgrensa kunnskap: blant fordelingar som oppfyller dei kjende vilkåra, vel ein den med størst entropi.",
-      "connection": "Eksponentiell vekting kan kome både frå ein slik inferensregel og frå dynamikk som i 6.64; same fordeling kan dermed ha ulikt opphav.",
+      "connection": "Eksponentiell vekting kan kome både frå ein slik inferensregel og frå dynamikk som i 6.62; same fordeling kan dermed ha ulikt opphav.",
       "propositions": [
-        "5.112",
-        "6.6"
+        "6.6",
+        "6.6011"
       ],
       "sources": [
         "113"
@@ -456,7 +448,7 @@
       "term": "Markov-teppe",
       "definition": "Ei gruppe variablar som gjev ei statistisk grense mellom to delar av ein modell. Når desse variablane er kjende, gjev opplysningar om utsida ikkje meir informasjon om innsida; grensa treng ikkje vere ein fysisk membran.",
       "propositions": [
-        "5.02"
+        "5.115"
       ],
       "sources": [
         "83"
@@ -473,9 +465,10 @@
       "definition": "Ein metode som korrigerer aksepten av føreslåtte steg slik at ei fastsett sannsynsfordeling vert invariant. Korreksjonen tek omsyn til både grunnvekta og sannsynet for motsett forslag.",
       "propositions": [
         "5.7",
-        "6.64",
-        "6.641",
-        "6.633"
+        "5.702",
+        "5.7031",
+        "6.62",
+        "6.621"
       ],
       "sources": [
         "110",
@@ -485,7 +478,7 @@
         "Sannsynsteori",
         "Statistikk"
       ],
-      "connection": "Her skil metoden ein prøvbar hypotese om lokale val frå vilkåra for ei Gibbs-likevekt."
+      "connection": "Regelen gjev ei fordeling av godtekne steg. Kva som hender etter eit val, er ei eiga sak. Likevekta i skissa kan brytast i arbeidet."
     },
     {
       "id": "morforom",
@@ -512,8 +505,8 @@
       "definition": "Ei sløyfe der ei endring gjev eit svar som motverkar endringa. Termostaten er eit døme: når temperaturen fell under grensa, aukar oppvarminga.",
       "propositions": [
         "5.1",
-        "5.113",
-        "6.1213"
+        "5.112",
+        "6.122"
       ],
       "sources": [
         "4",
@@ -545,27 +538,30 @@
     {
       "id": "naer-dekomponerbarheit",
       "term": "Nær-dekomponerbarheit",
-      "definition": "Simon sitt omgrep for system der koplingane er sterke innanfor delsystem og svake mellom dei. På kort sikt kan kvart delsystem skildrast for seg; på lang sikt verkar dei på kvarandre berre som heilskapar.",
+      "definition": "Simon sitt omgrep for system der koplingane innanfor delsystema er sterkare enn koplingane mellom dei. Når tidsskalaene er tilstrekkeleg ulike, kan heile delsystem opptre som einingar i ei skildring på lengre sikt.",
       "propositions": [
+        "5.11",
+        "6.741",
         "6.742"
       ],
       "sources": [
         "119",
-        "172"
+        "172",
+        "191"
       ],
       "fields": [
         "Systemteori",
         "Økonomi"
       ],
-      "connection": "Omsorg som er sterk innanfor grupper og svak mellom dei, gjev tilnærma dei same likningane på neste skala. Det gjeld vurderinga, ikkje evna til å halde noko nytt."
+      "connection": "I 6.742 går vurderingane i kvar gruppe mot éi vurdering under oppgjevne vilkår. Det står att å finne ut om gruppa sjølv merkar avvik og svarar på dei."
     },
     {
       "id": "omsorgsetikk",
       "term": "Omsorgsetikk",
       "definition": "Retning i etikken som tek utgangspunkt i relasjonar og avhengigheit framfor reglar mellom uavhengige partar. Fisher og Tronto skil mellom å bry seg om, å ta ansvar for, å gje omsorg og å ta imot omsorg.",
       "propositions": [
-        "5.28",
-        "5.282"
+        "5.27",
+        "5.272"
       ],
       "sources": [
         "68",
@@ -587,14 +583,36 @@
       "definition": "Ei løysing er paretooptimal når ingen annan mogleg løysing gjer minst eitt mål betre utan å gjere noko anna mål dårlegare.",
       "connection": "Trykk som strir mot kvarandre, gjer formgjeving til ei avveging mellom fleire mål; Paretoomgrepet skil mellom sjølve kompromisset og spørsmålet om det framleis kan betrast.",
       "propositions": [
-        "2.13",
-        "2.131",
-        "5.141",
+        "2.122",
+        "2.1221",
+        "5.11042",
         "6.72"
       ],
       "sources": [
         "115",
         "120"
+      ]
+    },
+    {
+      "id": "parvis-samanlikning",
+      "term": "Parvis samanlikning",
+      "fields": [
+        "Valteori",
+        "Statistikk"
+      ],
+      "definition": "To alternativ vert stilte til val om gongen. I Bradley–Terry-modellen er forholdet mellom valsannsyna lik forholdet mellom to positive skårar.",
+      "connection": "I dei tre opningane er det ein sams skilnad i vurdering me leitar etter når både kroppen og vilkåra for å velje kan skifte.",
+      "propositions": [
+        "6.6141",
+        "6.615",
+        "6.616",
+        "7.3201",
+        "7.321"
+      ],
+      "sources": [
+        "170",
+        "186",
+        "187"
       ]
     },
     {
@@ -608,11 +626,30 @@
       "definition": "Ein regel eller strategi for å velje handling ut frå ein tilstand eller observasjon, kalla policy på engelsk. Han kan gje éi handling eller sannsyn for fleire moglege handlingar.",
       "propositions": [
         "5.11",
-        "5.113",
-        "7.03"
+        "5.112",
+        "5.21"
       ],
       "sources": [
         "64"
+      ]
+    },
+    {
+      "id": "regulert-storleik",
+      "term": "Regulert storleik",
+      "fields": [
+        "Kybernetikk"
+      ],
+      "definition": "Det ein reguleringsprosess held nær eit mål ved å motverke forstyrringar. For å leite etter den regulerte storleiken kan me endre vilkåra kvar for seg og sjå kva systemet gjer for å halde han.",
+      "connection": "I ei opning kan same kant flyttast for å halde breidda eller midten. Me må kjenne rørsla til den andre kanten for å skilje svara.",
+      "propositions": [
+        "5.011",
+        "5.11",
+        "5.151",
+        "7.3301"
+      ],
+      "sources": [
+        "4",
+        "181"
       ]
     },
     {
@@ -627,8 +664,8 @@
       "connection": "Kanalisering i utvikling og feilretting mellom kompetente delar møtest i spørsmålet om kva som vert halde gjennom endring; robustheita gjeld alltid bestemte funksjonar og forstyrringar.",
       "propositions": [
         "3.2",
-        "6.132",
-        "6.1321"
+        "6.131",
+        "6.1311"
       ],
       "sources": [
         "116"
@@ -653,11 +690,30 @@
       ]
     },
     {
+      "id": "totalvariasjonsavstand",
+      "term": "Totalvariasjonsavstand",
+      "fields": [
+        "Sannsynsteori"
+      ],
+      "definition": "Den største skilnaden mellom sannsyna to fordelingar gjev den same hendinga. For endeleg mange utfall er han halve summen av dei absolutte skilnadene i sannsyn.",
+      "connection": "I 6.7402 gjeld avstanden kor stor del av innverknaden som endar hjå ulike agentar når me følgjer omsorga heilt fram.",
+      "propositions": [
+        "6.7311",
+        "6.7402",
+        "6.7403"
+      ],
+      "sources": [
+        "189",
+        "190"
+      ]
+    },
+    {
       "id": "valaksiomet",
       "term": "Uavhengigheit av irrelevante alternativ",
-      "definition": "Eigenskap ved nokre valmodellar: forholdet mellom sannsyna for to alternativ er det same uansett kva andre alternativ som finst. Eigenskapen følgjer av Luce sitt valaksiom og er ofte broten i menneskelege val.",
+      "definition": "I nokre valmodellar endrar ikkje forholdet mellom sannsyna for to alternativ seg når eit tredje kjem til. Eigenskapen følgjer av valaksiomet til Luce og vert ofte broten i menneskelege val.",
       "propositions": [
-        "6.614"
+        "6.613",
+        "6.6141"
       ],
       "sources": [
         "170"
@@ -666,7 +722,7 @@
         "Valteori",
         "Statistikk"
       ],
-      "connection": "Valmodellen i 6.6 har denne eigenskapen. Teksten gjer han til ei prøve modellen kan falle på."
+      "connection": "I 6.613 må vurderingane, styrken og forholdet mellom grunnvektene stå fast. Ein kan prøve desse vilkåra kvar for seg."
     },
     {
       "id": "variasjonell-inferens",
@@ -679,7 +735,7 @@
       "definition": "Å erstatte ei vanskeleg utreknbar sannsynsfordeling med ei enklare tilnærming, vald ved optimering. I vanleg variasjonell inferens vert KL-divergensen frå tilnærminga til den ønskte fordelinga minimert.",
       "connection": "Optimering av ein modell og navigasjon i eit landskap får eit felles matematisk språk; her er det sannsynsfordelinga som vert tilpassa, medan formgjeving også endrar det modellen handlar om.",
       "propositions": [
-        "5.112"
+        "5.1104"
       ],
       "sources": [
         "112"

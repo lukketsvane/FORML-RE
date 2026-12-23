@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="294" viewBox="0 0 1000 294" role="img" aria-labelledby="kantar-tittel kantar-omtale">
+  <title id="kantar-tittel">Kva ligg fast?</title>
+  <desc id="kantar-omtale">Tre like opningar. Prikken markerer midten. Nedanfor er venstre kant flytt like langt mot høgre i alle tre. I den første følgjer høgre kant med, og breidda held seg. I den andre flyttar han seg mot venstre, og midten held seg. I den tredje ligg høgre kant i ro.</desc>
+  <rect x="0" y="0" width="1000" height="294" fill="#fff"/>
+  <g transform="translate(0,0)" fill="#111">
+    <g fill="none" stroke="#111">
+      <path d="M70 17V83M250 17V83" stroke-width="5"/>
+      <path d="M70 89V218M250 89V218" stroke-width="1.8" stroke-dasharray="6 6" stroke="#636363"/>
+      <path d="M118 151V217M298 151V217" stroke-width="5"/>
+    </g>
+    <circle cx="160" cy="50" r="5.6"/><circle cx="208" cy="184" r="5.6"/>
+    <path d="M74 117H118m-14 -8L118 117l-14 8" stroke="#181818" stroke-width="2.7" fill="none"/><path d="M254 117H298m-14 -8L298 117l-14 8" stroke="#181818" stroke-width="2.7" fill="none"/>
+    <text x="160" y="274" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="33">breidda</text>
+  </g>
+  <g transform="translate(340,0)" fill="#111">
+    <g fill="none" stroke="#111">
+      <path d="M70 17V83M250 17V83" stroke-width="5"/>
+      <path d="M70 89V218M250 89V218" stroke-width="1.8" stroke-dasharray="6 6" stroke="#636363"/>
+      <path d="M118 151V217M202 151V217" stroke-width="5"/>
+    </g>
+    <circle cx="160" cy="50" r="5.6"/><circle cx="160" cy="184" r="5.6"/>
+    <path d="M74 117H118m-14 -8L118 117l-14 8" stroke="#181818" stroke-width="2.7" fill="none"/><path d="M246 117H202m14 -8L202 117l14 8" stroke="#181818" stroke-width="2.7" fill="none"/>
+    <text x="160" y="274" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="33">midten</text>
+  </g>
+  <g transform="translate(680,0)" fill="#111">
+    <g fill="none" stroke="#111">
+      <path d="M70 17V83M250 17V83" stroke-width="5"/>
+      <path d="M70 89V218M250 89V146" stroke-width="1.8" stroke-dasharray="6 6" stroke="#636363"/>
+      <path d="M118 151V217M250 151V217" stroke-width="5"/>
+    </g>
+    <circle cx="160" cy="50" r="5.6"/><circle cx="184" cy="184" r="5.6"/>
+    <path d="M74 117H118m-14 -8L118 117l-14 8" stroke="#181818" stroke-width="2.7" fill="none"/>
+    <text x="160" y="274" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="33">høgre kant</text>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+% The facing edition: Norwegian on the left pages, English on the right pages.
+% Every address stands at the same height on both.
+\usepackage{paracol}
+\setotherlanguage{english}
+\hypersetup{pdfpagelayout=TwoPageRight}
+\setlength{\partopsep}{0pt}
+\newenvironment{facingpages}{\clearpage\begin{paracol}[1]*{2}}{\end{paracol}\clearpage}
+\newcommand{\facingbreak}{\clearpage}
+\newcommand{\facingwide}[1]{\begin{widebody}#1\end{widebody}}
+\newlength{\leftheight}
+% The row measures itself. A single page is not to be measured inside it.
+\renewcommand{\keepblock}[1]{#1}
+% Running prose may be divided between pages; a proposition may not.
+\newif\iffacingdivides
+\newcommand{\facingrow}[3]{%
+  \measureblock{#1{#2}}\setlength{\leftheight}{\blockheight}%
+  \measureblock{\selectlanguage{english}#1{#3}}%
+  \ifdim\leftheight>\blockheight \setlength{\blockheight}{\leftheight}\fi
+  \iffacingdivides\ifdim\blockheight>3\baselineskip \setlength{\blockheight}{3\baselineskip}\fi\fi
+  \global\blockheight=\blockheight
+  \requireblock #1{#2}\switchcolumn
+  \requireblock {\selectlanguage{english}#1{#3}}\switchcolumn*
+  \global\blockreserve=0pt}
+\renewcommand{\sectionlabel}[3][0]{%
+  \pdfbookmark[0]{#3}{chap.#2}\hypertarget{#2}{}\label{side-#2}%
+  \begin{widebody}\noindent{\fontsize{17}{20}\selectfont #3}\par\vspace{16pt}\end{widebody}}
+\renewcommand{\contentspage}[4]{%
+  \gdef\contentstarget{innhald}\sectionlabel{#1}{#2}%
+  \begin{widebody}\vspace{-2pt}#3\par\vspace{34pt}
+  {\smallbookfont\fontsize{8.9}{11.75}\selectfont #4\par}\end{widebody}}

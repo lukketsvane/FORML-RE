@@ -2,64 +2,86 @@
   "version": 1,
   "assets": [
     {
+      "after": "1.2215",
+      "file": "tre-plater-20261220.svg",
+      "alt": "Eitt av tre hol er tett i kvar plate. Dei tette hola er svarte med ein kross. Til venstre er det tredje holet ope i alle tre platene. Til høgre er det eitt ope hol gjennom kvart par, men ingen gjennomgang når alle tre ligg oppå kvarandre."
+    },
+    {
       "after": "1.324",
       "file": "omsyn-20261112.svg",
       "alt": "Ein vassrett akse merkt X med indeks k. Eit skravert intervall på aksen er målregionen. Ei stipla line står like langt frå målregionen på kvar side og markerer toleransen. Ein posisjon ligg som ein prikk på aksen til høgre, utanfor toleransen. Over aksen viser to mål frå kanten av målregionen: det korte, toleranse, går ut til den stipla lina, og det lange, avvik, går ut til posisjonen."
     },
     {
-      "after": "1.54",
-      "file": "tankerom-kunnskapsrom-20261101.png",
-      "alt": "C–K-skjema: kunnskap opnar konsept; konsept vert delte i nye greiner og kan avgjerast som kunnskap."
+      "after": "1.55",
+      "file": "tankerom-kunnskapsrom-20261222.svg",
+      "alt": "Til venstre det tenkte, C. Til høgre det kjende, K. Pilene går mellom dei. Eit svar reiser eit spørsmål. Spørsmålet får eit svar som går attende til det, og vert delt i to nye. Somme av dei nye spørsmåla får svar."
     },
     {
       "after": "1.61",
-      "file": "formgrammatikk-20261101.png",
-      "alt": "Tre formgrammatikkreglar: A vert delt i C og B, B får eit høgre utspring, og C får eit venstre innsnitt. Sluttforma kombinerer dei to."
+      "file": "formgrammatikk-20261222.svg",
+      "alt": "Tre reglar, kvar vist med bokstav til venstre og med prikk til høgre. Den første deler A i C og B. Den andre gjev B eit utspring til høgre. Den tredje gjev C eit innsnitt frå venstre. Nedst står startforma og forma reglane gjev til slutt, med innsnitt til venstre og utspring til høgre."
     },
     {
-      "after": "3.121",
-      "file": "landskap-20261111.svg",
-      "alt": "Ei kurve over formrommet med spenning på den loddrette aksen. Kurva har ein grunn dal til venstre, ein rygg i midten og ein djup dal til høgre. Ein prikk ligg i botnen av den grunne dalen."
+      "after": "5.1511",
+      "file": "kantar-20261220.svg",
+      "alt": "Tre like opningar. Prikken markerer midten. Nedanfor er venstre kant flytt like langt mot høgre i alle tre. I den første følgjer høgre kant med, og breidda held seg. I den andre flyttar han seg mot venstre, og midten held seg. I den tredje ligg høgre kant i ro."
     },
     {
-      "after": "5.125",
-      "file": "agens-strata-20261103.jpg",
-      "alt": "Handteikna skjema med termostat, tre, koloni, pattedyr og designar i fem lag."
+      "after": "5.1519",
+      "file": "steg-20261220.svg",
+      "alt": "Dei tre kurvene viser det største moglege utslaget frå null til sytten ved stega fem, seks og sju, rekna ovanfrå. Stipla vassrett line står ved fem. Den midtre kurva går over fem mellom femten og seksten. Ved sytten er ho nede i fire. Dei andre held seg innanfor fem og endar i fem."
+    },
+    {
+      "after": "5.15225",
+      "file": "atte-merke-20261220.svg",
+      "alt": "Kvar av dei tre teikningane har åtte rader med sju plassar på kvar. Radene svarar til merka frå minst øvst til størst nedst. Breidda aukar mot høgre. Ein open ring står for ro, ein fylt for utviding. Ein prikk er eit uprøvd par. Til venstre er berre dei to næraste merka prøvde ved kvar breidd. I midten er kvart merke prøvd tre gonger, først ved midten, så i midten av kvar ny del. Til høgre er alle svara gjevne. Under diagonalen er alle ringane fylte og over er alle opne."
     },
     {
       "after": "5.22",
-      "file": "lyskjegle-20261111.svg",
+      "file": "lyskjegle-20261223.svg",
       "alt": "Den kognitive lyskjegla Γ(A), teikna som to spisse kjegler over og under punktet «her og no». Pilene peikar mot framtid, fortid og romleg rekkjevidd. Tre ellipsar ligg rundt midtplanet; bakre kant på kjegla er stipla."
     },
     {
-      "after": "5.232",
+      "after": "5.231",
       "file": "omhug-kapasitet-20261111.svg",
-      "alt": "Ein tabell med to rader og to kolonnar. Med omhug og med kapasitet: hald. Med omhug, utan kapasitet: avmakt. Utan omhug, med kapasitet: likegyldigheit. Utan begge: blindskap."
+      "alt": "For eitt omsyn gjev omhug og kapasitet saman mogleg hald. Omhug utan kapasitet er avmakt. Kapasitet utan omhug er likegyldigheit. Manglar begge, er det blindskap."
     },
     {
-      "after": "6.66",
-      "file": "model-overview-20261101.svg",
-      "alt": "Formrommet 𝕄, kunnskapsstanden Π={Πₖ} med ei deling (Kₖ,Cₖ,Uₖ) per omsyn, grammatikken SG=(S,R,s₀), landskapet Λ og agentane med estimat som vektar vala"
+      "after": "6.6151",
+      "file": "tre-opningar-20261220.svg",
+      "alt": "Tre par av stillingar. I det første har x og y venstre kant sams. I det andre har y og z høgre kant sams. I det tredje har x og z same breidd. Forholdet mellom valsannsyna er to til ein i første paret og tre til ein i andre. Feltet under tredje paret er eit spørsmål."
     },
     {
       "after": "6.711",
-      "file": "svarkurve-20261111.svg",
-      "alt": "To diagram med biletet av avviket på den vassrette aksen og det faktiske avviket på den loddrette. I det venstre stig kurva: meir omsorg kan ikkje skade. I det høgre fell kurva: meir omsorg kan ikkje hjelpe."
+      "file": "svarkurve-20261223.svg",
+      "alt": "To svarkurver. Langs den vassrette aksen ligg biletet, langs den loddrette avviket hos den andre i middel. Til venstre stig kurva, til høgre fell ho.",
+      "caption": "Den frie vekta på biletet aukar. Dei andre vektene står fast. Då kan det faktiske avviket i middel ikkje auke til venstre og ikkje minke til høgre."
     },
     {
-      "after": "6.732",
-      "file": "omsorgsvandring-20261111.svg",
-      "alt": "Til venstre tre agentar A, B og C. Piler går frå A til B og frå B til C, og frå kvar agent ned til ei rute som står for eit eige omsyn: vandringa endar i eit eige omsyn. Til høgre to agentar med piler berre til kvarandre og ingen ruter: ingen eigne omsyn, inga vurdering."
+      "after": "6.7404",
+      "file": "to-agentar-20261220.svg",
+      "alt": "Til venstre held både A og B att to tredelar til eigne omsyn og sender ein tredel til den andre. Til høgre sender kvar heile vekta vidare til den andre. Då finst ingen utgang til eit eige omsyn.",
+      "caption": "Kvar pil fører vekta vidare. I rutene endar ho i eit eige omsyn. Til høgre går ho mellom dei to utan ende."
     },
     {
       "after": "7.012",
-      "file": "verknadskjegle-20261111.svg",
-      "alt": "To kjegler stig frå same punkt, der forma vert realisert. Den venstre er lyskjegla til agenten, den høgre verknadskjegla til forma. Dei overlappar delvis. Den delen av lyskjegla som ligg utanfor verknadskjegla, er merkt mål utan verknad. Den delen av verknadskjegla som ligg utanfor lyskjegla, er skravert og merkt verknad utan mål."
+      "file": "verknadskjegle-20261223.svg",
+      "alt": "To kjegler over same plan, der forma vert realisert og tida går oppover. Lyskjegla til agenten har grunnflata si i planet og smalnar mot ein topp. Verknadskjegla til forma byrjar i eit punkt i planet og vidar seg ut. Der dei overlappar, står mål og verknad. Den delen av lyskjegla som ligg utanfor verknadskjegla, er merkt mål utan verknad. Den delen av verknadskjegla som ligg utanfor lyskjegla, er skravert og merkt verknad utan mål."
     },
     {
-      "after": "7.143",
+      "after": "5.2311",
       "file": "horisontar-20261111.svg",
       "alt": "Ei tidsline frå no. Tre vassrette strekar viser kor langt agenten føreseier, kor langt måla hans rekk, og kor lenge han kan halde. Streken for å føreseie er lengst, streken for å halde kortast. Ei stipla loddrett line viser når følgja kjem: innanfor det agenten føreseier og har som mål, men etter at haldet er slutt."
+    },
+    {
+      "after": "7.3216",
+      "file": "tre-rom-20261220.svg",
+      "alt": "Dei fire merka null, ein tredel, to tredelar og éin svarar til ein firedel, fem tolvdelar, sju tolvdelar og tre firedelar etter gjennomføringa. Kvar av dei tre avstandane er halvert. Det tjukke stykket viser kva ei sams vurdering kan gje."
+    },
+    {
+      "after": "7.32183",
+      "file": "forsok-20261220.svg",
+      "alt": "Det beste nedre merket ved eitt til tolv forsøk. Frå eit oddetal til neste partal fell det, frå eit partal til neste oddetal stig det. Dei fylte punkta står ved oddetala. Den stipla lina er grensa ved ein femdel."
     }
   ]
 }

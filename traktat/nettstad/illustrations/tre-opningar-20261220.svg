@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="396" viewBox="0 0 1000 396" role="img" aria-labelledby="tre-tittel tre-omtale">
+  <title id="tre-tittel">Tre par av stillingar</title>
+  <desc id="tre-omtale">Tre par av stillingar. I det første har x og y venstre kant sams. I det andre har y og z høgre kant sams. I det tredje har x og z same breidd. Forholdet mellom valsannsyna er to til ein i første paret og tre til ein i andre. Feltet under tredje paret er eit spørsmål.</desc>
+  <rect x="0" y="0" width="1000" height="396" fill="#fff"/>
+  <g transform="translate(0,0)" fill="#111" font-family="DejaVu Serif, Georgia, serif" font-size="32" text-anchor="middle">
+    <text x="176" y="43">I</text>
+    <path d="M72 84v212M124 84v212M228 84v212M280 84v212" stroke-width="1.75" stroke="#808080" stroke-dasharray="6 8" fill="none"/>
+    <g id="I-x">
+      <path d="M72 84v70M228 84v70" stroke="#111" stroke-width="5.6" fill="none"/>
+      <circle cx="150" cy="119" r="5"/>
+      <text x="23" y="130" font-style="italic" font-size="37">x</text>
+    </g>
+    <g id="I-y">
+      <path d="M72 226v70M280 226v70" stroke="#111" stroke-width="5.6" fill="none"/>
+      <circle cx="176" cy="261" r="5"/>
+      <text x="23" y="272" font-style="italic" font-size="37">y</text>
+    </g>
+    <text x="176" y="370" font-size="37">2 : 1</text>
+  </g>
+  <g transform="translate(340,0)" fill="#111" font-family="DejaVu Serif, Georgia, serif" font-size="32" text-anchor="middle">
+    <text x="176" y="43">II</text>
+    <path d="M72 84v212M124 84v212M228 84v212M280 84v212" stroke-width="1.75" stroke="#808080" stroke-dasharray="6 8" fill="none"/>
+    <g id="II-y">
+      <path d="M72 84v70M280 84v70" stroke="#111" stroke-width="5.6" fill="none"/>
+      <circle cx="176" cy="119" r="5"/>
+      <text x="23" y="130" font-style="italic" font-size="37">y</text>
+    </g>
+    <g id="II-z">
+      <path d="M124 226v70M280 226v70" stroke="#111" stroke-width="5.6" fill="none"/>
+      <circle cx="202" cy="261" r="5"/>
+      <text x="23" y="272" font-style="italic" font-size="37">z</text>
+    </g>
+    <text x="176" y="370" font-size="37">3 : 1</text>
+  </g>
+  <g transform="translate(680,0)" fill="#111" font-family="DejaVu Serif, Georgia, serif" font-size="32" text-anchor="middle">
+    <text x="176" y="43">III</text>
+    <path d="M72 84v212M124 84v212M228 84v212M280 84v212" stroke-width="1.75" stroke="#808080" stroke-dasharray="6 8" fill="none"/>
+    <g id="III-x">
+      <path d="M72 84v70M228 84v70" stroke="#111" stroke-width="5.6" fill="none"/>
+      <circle cx="150" cy="119" r="5"/>
+      <text x="23" y="130" font-style="italic" font-size="37">x</text>
+    </g>
+    <g id="III-z">
+      <path d="M124 226v70M280 226v70" stroke="#111" stroke-width="5.6" fill="none"/>
+      <circle cx="202" cy="261" r="5"/>
+      <text x="23" y="272" font-style="italic" font-size="37">z</text>
+    </g>
+    <text x="176" y="370" font-size="37">?</text>
+  </g>
+</svg>

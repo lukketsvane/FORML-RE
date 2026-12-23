@@ -1,7 +1,9 @@
 (async function siteInit(){
   const response=await fetch("/traktat/document.json",{cache:"no-cache"});
   if(!response.ok)throw new Error("Kunne ikkje laste formlære");
-  const documentData=await response.json(),DATA=documentData.props,TOKENS=documentData.tokens;
+  const documentData=await response.json(),companion=new Set(documentData.apparatusPropositions);
+  // Proofs and examples are printed in the companion, under the same numbers.
+  const DATA=documentData.props.filter(d=>!companion.has(d.n)),TOKENS=documentData.tokens.filter(tok=>tok.kind!=="prop"||!companion.has(tok.n));
   if(documentData.schemaVersion!==1||!DATA.length)throw new Error("Ufullstendig utgåve av formlære");
   const expectedSource=document.querySelector('meta[name="formlaere-source"]').content;
   if(expectedSource!==documentData.sourceHash)throw new Error("Utgåva er oppdatert. Last sida på nytt.");
@@ -20,7 +22,7 @@
   const allNotes=documentData.notes,noteById=new Map(allNotes.map(note=>[note.id,note]));
   function sourceButton(id){
     const number=sources.get(id).number;
-    const link=make("a","xref",String(number));link.href="#referanse-"+id;
+    const link=make("a","xref",String(number));link.href=(tractate?"/traktat/merknader.pdf#nameddest=":"#")+"referanse-"+id;
     link.setAttribute("aria-label","Til referanse "+number);
     bindPreview(link,()=>sourcePreview(id));
     return link;
@@ -387,20 +389,16 @@
   }
   const FIGURES_AFTER={};
   for(const figure of documentData.figures)(FIGURES_AFTER[figure.after]??=[]).push(figure);
-  // The reader begins at "Føreord". Title, subtitle and byline are
-  // source metadata, not part of the reading stream.
+  const tractate=documentData.traktatform===true;
   const bodyStart=TOKENS.findIndex(tok=>tok.kind==="heading"&&tok.text==="Føreord");
-  if(bodyStart<0)throw new Error("Føreord manglar i formlære");
   const readingStart=TOKENS.findIndex(tok=>tok.kind==="heading"&&tok.text==="Lesekode");
-  if(readingStart<0)throw new Error("Lesekode manglar i formlære");
-  const visibleTokens=TOKENS.slice(bodyStart);
-  // The tree belongs to the propositions, not the foreword or reading code.
-  // Its sticky position is bounded by this section, so it leaves the screen
-  // after the last proposition instead of covering the glossary and notes.
+  if(!tractate&&bodyStart<0)throw new Error("Føreord manglar i formlære");
+  if(!tractate&&readingStart<0)throw new Error("Lesekode manglar i formlære");
+  const visibleTokens=tractate?TOKENS.filter(tok=>tok.kind==="prop"||tok.part):TOKENS.slice(bodyStart);
   const propositionStrip=document.querySelector(".strip");
   let propositionSection=null;
   for(const tok of visibleTokens){
-    if(tok.kind==="heading"){const h=make("h2","section-title",tok.text);h.id=tok.text==="Føreord"?"introduksjon":"del-"+tok.text.toLowerCase().replace(/[^a-z0-9æøå]+/g,"-").replace(/^-|-$/g,"");stream.appendChild(h);}
+    if(tok.kind==="heading"){const sub=tok.part==="afterword"&&tok.text!=="Etterord",h=make(sub?"h3":"h2",sub?"essay-title":"section-title",tok.text);h.id=tok.text==="Føreord"?"introduksjon":"del-"+tok.text.toLowerCase().replace(/[^a-z0-9æøå]+/g,"-").replace(/^-|-$/g,"");stream.appendChild(h);}
     else if(tok.kind==="paragraph"){const p=make("p","plain-paragraph");rich(p,tok.text);addNoteLinks(p,tok.notes);stream.appendChild(p);}
     else if(tok.kind==="prop"){
       if(!propositionSection){
@@ -410,9 +408,10 @@
         stream.appendChild(propositionSection);
       }
       const row=make("article","prop depth"+Math.min(byNum.get(tok.n).depth,4)+(tok.n.length>5?" long":""));row.dataset.n=tok.n;row.id=tok.n;
-      const n=make("span","n",tok.n);const marker=make("span","status","["+tok.status+"]");n.appendChild(document.createTextNode(" "));n.appendChild(marker);
-      const body=make("div","t");for(const para of tok.paragraphs){const p=make("p","prop-paragraph");rich(p,para);body.appendChild(p);}
-      addNoteLinks(body.lastElementChild,tok.notes);
+      const n=make("span","n",tok.n);
+      if(!tractate){const marker=make("span","status","["+tok.status+"]");n.appendChild(document.createTextNode(" "));n.appendChild(marker);}
+      const body=make("div","t");for(const para of tok.paragraphs){const p=make("p","prop-paragraph");rich(p,tractate?para.replace(/\[\[kjelde:[\d,]+\]\]/g,""):para);body.appendChild(p);}
+      if(!tractate)addNoteLinks(body.lastElementChild,tok.notes);
       row.append(n,body);row.addEventListener("click",()=>{if(!window.getSelection()?.toString())setCurrent(tok.n,true,false);});
       byRow.set(tok.n,row);propositionSection.appendChild(row);
       const figures=FIGURES_AFTER[tok.n];
@@ -430,14 +429,14 @@
           open.href=img.src;open.target="_blank";open.rel="noopener noreferrer";
           open.setAttribute("aria-label","Opne figuren i full storleik: "+item.alt);
           open.appendChild(img);figure.appendChild(open);
-          if(item.caption)figure.appendChild(make("figcaption","figure-caption",item.caption));
+          if(!tractate&&item.caption)figure.appendChild(make("figcaption","figure-caption",item.caption));
           group.appendChild(figure);
         }
         propositionSection.appendChild(group);
       }
     }
   }
-  appendGlossary();appendEndmatter();
+  if(!tractate){appendGlossary();appendEndmatter();}
   const VW=358,PAD=0,SGAP=5,YROOT=17,YLAB=8,UNIT=75;
   const branches=roots.flatMap(r=>r.kids);
   const STEP=(VW-2*PAD-SGAP*(roots.length-1))/Math.max(1,branches.length);
@@ -510,7 +509,7 @@
     const nav=propositionStrip.getBoundingClientRect();
     const navPinned=nav.top<=scroller.top+2&&nav.bottom>scroller.top+2;
     const line=scroller.top+(navPinned?propositionStrip.offsetHeight:0)+20;
-    const endmatter=document.getElementById("ordliste")||document.getElementById("notat");
+    const endmatter=document.getElementById("ordliste")||document.getElementById("notat")||document.getElementById("del-etterord");
     if(endmatter?.getBoundingClientRect().top<=line)return;
     let candidate=null;
     for(const n of order){

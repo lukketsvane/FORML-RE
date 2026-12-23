@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="482" viewBox="0 0 1000 482" role="img" aria-labelledby="tangent-tittel tangent-omtale">
+  <title id="tangent-tittel">To utslag på tangenten, eitt sideutslag på sirkelen</title>
+  <desc id="tangent-omtale">Sirkelen tangerer tallina i null. T ligg ei eining over null. Linene frå T til ein halv og til to skjer sirkelen att i to punkt som står loddrett over kvarandre. Sideutslaget u er to femdelar i begge. Høgdene er ein femdel og fire femdelar.</desc>
+  <rect x="0" y="0" width="1000" height="482" fill="#fff"/>
+  <g fill="none" stroke="#151515" stroke-width="3">
+    <circle id="sirkel" cx="235" cy="225" r="175"/>
+    <path d="M22 400H985" stroke-width="3.3"/>
+    <path d="M235 50V400" stroke-width="2.25"/>
+    <path id="stralar" d="M410 400L235 50L935 400"/>
+    <path d="M375 120V330" stroke="#474747" stroke-width="2.5" stroke-dasharray="7 7"/>
+    <path d="M235 225H375M235 217V233M375 217V233" stroke-width="2.2"/>
+  </g>
+  <g fill="#111">
+    <circle id="topp" cx="235" cy="50" r="7"/>
+    <circle id="null" cx="235" cy="400" r="6.8"/>
+    <circle id="liten" cx="410" cy="400" r="8.5"/>
+    <circle id="stor" cx="935" cy="400" r="8.5"/>
+    <circle id="nedre" cx="375" cy="330" r="9.5"/>
+    <circle id="ovre" cx="375" cy="120" r="9.5"/>
+  </g>
+  <g fill="#111" font-family="DejaVu Serif, Georgia, serif" font-size="35" text-anchor="middle">
+    <text x="235" y="457">0</text>
+    <text x="410" y="457">1/2</text>
+    <text x="935" y="457">2</text>
+    <text x="235" y="32" font-style="italic">T</text>
+    <text x="269" y="206" font-size="39" font-style="italic">u</text>
+  </g>
+</svg>

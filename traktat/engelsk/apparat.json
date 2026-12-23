@@ -1,0 +1,143 @@
+{
+  "sources": {
+    "15": "Michl, J. (1995). Form follows WHAT? The modernist notion of function as a carte blanche. 1:50 – Magazine of the Faculty of Architecture & Town Planning (Technion, Haifa), 10 (Winter), 31–20.",
+    "60": "Corning, P. A., Kauffman, S. A., Noble, D., Shapiro, J. A., Vane-Wright, R. I. & Pross, A. (Eds.) (2023). Evolution “On Purpose”: Teleonomy in Living Systems. MIT Press.",
+    "61": "Svensson, E. I. (2026). Evolution of adaptation’s evil Doppelgänger. Evolution, 80(5), 1128–1132. Book review.",
+    "62": "Schlosser, M. (2019). Agency. In The Stanford Encyclopedia of Philosophy. Metaphysics Research Lab, Stanford University.",
+    "71": "Varzi, A. (2016). Mereology. In The Stanford Encyclopedia of Philosophy. Metaphysics Research Lab, Stanford University.",
+    "73": "Hoffmeyer, J. (2008). Bateson and Peirce on the pattern that connects and the sacred. In A Legacy for Living Systems. Springer.",
+    "90": "Doctor, T., Witkowski, O., Colognese, P., Ishihara, Y. & Levin, M. (2025). Selves as Perspectives: From Biological Life to Superintelligence and a Bodhisattva Project. PsyArXiv preprint.",
+    "93": "Just, M. T. W., Levin, M. & Gitelman, A. (2026). Designing with Diverse Intelligence: Interfaces, Agential Materials, and Ingressing Minds. SUrF – Speculative Urban Futures. Interview by M. T. W. Just.",
+    "110": "Levin, D. A. & Peres, Y. (2017). Markov Chains and Mixing Times. 2nd ed., with contributions by E. L. Wilmer. American Mathematical Society.",
+    "111": "Rothman, D. H. (2022). Nonlinear Dynamics: Chaos. Lectures 2–3: Flows and Bifurcations in One Dimension. MIT OpenCourseWare, 15 September 2022.",
+    "147": "Nielsen, L. M. (2008). Designdidaktisk forskning i utvikling: En forskningsoversikt 1997–2007 [Developing research in design education: A review of research 1997–2007]. FormAkademisk, 1(1).",
+    "158": "Riis, K. (2016). Designkundskabens DNA: Udforskning af designkundskab gennem designprocessen Mit DNA [The DNA of design knowledge: Exploring design knowledge through the design process My DNA]. Doctoral dissertation, Norwegian University of Science and Technology.",
+    "164": "University of Oslo, Institute of Basic Medical Sciences. (2022). Sami remains held at the Schreiner Collection.",
+    "177": "Løgstrup, K. E. (1956). Den etiske fordring [The ethical demand]. Gyldendal.",
+    "179": "Fisher, B. & Tronto, J. C. (1990). Toward a feminist theory of caring. In E. K. Abel & M. K. Nelson (Eds.), Circles of Care: Work and Identity in Women's Lives. SUNY Press.",
+    "185": "Roberts, M. A. (2024). The Nonidentity Problem. Stanford Encyclopedia of Philosophy. Revised 19 July 2024.",
+    "186": "Hamilton, I. A., Tawn, N. G. & Firth, D. (2025). The many routes to the ubiquitous Bradley–Terry model. Statistical Science. Accepted manuscript.",
+    "196": "Comon, H., Dauchet, M., Gilleron, R., Jacquemard, F., Lugiez, D., Tison, S. & Tommasi, M. (1999). Tree Automata Techniques and Applications. Version of 14 October 1999, § 1.5, 29–31.",
+    "197": "Sharifi, R. Point-Set Topology. UCLA, chapter 3, especially Theorem 3.4.11 on products of compact spaces.",
+    "199": "Tulsiani, M. (2017). Information and Coding Theory. Lecture 7. Toyota Technological Institute at Chicago, 18 October, Claim 1.1.",
+    "200": "Derpanis, K. G. (2008). The Bhattacharyya Measure. Version 1.0, 20 March, § 2.",
+    "201": "Beckert, W. & McFadden, D. L. (2007). Maximal Uniform Convergence Rates in Parametric Estimation Problems. Working paper, 23 October, § 2.",
+    "202": "Jonczy, J. & Haenni, R. (2009). Reliability Evaluation and Diagnostics with Propositional Directed Acyclic Graphs. Universität Bern, technical report iam 09-004, § 2.2.1, pp. 12–13.",
+    "203": "Marichal, J.-L. (2016). Structure functions and minimal path sets. Manuscript, second version, 21 June. arXiv 1401.0803.",
+    "204": "Schillings, C., Sprungk, B. & Wacker, P. (2020). On the convergence of the Laplace approximation and noise-level-robustness of Laplace-based Monte Carlo methods for Bayesian inverse problems. Numerische Mathematik, 145, 915–971.",
+    "205": "Kudryashov, Y. (2024). DenseSubgroup. Mathlib, Topology, Instances, AddCircle. Version for Lean 4.19.0, lines 18–40 on two generators.",
+    "206": "Fukshansky, L. Geometric Number Theory. Lecture notes, Claremont McKenna College. § 7.3, Theorem 7.3.1, p. 169.",
+    "207": "Lang, U. (2023). Notes on Rectifiability. ETH Zürich, version of 15 December, Proposition 3.1, p. 6.",
+    "208": "Gale, D. (1957). A theorem on flows in networks. Pacific Journal of Mathematics, 7(2), 1073–1082. See especially pp. 1075–1076.",
+    "209": "den Hollander, F. (2012). The Coupling Method. Third draft, December. § 2.5, Theorem 2.12, p. 15.",
+    "210": "Bollobás, B. & Scott, A. (2007). On separating systems. European Journal of Combinatorics, 28(4), 1068–1071. Theorem 3.",
+    "211": "Aldridge, M., Johnson, O. & Scarlett, J. (2019). Group Testing: An Information Theory Perspective. Foundations and Trends in Communications and Information Theory, 15(3–4), 196–392. See §§ 2.1, 2.3 and 2.4.",
+    "225": "Tronto, J. C. (1993). An Ethic of Care. In Moral Boundaries. A Political Argument for an Ethic of Care. Routledge.",
+    "238": "Garland, K., et al. (1964). First Things First. Read aloud in London in December 1963, printed in January 1964. Transcription at Design Manifestos.",
+    "239": "International Council of Design (2020). Professional Code of Conduct for Designers. Revised 1 September 2020. See Abuse of Power and Public Safety.",
+    "248": "English Heritage. History of Iron Bridge. Accessed 22 December 2026.",
+    "263": "Ocean Conservancy & NOAA Marine Debris Program. Talking Trash & Taking Action, p. 14: The Time is Right! Accessed 22 December 2026.",
+    "265": "Federal Trade Commission v. Amazon.com, Inc. (W.D. Wash. 2023). Amended Complaint, No. 2:23-cv-0932, Dkt. 67, 20 September 2023.",
+    "266": "Federal Trade Commission v. Amazon.com, Inc. (W.D. Wash. 2025). Plaintiff’s Motion for Partial Summary Judgment, No. 2:23-cv-0932, Dkt. 315, 27 May 2025.",
+    "273": "Odendahl, M. (2026, 5 June). Opposing firing squads: Protest at Fort Wayne firm follows strategy used against lethal injections. The Indiana Citizen.",
+    "274": "Del Rey, M. (2025, 8 March). Idaho desperately wants to build a facility to execute by firing squad. But nobody wants the contract. The Independent.",
+    "275": "Fixler, K. (2026, 10 June). Idaho will soon turn to firing squad executions. The Spokesman-Review.",
+    "277": "European Commission. (2026, 17 December). Commission fines TikTok €1.91 billion for breaching the Digital Services Act [press release IP/26/2854].",
+    "279": "Signal vs. Noise. (2006, 19 July). No more more pages?",
+    "280": "Direktoratet for høyere utdanning og kompetanse [Norwegian Directorate for Higher Education and Skills]. Regulated professions. Accessed 22 December 2026.",
+    "281": "Forbrukerrådet [Norwegian Consumer Council], et al. (2026, 27 February). Norge må frigjøre seg fra teknologigigantenes kontroll [Norway must free itself from the control of the tech giants]. Open letter to the Norwegian government.",
+    "282": "Garland, K. (1994). First things last [letter to the editor]. Eye, 4(14).",
+    "283": "U.S. Immigration and Customs Enforcement, Office of Acquisition Management. (2025). Limited-Sources Justification J&A-25-0092, order 70CTD022FR0000170.",
+    "284": "Palantir Technologies. Blueprint: A React-based UI toolkit for the web. Accessed 22 December 2026.",
+    "285": "Autoriteit Persoonsgegevens [Dutch Data Protection Authority]. (2020). Belastingdienst/Toeslagen: De verwerking van de nationaliteit van aanvragers van kinderopvangtoeslag [Tax Administration/Benefits: The processing of the nationality of applicants for childcare benefit]. Report z2018-22445.",
+    "286": "Ministerie van Financiën [Dutch Ministry of Finance]. (2026, 18 September). Voortgangsrapportage hersteloperatie toeslagen, januari–juni 2026 (23e VGR) [Progress report on the recovery operation for benefits, January–June 2026].",
+    "287": "Lov om universiteter og høyskoler [Norwegian Act on universities and university colleges], Act of 8 March 2024 No. 9, § 1-1.",
+    "288": "Forskrift om Nasjonalt kvalifikasjonsrammeverk for livslang læring [Norwegian Regulations on the National Qualifications Framework for Lifelong Learning], level 7 (master’s degree).",
+    "289": "Lov om helsepersonell m.v. [Norwegian Health Personnel Act], Act of 2 July 1999 No. 64, § 57.",
+    "292": "Paper Machinery Corporation. (2026). PMC 1003 cup & container forming machine [brochure].",
+    "294": "Follow the Money. Het Nederlandse leger doet al jaren in het geheim zaken met de omstreden techreus Palantir – net als de politie [The Dutch army has for years been doing business in secret with the controversial tech giant Palantir, and so have the police]. Accessed 22 December 2026.",
+    "295": "Reply to a request for access to documents, 1 October 2026. Unpublished; held by the author.",
+    "296": "Development agreement adopted by the board on 16 September 2026, parameter 8. Held by the author.",
+    "298": "Arkitektur- og designhøgskolen i Oslo [The Oslo School of Architecture and Design]. (2025). Der viten og skaperkraft går hånd i hånd [Where knowledge and creative power go hand in hand]. Speech at the start of the academic year, 11 August 2025.",
+    "299": "Palantir Technologies. (2026). Product Designer, New Grad; Product Designer, Internship [job advertisements]. Accessed 22 December 2026.",
+    "306": "Dretske, F. (1986). Misrepresentation. In R. J. Bogdan (Ed.), Belief: Form, Content, and Function (pp. 17–36). Oxford University Press.",
+    "307": "Alberti, L. B. (1988). On the Art of Building in Ten Books (J. Rykwert, N. Leach & R. Tavernor, Trans.). MIT Press.",
+    "310": "Euronews. (2026, 17 December). EU fines TikTok €1.91 billion and orders overhaul of addictive features.",
+    "311": "Assignment text in a studio course, spring 2026. Unpublished; held by the author.",
+    "312": "Message to the design students before the study trip to Amsterdam, autumn 2025. Unpublished; held by the author.",
+    "313": "Email from the rector, 3 September 2026. Unpublished; held by the author.",
+    "315": "ABC News. (2006, 22 February). California Execution Postponed Indefinitely.",
+    "316": "Scherer, G. (2026, 24 September). Earth life support systems are flashing red, warns 2026 Planetary Health Check. Mongabay.",
+    "317": "Norske Designere [an association of Norwegian designers]. (2018). Vedtekter [Statutes], § 8. Accessed 22 December 2026.",
+    "318": "Palantir Technologies. (2025, 22 May). Response to the UN SRHRP Letter [letter to the UN Special Rapporteur]."
+  },
+  "figures": {
+    "omsyn-20261112.svg": {
+      "avvik": "deviation",
+      "toleranse": "tolerance",
+      "målregion": "goal region",
+      "posisjon": "position"
+    },
+    "tankerom-kunnskapsrom-20261222.svg": {
+      "det tenkte": "the conceived",
+      "det kjende": "the known"
+    },
+    "formgrammatikk-20261222.svg": {
+      "regel 1": "rule 1",
+      "regel 2": "rule 2",
+      "regel 3": "rule 3",
+      "startform": "initial form",
+      "generert form": "generated form"
+    },
+    "kantar-20261220.svg": {
+      "breidda": "the width",
+      "midten": "the middle",
+      "høgre kant": "the right edge"
+    },
+    "lyskjegle-20261223.svg": {
+      "framtid": "future",
+      "fortid": "past",
+      "her og no": "here and now",
+      "romleg rekkjevidd": "spatial reach"
+    },
+    "omhug-kapasitet-20261111.svg": {
+      "med kapasitet": "with capacity",
+      "utan kapasitet": "without capacity",
+      "med omhug": "with care",
+      "utan omhug": "without care",
+      "mogleg hald": "can be held",
+      "avmakt": "powerlessness",
+      "likegyldigheit": "indifference",
+      "blindskap": "blindness"
+    },
+    "svarkurve-20261223.svg": {
+      "svarkurva stig": "the curve rises",
+      "svarkurva fell": "the curve falls",
+      "avviket": "the deviation",
+      "biletet": "the image"
+    },
+    "verknadskjegle-20261223.svg": {
+      "tid": "time",
+      "lyskjegla": "light cone",
+      "verknadskjegla": "cone of effect",
+      "forma vert realisert": "the form is realized",
+      "verknad": "effect",
+      "utan mål": "without goal",
+      "mål": "goal",
+      "utan verknad": "without effect",
+      "mål og": "goal and"
+    },
+    "horisontar-20261111.svg": {
+      "føreseier": "predicts",
+      "har som mål": "aims at",
+      "kan halde": "can hold",
+      "følgja kjem": "the consequence comes",
+      "no": "now",
+      "tid": "time"
+    },
+    "tre-rom-20261220.svg": {
+      "Val": "Choice",
+      "Utfall": "Outcome"
+    }
+  }
+}

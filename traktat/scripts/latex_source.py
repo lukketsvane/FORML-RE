@@ -12,6 +12,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 MATH_TOKEN = re.compile(r"⟦math:([a-f0-9]{24})⟧")
+GROUNDS = re.compile(r"\s*\\grunnlag\{([^{}]*)\}$")
 BEGIN = re.compile(r"\\begin\{formproposition\}\{([1-9]\d*(?:\.\d+)*)\}\{([datio])\}")
 ESCAPES = {"%": "%", "&": "&", "#": "#", "_": "_", "$": "$", "{": "{", "}": "}"}
 
@@ -51,7 +52,7 @@ def inline(text: str, math: dict) -> str:
             if not value:
                 raise ValueError("Empty LaTeX mathematics")
             # TeX cannot execute arbitrary I/O or macros from the manuscript.
-            allowed = {"frac", "dfrac", "tfrac", "sqrt", "text", "mathrm", "mathit", "mathbf", "mathbb", "mathcal", "mathsf", "operatorname", "hat", "widehat", "bar", "overline", "underline", "vec", "tilde", "widetilde", "left", "right", "big", "Big", "bigl", "bigr", "Bigl", "Bigr", "lvert", "rvert", "lVert", "rVert", "vert", "Vert", "langle", "rangle", "lbrace", "rbrace", "sum", "prod", "int", "iint", "oint", "lim", "min", "max", "inf", "sup", "log", "ln", "exp", "sin", "cos", "tan", "det", "dim", "arg", "Pr", "partial", "nabla", "infty", "in", "notin", "ni", "subset", "subseteq", "supset", "supseteq", "cup", "cap", "bigcup", "bigcap", "setminus", "emptyset", "varnothing", "forall", "exists", "neg", "land", "lor", "wedge", "vee", "implies", "iff", "Rightarrow", "Leftrightarrow", "rightarrow", "leftarrow", "to", "mapsto", "longrightarrow", "leftrightarrow", "le", "leq", "ge", "geq", "ne", "neq", "equiv", "sim", "simeq", "approx", "propto", "times", "cdot", "pm", "mp", "circ", "otimes", "oplus", "ldots", "cdots", "vdots", "ddots", "quad", "qquad", "limits", "nolimits", "underbrace", "overbrace", "overset", "underset", "substack", "begin", "end", "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta", "vartheta", "iota", "kappa", "lambda", "mu", "nu", "xi", "pi", "varpi", "rho", "varrho", "sigma", "varsigma", "tau", "upsilon", "phi", "varphi", "chi", "psi", "omega", "Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega"}
+            allowed = {"frac", "dfrac", "tfrac", "sqrt", "text", "mathrm", "mathit", "mathbf", "mathbb", "mathcal", "mathsf", "operatorname", "hat", "widehat", "bar", "overline", "underline", "vec", "tilde", "widetilde", "left", "right", "big", "Big", "bigl", "bigr", "Bigl", "Bigr", "lvert", "rvert", "lVert", "rVert", "vert", "Vert", "mid", "langle", "rangle", "lbrace", "rbrace", "sum", "prod", "int", "iint", "oint", "lim", "min", "max", "inf", "sup", "log", "ln", "exp", "sin", "cos", "tan", "det", "dim", "arg", "Pr", "partial", "nabla", "infty", "in", "notin", "ni", "subset", "subseteq", "supset", "supseteq", "cup", "cap", "bigcup", "bigcap", "setminus", "emptyset", "varnothing", "forall", "exists", "neg", "land", "lor", "wedge", "vee", "implies", "iff", "Rightarrow", "Leftrightarrow", "rightarrow", "leftarrow", "to", "mapsto", "longrightarrow", "leftrightarrow", "le", "leq", "ge", "geq", "ne", "neq", "equiv", "sim", "simeq", "approx", "propto", "times", "cdot", "pm", "mp", "circ", "otimes", "oplus", "ldots", "cdots", "vdots", "ddots", "quad", "qquad", "limits", "nolimits", "underbrace", "overbrace", "overset", "underset", "substack", "begin", "end", "alpha", "beta", "gamma", "delta", "epsilon", "varepsilon", "zeta", "eta", "theta", "vartheta", "iota", "kappa", "lambda", "mu", "nu", "xi", "pi", "varpi", "rho", "varrho", "sigma", "varsigma", "tau", "upsilon", "phi", "varphi", "chi", "psi", "omega", "Gamma", "Delta", "Theta", "Lambda", "Xi", "Pi", "Sigma", "Upsilon", "Phi", "Psi", "Omega"}
             for command in re.findall(r"\\([A-Za-z]+)", value):
                 if command not in allowed:
                     raise ValueError("Unsupported LaTeX math command: \\" + command)
@@ -127,8 +128,15 @@ def parse_latex(source: str) -> tuple[list[dict], list[dict], dict]:
             body = source[match.end():end].strip()
             if structural.search(body):
                 raise ValueError("Nested manuscript structure in proposition " + match[1])
+            grounds = GROUNDS.search(body)
+            body = body[:grounds.start()] if grounds else body
             paragraphs = [inline(p.strip(), math) for p in re.split(r"\n\s*\n", body) if p.strip()]
             prop = {"kind": "prop", "n": match[1], "status": match[2], "paragraphs": paragraphs, "notes": []}
+            if grounds:
+                prop["grounds"] = grounds[1].split(",")
+                if (any(not re.fullmatch(r"[1-9](?:\.\d+)?", n) for n in prop["grounds"])
+                        or len(prop["grounds"]) != len(set(prop["grounds"]))):
+                    raise ValueError("Malformed \\grunnlag in proposition " + match[1])
             tokens.append(prop)
             props.append(prop)
             cursor = end + len(r"\end{formproposition}")

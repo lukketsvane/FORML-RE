@@ -33,7 +33,8 @@ class ReleaseStaging(unittest.TestCase):
         for name in (*CANONICAL, "vercel.json", "requirements-build.txt"):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text('{"assets": []}' if name == "figurar.json" else "Original source.")
+            values = {"figurar.json": '{"assets": []}', "edition.json": '{}'}
+            path.write_text(values.get(name, "Original source."))
         for name in ("reader.html", "kort.html", "kortversjon.html", "stol-db.html"):
             (self.site / name).write_text("<!doctype html>@@SOURCE_HASH@@")
         (self.root / "ressursar.json").write_text("[]")
@@ -80,6 +81,25 @@ class ReleaseStaging(unittest.TestCase):
 
     def change_source(self):
         (self.root / "tekst/formlaere.tex").write_text("Edited while the edition was building.")
+
+    def test_standalone_manifest_tracks_the_text_and_only_active_assets(self):
+        (self.root / "edition.json").write_text('{"traktatform": true}')
+        apparatus = self.root / "tekst" / "merknader.tex"
+        apparatus.write_text("First apparatus.")
+        figures = self.site / "illustrations"
+        figures.mkdir()
+        (self.root / "figurar.json").write_text('{"assets":[{"file":"here.svg"}]}')
+        (figures / "here.svg").write_bytes(b"Current")
+        first = source_hash(self.root)
+        (figures / "retired.svg").write_bytes(b"Retired")
+        for page in ("stol-db.html", "kortversjon.html", "kortversjon.css", "kort.html"):
+            (self.site / page).unlink()
+        self.assertEqual(source_hash(self.root), first)
+        (figures / "here.svg").write_bytes(b"Changed")
+        second = source_hash(self.root)
+        self.assertNotEqual(first, second)
+        apparatus.write_text("Edited apparatus.")
+        self.assertNotEqual(second, source_hash(self.root))
 
     def test_failed_bundle_preserves_all_previous_print_files(self):
         def fail_bundle(work, figures, bundle, mathematics=None):

@@ -2,17 +2,18 @@
 """AutoResearch 004: frosne kontrollar for rettingane i formlaere.tex (sak #32).
 
 Fila vart skriven og køyrd mot urørt manuskript (commit ead4959) før nokon
-proposisjon vart endra. Strukturkravet er seinare justert for strykinga av
-5.7221, 6.201 og 6.5111, og for dei nye 1.2223 og 6.301 (2026-12-14). Dei matematiske kontrollane er uendra.
+proposisjon vart endra. Strukturen er frosen på nytt 23. desember 2026, etter
+at teksten vart kutta frå 656 til 637 proposisjonar og nummerert utan hol.
+Tabellen mellom gamle og nye nummer står i endringsnotat-2026-12-23.md. Dei
+matematiske kontrollane er uendra; adressene i dei følgjer den nye teksten.
 
 Tre slag kontrollar, haldne frå kvarandre:
 
-  STRUKTUR  490 adresser, type og rekkjefølgje. Matematiske likningar og
-            kjeldemerke i dei seks granska proposisjonane er uendra.
+  STRUKTUR  637 adresser, type og rekkjefølgje, nummerering utan hol. Likningar
+            og kjeldemerke i dei fem granska proposisjonane er frosne.
             Litterær revisjon av andre proposisjonar er tillaten.
   FELT      Setningar som kritisk gransking 2026-11 og AutoResearch 003 alt har
-            felt med motdøme, skal ikkje stå att. Denne testen feilar på
-            baseline; det er det negative kontrolltilfellet for teksten.
+            felt med motdøme, skal ikkje stå nokon stad i teksten.
   REKNING   Eksakt rasjonal aritmetikk (fractions, heiltalseksponentar med
             grunntal 2, ingen flyttal, ingen frø). Kvar klasse har (a) eksakte
             motdøme mot den gamle formuleringa, (b) uttømmande kontroll av den
@@ -40,27 +41,25 @@ LIKNING = re.compile(r"\\\[.*?\\\]", re.S)
 KJELDE = re.compile(r"\\kjelder\{[^}]*\}")
 
 # ---------------------------------------------------------------- frosne verdiar
-TAL = 490
-FORDELING = {"1": 119, "2": 27, "3": 20, "4": 16, "5": 144, "6": 111, "7": 53}
-OPNE = ("6.614", "6.673", "6.674", "6.711", "6.72", "7.1521")
-LEGACY_ADRESSE_SHA = "323dd4c1296bda31587c21584401193070fc6e0cb1182e48263617c254258d2a"
-ADRESSE_SHA = "b48c95734f760953b3e9220de9eaeb9789a16f97b87b83e326b18a3e12b2356c"
+TAL = 637
+FORDELING = {"1": 124, "2": 34, "3": 37, "4": 25, "5": 171, "6": 161, "7": 85}
+ADRESSE_SHA = "9c5de1363665396c7c8032e8aa04f32d3af89833a8b92852cbeb37d6db4c193f"
+OPNE = ("6.613", "6.643", "6.644", "6.711", "6.72")
 LIKNING_SHA = {
-    "6.614": "02b9d35b7df25e77b268ce9cac11a74bfcc2edc152eadc4e5ffa700551367f56",
-    "6.673": "1ab47a9a2c99d9c56a8f0a0b2a4e4b048fac67bd640fb8ad563e84f658038fcb",
-    "6.674": "701c9e4f71a2b69d08971a1315099c1868479c34d4134ac474590ff30076461a",
-    "6.711": "cd7494cf16312f59d793052d101e9f002d8e0716cf2fa9477616538500952ace",
+    "6.613": "e2d314ddeef2cf52583cc48d44a4ffbe4873539829a2aa3f64dc947f298febeb",
+    "6.643": "afe92adc4c8a44994ba4b6f0b013e3d047261eb83b11a5fca976a5dfd55de484",
+    "6.644": "a1e187f6a73db86c0e702d220233bf74b24fb094b2eec32c03ef1e47a500b198",
+    "6.711": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "6.72": "a0eff8bee04fbd29c2e461a5bf7aa4a371036805dd75e26fe2729849d23e7fbb",
-    "7.1521": "c23e3a9e4454b39a6e56c3e85cfc602a40d77daba73c07cbb4649f03582fb304",
 }
 FELTE = (
-    ("6.614", "Forholdet mellom sannsyna for to former avheng ikkje av kva andre former som finst:"),
-    ("6.614", "Flyttar eit nytt alternativ forholdet mellom to gamle, held ikkje modellen."),
-    ("6.673", "Meir prioritering kan ikkje auke det estimerte avviket langs same omsyn."),
-    ("6.674", "Meir prioritering betrar det faktiske utfallet"),
-    ("6.711", "kan meir omsorg ikkje"),
-    ("6.72", "står skade som ingen vinn på, berre att der målet er utan vekt"),
-    ("7.1521", "Meir prioritering av eit estimat som ordnar formene rett, kan ikkje auke sviktrisikoen."),
+    "Forholdet mellom sannsyna for to former avheng ikkje av kva andre former som finst:",
+    "Flyttar eit nytt alternativ forholdet mellom to gamle, held ikkje modellen.",
+    "Meir prioritering kan ikkje auke det estimerte avviket langs same omsyn.",
+    "Meir prioritering betrar det faktiske utfallet",
+    "kan meir omsorg ikkje",
+    "står skade som ingen vinn på, berre att der målet er utan vekt",
+    "Meir prioritering av eit estimat som ordnar formene rett, kan ikkje auke sviktrisikoen.",
 )
 
 
@@ -150,7 +149,7 @@ class Struktur(unittest.TestCase):
         cls.props = proposisjonar(cls.tekst)
         cls.kropp = {n: k for n, _, k in cls.props}
 
-    def test_490_adresser_type_og_rekkjefolgje(self):
+    def test_adresser_type_og_rekkjefolgje(self):
         self.assertEqual(len(self.props), TAL)
         self.assertEqual(len(self.kropp), TAL)
         self.assertEqual(self.tekst.count("\\begin{formproposition}"), TAL)
@@ -161,20 +160,33 @@ class Struktur(unittest.TestCase):
         self.assertEqual(teljing, FORDELING)
         self.assertEqual(adresse_sha(self.tekst), ADRESSE_SHA)
 
+    def test_nummereringa_er_utan_hol(self):
+        # Kvart nummer utvidar eit nummer som finst; 0 skil ei ny rekkje frå den førre.
+        siffer = {}
+        for n in self.kropp:
+            tese, _, resten = n.partition(".")
+            if resten:
+                over = resten[:-1].rstrip("0")
+                self.assertIn(tese + ("." + over if over else ""), self.kropp, n)
+            for i, c in enumerate(resten):
+                siffer.setdefault((tese, resten[:i]), set()).add(int(c))
+        for stad, brukte in siffer.items():
+            brukte.discard(0)
+            self.assertEqual(sorted(brukte), list(range(1, len(brukte) + 1)), stad)
+
     def test_likningar_og_kjeldemerke_er_urorte(self):
         for n in OPNE:
             with self.subTest(n):
                 self.assertEqual(likning_sha(self.kropp[n]), LIKNING_SHA[n])
 
     def test_felte_setningar_er_borte(self):
-        # Feilar på baseline (negativ kontroll for teksten).
-        for n, setning in FELTE:
-            with self.subTest(n + ": " + setning[:40]):
-                self.assertNotIn(setning, self.kropp[n])
+        for setning in FELTE:
+            with self.subTest(setning[:40]):
+                self.assertNotIn(setning, self.tekst)
 
 
 class Vektforskyving(unittest.TestCase):
-    """6.673, 6.674, 7.1521: fri vekt mot flytting under sum 1."""
+    """6.643, 6.644, 6.6451: fri vekt mot flytting under sum 1."""
 
     def test_e1_eksakt(self):
         mu, lk, lm = (1, 1), (0, 4), (0, 8)
@@ -186,7 +198,7 @@ class Vektforskyving(unittest.TestCase):
         self.assertEqual(kov(v, lk, lk), F(2048, 16641))
         self.assertEqual(kov(v, lk, lm), F(4096, 16641))
         d = [a - b for a, b in zip(lk, lm)]
-        # 6.6742 med estimatet i staden for e_j: forteiknet er -(Var - Cov) = -Cov(lk, lk - lm) > 0.
+        # Vekta vert flytt frå m til k. For estimatet sjølv er forteiknet -(Var - Cov) = -Cov(lk, lk - lm) > 0.
         self.assertEqual(-kov(v, lk, d), F(2048, 16641))
 
     def test_fri_vekt_kan_ikkje_auke(self):
@@ -205,9 +217,9 @@ class Vektforskyving(unittest.TestCase):
                         brot_transform += stig([forv(v, kvadrat) for v in vs])
                         feilvendt += stig([forv(v, omvendt) for v in vs])
         self.assertEqual(n, 4374)
-        self.assertEqual(brot, 0)            # 6.673, første setning
-        self.assertEqual(brot_transform, 0)  # 6.674/6.6741 med rett ordna estimat
-        self.assertEqual(brot_risiko, 0)     # 7.1521 med rett ordna estimat
+        self.assertEqual(brot, 0)            # 6.643, første setning
+        self.assertEqual(brot_transform, 0)  # 6.644 med rett ordna estimat
+        self.assertEqual(brot_risiko, 0)     # sviktrisikoen med rett ordna estimat
         self.assertGreater(feilvendt, 0)     # «eit feilvendt estimat kan»
 
     def test_bunden_vekt_negativ_kontroll(self):
@@ -223,8 +235,8 @@ class Vektforskyving(unittest.TestCase):
                     naiv_risiko += stig([forv(v, ind) for v in vs])
                     differanse += stig([forv(v, d) for v in vs])
         self.assertEqual(n, 2187)
-        self.assertGreater(naiv, 0)          # den gamle setninga i 6.673/6.674 held ikkje under sum 1
-        self.assertGreater(naiv_risiko, 0)   # den gamle setninga i 7.1521 held ikkje under sum 1
+        self.assertGreater(naiv, 0)          # utan «hald dei andre faste» held ikkje 6.643 under sum 1
+        self.assertGreater(naiv_risiko, 0)   # det same gjeld sviktrisikoen
         self.assertEqual(differanse, 0)      # E[lk - lm] stig aldri ved flytting m -> k
 
     def test_to_tilstandar_forteiknsregel(self):
@@ -356,7 +368,7 @@ def fordeling(nodar, kantar, phi, beta, mu=None):
 
 
 class Uavhengigheit(unittest.TestCase):
-    """6.614 mot 5.711: nye alternativ og grunnvekter."""
+    """6.613 mot 5.711: nye alternativ og grunnvekter."""
 
     def test_5711_grunnfordelinga_er_talet_paa_opne_steg(self):
         for nodar, kantar in GRAFAR:
@@ -491,7 +503,7 @@ INNVERKNAD = ((F(1), F(0), F(0)), (F(0), F(1), F(0)), (F(0), F(0), F(1)),
 
 
 def chi_matrise(C):
-    """6.731: chi = (I - C)^-1 diag(1 - gamma)."""
+    """6.7311: chi = (I - C)^-1 diag(1 - gamma)."""
     n = len(C)
     gamma = [sum(rad) for rad in C]
     IC = [[(1 if i == j else 0) - C[i][j] for j in range(n)] for i in range(n)]
@@ -510,7 +522,7 @@ def rekk(C):
 
 
 class Omsorgsveg(unittest.TestCase):
-    """6.76 er ikkje retta. Testane dokumenterer kvifor «viss og berre viss» ikkje følgjer."""
+    """6.731: å verte høyrd er ikkje nok til å få vekt. «Viss og berre viss» følgjer ikkje."""
 
     def test_gir_alt_bort(self):
         # 6.702: B har all innverknad, gamma_B = 1. Vekta på B sitt eige mål er 0.

@@ -6,7 +6,7 @@
 
 | Verk | Kva gjer teksten? | Arbeidsgrunnlag |
 | --- | --- | --- |
-| [FORMLÆRE](traktat/pdf/formlaere.pdf) · 106 s. | Gjev omgrepa og påstandane nummer. Bruk lesekoden til å skilje definisjonar, postulat og følgjer. | [Manus](traktat/tekst/formlaere.tex) · [Kjelder](traktat/kjelder.json) · [Prøver](traktat/tests/) |
+| [FORMLÆRE](traktat/pdf/formlaere.pdf) · 64 s. · [English](traktat/pdf/formlaere-en.pdf) · [Norsk og engelsk side om side](traktat/pdf/formlaere-parallell.pdf) | Føreord, 483 nummererte proposisjonar og etterord. Prov, døme, lesekode og kjelder står i [merknadene](traktat/pdf/merknader.pdf). | [Manus](traktat/tekst/formlaere.tex) · [Kjelder](traktat/kjelder.json) · [Prøver](traktat/tests/) |
 | [Forma viser kor langt omhugen nådde](tekstar/forma-viser-kor-langt/forma-viser-kor-langt.pdf) · 57 s. | Kva endrar seg om den som teiknar ein stol får meir kunnskap om den som skal sitje? | [Bok og figurar](tekstar/forma-viser-kor-langt/) |
 | [Atlas over FORMLÆRE](tekstar/formskrift-atlas/pdf/formlaere-atlas-samla.pdf) · 16 s. | Teiknar sambanda mellom påstandane og viser korleis ein kan skrive dei med teikn. | [Notasjon](tekstar/formskrift-atlas/pdf/notasjon.pdf) · [Formskrift](tekstar/formskrift-atlas/pdf/formlaere-formskrift-unicode.pdf) |
 | [Who pays for form?](tekstar/who-pays-for-form/who-pays-for-form.pdf) · v5, 87 s. | To reiskapar gjer det mogleg å skilje innsatsen som skal til for å lage eit mønster frå innsatsen som skal til for å skildre det. | [Forsøka bak platene](tekstar/who-pays-for-form/kjelde/experiments/) · [Ornamentprøva](lab/bandverkstad/) |

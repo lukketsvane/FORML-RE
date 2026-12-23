@@ -11,3 +11,5 @@
 *.md text eol=lf
 *.webmanifest text eol=lf
 Makefile text eol=lf
+*.pdf binary
+*.zip binary

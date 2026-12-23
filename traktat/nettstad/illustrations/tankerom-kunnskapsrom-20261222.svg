@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="770" viewBox="0 0 1200 770" role="img" aria-labelledby="ck-title ck-desc">
+  <title id="ck-title">Det tenkte og det kjende</title>
+  <desc id="ck-desc">Til venstre det tenkte, C. Til høgre det kjende, K. Svaret K1 reiser spørsmålet C0. Spørsmålet får svar i K2, og svaret går attende til det. C0 vert delt i C1 og C2, og C1 i C11 og C12. C2 får svaret K3. C12 får svaret Ki.</desc>
+  <rect x="0" y="0" width="1200" height="770" fill="#fff"/>
+  <g fill="none" stroke="#080808" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M110 78 H452" stroke-width="2"/>
+    <path d="M680 78 H1092" stroke-width="2"/>
+    <path d="M605 128 V724" stroke-width="2.4" stroke-dasharray="9 17"/>
+    <path d="M764 183 C 690 140, 620 124, 545 121" stroke-width="3.4"/>
+    <path d="M423 136 C 371 152, 336 172, 316 197" stroke-width="3.4"/>
+    <path d="M322 238 C 520 238, 700 284, 946 314" stroke-width="3.4"/>
+    <path d="M980 340 C 880 364, 780 370, 676 366" stroke-width="3.4"/>
+    <path d="M592 357 C 500 344, 420 320, 346 279" stroke-width="3.4"/>
+    <path d="M248 285 L187 408" stroke-width="3.4"/>
+    <path d="M312 285 L375 408" stroke-width="3.4"/>
+    <path d="M138 512 L98 604" stroke-width="3.4"/>
+    <path d="M173 512 L231 604" stroke-width="3.4"/>
+    <path d="M452 476 H566" stroke-width="3.4"/>
+    <path d="M644 476 H734" stroke-width="3.4"/>
+    <path d="M292 690 C 420 790, 760 780, 1000 676" stroke-width="3.4"/>
+  </g>
+  <g fill="#080808">
+    <path d="M306.0 208.0 L313.8 180.9 L330.9 194.7 Z"/>
+    <path d="M972.0 317.0 L944.9 324.7 L947.5 302.9 Z"/>
+    <path d="M326.0 268.0 L354.1 271.0 L343.4 290.2 Z"/>
+    <path d="M177.0 428.0 L178.5 399.8 L198.3 409.5 Z"/>
+    <path d="M386.0 428.0 L364.4 409.8 L384.0 399.8 Z"/>
+    <path d="M90.0 622.0 L90.5 593.8 L110.6 602.7 Z"/>
+    <path d="M242.0 622.0 L218.9 605.8 L237.6 594.1 Z"/>
+    <path d="M752.0 476.0 L726.0 487.0 L726.0 465.0 Z"/>
+    <path d="M1022.0 667.0 L1002.4 687.3 L993.8 667.0 Z"/>
+  </g>
+  <g stroke="#080808" stroke-width="3.6">
+    <circle cx="280" cy="248" r="43" fill="#fff"/>
+    <circle cx="157" cy="473" r="41" fill="#080808"/>
+    <circle cx="409" cy="475" r="38" fill="#fff"/>
+    <circle cx="70" cy="665" r="38" fill="#fff"/>
+    <circle cx="261" cy="665" r="38" fill="#fff"/>
+    <rect x="764" y="166" width="126" height="56" fill="#fff"/>
+    <rect x="980" y="297" width="126" height="56" fill="#fff"/>
+    <rect x="764" y="452" width="126" height="56" fill="#080808"/>
+    <rect x="1028" y="635" width="126" height="56" fill="#fff"/>
+  </g>
+  <g fill="#fff">
+    <rect x="435" y="104" width="98" height="42"/>
+    <rect x="584" y="344" width="98" height="36"/>
+    <rect x="556" y="458" width="98" height="36"/>
+  </g>
+  <g font-family="DejaVu Serif, EB Garamond, Georgia, 'Times New Roman', serif" font-weight="400">
+    <text x="277" y="259" font-size="34" font-style="italic" text-anchor="end" fill="#080808" dx="6">C</text>
+    <text x="285" y="267" font-size="21" text-anchor="start" fill="#080808">0</text>
+    <text x="154" y="484" font-size="34" font-style="italic" text-anchor="end" fill="#fff" dx="6">C</text>
+    <text x="162" y="492" font-size="21" text-anchor="start" fill="#fff">1</text>
+    <text x="406" y="486" font-size="34" font-style="italic" text-anchor="end" fill="#080808" dx="6">C</text>
+    <text x="414" y="494" font-size="21" text-anchor="start" fill="#080808">2</text>
+    <text x="61" y="676" font-size="34" font-style="italic" text-anchor="end" fill="#080808" dx="6">C</text>
+    <text x="69" y="684" font-size="21" text-anchor="start" fill="#080808">11</text>
+    <text x="252" y="676" font-size="34" font-style="italic" text-anchor="end" fill="#080808" dx="6">C</text>
+    <text x="260" y="684" font-size="21" text-anchor="start" fill="#080808">12</text>
+    <text x="824.0" y="205.0" font-size="34" font-style="italic" text-anchor="end" fill="#080808" dx="6">K</text>
+    <text x="832.0" y="213.0" font-size="21" text-anchor="start" fill="#080808">1</text>
+    <text x="1040.0" y="336.0" font-size="34" font-style="italic" text-anchor="end" fill="#080808" dx="6">K</text>
+    <text x="1048.0" y="344.0" font-size="21" text-anchor="start" fill="#080808">2</text>
+    <text x="824.0" y="491.0" font-size="34" font-style="italic" text-anchor="end" fill="#fff" dx="6">K</text>
+    <text x="832.0" y="499.0" font-size="21" text-anchor="start" fill="#fff">3</text>
+    <text x="1088.0" y="674.0" font-size="34" font-style="italic" text-anchor="end" fill="#080808" dx="6">K</text>
+    <text x="1096.0" y="682.0" font-size="21" text-anchor="start" fill="#080808" font-style="italic">i</text>
+    <text x="281" y="58" font-size="38" text-anchor="middle" fill="#080808" font-style="italic">C</text>
+    <text x="886" y="58" font-size="38" text-anchor="middle" fill="#080808" font-style="italic">K</text>
+    <text x="281" y="112" font-size="30" text-anchor="middle" fill="#080808">det tenkte</text>
+    <text x="886" y="112" font-size="30" text-anchor="middle" fill="#080808">det kjende</text>
+    <text x="484" y="134" font-size="25" text-anchor="middle" fill="#080808">K → C</text>
+    <text x="634" y="370" font-size="25" text-anchor="middle" fill="#080808">K → C</text>
+    <text x="605" y="484" font-size="25" text-anchor="middle" fill="#080808">C → K</text>
+    <text x="196" y="354" font-size="25" text-anchor="end" fill="#080808">C → C</text>
+    <text x="640" y="704" font-size="25" text-anchor="start" fill="#080808">C → K</text>
+  </g>
+</svg>
