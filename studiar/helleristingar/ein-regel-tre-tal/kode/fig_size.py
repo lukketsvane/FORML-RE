@@ -64,4 +64,4 @@ if __name__=='__main__':
     fig=page(W,H);ax=canvas(fig)
     for o in A:
         Q=[np.c_[(p[:,0]+o['x']-PAD)/PX,H-(p[:,1]+o['y']-PAD)/PX] for p in o['L']];ax.add_patch(PathPatch(cut.path(Q),facecolor='#8f8f8f' if row[o['n']] else INK,edgecolor='none',lw=0));Z=np.vstack(Q)
-    c=(Z.min(0)+Z.max(0))/2;ax.add_patch(Circle(c,3.5,facecolor='none',edgecolor=INK,lw=.7));fig.savefig(f'work/figs/size_{SEED}_{T0}.pdf');fig.savefig(f'work/figs/size_{SEED}_{T0}.png',dpi=110)
+    c=(Z.min(0)+Z.max(0))/2;ax.add_patch(Circle(c,3.5,facecolor='none',edgecolor=INK,lw=.7));N='work/figs/size'+(f'_{SEED}_{T0}' if len(sys.argv)>1 else '');fig.savefig(N+'.pdf');fig.savefig(N+'.png',dpi=110)

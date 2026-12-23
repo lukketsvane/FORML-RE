@@ -1,4 +1,4 @@
-"""New drawings of known form, grown by the law itself (a lone limb weighs w, all else 1), as thick as rock figures, read by the paper's program. One process, a time limit, results appended."""
+"""New drawings of known form, grown by the law itself (a lone limb weighs w, all else 1), as thick as rock figures, read by the paper's program. One process, as many drawings as asked for."""
 import sys,pickle,time,os;sys.path.insert(0,'work');sys.path.insert(0,'work')
 import cv2;cv2.setNumThreads(1)
 from crowd3 import *
@@ -38,10 +38,10 @@ def one(w,k,seed,t2):
         t=Tree(body(draw(f),2)[0]);t.prune(TAU*S,1.);ks=[u for u in t.inc if t.inc[u]];N=np.array([[u,*t.N[u]] for u in ks],float);E=np.array([[e[0],e[1],e[2]] for e in t.E.values()],float);return w,k,f.true(),sum(t.deg(u)==1 for u in ks),reading(N,E,np.random.default_rng(seed))[0],code(N,E,1.),code(N,E,1.5),code(N,E,2.),float(N[:,3].max())/S,t2
     except Exception: return None
 if __name__=='__main__':
-    seed,limit=int(sys.argv[1]),float(sys.argv[2]);WS=[float(x) for x in sys.argv[3].split(',')]
+    seed,count=int(sys.argv[1]),int(sys.argv[2]);WS=[float(x) for x in sys.argv[3].split(',')]
     from base import usable
     D=pd.read_parquet('work/D.parquet',columns=['share','media_type','mclass','dup','k_t33','maxr']);T=D[usable(D)&~D.dup&D.k_t33.between(6,12)].maxr.to_numpy();r=np.random.default_rng([77,seed]);t0=time.time();c0=time.process_time();out=[];n=0
-    while time.time()-t0<limit:
+    while len(out)<count:
         w=WS[n%len(WS)];k=int(r.choice([5,6,7,8,9,10,11,12],p=[.10,.24,.20,.16,.12,.08,.06,.04]));x=one(w,k,int(r.integers(1e9)),float(r.choice(T)));n+=1
         if x: out.append(x)
     pickle.dump(out,open(f'work/drawn_{seed}.pkl','wb'));print('made',len(out),'of',n,'wall',round(time.time()-t0,1),'cpu',round(time.process_time()-c0,1))

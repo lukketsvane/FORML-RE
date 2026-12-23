@@ -5,7 +5,7 @@ from fig_alive import *
 from matplotlib.patches import Circle
 from weight import long
 if __name__=='__main__':
-    R=json.load(open('work/weight.json'));SD=4;sd=int(sys.argv[1]) if len(sys.argv)>1 else 1;J=[('Ships','1/9',1/9),('Goats','1/3',1/3),('Painted figures','1',1.),('Real mammals','3',3.),('Chairs','8',8.)]
+    R=json.load(open('work/weight.json'));SD=4;sd=int(sys.argv[1]) if len(sys.argv)>1 else 2;J=[('Ships','1/9',1/9),('Goats','1/3',1/3),('Painted figures','1',1.),('Real mammals','3',3.),('Chairs','8',8.)]
     M=pd.read_parquet('work/o_organisms_open.parquet');M=M[(M.share>=.8)&M.set.str.contains('mammal')];C=pd.read_parquet('work/o_chairs_open.parquet');D=pd.read_parquet('work/D.parquet');G=D[usable(D)&~D.dup&(D.share>=.97)&(D.holes<=1)&~D.i.isin([78177,90974,86502,73605,88082,97295,50106,85956,59926,1011])];cl=lambda q,a,b:q[(q['c1.0']==q.cub_t33)&q.k_t33.between(a,b)]
     im=lambda P:raster([np.asarray(p,float)*[1,-1] for p in P],SIZE);SETS=[(cl(G[G.mclass=='bronze_age_ship'],8,12),lambda f:photo(f.id)),(cl(G[G.mclass=='caprid'],8,12),lambda f:photo(f.id)),(cl(G[G.technique=='painting'],8,12),lambda f:photo(f.id)),(cl(M,7,12),lambda f:organism(f'ext/phylopic/{f.key}.png')),(cl(C,6,12),lambda f:im(chair(f.id)))]
     g=next(x for x in (throw(7,s,B=.05) for s in range(SD,400)) if lone(x).sum()==3);f0=g.box();W,H,CW=141,151,28.2;fig=page(W,H);ax=canvas(fig);S=25.;print('lone limbs',int(lone(g).sum()),'of',len(g.E),'places',[len(q) for q,_ in SETS])

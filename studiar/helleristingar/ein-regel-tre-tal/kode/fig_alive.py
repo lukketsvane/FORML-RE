@@ -26,7 +26,7 @@ def photo(fid): return raster([c for q in paths()[fid][1:] for c in polys(q)],SI
 if __name__=='__main__':
     from geom import polys
     from draw import paths
-    M=pd.read_parquet('work/o_organisms_open.parquet');M=M[(M.share>=.8)&M.set.str.contains('mammal')&M.k_t33.between(6,12)];Q=M[M.name.fillna('').str.contains(KIN,regex=True)].sort_values('k_t33');D=pd.read_parquet('work/D.parquet');S_=pd.read_csv('work/lesingar.csv');G=D[usable(D)&~D.dup&(D.mclass=='caprid')&(D['c1.0']==D.cub_t33)&D.id.isin(set(S_[S_.stands].id))&~D.i.isin([78177,90974,86502,73605,88082,97295,50106,85956])];print(  # eight deer that the catalogue calls goats
+    M=pd.read_parquet('work/o_organisms_open.parquet');M=M[(M.share>=.8)&M.set.str.contains('mammal')&M.k_t33.between(6,12)];Q=M[M.name.fillna('').str.contains(KIN,regex=True)].sort_values('k_t33');D=pd.read_parquet('work/D.parquet');S_=pd.read_csv('work/names/final.csv');G=D[usable(D)&~D.dup&(D.mclass=='caprid')&(D['c1.0']==D.cub_t33)&D.id.isin(set(S_[S_.stands].id))&~D.i.isin([78177,90974,86502,73605,88082,97295,50106,85956])];print(  # eight deer that the catalogue calls goats
         G.k_t33.value_counts().sort_index().to_dict(),Q.k_t33.tolist());sd=int(sys.argv[1]) if len(sys.argv)>1 else 1
     H=pd.concat([G[G.k_t33==k].sample(n,random_state=sd) for k,n in Q.k_t33.value_counts().sort_index().items()]);C=pd.read_parquet('work/o_chairs_open.parquet');C=C[(C.k_t33==6)&(C['c1.0']==C.cub_t33)].sample(12,random_state=sd)
     W,CW,RH=141,23.5,20.4;Ht=3*(2*RH+8.4)-1;fig=page(W,Ht);ax=canvas(fig);y=Ht;im=lambda P:raster([np.asarray(p,float)*[1,-1] for p in P],SIZE)
