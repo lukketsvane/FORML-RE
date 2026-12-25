@@ -23,7 +23,7 @@ The dividing year was chosen after looking, as the year in which Breuer bent the
 
 ## The chairs
 
-All chairs that can be had from six other museums: the Art Institute of Chicago, the Minneapolis Institute of Art, the Cleveland Museum of Art, the Museum of Modern Art, the Metropolitan Museum of Art and the Rijksmuseum. `choose.py` takes them by their titles, one chair to a photograph, with a year that lies wholly on one side of 1925. That is 1,893 chairs, 1,487 before and 406 since.
+All chairs that can be had from six other museums: the Art Institute of Chicago, the Minneapolis Institute of Art, the Cleveland Museum of Art, the Museum of Modern Art, the Metropolitan Museum of Art and the Rijksmuseum. `choose.py` takes them by their titles, one chair to a photograph, with a year that lies wholly on one side of 1925. That is 1,893 chairs, 1,490 before and 403 since.
 
 Each is cut out of its photograph by a network that knows nothing of this question (ISNet, general use). Whatever is not joined to the edge of the photograph is chair, as in the first set. The way of cutting was tried on 120 photographs from the V&A whose chairs had been read before. Where the net is in doubt about no more than 20 of 100 parts of the chair, it gives as many limbs as the first reading in 81 cases of 100, and as many to within one in 97.
 
