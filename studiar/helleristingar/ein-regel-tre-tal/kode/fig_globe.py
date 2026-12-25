@@ -57,7 +57,7 @@ if __name__=='__main__':
     figure(ax,D.id[67369],cx,Y[5],SZ[5])
     for k in range(6,13): ax.text(X(0,Y[k])-SZ[k]*.5-1.4,Y[k],f'{k}',fontsize=9.5,ha='right',va='center')
     ax.text(cx-9,Y[5]+.5,'5',fontsize=9.5,ha='right',va='center');ax.text(cx-12.2,Y[5]+.5,'limbs',fontsize=9.5,ha='right',va='center',style='italic')
-    NAME=['rows\nonly','Ships','Goats','Four-legged\nanimals','Painted\nfigures','Other real\nanimals','Real\nmammals','Chairs','pairs\nonly'];PT=['0','1/9','1/3','1/2','1','1¾','3','8','∞']
+    NAME=['rows\nonly','Ships','Goats','Other\nfour-legged','Painted\nfigures','Other real\nanimals','Real\nmammals','Chairs','pairs\nonly'];PT=['0','1/9','1/3','1/2','1','1¾','3','8','∞']
     for j in range(9):
         x=X(j,31.6);c=INK if 0<j<8 else MID;ax.text(x,28.6,PT[j],fontsize=11 if j!=4 else 13,ha='center',va='center',fontweight='bold' if j==4 else 'normal',color=c);ax.text(x,25.2,NAME[j],fontsize=8.6,ha='center',va='top',linespacing=1.,color=c)
     ax.plot([X(0,31.6)-4,X(8,31.6)+4],[31.6]*2,color=INK,lw=.5);ax.text(X(0,31.6)-6.2,28.6,'a pair\nweighs',fontsize=8.6,ha='right',va='center',linespacing=.95,style='italic')

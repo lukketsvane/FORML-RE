@@ -19,7 +19,7 @@ sys.path.insert(0,'work')
 S=pd.read_pickle('work/strung0.pkl') if os.path.exists('work/strung0.pkl') else None
 if S is not None: R.append(('f','Five pieces on a string','the crossing in the middle','1 in 3','237 of 721',1/3,15,5,list(S[S.mid].id),list(S[~S.mid].id)))
 M=pd.read_pickle('deep/ships/m_both.pkl').drop_duplicates('id');M=M[(M.steady<.045)&M.n.between(4,11)&(M.rough<1.35)&(M.holes<=2)&~M.id.isin(AVOID)]
-R.append(('s','Ships','an even number of strokes','1 in 2','735 of 1\u2009409',.5,12,6,list(M[M.n%2==0].id),list(M[M.n%2==1].id)))
+R.append(('s','Ships','an even number of strokes','1 in 2','737 of 1\u2009411',.5,12,6,list(M[M.n%2==0].id),list(M[M.n%2==1].id)))
 R.append(('h','Held: it does not.'))
 sh=W_[W_.mclass=='bronze_age_ship'];go=W_[W_.mclass=='caprid']
 R+=[('f','Ships with seven limbs','not all in a row','1 in 3','10 of 146',1/3,15,1,*forms_(sh,7)),('f','Goats with seven limbs','not all in a row','1 in 3','47 of 319',1/3,21,3,*forms_(go,7))]

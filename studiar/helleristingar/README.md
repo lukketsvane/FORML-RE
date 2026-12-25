@@ -9,7 +9,7 @@ Prøvene på skipa i nordisk bergkunst. Data og atlas ligg i [petroglyf.iverfinn
 | `utforskingar/` | *Fem utforskingar* (U1–U5): PDF, plater, resultat og `kode/`. |
 | `utforskingar/hender/` | *For like til å vere kopiar av kopiar*: registratorprøva. `kode/bygg_hender.py` byggjer PDF-en. |
 | `utforskingar/levin/` | *Det Levin ville ha gjort*, med den avgjerande prøva (kap. 9–10, `d1_*`, `d2_*`). |
-| `ein-regel-tre-tal/` | *Form comes first* (på engelsk): kva dei som hogg og måla, heldt fast på, og kva dei slepte, i åtti tusen figurar på berg. PDF, `kjelde/`, dei sju førehandsregistreringane, `resultat/` og `kode/`. |
+| `ein-regel-tre-tal/` | *Form comes first* (på engelsk): kvifor dei same figurane står på berg over heile jorda. PDF, `kjelde/`, dei åtte førehandsregistreringane, `resultat/` og `kode/`. |
 
 ## Køyre koden
 
@@ -32,6 +32,6 @@ Kopier `ein-regel-tre-tal/kode/` til ei tom mappe under namnet `work`, og køyr 
 - Samanlikningane og kartet treng tre mapper til ved sida av `work/`. `ext/quickdraw/` og `ext/phylopic/` lagar du tomme, og fyller med `qd_get.py`, `phylo.py`, `phylo2.py` og `phylo_plant.py`. I `icons/` ligg seks pakkar med ikon og ei skrift med hieroglyfar frå npm, og `signs.py` seier kva dei heiter. `atlas/` er npm-pakken `world-atlas` 2.0.2, utpakka.
 - Tala kjem i `work/`, bileta i `work/figs/` og `deep/*/figs/`, og listene i `resultat/` til slutt, i `lists/`.
 - `former.csv.gz` seier korleis kvar figur er lesen, og `lesingar.csv` kva dei tre som såg etter namna, svara. Identifikatorane er dei same som i Petroglyf-databasen. Kva figur som er teikna kvar, står i skripta `fig_*.py`.
-- `kode/deep/` er prøvene på bergflatene (kapittel 9 til 14) og bileta til kapittel 9 til 15. Berga er delte i to med lodd. `bash deep/all_tests.sh 0` og `1` køyrer dei 22 spådomane på kvar halvdel, og `deep/<emne>/both.py` reknar begge i lag. Utskriftene står i `resultat/sjuande.txt` og `resultat/begge-halvdelar.txt`.
+- `kode/deep/` er prøvene på bergflatene. Berga er delte i to med lodd. `bash deep/all_tests.sh 0` og `1` køyrer dei 22 spådomane i den sjuande runden på kvar halvdel, `deep/reach/test.py 0` og `1` dei 16 i den åttande, om kor langt ein likskap rekk, og `deep/<emne>/both.py` reknar begge i lag. Utskriftene står i `resultat/sjuande.txt`, `resultat/attande.txt` og `resultat/begge-halvdelar.txt`, og tala frå den åttande runden i `reach0.json`, `reach1.json` og `reachboth.json`. Kartet over Norden treng i tillegg den finare kystlina frå `world-atlas`, som `ext/atlas50/land-50m.json`. Det grå på dei fire heile bergflatene er det som står på teikninga og ikkje i databasen. `deep/rocks/rest.py` har trekt det ut av teikningane i Svenskt Hällristnings Forsknings Arkiv, og `rest.json` er resultatet.
 - Tre lister er til å rette databasen med. `prent.csv` er 353 bokstavar og tal frå trykte sider som er førte som ristingar. `doble.csv` er 329 par av figurar som ser ut til å vere den same ristinga, frå den eine halvdelen av berga. `doble-teikningar.csv` er dei 491 teikningane som er førte inn to gonger.
 - `hus-prova.txt` er utskrifta frå den eine køyringa på dei 42 byane i den sjette førehandsregistreringa, og `hus.csv.gz` seier korleis kvar bygningsplan er lesen. Omrissa er frå OpenStreetMap: © OpenStreetMap contributors, ODbL 1.0.

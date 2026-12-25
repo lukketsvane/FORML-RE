@@ -22,7 +22,7 @@ Start med [Å snakke om form](studiar/helleristingar/a-snakke-om-form/a-snakke-o
 | [Fem utforskingar](studiar/helleristingar/utforskingar/fem-utforskingar.pdf) · 12 s. | Kor mykje av den lokale forma står att når vi rettar opp kjølen? | [U1 til U5](studiar/helleristingar/utforskingar/) |
 | [For like til å vere kopiar av kopiar](studiar/helleristingar/utforskingar/hender/for-like-til-a-vere-kopiar-av-kopiar.pdf) · 20 s. | Kva kjem frå handa som hogg skipet, og kva kjem frå handa som teikna det av? | [Samanlikning av 2 671 skip](studiar/helleristingar/utforskingar/hender/) |
 | [Det Levin ville ha gjort](studiar/helleristingar/utforskingar/levin/det-levin-ville-ha-gjort.pdf) · 25 s. | Kva skjer om vi endrar kontakten mellom berg i ein modell av kysten? | [Modellar og kontrollar](studiar/helleristingar/utforskingar/levin/) |
-| [Form comes first](studiar/helleristingar/ein-regel-tre-tal/form-comes-first.pdf) · 132 s., på engelsk | Kva heldt dei som hogg og måla, fast på, og kva slepte dei? | [Førehandsregistreringar, resultat og kode](studiar/helleristingar/ein-regel-tre-tal/) |
+| [Form comes first](studiar/helleristingar/ein-regel-tre-tal/form-comes-first.pdf) · 156 s., på engelsk | Kvifor står dei same figurane på berg over heile jorda? | [Førehandsregistreringar, resultat og kode](studiar/helleristingar/ein-regel-tre-tal/) |
 
 [Notatboka](studiar/helleristingar/analyse/notatbok.ipynb) tek vare på 365 køyringar, også dei 39 cellene som feila. [Rapporten frå dei to første rundane](studiar/helleristingar/analyse/RAPPORT.md) dokumenterer eit tidlegare steg i undersøkinga. Les [oversynet over analysen](studiar/helleristingar/analyse/) før du samanliknar tala.
 

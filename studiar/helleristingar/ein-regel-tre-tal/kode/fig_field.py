@@ -12,11 +12,11 @@ row,other=ROW[8],[f for f,p in zip(CODE[8],PAIR[8]) if p==3][0];kw=dict(spread=1
 CUT.cut(ax,row,36,161,36,s=int(sys.argv[1]) if len(sys.argv)>1 else 3,color='#9c9c9c',**kw);CUT.cut(ax,other,105,161,36,s=int(sys.argv[2]) if len(sys.argv)>2 else 3,**kw)
 ax.text(36,138.5,'a row',fontsize=13,ha='center',style='italic');ax.text(105,138.5,'not a row',fontsize=13,ha='center',style='italic')
 T=[('1','Find thirty figures of one kind, on one coast or in one book, with six to ten\nlimbs each. Whatever sticks out by more than its own breadth is a limb. So is\na head, if it is long enough.'),('2','Pass over those where more than three lines meet in one point, or nearly do.'),
-('3','Give each figure its points: nine for six limbs, seven for seven, five for eight,\nthree for nine and two for ten. Add them up and divide by ten. So many rows\nthe count expects.'),('4','Run a finger down the middle of each. If all the limbs sit along that one line,\nthe figure is a row. Count the rows.'),('5','Find below how many more or fewer you have than the count. In the grey, luck\nis enough. Outside it, something steered.')]
+('3','Give each figure its points: nine for six limbs, seven for seven, five for eight,\nthree for nine and two for ten. Add them up and divide by ten. That is how many\nrows the count expects.'),('4','Run a finger down the middle of each. If all the limbs sit along that one line,\nthe figure is a row. Count the rows.'),('5','Find below how many more or fewer you have than the count. In the grey, luck\nis enough. Outside it, something steered.')]
 y=132.
 for n,s in T: ax.text(5,y,n,fontsize=11,weight='semibold',va='top');ax.text(10.5,y,s,fontsize=10.2,va='top',linespacing=1.2);y-=4.62*(1+s.count('\n'))+1.9
 print('text ends at',round(y,1))
-K=[('Real\nmammals',M[M.set.str.contains('mammal')],'9c6b6dd4'),('People',E[c=='anthropomorph'],135),('The count',None,None),('Painted\nfigures',E[E.technique=='painting'],74449),('Other\nanimals',E[c=='quadruped_other'],1946),('Goats',E[c=='caprid'],90693),('Ships',E[c=='bronze_age_ship'],4830)]
+K=[('Real\nmammals',M[M.set.str.contains('mammal')],'9c6b6dd4'),('People',E[c=='anthropomorph'],135),('The count',None,None),('Painted\nfigures',E[E.technique=='painting'],74449),('Other\nfour-legged',E[c=='quadruped_other'],1946),('Goats',E[c=='caprid'],90693),('Ships',E[c=='bronze_age_ship'],4830)]
 x0,x1,top,lo,hi=9,132,17,-12,12;X=lambda v:x0+(x1-x0)*(v-lo)/(hi-lo);cy=53
 q=E[E.k_t33.between(6,10)&(E['c1.0']==E.cub_t33)];b=1.96*np.sqrt(30*np.mean([PR[k]*(1-PR[k]) for k in q.k_t33]));print('luck +-',round(b,2))
 ax.add_patch(Rectangle((X(-b),top-1.5),X(b)-X(-b),3,facecolor='#d9d9d9',edgecolor='none',zorder=1));ax.plot([x0,x1],[top,top],color=INK,lw=.8,zorder=3)

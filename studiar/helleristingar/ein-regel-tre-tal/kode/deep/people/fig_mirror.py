@@ -10,7 +10,7 @@ def spread(X,size,lo,hi,steps=2500):
         d=X[:,None]-X[None];ox=size[:,0][:,None]/2+size[:,0][None]/2+.35-np.abs(d[...,0]);oy=size[:,1][:,None]/2+size[:,1][None]/2+.35-np.abs(d[...,1]);hit=(ox>0)&(oy>0);np.fill_diagonal(hit,False)
         sx=np.where(d[...,0]>=0,1,-1);sy=np.where(d[...,1]>=0,1,-1);usex=ox<oy;X[:,0]+=(hit*usex*ox*sx).sum(1)*.22;X[:,1]+=(hit*~usex*oy*sy).sum(1)*.22;X+=(A-X)*.008*(1-t/steps);X=np.clip(X,lo+size/2,hi-size/2)
     print('still touching',int(hit.sum()/2),'moved',np.abs(X-A).mean(0).round(1));return X
-for p,(na,name) in enumerate(((False,'Everywhere else'),(True,'Namibia'))):
+for p,(na,name) in enumerate(((False,'Outside Namibia'),(True,'The Brandberg'))):
     g=H[H.na==na];g=g.iloc[rng.permutation(len(g))[:N]];cx=pw*(p+.5);print(name,len(g),'agree',int(g.near.sum()))
     S=[];
     for i in g.id: X=np.vstack(outline(i));w,h=np.ptp(X,0);s=min(z/h,z*.95/w);S.append((s,w*s,h*s))

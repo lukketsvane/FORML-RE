@@ -7,7 +7,7 @@
 \usepackage{multicol}
 \usepackage{afterpage}
 \renewcommand{\korttittel}{Form comes first}
-\hypersetup{pdftitle={Form comes first: What was held, and what was let go, in eighty thousand figures on rock}, pdfauthor={Iver Raknes Finne}, pdflang={en}}
+\hypersetup{pdftitle={Form comes first: Why rocks all over the world carry the same figures}, pdfauthor={Iver Raknes Finne}, pdflang={en}}
 \urlstyle{same}
 
 \makeatletter
@@ -22,10 +22,21 @@
   {\noindent\raggedright\tittelstorleik\pdfbookmark[1]{#2}{#3}\ifx\relax#1\relax\else\theavsn\enspace\fi#2\strut\par}\markboth{#2}{#2}\label{#3}%
   \nobreak\vskip 6.2pt\nobreak\hrule height 0.35pt\nobreak\vskip 5.9pt\nobreak\@afterindentfalse\@afterheading}
 % a cell of the contents
-\newcommand\Rad[3]{\noindent\hbox to\textwidth{\rule[-3pt]{0pt}{23pt}\hbox to 13mm{\includegraphics[scale=.30]{figs/head-#1.pdf}\hfil}\hskip 3mm\ref{#3}\enspace{\bfseries #2}\hfill\pageref{#3}}\par\nobreak\vskip 1pt\hrule height 0.35pt\vskip 3pt plus 1fil}
+\newcommand\Rad[3]{\noindent\hbox to\textwidth{\rule[-3pt]{0pt}{18.6pt}\hbox to 13mm{\includegraphics[scale=.26]{figs/head-#1.pdf}\hfil}\hskip 3mm\ref{#3}\enspace{\bfseries #2}\hfill\pageref{#3}}\par\nobreak\vskip 1pt\hrule height 0.35pt\vskip 2pt}
+% the name of a part, over its sections
+\newcommand\Bolk[2]{\vskip 7pt\noindent\hbox to\textwidth{\rule[-4pt]{0pt}{18pt}{\fontsize{17pt}{18pt}\selectfont #1}\hfill\pageref{#2}}\par\nobreak\vskip 1pt\hrule height 0.35pt\vskip 2pt}
 \newcommand\Heilside[1]{\clearpage\thispagestyle{empty}\vspace*{-14.15mm}\vspace*{-4mm}\checkoddpage\noindent\ifoddpage\hspace*{-15.9mm}\else\hspace*{-8mm}\fi\rlap{\smash{\raisebox{-\height}{\includegraphics[width=165mm]{#1}}}}\par}
+% the pages that open a part: its name, two lines, a picture, and its column of the ruler along the foot
+\newcommand\Delnamn[3]{\phantomsection\label{#2}\pdfbookmark[0]{#1}{#2}{\noindent\raggedright\fontsize{46pt}{44pt}\selectfont\bfseries #1\par}\vskip 9pt\hrule height 0.35pt\vskip 9pt{\noindent\raggedright #3\par}}
+\newcommand\Stripe[2]{{\liten\noindent\textit{#1.}\enspace Of a hundred pairs, this many.\par}\nointerlineskip\vskip 5pt\noindent\includegraphics[width=\textwidth]{figs/strip-#2.pdf}\par}
+\newcommand\Del[7]{\clearpage\thispagestyle{empty}\Delnamn{#1}{#2}{#3}\vfill{\centering #4\par}\vskip 9pt{\liten\noindent\raggedright #5\par}\vfill\Stripe{#6}{#7}\clearpage}
+% the same over an opening, with the earth
+\newcommand\Jord{\clearpage\checkoddpage\ifoddpage\typeout{THE EARTH STANDS ON AN ODD PAGE}\fi\thispagestyle{empty}\vbox to 42mm{\Delnamn{By itself}{part:itself}{What is alike here need not have been carried.\\ It reaches round the whole earth.}\vfill}\nointerlineskip\noindent\hspace*{-.5mm}\rlap{\includegraphics[width=150mm]{figs/earth_left.pdf}}\clearpage
+  \thispagestyle{empty}\vbox to 42mm{\Stripe{Two people with the same number of limbs, one form}{itself}\vskip 4pt{\liten\noindent\raggedright\phantomsection\label{fig:earth}One form on the whole earth. Here are 257 figures with seven limbs in a row, 24 at most from one country, each as near its place as room allows.\par}\vfill}\nointerlineskip\noindent\hspace*{-8.4mm}\rlap{\includegraphics[width=150mm]{figs/earth_right.pdf}}\clearpage}
+% the North over a whole page, with its caption in the sea
+\newcommand\Nord[1]{\Heilside{figs/north.pdf}\nointerlineskip\vskip 9mm\noindent\begin{minipage}[t]{57mm}\liten\figtekst{#1}\end{minipage}\clearpage}
 % two full pages of pictures, left and right
-\newcommand\Spread[3]{\clearpage\thispagestyle{empty}\phantomsection\label{#3}\noindent\hspace*{-.5mm}\rlap{\includegraphics[width=150mm]{#1}}\par\vskip 5mm{\liten\raggedright\noindent 543 ships, laid level, those with the fewest strokes first, and drawn the larger the more strokes they have. The small numbers count the strokes. Each stands before the first ship with so many.\par}\clearpage\thispagestyle{empty}\phantomsection\label{#3b}\noindent\hspace*{-8.4mm}\rlap{\includegraphics[width=150mm]{#2}}\clearpage}
+\newcommand\Spread[3]{\clearpage\thispagestyle{empty}\phantomsection\label{#3}\noindent\hspace*{-.5mm}\rlap{\includegraphics[width=150mm]{#1}}\par\vskip 5mm{\liten\raggedright\noindent 543 ships, laid level, those with the fewest strokes first, and drawn the larger the more strokes they have. The small numbers count the strokes. Each stands before the first ship with that many.\par}\clearpage\thispagestyle{empty}\phantomsection\label{#3b}\noindent\hspace*{-8.4mm}\rlap{\includegraphics[width=150mm]{#2}}\clearpage}
 % a full page never taller than the page: the picture gives way to its caption
 \newsavebox\capb
 \renewcommand{\plansje}[3][\textwidth]{\begin{figure}[p]\centering\setbox\capb=\vbox{\figtekst{#3}}\includegraphics[width=#1,height=\dimexpr\textheight-\ht\capb-\dp\capb-1pt\relax,keepaspectratio]{#2}\par\nointerlineskip\box\capb\end{figure}}
@@ -55,9 +66,9 @@
 \vspace{3mm}
 {\noindent\raggedright\fontsize{46pt}{44pt}\selectfont\bfseries Form comes first\par}
 \vskip 9pt\hrule height 0.35pt\vskip 12pt
-{\noindent\raggedright What was held, and what was let go,\\ in eighty thousand figures on rock\par}
+{\noindent\raggedright Why rocks all over the world\\ carry the same figures\par}
 \vskip 12pt
-{\raggedright\noindent Iver Raknes Finne\\ 23~December 2026\par}
+{\raggedright\noindent Iver Raknes Finne\\ 25~December 2026\par}
 \clearpage
 
 % every clear figure, over an opening
@@ -65,45 +76,51 @@
 \thispagestyle{empty}\noindent\hspace*{-8.1mm}\rlap{\includegraphics[height=\textheight]{figs/ends_front2.pdf}}\clearpage
 
 \thispagestyle{empty}
-{\raggedright\noindent\textit{Abstract.}\enspace How much of a form was chosen, and how much would have come anyway?
-We take the plainest rule there is, that a new limb, which is anything that sticks out, may be set on any part of a figure, and give every place the
-same chance. The rule makes every form that limbs can have if no more than three lines meet in a point, and it says how common
-each should be: as common as the number of ways to draw it. We call this the count. Nothing in it is fitted. Then we go to
-the rocks, to the hundred thousand tracings of the Petroglyf database. Among the painters the count comes true. Of their
-figures with six limbs one in seven has them in three pairs, as it should be. Where somebody holds on, one can see to what. In ships it
-is the step from one stroke to the next, while the crew goes with the length of the hull. In goats it is the leg, a third of
-the back from Siberia to Armenia, while the horn grows longer on the way. Nearly everywhere people hold their two arms alike, at
-any height. Rings go on as they began. A look is held, faintly, on one rock and lost on the next. In their joints at most 86 figures in a
-hundred would have come anyway. Of 57 predictions that we published before we tried them 49 held. Form comes first, for without it nobody can say what was held, and what was let go.\par}
+{\raggedright\noindent\textit{Abstract.}\enspace Rocks all over the world carry the same figures. Were the figures carried there, or did they come by
+themselves? We took the figures of the Petroglyf database two by two, from strokes side by side on one hull to pairs with half the earth between
+them, and asked how often they are alike. What the hand has just done it does again, for a stroke or two. What lies before the eye is followed, as far
+as the edge of the archive’s sheet or the book’s page. What people know by heart they take with them for a few hundred kilometres. But two figures of people with the same number of limbs have them joined
+in the same way as often among strangers as among neighbours, and as often as the number of ways to draw them says. To get at that number we take the
+plainest rule there is, that a new limb, which is anything that sticks out, may be set on any part of a figure, and give every place the same chance.
+Nothing in it is fitted. Of painted figures with six limbs one in seven has them in three pairs, as it should be.
+Where somebody held on, one can see to what: in ships to the step from one stroke to the next, in goats to the leg, in people to two arms alike. At most 86 figures
+in a hundred would have had their limbs joined as they are anyway. Of 73 predictions that we published before we tried them, 64 held. What travels is
+forgotten on the way. Form needs no memory, and only against it can one see what was held. So it comes first.\par}
 \vspace*{\fill}
 {\liten\raggedright\noindent\textit{On the title page.}\enspace One form, four times. A ship at Ystehedebruddene in Norway, an ibex at Ukhtasar in
 Armenia, a walker on the Brandberg in Namibia and a barbed weapon at Port Hedland in Australia. Each has seven limbs in a row.
 \textit{On the pages before this.}\enspace All clear figures from rock with six to twelve limbs, by the number of limbs, rows in grey.
-The last pages have as many, thrown by a computer. \textit{Beside the titles.}\enspace Eighteen figures from rock, each with one limb more than the last.\par}
+The last pages have as many, thrown by a computer. \textit{Beside the titles.}\enspace Twenty figures from rock, each with one limb more than the last.\par}
 \clearpage
 
 \thispagestyle{empty}
-\Rad{01}{One in seven}{sec:seven}
-\Rad{02}{The missing zero}{sec:zero}
-\Rad{03}{The rocks}{sec:read}
-\Rad{04}{One rule}{sec:rule}
-\Rad{05}{Every figure there could be}{sec:space}
-\Rad{06}{What a pair weighs}{sec:pair}
-\Rad{07}{One joint at a time}{sec:joint}
-\Rad{08}{Held and let go}{sec:held}
-\Rad{09}{The ship}{sec:ship}
-\Rad{10}{The line}{sec:line}
-\Rad{11}{The goat}{sec:goat}
+\Rad{01}{Four strangers}{sec:strangers}
+\Bolk{By itself}{part:itself}
+\Rad{02}{One in seven}{sec:seven}
+\Rad{03}{The missing zero}{sec:zero}
+\Rad{04}{The rocks}{sec:read}
+\Rad{05}{One rule}{sec:rule}
+\Rad{06}{Every figure there could be}{sec:space}
+\Rad{07}{What a pair weighs}{sec:pair}
+\Rad{08}{One joint at a time}{sec:joint}
+\Bolk{By hand}{part:hand}
+\Rad{09}{Held and let go}{sec:held}
+\Rad{10}{The ship}{sec:ship}
+\Rad{11}{The line}{sec:line}
 \Rad{12}{The person}{sec:person}
 \Rad{13}{The ring and the wheel}{sec:ring}
-\Rad{14}{The edge of the rock}{sec:rock}
-\Rad{15}{What a likeness is worth}{sec:likeness}
-\Rad{16}{How much was chosen}{sec:questions}
-\Rad{17}{Off the rock}{sec:off}
-\Rad{18}{Form comes first}{sec:first}
+\Bolk{By eye}{part:eye}
+\Rad{14}{The edge of the sheet}{sec:rock}
+\Bolk{By heart}{part:heart}
+\Rad{15}{The goat}{sec:goat}
+\Rad{16}{The way from Tanum}{sec:way}
+\vskip 13pt\hrule height .35pt\vskip 2pt
+\Rad{17}{What a likeness is worth}{sec:likeness}
+\Rad{18}{How much was chosen}{sec:questions}
+\Rad{19}{Off the rock}{sec:off}
+\Rad{20}{Form comes first}{sec:first}
 \vskip 2pt{\liten\noindent\hskip 16mm Places\enspace\pageref{fig:atlas-01}\hfill\ref{sec:methods}\enspace Methods\enspace\pageref{sec:methods}\hfill References\enspace\pageref{sec:refs}\hfill Every form\enspace\pageref{fig:plate}\par}
-\Heilside{figs/runner7.pdf}\clearpage
-
+\clearpage
 \input{body.tex}
 
 \clearpage\thispagestyle{empty}
@@ -117,7 +134,7 @@ The last pages have as many, thrown by a computer. \textit{Beside the titles.}\e
 \thispagestyle{empty}\noindent\checkoddpage\ifoddpage\hspace*{-8.1mm}\else\hspace*{-.9mm}\fi\rlap{\includegraphics[height=\textheight]{figs/ends_back1.pdf}}\clearpage
 \thispagestyle{empty}\noindent\checkoddpage\ifoddpage\hspace*{-8.1mm}\else\hspace*{-.9mm}\fi\rlap{\includegraphics[height=\textheight]{figs/ends_back2.pdf}}\clearpage
 \thispagestyle{empty}\vspace*{\fill}
-{\raggedright\noindent\textit{Rocks in this book.}\enspace Shown whole, with every figure in its place: Arendal at Ekelid in Tanum~\pageref{fig:arendal}, Överby in Tossene~\pageref{fig:overby} and Rished in Askum~\pageref{fig:rished}. The ships of Överby~\pageref{fig:overbyfleet}. Recut at Aspeberget in Tanum~\pageref{fig:later}. Ten rocks from Hallind to Kalleby, with Vitlycke~\pageref{fig:tanum}. The wheels of Flyhov in Husaby~\pageref{fig:wheels}. The people of the Brandberg~\pageref{fig:everyone} and~\pageref{fig:sixth}. Goats from the Altai, the upper Indus, Geghama and Syunik~\pageref{fig:cloud}. Forty-eight places from Alta to the Hurtado Valley, from page~\pageref{fig:atlas-01}.\par}
+{\raggedright\noindent\textit{Rocks in these pages.}\enspace Shown whole, with the rest of each drawing in grey: Arendal at Ekelid in Tanum~\pageref{fig:arendal}, Överby in Tossene~\pageref{fig:overby} and Rished in Askum~\pageref{fig:rished}. The ships of Överby~\pageref{fig:overbyfleet}. Recut at Aspeberget in Tanum~\pageref{fig:later}. Ten rocks from Hallind to Kalleby, with Vitlycke~\pageref{fig:tanum}. Every clean wheel, those of Flyhov in Husaby among them~\pageref{fig:wheels}. The people of the Brandberg~\pageref{fig:everyone} and~\pageref{fig:sixth}. Riders at Tegneby in Tanum~\pageref{part:eye}. From Tanum to Alta~\pageref{fig:road}. The North on a map~\pageref{fig:north}. Goats from the Altai, the upper Indus, Geghama and Syunik~\pageref{fig:cloud}. Forty-eight places from Alta to the Hurtado Valley, from page~\pageref{fig:atlas-01}.\par}
 \vskip 12pt
 \noindent\rule{\textwidth}{0.35pt}\par\nobreak\vskip 6pt
 {\raggedright\noindent\textit{Colophon.}\enspace Set in Crimson Pro and Latin Modern Math with XeLaTeX, in the

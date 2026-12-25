@@ -2,7 +2,7 @@
 # The whole paper from the vector files, in order. Run from the folder that holds work/: bash work/alt.sh
 # "bash work/alt.sh later" skips reading the tracings. The houses come last and need the city extracts (see there).
 # Outside data: ext/quickdraw/*.ndjson (qd_get.py), ext/phylopic/ (phylo.py, phylo2.py, phylo_plant.py), icons/ (signs.py),
-# atlas/package/land-110m.json (npm world-atlas 2.0.2).
+# atlas/package/land-110m.json and ext/atlas50/land-50m.json (npm world-atlas 2.0.2).
 # The numbers lie in resultat/ under the names used here, but for three: strokes0.json is work/strict_seen.json, strokes1.json is work/strict2.json
 # and triangle_catalogue.json is work/old_names/triangle.json. The lists are made last, in lists/.
 set -e; PY=${PY:-python}; export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
@@ -59,10 +59,16 @@ each fig_unseen fig_plate "fig_last 18" fig_heads
 look(){ local s=$SECONDS k=$1 f=$2; shift 2; mkdir -p "deep/$k/figs" deep/log; "$PY" -W ignore "deep/$k/$f.py" "$@" > "deep/log/$k-$f$1.txt" 2>&1 && echo "$((SECONDS-s)) s  $k/$f $*" || echo "FAILED $k/$f $*"; }
 run atlas_more 4; look goats extract; export PY; bash deep/all_tests.sh 0; bash deep/all_tests.sh 1
 for k in ships goats people size twins places rings; do look $k both; done; look ships turn; look people body2; look people an6; look people an7; look twins likeness 0; look twins walk; look size equal_both 0; look size equal_both 1; look print detect
+# deep/rocks/rest.json holds what the archive's own drawings of four rocks show and the database leaves out, printed in grey. deep/rocks/rest.py traced it from the drawings at the Swedish Rock Art Research Archives.
 for n in 1 8 9; do look rocks pages $n; done; look rocks fig_blown; look rocks fig_fleet_black; look ships thrown; look ships fleet
 look goats fig_cloud_both; look goats fig_backs_black; look goats fig_meet; look people fig_mirror; look people fig_sixth; look people fig_wave_black
 look size fig_pairs; look size fig_line; look size fig_which; look rings fig_both; look rings fig_wheels_black
 look places fig_edge; look places fig_rocks; look places plates both; look twins fig_twins; look twins fig_walk
+# How far a likeness reaches (sections 1 and 14 to 17, and where a likeness of form comes from in section 20). First the 16 predictions on each half of the rocks, then both halves together, then the pictures.
+# out0.json, out1.json and outboth.json hold the numbers. The map of the North needs the finer coastline, ext/atlas50/land-50m.json (npm world-atlas 2.0.2, land-50m.json).
+# What stands on the way from Tanum and on the map was sorted by eye: road_eye.csv and north_eye.csv (o a figure, b a boat, x struck out).
+look reach test 0; look reach test 1; look reach both; for k in hand eye beside heart join; do look reach both $k; done; look reach layers; look reach doubts; look reach fig_north lots
+look reach fig_four; look reach fig_ruler both; look reach fig_strips; look reach fig_earth; look reach fig_parts; look reach fig_pairs; look reach fig_road; look reach fig_north; look reach fig_made
 mkdir -p tmp/look; run kinds_cand 0 14; run kinds_cand 14 28; run kinds_cand 28 42; each rings_black wheels_black strung0; each fig_kinds fig_ratios fig_held
 # The houses. These need the city extracts from OpenStreetMap, which are not in the repository:
 # copy work/city_lists/*.txt to city/, fetch the extracts with work/get.sh, then

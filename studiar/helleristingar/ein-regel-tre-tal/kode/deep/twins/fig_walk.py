@@ -1,7 +1,7 @@
 """The walk: 35 carvings from a ship by way of a goat to a person; the country and the number of limbs under each"""
 import sys;sys.path.insert(0,'deep/twins')
 from path import *
-O=[177,8133,8222,1183,8394,195,8395,149,8314,5025,8205,307,2810,6908,6458,7187,1744,3764,2206,389,1057,1461,4976,5017,3625,929,6060,6003,4961,3806,4883,3808,1766,2681,6747]
+O=[177,8133,8222,1183,8333,7286,8395,149,8314,5025,8205,307,2810,6908,6458,7187,1744,3764,2206,389,1057,1461,4976,5017,3625,929,6060,6003,4961,3806,4883,3808,1766,2681,6747]
 NAME=dict(SE='Sweden',NO='Norway',DK='Denmark',RU='Russia',AM='Armenia',PK='Pakistan',NA='Namibia',US='United States',PE='Peru',AU='Australia',IN='India',ZA='South Africa',KZ='Kazakhstan',ES='Spain',IT='Italy',FR='France',AR='Argentina',FI='Finland',EG='Egypt',KG='Kyrgyzstan',TJ='Tajikistan',LS='Lesotho',GB='Britain',JO='Jordan',VU='Vanuatu')
 if __name__=='__main__':
     also_atlas();f,s=flips(O);k=[int(e.k[i]) for i in O]

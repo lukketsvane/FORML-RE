@@ -10,7 +10,7 @@ def hundred(g):
     n=g.seat.value_counts().reindex([a for a,_ in ORD]).fillna(0);t=n/n.sum()*100;f=np.floor(t).astype(int);r=(t-f).sort_values(ascending=False).index[:100-f.sum()];f[r]+=1;return {a:g[g.seat==a].sample(min(f[a],int(n[a])),random_state=2) for a in f.index},f
 A,fa=hundred(H[~H.na]);B,fb=hundred(H[H.na]);print(fa.to_dict(),fb.to_dict(),{a:(len(A[a]),len(B[a])) for a in A})
 L={a:int(max(np.ceil(len(A[a])/C),np.ceil(len(B[a])/C))) for a,_ in ORD};top=6;gap=4.4;ch=(HH-top-gap*len(ORD))/sum(L.values());cw=(W-5)/2/C;print(L,ch,cw)
-also_atlas();fig=page(W,HH);ax=canvas(fig);ax.text(cw*C/2,HH-.4,'Everywhere else',ha='center',va='top',fontsize=10);ax.text(W-cw*C/2,HH-.4,'Namibia',ha='center',va='top',fontsize=10);y=HH-top
+also_atlas();fig=page(W,HH);ax=canvas(fig);ax.text(cw*C/2,HH-.4,'Outside Namibia',ha='center',va='top',fontsize=10);ax.text(W-cw*C/2,HH-.4,'The Brandberg',ha='center',va='top',fontsize=10);y=HH-top
 def one(r,x,yy):
     P=outline(r.id);X=np.vstack(P);w,h=np.ptp(X,0);s=min(cw*.99/w,ch*.95/h);draw(ax,r.id,x,yy,s,'#bdbdbd')
     l=r.lines[int(r.e0)];q=np.c_[x+(l[:,0]-256/496)*s,yy-(l[:,1]-256/496)*s]

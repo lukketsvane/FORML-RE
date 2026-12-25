@@ -1,5 +1,5 @@
 """The published lists, written to lists/: every figure as read (former.csv.gz), the names read by eye (lesingar.csv), print filed as carvings (prent.csv), pairs of tracings that seem to be one carving
-(doble.csv), drawings that stand twice (doble-teikningar.csv), every plan (hus.csv.gz), and what the tests on the rocks and the houses printed (sjuande.txt, begge-halvdelar.txt, hus-prova.txt)."""
+(doble.csv), drawings that stand twice (doble-teikningar.csv), every plan (hus.csv.gz), and what the tests on the rocks and the houses printed (sjuande.txt, attande.txt, begge-halvdelar.txt, hus-prova.txt)."""
 import sys,os,re,shutil;sys.path.insert(0,'work')
 import pandas as pd
 from base import usable
@@ -18,7 +18,9 @@ read=lambda f,drop:[l.rstrip() for l in open(f) if not re.match(drop,l.strip())]
 s=[]
 for k in 'ships rocks goats people size twins places rings'.split(): s+=[f'== deep/{k}/test.py 1']+read(f'deep/log/{k}-1.txt',r'$|c1|count \d|NOTE')+['']
 open(R+'sjuande.txt','w').write('\n'.join(s));s=[]
-for k,t in (('ships-both','SHIPS'),('goats-both','GOATS'),('people-both','PEOPLE'),('size-both','THE LINE'),('size-equal_both0','THE LINE, limbs with lines equally broad, half 0'),('size-equal_both1','THE LINE, limbs with lines equally broad, half 1'),('twins-both','TWO LOOKS'),('places-both','PLACES'),('places-platesboth','48 PLACES, the plates'),('rings-both','RINGS AND WHEELS')): s+=[f'== {t} ({k})']+read(f'deep/log/{k}.txt',r'\(?[\d.]+ s\)?$')+['']
+for h in '01': s+=[f'== deep/reach/test.py {h}']+read(f'deep/log/reach-test{h}.txt',r'$|c1|count \d')+['']
+open(R+'attande.txt','w').write('\n'.join(s));s=[]
+for k,t in (('ships-both','SHIPS'),('goats-both','GOATS'),('people-both','PEOPLE'),('size-both','THE LINE'),('size-equal_both0','THE LINE, limbs with lines equally broad, half 0'),('size-equal_both1','THE LINE, limbs with lines equally broad, half 1'),('twins-both','TWO LOOKS'),('places-both','PLACES'),('places-platesboth','48 PLACES, the plates'),('rings-both','RINGS AND WHEELS'),('reach-both','HOW FAR A LIKENESS REACHES'),('reach-bothhand','by hand'),('reach-botheye','by eye'),('reach-bothbeside','by eye, near and far on one sheet'),('reach-bothheart','by heart and by itself'),('reach-layers','WHERE A LIKENESS OF FORM COMES FROM'),('reach-doubts','WHAT A DOUBTER ASKED, once both halves were open')): s+=[f'== {t} ({k})']+read(f'deep/log/{k}.txt',r'\(?[\d.]+ s\)?$')+['']
 open(R+'begge-halvdelar.txt','w').write('\n'.join(s))
 if os.path.exists('city/twins_sealed.parquet'):
     q=pd.concat([pd.read_parquet('city/twins_seen.parquet').assign(seen_before_registration=True),pd.read_parquet('city/twins_sealed.parquet').assign(seen_before_registration=False)],ignore_index=True).rename(columns={'id':'osm','k_t33':'limbs','cub_t33':'form','c1.0':'form_close_joints_open','maxr':'halfbreadth','twin':'drawn_before_in_city'});q['halfbreadth']=q.halfbreadth.round(4)

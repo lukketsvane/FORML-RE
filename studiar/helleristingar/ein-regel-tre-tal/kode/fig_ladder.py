@@ -2,7 +2,7 @@
 import sys;sys.path.insert(0,'work')
 from draw import *
 import cut
-STEP=[('All forms are alike',154,None),('We know the count',102,'52 saved'),('We have seen figures at other places',88,'14 more saved'),('We are told what each figure shows',83,'5 more saved')]
+STEP=[('All forms equally likely',154,None),('We know the count',102,'52 saved'),('We have seen figures at other places',88,'14 more saved'),('We are told what each figure shows',83,'5 more saved')]
 W=141;PER=80;LH=8.6;TH=5.6;H=sum(TH+LH*2+2.6 for _ in STEP)-1.5;fig=page(W,H);ax=canvas(fig);r=np.random.default_rng(154);U=W/(PER/5)
 def stroke(x,y,w,h,col,s):
     z=np.linspace(0,1,9)[:,None];R=np.random.default_rng(cut.seed('ladder',s));C=np.array([[0,-h/2]])+z*[[w,h]]+np.c_[R.normal(0,.12)*np.sin(np.pi*z[:,0]),0*z[:,0]];P=cut.trace([(0,1,C)],.86,R,N=170,rough=.7,frame=(np.zeros(2)+[w/2,0],9.5))[0];ax.add_patch(PathPatch(cut.path([p*9.5+[x+w/2,y] for p in P]),facecolor=col,edgecolor='none',zorder=4 if col==INK else 3))
