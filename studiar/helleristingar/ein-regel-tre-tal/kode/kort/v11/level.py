@@ -5,7 +5,7 @@ import sys;sys.path[:0]=['work','v11','v11/piles']
 from heap import *;from packing import *;import heap
 from scipy.ndimage import gaussian_filter1d
 heap.CACHE='v11/level/_shapes.pkl'
-HERE='v11/level/';SEED=3;LOW=['pilbara-gallery-hill-p127-m002'];SIZE={'page':(141.,27.,2.8,11,.32),'cover':(150.,66.,4.5,6,.55)}
+HERE='v11/level/';SEED=3;LOW=['pilbara-gallery-hill-p127-m002'];RULE={LOW[0]:(294,[233,234])};SIZE={'page':(141.,27.,2.8,11,.32),'cover':(150.,66.,4.5,6,.55)}
 people=Q[Q.mclass.isin(['anthropomorph','hunter_warrior'])&Q.k.between(8,12)];NEED=people.k.value_counts().sort_index().to_dict();N=len(people)
 def crowd(kind):
     """all the people there are with eight to twelve limbs, clear and named; of the others as many with each number of limbs, by lot"""
@@ -62,7 +62,7 @@ def apart(g,W0,margin=.7,gap=.28,steps=600):
         if not hit: break
         d+=f
         for i in range(len(B)): wall(i)
-    print('without their steps',rough,'| closer than they may be, before',first,'after',hit,'in',n,'steps; moved at most %.1f mm, middle one %.2f'%(np.hypot(*d.T).max(),np.median(np.hypot(*d.T))));return [[p+v for p in P] for P,v in zip(A,d)]
+    print('without their steps',rough,'| closer than they may be, before',first,'after',hit,'in',n,'steps; moved at most %.1f mm, middle one %.2f'%(np.hypot(*d.T).max(),np.median(np.hypot(*d.T))));return [[(np.delete(p,RULE[f][1],0) if f in RULE and len(p)==RULE[f][0] else p)+v for p in P] for f,P,v in zip(g['id'],A,d)]      # without the printed rule that touches one elbow
 def figures(ax,g,x0,y0,W0,color=INK,z=3,margin=.7):
     """the packed crowd; nobody goes through a wall or the floor, and nobody touches"""
     for P in apart(g,W0,margin): ax.add_patch(PathPatch(solid([p+[x0,y0] for p in P]),facecolor=color,edgecolor='none',zorder=z))

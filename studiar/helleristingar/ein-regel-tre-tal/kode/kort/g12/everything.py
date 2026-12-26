@@ -1,13 +1,18 @@
-"""Everything that is clear on the rocks, all 7,944 figures on one page, in the bands of page 28. It is as if four in ten were held to a row (half.py). At the left four tenths of every band, all of them rows and picked by lot, for nobody can say which were held. At the right the rest, and the line of the count among them. Sixteen are counted but not drawn: a hooked cross, a whole panel, and scraps of print."""
+"""Everything that is clear on the rocks, all 7,944 figures on one page, in the bands of page 28. It is as if four in ten were held to a row (half.py). At the left four tenths of every band, all of them rows and picked by lot, for nobody can say which were held. At the right the rest, and the line of the count among them. Twenty-seven are counted but not drawn: a hooked cross, a whole panel, and scraps of print. The figures are a millimetre or two, and a press would break the thinnest up into dots, so here no line is thinner than LEAST on paper and the two greys are darker than on the other pages."""
 import sys;sys.path[:0]=['work','v11'];sys.argv=['x']
 import coast,cv2,subprocess
 from coast import *
-from cache import faithful,OUT
-HELD=.40;fine=coast.light
+from cache import faithful,OUT,MORE
+OUT=OUT|MORE
+HELD=.40;LEAST=.10;fine=coast.light;coast.GREY=GREY='#6a6a6a';coast.PALE=PALE='#a3a3a3'
 def light(f,mm=2.2):
     """the outline with no more points than a figure of this size can show, unless a line would break"""
     o=[cv2.approxPolyDP((p*8192).astype(np.int32)[:,None],.022/mm*8192,True)[:,0]/8192. for p in fine(f)];o=[p for p in o if len(p)>2];return o if o and faithful(fine(f),o,.15) else fine(f)
 coast.light=light
+def cell(ax,f,x,y,cw,ch,color,fill=.9):
+    Z=light(f);X=np.vstack(Z);lo,hi=X.min(0),X.max(0);s=min(cw*fill/(hi-lo)[0],ch*fill/(hi-lo)[1]);A=sum(.5*float(np.dot(p[:,0],np.roll(p[:,1],-1))-np.dot(p[:,1],np.roll(p[:,0],-1))) for p in Z);pen=max(0,LEAST-2*abs(A)/sum(float(np.hypot(*np.diff(np.vstack([p,p[:1]]),axis=0).T).sum()) for p in Z)*s)
+    ax.add_patch(PathPatch(solid([(p-(lo+hi)/2)*s+[x,y] for p in Z]),facecolor=color,edgecolor=color if pen else 'none',lw=pen/25.4*72,joinstyle='round',zorder=3))
+coast.cell=cell
 def grid(ax,g,x0,W,y1,h,aspect,color,fill):
     """lines of figures of one size, as many to a line as gives the largest"""
     n=len(g);best=max((min(h/r,W/-(-n//r)/aspect),r) for r in range(1,n+1));r=best[1];it=iter(g)

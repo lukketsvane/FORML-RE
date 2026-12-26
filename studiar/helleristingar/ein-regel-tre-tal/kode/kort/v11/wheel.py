@@ -14,7 +14,9 @@ for turn in range(12):
     T=[cKDTree(sample(P,260)+p) for P,p in zip(SH,pos)];nr=[(a,b,T[a].query(T[b].data)[0].min()) for a,b in cKDTree(pos).query_pairs(8.5)];bad={x for a,b,d in nr if d<.24 for x in (a,b)}
     if not bad: break
     for x in bad: SH[x]=[q*.96 for q in SH[x]]
-for P,p,n in zip(SH,pos,range(508)): ax.add_patch(PathPatch(solid([q+p+O for q in P]),facecolor=INK if n<76 else GREY,edgecolor='none',zorder=3))
+SCRAPS={'minateda-breuil1920-p059-m04','pasiega-breuil1913-i244-m04'}                   # strips cut from a printed page: counted, and not drawn
+for P,p,n in zip(SH,pos,range(508)):
+    if ids[n] not in SCRAPS: ax.add_patch(PathPatch(solid([q+p+O for q in P]),facecolor=INK if n<76 else GREY,edgecolor='none',zorder=3))
 R=vec(less);X=np.vstack(R)
 from scipy.optimize import minimize
 c=minimize(lambda c:np.hypot(*(X-c).T).max(),X.mean(0),method='Nelder-Mead').x;rr=np.hypot(*(X-c).T).max();sz=float(ARG[0]) if ARG else 23.6;sz=sz/rr;f=lambda p:(np.asarray(p)-c)*sz+O;print('runner',round(sz,1),'mm to the unit; radius',round(rr*sz,1))

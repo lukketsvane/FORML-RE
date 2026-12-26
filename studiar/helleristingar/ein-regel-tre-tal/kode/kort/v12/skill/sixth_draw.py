@@ -8,10 +8,15 @@ from deep import also_atlas
 from scipy.optimize import linear_sum_assignment
 from matplotlib.patches import Circle
 OUT=ARG[0] if ARG else 'v12/skill/look/sixth_new.pdf'
+NUMBER={'na-mallery1886-p159-m07':(-.125,-.16,-.05,-.1)}                              # where a printed 16 stands beside the figure; it is not drawn
 G=pd.read_pickle('deep/people/both.pkl');S6=G[(G.k==6)&G.clear].copy();S6['on']=S6.e0part.replace({'armL':'arm','armR':'arm','legL':'leg','legR':'leg'})
 def extra(r):
     """which of the limbs read here is the sixth: the free ends are laid over each other"""
     P,T=limbs(r.id);a=np.array([l[-1] for l in r.lines])*[1,-1];t=np.array([p[-1] for _,p,_ in T]);n=lambda x:(x-x.mean(0))/np.sqrt(((x-x.mean(0))**2).sum()/len(x));C=((n(a)[:,None]-n(t)[None])**2).sum(-1);i,j=linear_sum_assignment(C);return int(dict(zip(i,j))[int(r.e0)]),float(C[i,j].sum())
+def plain(f):
+    """the outline without a number printed beside it"""
+    b=next((b for n,b in NUMBER.items() if f.endswith(n)),None)
+    if b: P,*T=limbs(f);odd._C[f]=([p for p in P if not ((p.min(0)>=b[:2]).all() and (p.max(0)<=b[2:]).all())],*T)
 def nforks(f):
     """forks of a figure counted on the limbs as they are drawn here: joints that two limbs come from"""
     J=[a for a,_,_ in limbs(f)[1]];return sum(J.count(a)==2 for a in set(J)),max(J.count(a) for a in set(J))
@@ -27,7 +32,7 @@ if __name__=='__main__':
         q=S6[S6.on==a].sort_values('e0at');ax.text(0,y-.6,t,fontsize=12.5,va='top',style='italic');ax.text(W0,y-.8,str(len(q)),fontsize=12.5,va='top',ha='right');y-=HEAD
         if a=='arm': z=list(range(len(q)));z[-1],z[8]=z[8],z[-1];q=q.iloc[z]                                    # the last two are one painting that two people have copied, so one of them stands in the first row
         for i,r in enumerate(q.itertuples()):
-            x,yt=(i%n+.5)*cw,y-(i//n)*PITCH[a];P,T=limbs(r.id);Z=np.vstack(P);w,h=np.ptp(Z,0);s=min(cw*.86/w,FIG/h);put(ax,r.id,(r.j,),x,yt-FIG+h*s/2,cw*.86,FIG)       # all stand on one line
+            x,yt=(i%n+.5)*cw,y-(i//n)*PITCH[a];plain(r.id);P,T=limbs(r.id);Z=np.vstack(P);w,h=np.ptp(Z,0);s=min(cw*.86/w,FIG/h);put(ax,r.id,(r.j,),x,yt-FIG+h*s/2,cw*.86,FIG)       # all stand on one line
             if r.three: ax.add_patch(Circle((x,yt-FIG-NEAR-R),R,facecolor=INK,edgecolor='none',zorder=9));dots+=1
         y-=tall(a)+SEP
     print('dots',dots);assert dots==26;fig.savefig(OUT);fig.savefig('v12/skill/look/'+OUT.split('/')[-1].replace('.pdf','.png'),dpi=130);print(OUT,os.path.getsize(OUT)//1000,'kB')

@@ -3,7 +3,7 @@
 # The plates of the long edition that the short one uses again (heads, last, blown, backs, runner_end) are made by alt.sh. Six, chain, twins and walk are drawn again by g12/again.py.
 cd "$(dirname "$0")/../.." || exit 1; PY=${PY:-python3}
 for d in v11 v12 g11 g12; do cp -rn work/kort/$d .; done
-mkdir -p g12/names73 v11/figs v11/look v11/level v11/free/tmp v12/skill/look v12/marks/try v12/travel g12/new g12/figs g12/look
+mkdir -p g12/names73 g12/line10 v11/figs v11/look v11/level v11/free/tmp v12/skill/look v12/marks/try v12/travel g12/new g12/figs g12/look
 run(){ local s=$SECONDS f=$1; shift; local n=$(basename "$f" .py)$(echo "$*" | tr ' /' '__'); mkdir -p kort_log; "$PY" -W ignore "$f" "$@" > "kort_log/$n.txt" 2>&1 < /dev/null && echo "$((SECONDS-s)) s  $f $*" || echo "FAILED $f $*"; }
 # the clear figures with six to twelve limbs, whose names stand, and their outlines
 run v11/core.py; run v11/cache.py; run v11/six.py
@@ -21,7 +21,7 @@ for f in work/fig_six.py work/fig_chain.py deep/twins/fig_twins.py deep/twins/fi
 # the numbers of the text
 for f in g11/facts*.py v11/cont.py g12/usual.py g12/other_fair.py v12/skill/sixth_facts.py v12/skill/card_luck.py g12/facts9.py g12/facts10.py g12/fair.py g12/table_check.py g12/eight_check.py g12/steps7.py g12/doubt_pull.py g12/limits_off_rock.py g12/names73_read.py g12/weather.py g12/books.py g12/thirds.py g12/twice.py g12/twice2.py g12/twice3.py g12/half.py g12/table_held.py; do run $f; done
 # the stroke: the clear figures, the ones with a joint in doubt (round ten), the kinds, the rows of Table 1, the three things that did not fit the plan, breadth and thickness
-for f in "g12/line_open.py clear" "g12/line_open.py doubt" g12/stroke_names.py g12/table_new.py g12/stroke_three.py g12/stroke_thick.py g12/stroke_open.py; do run $f; done
+for f in "g12/line_open.py clear" "g12/line_open.py doubt" g12/stroke_names.py g12/table_new.py g12/stroke_three.py g12/stroke_thick.py g12/stroke_open.py g12/small_numbers.py; do run $f; done
 # strokes given a body and read again; the order of cutting at Aspeberget (resultat/rework.json as work/rework.json)
 for a in 0 1 2 3; do run g12/stroke_fat.py $a 4 & done; wait; run g12/stroke_fat.py read; [ -f work/rework.json ] && run g12/stone_order.py
 # living things in outline, and the sketches from a screen: 1 to 60 of each word, seen first, and 181 to 300, read once in round eleven. They need ext/phylopic and ext/quickdraw (see alt.sh)

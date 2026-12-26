@@ -25,9 +25,10 @@ h=np.sin((r(U.lat)-r(T[0]))/2)**2+np.cos(r(T[0]))*np.cos(r(U.lat))*np.sin((r(U.l
 U['cat']=U.mclass.str.contains('ship|boat')&~U.mclass.str.contains('\\?');U['ring']=np.where(U.km<=400,1,2)
 W,H=165,239;Z=.92;C=np.array([84.6,135.5]);sp=6.2*Z;RAD={1:[27.8*Z,34.*Z,40.2*Z],2:[50.6*Z,56.9*Z,63.2*Z,69.5*Z,75.8*Z]};LINE=[12.6*Z,23.*Z,45.4*Z];DARK,PALE='#737373','#b3b3b3'   # 55 and 30 of 100 black
 def pick(b,n): q=U[U.ring==b].sample(frac=1,random_state=1);return q[~q.i.isin(OUT)].head(n)
-BOX=[]
+BOX=[];NUMBER={'zaika12-p006-21':(-.09,-.28,.045,-.18),'hr_92247fa49d13_004':(-.385,-.42,-.3,-.3)}   # where a printed number stands beside the figure; it is not drawn
+def number(f,p): b=next((b for n,b in NUMBER.items() if f.endswith(n)),None);return b is not None and (p.min(0)>=b[:2]).all() and (p.max(0)<=b[2:]).all()
 def put(ax,f,x,y,w,h,color,fine=False):
-    P,t=(outline(f),1) if fine else drawn(f);X=np.vstack(P);lo,hi=X.min(0),X.max(0);s=min(w/(hi-lo)[0],h/(hi-lo)[1]);pen=max(0,LEAST-t*s);Q=[(p-(lo+hi)/2)*s+[x,y] for p in P]
+    P,t=(outline(f),1) if fine else drawn(f);P=[p for p in P if not number(f,p)];X=np.vstack(P);lo,hi=X.min(0),X.max(0);s=min(w/(hi-lo)[0],h/(hi-lo)[1]);pen=max(0,LEAST-t*s);Q=[(p-(lo+hi)/2)*s+[x,y] for p in P]
     ax.add_patch(PathPatch(solid(Q),facecolor=color,edgecolor=color if pen else 'none',lw=pen/25.4*72,joinstyle='round',zorder=3));V=np.vstack(Q);BOX.append((*(V.min(0)-pen/2),*(V.max(0)+pen/2),f,color,pen))
 N={b:[int(2*np.pi*x/sp) for x in R] for b,R in RAD.items()}
 if __name__=='__main__':

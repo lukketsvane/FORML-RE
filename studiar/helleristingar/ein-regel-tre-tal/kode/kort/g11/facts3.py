@@ -12,7 +12,7 @@ B=A[A.cl];F['people clear, by the catalogues']=dict(n=len(B),places=int(B.by.nun
 F['people clear, name stands']=dict(n=len(P),weight=lim(P))
 row=lambda q,ks:(int((q[q.k.isin(ks)].pairs==2).sum()),round(float(sum((q.k==k).sum()*LAW[k][PAIR[k]==2].sum() for k in ks)),1),int(q.k.isin(ks).sum()))
 K8=range(8,13)
-for n,q in (('people all',A),('people clear, by the catalogues',B),('people clear, name stands',P),('ships',Q[Q.mclass=='bronze_age_ship']),('goats',Q[Q.mclass=='caprid'])): F['rows of 8 to 12, '+n]=row(q,K8);F['weight of 8 to 12, '+n]=lim(q[q.k>=8])
+for n,q in (('people all',A),('people clear, by the catalogues',B),('people clear, name stands',P),('ships',Q[Q.mclass=='bronze_age_ship']),('goats',Q[Q.mclass=='caprid'])): F['rows of 8 to 12, '+n]=row(q,K8);F['weight of 8 to 12, '+n]=lim(q[q.k>=8],4000 if 'catalogues' in n else 400)
 import glob
 for n in ('people','goats','ships'):
     g=pickle.load(open(f'v11/level/{n}_page.pkl','rb'));z=pd.DataFrame(dict(k=g['k'],pairs=g['pairs'],id=g['id']));c=z.pairs.value_counts().sort_index().to_dict();e={int(p):round(float(sum((z.k==k).sum()*LAW[k][PAIR[k]==p].sum() for k in K8)),1) for p in range(2,7)};q=Q[Q.id.isin(z.id)];F['trough '+n]=dict(n=len(z),forks={int(a):int(b) for a,b in c.items()},count=e,highest=round(float(g['HH'].max()/27),2),countries=int(q.country.nunique()),places=int(q.by.nunique()))

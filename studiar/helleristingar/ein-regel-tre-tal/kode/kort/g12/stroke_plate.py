@@ -2,7 +2,8 @@
 import sys;sys.path[:0]=['work','v11'];sys.argv=['x']
 import coast,cv2,subprocess
 from coast import *
-from cache import faithful,OUT
+from cache import faithful,OUT,MORE
+OUT=OUT|MORE
 fine=coast.light
 def light(f,mm=5.):
     o=[cv2.approxPolyDP((p*8192).astype(np.int32)[:,None],.016/mm*8192,True)[:,0]/8192. for p in fine(f)];o=[p for p in o if len(p)>2];return o if o and faithful(fine(f),o,.15) else fine(f)
