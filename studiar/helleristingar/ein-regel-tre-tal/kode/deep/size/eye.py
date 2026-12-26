@@ -1,0 +1,8 @@
+"""300 pairs looked at one by one: those where either is two things grown together, cut, or plainly not of the kind it is named for."""
+import sys;sys.path.insert(0,'deep/size')
+import pandas as pd,numpy as np
+from sizes import AVOID
+BAD=set(map(int,'1 7 10 16 20 26 30 32 33 34 36 41 42 43 48 50 62 64 68 70 71 72 76 79 80 83 84 86 87 88 89 90 97 100 103 105 106 107 108 109 110 112 113 114 116 118 119 122 125 126 128 130 132 136 137 139 145 148 149 150 155 157 159 161 162 163 168 170 173 175 176 179 180 182 185 190 191 193 194 195 196 199 200 203 204 205 207 208 210 212 216 218 220 221 223 224 227 229 232 238 239 243 247 248 249 254 255 256 259 261 262 266 267 273 275 276 278 279 280 282 285 286 289 290 292 293 294 297 298 299'.split()))
+o=pd.read_parquet('deep/size/match_far1.parquet');o=o[~o.s.isin(AVOID)&~o.l.isin(AVOID)].head(300).reset_index(drop=True);g=o[~o.index.isin(BAD)]
+for n,q in (('all 300',o),('one figure, rightly named',g),('its close matches',g[g.m.between(.9,1.1)]),('people',g[g.kind=='person']),('animals',g[g.kind.isin(['goat','beast'])])):
+    a,b=np.log(q.kl/q.ks),np.log(q.kl1.clip(1)/q.ks1.clip(1));r=np.random.default_rng(0);I=r.integers(len(q),size=(2000,len(q)));f=lambda z:(np.exp(z.mean()).round(3),np.exp(np.percentile(z.values[I].mean(1),[2.5,97.5])).round(2).tolist());print(n,len(q),'R',round(q.R.median(),2),'limbs',q.ks.mean().round(2),q.kl.mean().round(2),q.ks1.mean().round(2),q.kl1.mean().round(2),'as carved',f(a),'equal lines',f(b),'finer line larger',(q.ms>q.ml).mean().round(3),'breadth slope',round((np.log(q.R*q.ml/q.ms)).sum()/np.log(q.R).sum(),2))
