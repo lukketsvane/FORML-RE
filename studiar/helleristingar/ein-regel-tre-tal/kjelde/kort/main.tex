@@ -1,0 +1,54 @@
+% Form comes first, the paper. The 156 pages of the same name are the long edition. House style of the pilot (bokstil-en.tex), XeLaTeX, three runs.
+\documentclass[twoside]{article}
+\input{bokstil-en.tex}
+\usepackage{tikz}
+\usepackage{xurl}
+\usepackage[strict]{changepage}
+\usepackage{multicol}
+\renewcommand{\korttittel}{Form comes first}
+\hypersetup{pdftitle={Form comes first: Why rocks all over the world carry the same figures}, pdfauthor={Iver Raknes Finne}, pdflang={en}}
+\urlstyle{same}
+\makeatletter
+\newcommand\liten{\fontsize{10.5pt}{12.6pt}\selectfont\setlength\parindent{10pt}}
+\newcounter{avsn}
+% which side of the opening a page is meant for: a wrong one is said in the log
+\newcommand\Links{\clearpage\checkoddpage\ifoddpage\typeout{WRONG SIDE left wanted at \thepage}\fi}
+\newcommand\Hogre{\clearpage\checkoddpage\ifoddpage\else\typeout{WRONG SIDE right wanted at \thepage}\fi}
+% a chapter: its title and, on the same line, the figure that gains a limb for every chapter
+\newcommand\Sec[2]{\refstepcounter{avsn}\markboth{#1}{#1}%
+  {\noindent\hbox to\textwidth{\pdfbookmark[1]{\theavsn\space #1}{#2}\tittelstorleik\theavsn\enspace #1\strut\hfill\includegraphics[scale=.82]{figs/head-\two@digits{\value{avsn}}.pdf}}\par}\label{#2}%
+  \nobreak\vskip 4.2pt\nobreak\hrule height 0.35pt\nobreak\vskip 5.9pt\nobreak\@afterindentfalse\@afterheading}
+\newcommand\Bak[2]{\markboth{#1}{#1}{\noindent\raggedright\tittelstorleik\pdfbookmark[1]{#1}{#2}#1\strut\par}\label{#2}%
+  \nobreak\vskip 6.2pt\nobreak\hrule height 0.35pt\nobreak\vskip 5.9pt\nobreak\@afterindentfalse\@afterheading}
+\newcommand\Rad[3]{\noindent\hbox to\textwidth{\rule[-2.6pt]{0pt}{14pt}\hbox to 13mm{\includegraphics[scale=.2]{figs/head-#1.pdf}\hfil}\hskip 3mm\hbox to 8mm{\ref{#3}\hfil}{\bfseries #2}\hfill\pageref{#3}}\par\nobreak\vskip 1pt\hrule height 0.35pt\vskip 2pt}
+\newcommand\Bib{\par\vskip 0.5pt\noindent\hangindent=6mm\hangafter=1\relax}
+\newcommand\primin[1]{\@@input #1 }
+\newcommand\Runin[1]{\par\if@nobreak\else\vskip 4.4pt\fi\noindent\textit{#1}\ }
+\makeatother
+
+% pictures. The captions are small and lie under the picture, which gives way to them
+\newsavebox\capb
+\newcommand\Tekst[1]{\setbox\capb=\vbox{\hsize=\textwidth\liten\raggedright\noindent\textit{Figure \thefigur.}\enspace #1\par}}
+\newlength\ut
+% a full page: \Plate{file}{width}{caption}. Anything broader than the text stands in the middle of the paper
+\newcommand\Plate[3]{\refstepcounter{figur}\Tekst{#3}\checkoddpage\ifoddpage\setlength\ut{15.9mm}\else\setlength\ut{8mm}\fi\ifdim#2>\textwidth\setlength\ut{\dimexpr(165mm-#2)/2-\ut\relax}\else\setlength\ut{0pt}\fi
+  \noindent\hspace*{\ut}\rlap{\includegraphics[width=#2,height=\dimexpr\textheight-\ht\capb-\dp\capb-8pt\relax,keepaspectratio]{figs/#1.pdf}}\par\nointerlineskip\vskip 7pt\box\capb}
+% taller than the page of text: no head, and the picture is laid on the paper by hand, its caption under it. \Hog[top]{file}{width}{caption}
+\newlength\hoyd
+\newcommand\Hog[4][9mm]{\thispagestyle{empty}\refstepcounter{figur}\settoheight\hoyd{\includegraphics[width=#3]{figs/#2.pdf}}%
+  \begin{tikzpicture}[remember picture,overlay]\node[anchor=north,inner sep=0pt] at ([yshift=-#1]current page.north){\includegraphics[width=#3]{figs/#2.pdf}};
+  \node[anchor=north,inner sep=0pt,text width=141mm] at ([yshift=\dimexpr-#1-\hoyd-3mm\relax]current page.north){\spaceskip=0pt\xspaceskip=0pt\liten\raggedright #4\par};
+  \checkoddpage\ifoddpage\node[anchor=base east,inner sep=0pt] at ([xshift=-8mm,yshift=6.5mm]current page.south east){\hovud{\thepage}};\else\node[anchor=base west,inner sep=0pt] at ([xshift=8mm,yshift=6.5mm]current page.south west){\hovud{\thepage}};\fi\end{tikzpicture}\par}
+\newcommand\Fig{\textit{Figure \thefigur.}\enspace}
+% a picture on a page of text
+\newcommand\Inne[3][\textwidth]{\par\vskip 11pt\refstepcounter{figur}\Tekst{#3}{\centering\includegraphics[width=#1]{figs/#2.pdf}\par}\nointerlineskip\vskip 7pt\box\capb}
+\newcommand\Heilside[1]{\thispagestyle{empty}\vspace*{-14.15mm}\vspace*{-4mm}\checkoddpage\noindent\ifoddpage\hspace*{-15.9mm}\else\hspace*{-8mm}\fi\rlap{\smash{\raisebox{-\height}{\includegraphics[width=165mm]{figs/#1.pdf}}}}\par}
+\newcommand\Fottal{\begin{tikzpicture}[remember picture,overlay]\checkoddpage\ifoddpage\node[anchor=base east,inner sep=0pt] at ([xshift=-8mm,yshift=6.5mm]current page.south east){\hovud{\thepage}};\else\node[anchor=base west,inner sep=0pt] at ([xshift=8mm,yshift=6.5mm]current page.south west){\hovud{\thepage}};\fi\end{tikzpicture}}
+\newcommand\Lagt[4]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=south west,inner sep=0pt] at ([xshift=#1,yshift=#2]current page.south west){\includegraphics[width=#3]{figs/#4.pdf}};\end{tikzpicture}}
+\newcommand\Skrive[4]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt,text width=#3] at ([xshift=#1,yshift=-#2]current page.north west){\spaceskip=0pt\xspaceskip=0pt #4\par};\end{tikzpicture}}
+\clubpenalty=10000 \widowpenalty=10000
+\newcommand\R[1]{\hfill\hbox{#1}}
+
+\setlength\columnsep{5.4mm}\begin{document}\thickmuskip=5mu\relax\medmuskip=4mu\relax
+\input{body.tex}
+\end{document}

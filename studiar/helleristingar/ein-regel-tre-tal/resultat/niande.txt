@@ -1,0 +1,21 @@
+why     in doubt  in pieces   ok  touches the edge
+museum                                            
+aic            1          1  161                 0
+cma            0          0   34                 0
+met           11         26  667                 4
+mia            7         25  109                 1
+moma          15         10  331                 2
+rijks          0          1  482                 0
+single chairs, each once: 1529 before 1181 since 348
+before 1925                   152 chairs, rows 108 for 121.7, a fork weighs 1.57, with six limbs 88 rows of 116
+since 1925                     42 chairs, rows 28 for 32.2, a fork weighs 1.93, with six limbs 22 rows of 28
+limits before [1.07 2.3 ] since [0.97 3.36]
+before, from the side         134 chairs, rows 105 for 107.1, a fork weighs 1.07, with six limbs 85 rows of 101
+since, from the side           40 chairs, rows 27 for 30.5, a fork weighs 1.87, with six limbs 21 rows of 26
+before, square on              18 chairs, rows 3 for 14.7, a fork weighs 19.70, with six limbs 3 rows of 15
+since, square on                2 chairs, rows 1 for 1.7, a fork weighs 6.06, with six limbs 1 rows of 2
+prediction 1 HELD 1.57, lower limit 1.07
+prediction 2 FELL 1.93
+prediction 3 FELL 0.81 times
+prediction 4 FELL 76 and 79 of 100
+prediction 5 FELL -2 and -9 of 100 from the count
