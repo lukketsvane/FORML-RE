@@ -1,0 +1,16 @@
+The rules that the two readers of "666 is a goat" were given. They saw the black figures alone, under codes that say nothing,
+in an order that says nothing, and were not told what the program had counted. Their answers are in lesingar.csv.
+
+THE RULES OF COUNTING
+Think of each black figure as drawn with strokes of a pen, some thin, some thick. A filled body is one thick stroke.
+1. JOINT. A place where three or more strokes meet is a joint. If two limbs leave a body at places that are closer to each other (measured along the body) than about three quarters of the body's own thickness there, they leave from the same joint. If there is a clear piece of body between the two places, they are two joints with a line between them.
+2. LINE. A line runs from a joint or a free end to the next joint or a free end. Every arm, leg, head on a neck, horn, tail and so on is a line. A stump, ear or toe counts as a line only if it sticks out at least about as far as it is wide. Smaller bumps, corners of a thick stroke, a round knob or a club at the tip of a line, jagged edges and crumbs of a few pixels are not lines.
+3. BEND. Follow a line from one end to the other. As soon as it has turned one way by more than about 60 degrees in all, that is one bend. (A right angle is a turn of 90 degrees. A corner of a regular hexagon is a turn of 60 degrees.) It stays the same one bend however far the line goes on turning that way, even round a spiral. When the line then turns back the other way by more than about 60 degrees, that is the next bend, and so on. Gentler curves are not bends. A foot or a hand that is a short line of its own, turned sideways and longer than it is wide, makes a bend at the ankle or wrist. A bend is only counted along the line itself, never the angle between two lines at a joint.
+4. If lines close a ring (a real hole, not a crumb), write only the word ring. If the figure falls into pieces that do not touch and the loose piece is more than a crumb, write only the word loose.
+
+THE NOTATION
+Give every joint a capital letter (A, B, C ...). A dot stands for a free end. Then write each line as: where it starts, where it ends, how many times it bends.
+"A.0" is a line from joint A to a free end, without a bend. "A.2" is one that bends twice. "AB1" is a line between the joints A and B that bends once.
+A figure without any joint is a single line: "..0" is a straight stroke, "..1" a hook or a spiral, "..3" a snake with three bends.
+Examples: a Y is "A.0 A.0 A.0". A plain cross is "A.0 A.0 A.0 A.0". A stick person with a head, two straight arms from the same shoulder, a body and two straight legs is "A.0 A.0 A.0 AB0 B.0 B.0"; with both arms bent at the elbow it is "A.0 A.1 A.1 AB0 B.0 B.0".
+Count twice: say to yourself how many free ends the figure has, and check that you wrote as many dots.

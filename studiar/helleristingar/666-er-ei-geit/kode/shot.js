@@ -1,0 +1,3 @@
+// node shot.js file.html out_prefix scale page page ...
+const {chromium}=require('playwright');(async()=>{const[,,f,o,sc,...pg]=process.argv;const b=await chromium.launch();const p=await b.newPage({viewport:{width:794,height:1123},deviceScaleFactor:+sc});await p.goto('file://'+f);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+for(const n of pg){const e=await p.$('#p'+n);await e.screenshot({path:`${o}${String(n).padStart(2,'0')}.png`})}await b.close()})()

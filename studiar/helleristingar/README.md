@@ -10,6 +10,7 @@ Prøvene på skipa i nordisk bergkunst. Data og atlas ligg i [petroglyf.iverfinn
 | `utforskingar/hender/` | *For like til å vere kopiar av kopiar*: registratorprøva. `kode/bygg_hender.py` byggjer PDF-en. |
 | `utforskingar/levin/` | *Det Levin ville ha gjort*, med den avgjerande prøva (kap. 9–10, `d1_*`, `d2_*`). |
 | `ein-regel-tre-tal/` | *Form comes first* (på engelsk): kvifor dei same figurane står på berg over heile jorda. `form-comes-first.pdf` er artikkelen på 84 sider, og `form-comes-first-long.pdf` er den lange utgåva på 156 sider, som er provet. Med `kjelde/`, dei elleve førehandsregistreringane, `resultat/` og `kode/`. |
+| `666-er-ei-geit/` | *666 is a goat* (på engelsk): kvart heiltal er ei teikning, og mange av dei står på berg. `666-is-a-goat.pdf` er heftet på 24 sider. Med `side/`, der ein skriv inn eit tal og ser teikninga og ristingane, `resultat/` og `kode/`. |
 
 ## Køyre koden
 
@@ -23,6 +24,23 @@ FONTAR=/sti/til/crimson-pro
 ```
 
 Rekkjefølgje for *Fem utforskingar*: `kode/e0_skip.py`, så `u1`–`u5`, så `bygg_atlas.py`. `hender/kode/` treng `felles.py` og `e0_skip.py` frå `utforskingar/kode/`, og `d1_annan_baat.py` og `l_modell.py` frå `levin/kode/`.
+
+### *666 is a goat*
+
+Regelen er frå 1968 (David Matula). Ein prikk er 1. Teikningar som møtest i eitt punkt, blir gonga. Ei teikning som heng på ein strek, blir primtalet med det nummeret. Då er kvart heiltal nøyaktig éi teikning av strekar som aldri lukkar seg.
+
+`python kode/tal.py` reknar etter kvart tal i heftet ut frå tabellane i `resultat/`. Det tek nokre sekund, og `numpy` og `pandas` er nok.
+
+| `resultat/` | |
+| --- | --- |
+| `figurar.csv.gz` | Dei 26 293 figurane i det store settet: teikninga som parentesar, det lågaste talet ho har, og kor mange av dei 28 måtane å telje på som gav henne. |
+| `trykte.csv` | Dei figurane som står med tal i heftet, og på kva side. |
+| `lesingar.csv`, `reglar.txt` | Svara frå dei to lesarane, runde for runde, og reglane dei fekk. Lesarane er språkmodellar som ser på biletet og ikkje får vite kva programmet har talt. |
+| `lengder.csv.gz` | Kvar lem og kvar strek for seg: lengda målt i si eiga breidd, og talet på knekkar. |
+| `geiter.csv` | Dei 3 704 geitene som er talde på omrisset, og kva line som er eit horn. |
+| `samla.csv`, `to-gonger.csv` | Kor mange av avteikningane som lukkar ein ring, og dei ristingane som er teikna av to gonger. |
+
+Heile heftet kan lagast på nytt. Legg `kode/` og `resultat/` i ei tom mappe, og `ein-regel-tre-tal/kode/` ved sida av under namnet `work`. Køyr dei første stega i `work/alt.sh` (`paths`, `meta`, `arch`, `poly_all`, `final`, `load` og `names`), og så `bash kode/alt.sh`. Det treng dei same pakkane som *Form comes first*, `node` med `playwright`, og skrifta Inter 4 som `.otf` (`FONT=/sti/til/inter`). `side/` må opnast gjennom ein tenar, til dømes `python -m http.server`. Radnummera i `side/data/` og i skripta er radene i atlaset i `9974139ac` i petroglyf-repoet.
 
 ### *Form comes first*
 
