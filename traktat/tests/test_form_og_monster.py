@@ -47,7 +47,7 @@ def recover_edge(mu, p, k, allowed):
 
 
 def fit_network(edges):
-    """Test 6.616 ved å føre forhold langs ein veg og prøve alle andre."""
+    """Test 6.615 ved å føre forhold langs ein veg og prøve alle andre."""
     graph = {}
     for x, y, ratio in edges:
         if ratio <= 0:
@@ -87,10 +87,10 @@ class Model(unittest.TestCase):
         for p, q in product(GRID, repeat=2):
             errors = [max(abs(p - t), abs(q - t)) for t in GRID + ((p + q) / 2,)]
             self.assertEqual(min(errors), abs(p - q) / 2)
-        self.assertIn("d/2", PROPS["4.51"])
+        self.assertIn("d/2", PROPS["4.511"])
 
     def test_two_then_three_then_six(self):
-        # Tala i 6.6151, 6.6152 og 6.63 kan førast heilt fram til utfallet.
+        # Tala i 6.6171, 6.6172 og 6.618 kan førast heilt fram til utfallet.
         scores = (6, 3, 1)
         actual = []
         for i, j in ((0, 1), (1, 2), (0, 2)):
@@ -100,10 +100,10 @@ class Model(unittest.TestCase):
         self.assertEqual(actual[0] * actual[1], actual[2])
         self.assertEqual(p, F(6, 7))
         self.assertEqual(realized(p, F(3, 4), F(1, 4)), F(19, 28))
-        self.assertIn("6/7", PROPS["6.6152"])
-        self.assertIn(r"s=aP(x)+bP(z)", PROPS["6.63"])
-        self.assertIn("(6a + b)/7", NOTES["prop-6-63"]["note"])
-        self.assertIn("19/28", NOTES["prop-6-63"]["note"])
+        self.assertIn("6/7", PROPS["6.6172"])
+        self.assertIn(r"s=aP(x)+bP(z)", PROPS["6.618"])
+        self.assertIn("(6a + b)/7", NOTES["prop-6-618"]["note"])
+        self.assertIn("19/28", NOTES["prop-6-618"]["note"])
 
     def test_new_body_different_bases_and_strengths(self):
         # Den tredje fordelinga vert rekna direkte og halden utanfor til slutt.
@@ -124,8 +124,8 @@ class Model(unittest.TestCase):
                     n += 1
         self.assertEqual(n, 5832)
         self.assertTrue(0 < failures_if_ignored < n)
-        self.assertIn(r"d_3(x,z)=d_1(x,y)+d_2(y,z)", PROPS["6.615"])
-        self.assertIn(r"\frac{P_b(x)\mu_b(y)}{P_b(y)\mu_b(x)}", PROPS["6.6141"])
+        self.assertIn(r"d_3(x,z)=d_1(x,y)+d_2(y,z)", PROPS["6.617"])
+        self.assertIn(r"\frac{P_b(x)\mu_b(y)}{P_b(y)\mu_b(x)}", PROPS["6.61411"])
 
     def test_trees_parallel_edges_and_closed_paths(self):
         # Motdøma omfattar to målingar av same par, også utan trekantar.
@@ -158,7 +158,7 @@ class Model(unittest.TestCase):
                 self.assertEqual(s, a)
                 with self.assertRaises(ValueError):
                     infer(s, a, b)
-        self.assertIn("(s − b)/(a − b)", NOTES["prop-6-63"]["note"])
+        self.assertIn("(s − b)/(a − b)", NOTES["prop-6-618"]["note"])
 
     def test_choosing_is_not_realising(self):
         # To ulike valprosessar kan ha nett same fordeling av utfall.
@@ -170,7 +170,7 @@ class Model(unittest.TestCase):
                 self.assertEqual(sum(row), 1)
                 self.assertEqual(row[x], realized(p, a, b))
         self.assertEqual(realized(F(0), F(1), F(1, 3)), realized(F(1), F(1, 3), F(0)))
-        self.assertIn(r"\sum_y T_A(x,y)\,J(z\mid x,y)", PROPS["5.7031"])
+        self.assertIn(r"T_A(x,y)\,J(z\mid x,y)", PROPS["5.7041"])
 
 
 def components(n, edges):
@@ -213,7 +213,7 @@ class ComparisonDesign(unittest.TestCase):
                 negative += not identical
         self.assertEqual(positive + negative, 9477)
         self.assertGreater(min(positive, negative), 0)
-        self.assertIn("187", NOTES["prop-7-32"]["sources"])
+        self.assertIn("187", NOTES["prop-6-643"]["sources"])
 
     def test_cost_of_determining_and_of_testing_every_comparison(self):
         # Alle uorienterte, enkle grafar på 3, 4 og 5 former.
@@ -231,7 +231,7 @@ class ComparisonDesign(unittest.TestCase):
                     checkable.append(len(edges))
             self.assertEqual(min(connected), n - 1)
             self.assertEqual(min(checkable), n)
-        self.assertIn("ei open kjede", PROPS["7.321"])
+        self.assertIn("ei open kjede", PROPS["6.6431"])
 
     def test_open_chain_accepts_any_ratios_one_extra_edge_tests_all(self):
         for n in (3, 4, 5):
@@ -245,7 +245,7 @@ class ComparisonDesign(unittest.TestCase):
                     recovered = fit_network(other)
                     self.assertEqual(recovered[x] / recovered[y], ratio)
                     self.assertIsNone(fit_network(other + [(x, y, 2 * ratio)]))
-        self.assertIn("(6.616)", PROPS["7.321"])
+        self.assertIn("(6.615)", PROPS["6.6431"])
 
 
 def losses(u, v):
@@ -272,8 +272,8 @@ class Geometry(unittest.TestCase):
             ratios.append(tuple(weights[a] / weights[b] for a, b in ((0, 1), (1, 2), (0, 2))))
         self.assertEqual(ratios, [(2, 1, 2), (2, 2, 4)])
         self.assertTrue(all(b != 3 and c != 6 for _, b, c in ratios))
-        self.assertIn(r"\tfrac{1}{2}(v-u)^2+\tfrac{1}{2}(v+u)^2", PROPS["7.3301"])
-        self.assertIn(r"\beta=\ln 2", PROPS["7.3401"])
+        self.assertIn(r"\tfrac{1}{2}(v-u)^2+\tfrac{1}{2}(v+u)^2", PROPS["6.64401"])
+        self.assertIn(r"\beta=\ln 2", PROPS["6.64402"])
 
     def svg(self, prop):
         file = ROOT / "nettstad" / "illustrations" / FIGURES[prop]["file"]
@@ -284,7 +284,7 @@ class Geometry(unittest.TestCase):
 
     def test_geometry_of_the_two_plates(self):
         first = self.svg("5.1511")
-        pairs = self.svg("6.6151")
+        pairs = self.svg("6.6171")
         for group, delta in zip(first.findall(SVG + "g"), (48, -48, 0)):
             paths = [p for p in group.iter(SVG + "path") if p.get("stroke-width") == "5"]
             before, after = [tuple(map(int, re.findall(r"M(\d+) ", p.get("d")))) for p in paths]
@@ -403,7 +403,7 @@ def new_figure(address):
 class PlatesAndMessages(unittest.TestCase):
     def test_pairs_do_not_determine_the_whole(self):
         forms = []
-        for example in new_figure("1.2215").findall(SVG + "g"):
+        for example in new_figure("1.2211").findall(SVG + "g"):
             rows = []
             for row in example.findall(SVG + "g"):
                 holes = row.findall(SVG + "circle")
@@ -472,7 +472,7 @@ def calibration_sign(n, p):
 
 class ReadingTheExperiment(unittest.TestCase):
     def test_positions_and_resolution(self):
-        diagram = new_figure("7.3216")
+        diagram = new_figure("6.64316")
         upper, lower = [
             [(F(c.get("cx"))-180)/768 for c in row.findall(SVG+"circle")]
             for row in diagram.iter(SVG+"g") if row.get("id")]
@@ -483,7 +483,7 @@ class ReadingTheExperiment(unittest.TestCase):
             self.assertEqual(a+F(1,12), b-F(1,12))
             self.assertLess(a+F(1,13), b-F(1,13))
         self.assertEqual((lower[1]+lower[2])/2, F(1,2))
-        self.assertIn(r"6\varepsilon<a-b", PROPS["7.3216"])
+        self.assertIn(r"6\varepsilon<a-b", PROPS["6.64316"])
 
     def test_each_sequence_is_counted(self):
         for n in range(1, 7):
@@ -515,10 +515,10 @@ class ReadingTheExperiment(unittest.TestCase):
             self.assertEqual(doubled_error(n, F(1,3), F(2,3))/2, F(1,3))
         self.assertLess(calibration_sign(2, F(267949,10**6)), 0)
         self.assertGreater(calibration_sign(2, F(267950,10**6)), 0)
-        self.assertIn(r"2-\sqrt{3}", PROPS["7.32181"])
+        self.assertIn(r"2-\sqrt{3}", PROPS["6.643181"])
 
     def test_each_point_of_the_drawing_is_certified(self):
-        plot = new_figure("7.32183")
+        plot = new_figure("6.643183")
         points = list(plot.iter(SVG+"circle"))
         self.assertEqual(len(points), 12)
         joined = plot.find(".//"+SVG+"polyline").get("points").split()
@@ -534,7 +534,7 @@ class ReadingTheExperiment(unittest.TestCase):
             if previous is not None:
                 self.assertEqual(p > previous, n % 2 == 1)
             previous = p
-        self.assertIn("ein femdel", PROPS["7.32183"])
+        self.assertIn("ein femdel", PROPS["6.643183"])
 
     def test_turning_points_and_witnesses(self):
         for m,num,den in ((1,3,8), (2,17,50), (3,13,40), (4,5,16)):
@@ -637,7 +637,7 @@ class Valley(unittest.TestCase):
         self.assertEqual(mul(bt, mul(h, b)), unit)
         self.assertEqual(mul(b, bt), ((1,-1), (-1,2)))
         self.assertEqual(mul(h, mul(b, bt)), unit)
-        self.assertIn("matrise H", NOTES["prop-6-642"]["note"])
+        self.assertIn("matrise H", NOTES["prop-6-632"]["note"])
 
 
 class OneStep(unittest.TestCase):
@@ -711,7 +711,7 @@ class Wheel(unittest.TestCase):
 
     @staticmethod
     def panel(n):
-        root = new_figure("5.15225")
+        root = new_figure("5.15226")
         group = root.find(f"{SVG}g[@id='prover-{n}']")
         if group.find(SVG+"text").text != str(n):
             raise ValueError(n)
@@ -746,8 +746,8 @@ class Wheel(unittest.TestCase):
         for row in any_row:
             possibilities *= len(row)
         self.assertEqual(possibilities, 2**32)
-        self.assertIn("trettito", PROPS["5.15225"].lower())
-        self.assertIn("210", NOTES["prop-5-15226"]["sources"])
+        self.assertIn("trettito", PROPS["5.15226"].lower())
+        self.assertIn("210", NOTES["prop-5-15227"]["sources"])
 
     def test_three_marks(self):
         def count(rows, ordered):
@@ -797,7 +797,7 @@ class Wheel(unittest.TestCase):
 
 
 class Givers(unittest.TestCase):
-    """Prøv 6.7044–6.7046 utan å bruke grensene til å lage fordelingar."""
+    """Prøv 6.7045–6.7047 utan å bruke grensene til å lage fordelingar."""
 
     @staticmethod
     def partitions(m, n):
@@ -888,21 +888,21 @@ class Givers(unittest.TestCase):
                 a = q*(1-r)/2
                 W = ((a, F(1,2)-a), (F(1,4), F(1,4)))
                 self.assertEqual(self.intervals(w, W, own), (True, r, 1))
-        self.assertIn("begge", PROPS["6.70432"])
-        self.assertIn("Kvar verdi", PROPS["6.7046"])
-        self.assertEqual(NOTES["prop-6-7046"]["sources"], ["208","209"])
+        self.assertIn("båe", PROPS["6.70442"])
+        self.assertIn("Kvar verdi", PROPS["6.7047"])
+        self.assertEqual(NOTES["prop-6-7047"]["sources"], ["208","209"])
 
 
 class Attribution(unittest.TestCase):
     def test_ingression_and_choice_models_have_separate_sources(self):
         sources = {s["id"]: s for s in CAT["sources"]}
         self.assertIn("10.3390/philosophies11050161", sources["180"]["url"])
-        self.assertIn("180", NOTES["prop-2-003"]["sources"])
+        self.assertIn("180", NOTES["prop-2-002"]["sources"])
         self.assertIn("180", NOTES["prop-6-614"]["sources"])
-        self.assertEqual(set(NOTES["prop-6-615"]["sources"]), {"170", "186"})
+        self.assertEqual(set(NOTES["prop-6-617"]["sources"]), {"170", "186"})
         self.assertIn("Bradley", sources["186"]["citation"])
         self.assertIn("181", NOTES["prop-5-151"]["sources"])
-        self.assertIn("183", PROPS["2.00221"])
+        self.assertIn("183", PROPS["2.0012"])
 
     def test_twelve_earlier_predictions_still_addressable(self):
         remarks = (ROOT / "tekst/merknader.tex").read_text(encoding="utf-8")

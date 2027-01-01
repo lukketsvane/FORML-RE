@@ -41,7 +41,7 @@ theorem last (f : Rows d → Option (Fin k) → Bool) (p : Fits (splitRows d) f)
   intro e
   exact Bool.false_ne_true (x.symm.trans ((congrFun e none).trans y))
 
---@ 5.15223 | P | For kvar av dei opphavlege rekkjene som me kløyver i to, prøver me begge halvdelane i éi stilling til. Dette skil alle rekkjene, også etter ei vilkårleg utfylling.
+--@ 5.15224 | P | For kvar av dei opphavlege rekkjene som me kløyver i to, prøver me båe halvdelane i éi stilling til. Dette skil alle rekkjene, også etter ei vilkårleg utfylling.
 theorem distinct : Forces (splitRows d) (2^k + d.card) := by
   intro f p
   have inj : Function.Injective f := by
@@ -87,7 +87,7 @@ theorem price : cost (splitRows d) = (2^k+d.card)*k + 2*d.card := by
   simp only [sum_const,nsmul_eq_mul,Nat.cast_id,card_univ,words,Fintype.card_coe]
   ring
 
---@ 5.15223 | P | Med n lik to i k-te potens pluss l, der l er mellom null og to i k-te, finst det ei prøve med n gonger k pluss to gonger l svar som krev n ulike meldingar.
+--@ 5.15224 | P | Med n lik to i k-te potens pluss l, der l er mellom null og to i k-te, finst det ei prøve med n gonger k pluss to gonger l svar som krev n ulike meldingar.
 theorem exhibit (j l : ℕ) (h : l ≤ 2^j) :
     ∃ a : Finset (Word j), Forces (splitRows a) (2^j+l) ∧
       cost (splitRows a) = (2^j+l)*j + 2*l := by

@@ -80,7 +80,7 @@ theorem split_axes {Z : I → I → ℝ} {r c : I → ℝ} {B : I → K → ℝ}
       rw [dead,mul_zero]
     · rw [mul_inv_cancel₀ q,one_mul]
 
---@ 6.7043 6.7044 | P | Når me set av det kvar skal halde att, er det nok å få den samla vekta fram til kvar mottakar. Me kan så dele ho på dei einskilde måla hans i nøyaktig dei delane det er rom for.
+--@ 6.7044 6.7045 | P | Når me set av det kvar skal halde att, er det nok å få den samla vekta fram til kvar mottakar. Me kan så dele ho på dei einskilde måla hans i nøyaktig dei delane det er rom for.
 theorem route (s : Setting I K) (v : Outcome I K) (t : ℝ) :
     Realised s v t ↔ Left (both s v) (cap s v) t := by
   rw [accounting]
@@ -108,7 +108,7 @@ theorem route (s : Setting I K) (v : Outcome I K) (t : ℝ) :
       rw [col,inbox]
       ring
 
---@ 6.7045 6.7046 | P | Nøyaktig intervall for den samla vekta som må, eller kan, ha skift eigar i eitt ledd. Både endepunkta og alle mellomverdiane som oppfyller grensene, kan realiserast med omsorgsvektene i likninga.
+--@ 6.7046 6.7047 | P | Nøyaktig intervall for den samla vekta som må, eller kan, ha skift eigar i eitt ledd. Både endepunkta og alle mellomverdiane som oppfyller grensene, kan realiserast med omsorgsvektene i likninga.
 theorem possible (s : Setting I K) (v : Outcome I K) (t : ℝ) :
     Realised s v t ↔ Limits (both s v) (cap s v) t := by
   refine (route s v t).trans (diagonal ?_ ?_ (cap_nonneg _ _) ?_)

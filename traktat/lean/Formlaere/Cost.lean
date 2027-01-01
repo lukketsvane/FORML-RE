@@ -59,7 +59,7 @@ theorem pack {A : Type} {Z : Finset A} {u v : A → ℕ} {n b q c : ℕ}
   rw [← add_mul] at z
   exact Nat.le_of_mul_le_mul_right z (Nat.pow_pos (by decide))
 
---@ 5.15223 | P | Kven som helst kan velje forsøk, også etter tidlegare svar. Tvingar dei registrerte svara fram minst n meldingar, krev dei for kvart heiltal q minst n gonger (q + 1) forsøk med frådrag av to i q-te potens.
+--@ 5.15224 | P | Kven som helst kan velje forsøk, også etter tidlegare svar. Tvingar dei registrerte svara fram minst n meldingar, krev dei for kvart heiltal q minst n gonger (q + 1) forsøk med frådrag av to i q-te potens.
 theorem lower {n : ℕ} (p : Forces t n) (q : ℕ) :
     n * (q+1) ≤ cost t + 2^q := by
   obtain ⟨g,fits,m⟩ := smallest t

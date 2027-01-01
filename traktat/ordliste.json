@@ -8,7 +8,7 @@
       "propositions": [
         "3.1",
         "3.123",
-        "3.41"
+        "3.31"
       ],
       "sources": [
         "3"
@@ -22,7 +22,7 @@
     {
       "id": "affordanse",
       "term": "Affordanse",
-      "definition": "Ei handlingsmoglegheit i forholdet mellom omgjevnadene og evnene til ein organisme. Ei flate kan til dømes bere ein lett kropp og gje etter under ein tung; kva ho tilbyr, avheng av begge.",
+      "definition": "Ei handlingsmoglegheit i forholdet mellom omgjevnadene og evnene til ein organisme. Ei flate kan til dømes bere ein lett kropp og gje etter under ein tung; kva ho tilbyr, avheng av båe.",
       "propositions": [
         "2.14",
         "2.2"
@@ -66,7 +66,7 @@
         "Dynamiske system",
         "Nevrovitskap"
       ],
-      "connection": "Eit stabilt mønster kan vere både ei form som går att, og ei regulering som finn tilbake etter forstyrring; dalbiletet lèt teksten samanlikne desse skalaene."
+      "connection": "Eit stabilt mønster kan vere både ei form som går att, og ei regulering som finn attende etter forstyrring; dalbiletet lèt teksten samanlikne desse skalaene."
     },
     {
       "id": "bayesiansk-inferens",
@@ -160,8 +160,8 @@
       "definition": "Ein familie sannsynsfordelingar der parameterane vektar faste statistiske storleikar i ein eksponent, med ein normaliseringsfaktor som avheng av parameterane.",
       "propositions": [
         "6.6",
-        "6.643",
-        "6.644",
+        "6.633",
+        "6.634",
         "6.711"
       ],
       "sources": [
@@ -215,7 +215,7 @@
         "Evolusjonsbiologi",
         "Fleirskalasystem"
       ],
-      "definition": "Overgangar der tidlegare sjølvstendige einingar vert delar av ei ny biologisk eining som seleksjon kan verke på, som når encella organismar inngår i eit fleircella individ.",
+      "definition": "Overgangar der tidlegare sjølvstendige einingar vert delar av ei ny biologisk eining som seleksjon kan verke på, som når eincella organismar inngår i eit fleircella individ.",
       "connection": "Frå celle til vev og organisme går spørsmålet frå mange lokale reguleringar til eit felles hald; teksten les den nye sjølvhaldne hinna som ei ny avgrensing i det same opplevingsfeltet.",
       "propositions": [
         "6.12",
@@ -241,7 +241,7 @@
         "Teoretisk nevrovitskap",
         "Informasjonsteori"
       ],
-      "connection": "I 5.1104 gjeld prediksjonsfeilen kor godt modellen forklarer det observerte, ikkje kor nær utfallet ligg målet."
+      "connection": "I 5.1104 gjeld prediksjonsfeilen kor godt modellen forklarar det observerte, ikkje kor nær utfallet ligg målet."
     },
     {
       "id": "generativ-modell",
@@ -270,11 +270,11 @@
       "definition": "Ei sannsynsfordeling der kvar grunnvekt vert multiplisert med ein eksponentialfaktor som er størst ved lågast energi eller kostnad. Ein felles faktor gjer summen av sannsyna lik 1.",
       "connection": "I 6.6 gjev den dimensjonslause seleksjonsstyrken β utslaget av ein skilnad i vurdering på vala. Når kvart val kan få fleire utfall, treng me også ei fordeling av desse.",
       "propositions": [
-        "5.7031",
+        "5.7041",
         "6.6",
         "6.61",
-        "6.62",
-        "6.63"
+        "6.618",
+        "6.62"
       ],
       "sources": [
         "110",
@@ -298,7 +298,7 @@
         "Matematisk optimering",
         "Fysikk"
       ],
-      "connection": "Landskapsbiletet knyter optimering til regulering; i eit konkret formrom må ein først avgjere kva avstand, retning og tillatne steg tyder."
+      "connection": "Landskapsbiletet knyter optimering til regulering; i eit konkret formrom må ein fyrst avgjere kva avstand, retning og tillatne steg tyder."
     },
     {
       "id": "homeostase-allostase",
@@ -311,8 +311,8 @@
       "definition": "Homeostase er regulering som held viktige indre tilstandar innanfor levelege grenser. Allostase framhevar at regulering òg kan førebu venta behov og samordne fleire prosessar på førehand.",
       "connection": "Behov, føreseiing og handling møtest i ei regulering som både svarar på og førebur det som kjem; for eit sjølv les teksten dette innanfrå som at noko har noko å seie.",
       "propositions": [
-        "5.14",
         "5.113",
+        "5.14",
         "5.203"
       ],
       "sources": [
@@ -344,12 +344,12 @@
         "Sinnsfilosofi"
       ],
       "definition": "Framlegget hjå Michael Levin om at eit mønster frå eit ordna rom av moglegheiter kan få verknad gjennom ein fysisk kropp. Mønsteret kan sjølv vere ein agent.",
-      "connection": "Læra skil spørsmålet om kvar mønsteret kjem frå, frå spørsmålet om kva som kan bere det. Ei prøve av det siste avgjer ikkje åleine det første.",
+      "connection": "Læra skil spørsmålet om kvar mønsteret kjem frå, frå spørsmålet om kva som kan bere det. Ei prøve av det siste avgjer ikkje åleine det fyrste.",
       "propositions": [
-        "1.2223",
-        "2.003",
-        "4.002",
-        "2.0031"
+        "1.2224",
+        "2.002",
+        "2.0021",
+        "4.002"
       ],
       "sources": [
         "180",
@@ -361,8 +361,8 @@
       "term": "Kanalisering",
       "definition": "I utviklingsbiologi: at utviklinga endar i om lag same resultat trass i variasjon i gen eller miljø. Waddington brukte omgrepet om kor robuste utviklingsforløp er mot forstyrringar.",
       "propositions": [
-        "3.2",
-        "3.1214"
+        "3.1214",
+        "3.2"
       ],
       "sources": [
         "8"
@@ -371,12 +371,12 @@
         "Utviklingsbiologi",
         "Dynamiske system"
       ],
-      "connection": "Det robuste utviklingsforløpet møter formhistoria i biletet av dalveggar: forstyrringar kan endre eit forløp utan å endre mønsteret det vender tilbake til."
+      "connection": "Det robuste utviklingsforløpet møter formhistoria i biletet av dalveggar: forstyrringar kan endre eit forløp utan å endre mønsteret det vender attende til."
     },
     {
       "id": "kl-divergens",
       "term": "KL-divergens",
-      "definition": "Eit retningsavhengig mål på skilnaden mellom to sannsynsfordelingar. Verdien er null når fordelingane er like, men å byte om rekkjefølgja kan gje ein annan verdi.",
+      "definition": "Eit retningsavhengig mål på skilnaden mellom to sannsynsfordelingar. Verdien er null når fordelingane er like. Er dei ulike, kan det å byte om rekkjefølgja gje ein annan verdi.",
       "propositions": [
         "6.6011"
       ],
@@ -399,7 +399,7 @@
       "definition": "At liknande trekk utviklar seg uavhengig i ulike utviklingslinjer. Likskap i resultatet kan oppstå gjennom ulike genetiske eller utviklingsmessige mekanismar.",
       "connection": "Uavhengige tradisjonar som nærmar seg liknande former, gjev teksten ein parallell til biologisk konvergens; felles resultat kan vise felles vilkår sjølv når vegane fram er ulike.",
       "propositions": [
-        "3.41"
+        "3.31"
       ],
       "sources": [
         "117"
@@ -465,8 +465,8 @@
       "definition": "Ein metode som korrigerer aksepten av føreslåtte steg slik at ei fastsett sannsynsfordeling vert invariant. Korreksjonen tek omsyn til både grunnvekta og sannsynet for motsett forslag.",
       "propositions": [
         "5.7",
-        "5.702",
-        "5.7031",
+        "5.703",
+        "5.7041",
         "6.62",
         "6.621"
       ],
@@ -478,7 +478,7 @@
         "Sannsynsteori",
         "Statistikk"
       ],
-      "connection": "Regelen gjev ei fordeling av godtekne steg. Kva som hender etter eit val, er ei eiga sak. Likevekta i skissa kan brytast i arbeidet."
+      "connection": "Regelen gjev likevekt mellom vala. Det som vert til, kan vere noko anna enn det valde (5.704), og då treng ikkje likevekta halde."
     },
     {
       "id": "morforom",
@@ -506,7 +506,7 @@
       "propositions": [
         "5.1",
         "5.112",
-        "6.122"
+        "6.123"
       ],
       "sources": [
         "4",
@@ -584,7 +584,7 @@
       "connection": "Trykk som strir mot kvarandre, gjer formgjeving til ei avveging mellom fleire mål; Paretoomgrepet skil mellom sjølve kompromisset og spørsmålet om det framleis kan betrast.",
       "propositions": [
         "2.122",
-        "2.1221",
+        "2.1222",
         "5.11042",
         "6.72"
       ],
@@ -601,13 +601,13 @@
         "Statistikk"
       ],
       "definition": "To alternativ vert stilte til val om gongen. I Bradley–Terry-modellen er forholdet mellom valsannsyna lik forholdet mellom to positive skårar.",
-      "connection": "I dei tre opningane er det ein sams skilnad i vurdering me leitar etter når både kroppen og vilkåra for å velje kan skifte.",
+      "connection": "I dei tre opningane er det ei sams vurdering me leitar etter når både kroppen og vilkåra for å velje kan skifte.",
       "propositions": [
         "6.6141",
         "6.615",
-        "6.616",
-        "7.3201",
-        "7.321"
+        "6.617",
+        "6.64301",
+        "6.6431"
       ],
       "sources": [
         "170",
@@ -642,10 +642,10 @@
       "definition": "Det ein reguleringsprosess held nær eit mål ved å motverke forstyrringar. For å leite etter den regulerte storleiken kan me endre vilkåra kvar for seg og sjå kva systemet gjer for å halde han.",
       "connection": "I ei opning kan same kant flyttast for å halde breidda eller midten. Me må kjenne rørsla til den andre kanten for å skilje svara.",
       "propositions": [
-        "5.011",
+        "5.012",
         "5.11",
         "5.151",
-        "7.3301"
+        "6.64401"
       ],
       "sources": [
         "4",
@@ -664,8 +664,8 @@
       "connection": "Kanalisering i utvikling og feilretting mellom kompetente delar møtest i spørsmålet om kva som vert halde gjennom endring; robustheita gjeld alltid bestemte funksjonar og forstyrringar.",
       "propositions": [
         "3.2",
-        "6.131",
-        "6.1311"
+        "6.13",
+        "6.131"
       ],
       "sources": [
         "116"
@@ -696,7 +696,7 @@
         "Sannsynsteori"
       ],
       "definition": "Den største skilnaden mellom sannsyna to fordelingar gjev den same hendinga. For endeleg mange utfall er han halve summen av dei absolutte skilnadene i sannsyn.",
-      "connection": "I 6.7402 gjeld avstanden kor stor del av innverknaden som endar hjå ulike agentar når me følgjer omsorga heilt fram.",
+      "connection": "I 6.7402 gjeld avstanden kor stor del av vekta som endar hjå ulike agentar når me følgjer omsorga heilt fram.",
       "propositions": [
         "6.7311",
         "6.7402",
@@ -722,7 +722,7 @@
         "Valteori",
         "Statistikk"
       ],
-      "connection": "I 6.613 må vurderingane, styrken og forholdet mellom grunnvektene stå fast. Ein kan prøve desse vilkåra kvar for seg."
+      "connection": "Etter 6.613 kan eit nytt alternativ berre endre grunnvektene. Står forholdet mellom dei fast, gjeld valaksiomet, og då kan det prøvast."
     },
     {
       "id": "variasjonell-inferens",
@@ -732,7 +732,7 @@
         "Maskinlæring",
         "Nevrovitskap"
       ],
-      "definition": "Å erstatte ei vanskeleg utreknbar sannsynsfordeling med ei enklare tilnærming, vald ved optimering. I vanleg variasjonell inferens vert KL-divergensen frå tilnærminga til den ønskte fordelinga minimert.",
+      "definition": "Å erstatte ei vanskeleg utreknbar sannsynsfordeling med ei enklare tilnærming, vald ved optimering. I vanleg variasjonell inferens vert KL-divergensen mellom tilnærminga og den ønskte fordelinga minimert, rekna i den rekkjefølgja.",
       "connection": "Optimering av ein modell og navigasjon i eit landskap får eit felles matematisk språk; her er det sannsynsfordelinga som vert tilpassa, medan formgjeving også endrar det modellen handlar om.",
       "propositions": [
         "5.1104"

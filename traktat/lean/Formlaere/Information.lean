@@ -31,7 +31,7 @@ theorem agrees {p : X → ℝ} (hp : ∀ i, 0 < p i) : KL p p = 0 := by
   intro i _
   rw [div_self (hp i).ne',log_one,mul_zero]
 
---@ 5.11041 | P | Variasjonell fri energi er overraskinga pluss KL-avviket til den vilkårlege fordelinga. Her er p den vilkårlege fordelinga og z sannsynet for observasjonen.
+--@ 5.11041 | P | Variasjonell fri energi er overraskinga pluss KL-avviket til den vilkårsbundne fordelinga. Her er p den vilkårsbundne fordelinga og z sannsynet for observasjonen.
 theorem split_free {q p : X → ℝ} {z : ℝ} (hq : ∀ i, 0 < q i) (hp : ∀ i, 0 < p i)
     (oneq : ∑ i, q i = 1) (hz : 0 < z) :
     KL q (fun i => z*p i) = KL q p - log z := by
@@ -52,7 +52,7 @@ theorem surprise {q p : X → ℝ} {z : ℝ} (hq : ∀ i, 0 < q i) (hp : ∀ i, 
   rw [split_free hq hp oneq hz]
   linarith [nonnegative hq hp oneq onep]
 
---@ 5.11041 5.142 6.713 | D | Same nøyaktige føreseiing med vilkårleg stor venta skade. Avvika vert rekna med ulike funksjonar av utfallet.
+--@ 5.11041 6.713 | D | Same nøyaktige føreseiing med vilkårleg stor venta skade. Avvika vert rekna med ulike funksjonar av utfallet.
 theorem loss (a : ℝ) :
     ∃ p : Bool → ℝ, (∀ i, 0 < p i) ∧ (∑ i, p i) = 1 ∧ KL p p = 0 ∧
       ∑ i, p i*a = a := by
@@ -65,7 +65,7 @@ theorem loss (a : ℝ) :
 'I' og 'E' står for dei to målte verdiane, 'B' for verdien på grensa. -/
 def Blanket (joint a b z : ℝ) := joint * z = a*b
 
---@ 5.115 | M | Gjeve positiv masse for grensetilstanden er den einskilde faktoriseringa av vilkårlege sannsyn ekvivalent med produktforma. Statistisk faktorisering gjev i seg sjølv inga tidsretning.
+--@ 5.115 | M | Gjeve positiv masse for grensetilstanden er den einskilde faktoriseringa av vilkårsbundne sannsyn ekvivalent med produktforma. Statistisk faktorisering gjev i seg sjølv inga tidsretning.
 theorem conditional {joint a b z : ℝ} (hz : 0 < z) :
     Blanket joint a b z ↔ joint/z = (a/z)*(b/z) := by
   unfold Blanket

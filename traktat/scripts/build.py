@@ -17,7 +17,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 from content import load_document, input_manifest, manifest_hash, proposition_partition
-from render_latex import FacingRenderer, Renderer, print_figure_path
+from render_latex import FacingRenderer, Renderer, WORDS, print_figure_path
 from translation import FOLDER as ENGLISH, load_translation, translate_figure
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +26,8 @@ PDF = ROOT / "pdf"
 DIST = ROOT / "nettstad" / "dist"
 JOINED = "formlaere-samla.pdf"
 TRANSLATED = ("formlaere-en", "formlaere-en-notes", "formlaere-parallell")
+JOINED_ENGLISH = "formlaere-en-samla.pdf"
+ENGLISH_PRINTS = (*(stem + ".pdf" for stem in TRANSLATED), JOINED_ENGLISH)
 
 
 def translated(doc: dict) -> bool:
@@ -168,7 +170,8 @@ def merge_print(main: Path, apparatus: Path, destination: Path, doc: dict) -> di
     from pypdf.generic import (ArrayObject, BooleanObject, DictionaryObject, FloatObject, NameObject,
                                NullObject, NumberObject, TextStringObject)
 
-    volumes = {"formlaere.pdf": PdfReader(main), "merknader.pdf": PdfReader(apparatus)}
+    words, language = (WORDS["en"], "en-GB") if doc.get("language") == "en" else (WORDS["nn"], "nn-NO")
+    volumes = {main.name: PdfReader(main), apparatus.name: PdfReader(apparatus)}
     named = {name: reader.named_destinations for name, reader in volumes.items()}
     writer, first, marks = PdfWriter(), {}, {}
     for name, reader in volumes.items():
@@ -217,7 +220,7 @@ def merge_print(main: Path, apparatus: Path, destination: Path, doc: dict) -> di
     addresses = {}
     for name in volumes:
         for key in named[name]:
-            title = key if name == "formlaere.pdf" or key not in named["formlaere.pdf"] else "m-" + key
+            title = key if name == main.name or key not in named[main.name] else "m-" + key
             addresses[title] = place(name, key)
     names = ArrayObject()
     for title in sorted(addresses, key=lambda value: TextStringObject(value).get_original_bytes()):
@@ -231,9 +234,9 @@ def merge_print(main: Path, apparatus: Path, destination: Path, doc: dict) -> di
             else:
                 page_number = first[name] + volumes[name].get_destination_page_number(item)
                 latest = writer.add_outline_item(item.title, page_number, parent=parent)
-    outline("formlaere.pdf", volumes["formlaere.pdf"].outline)
-    companion = writer.add_outline_item("Merknader til " + doc["title"], first["merknader.pdf"])
-    outline("merknader.pdf", volumes["merknader.pdf"].outline, companion)
+    outline(main.name, volumes[main.name].outline)
+    companion = writer.add_outline_item(words["companion"] + doc["title"], first[apparatus.name])
+    outline(apparatus.name, volumes[apparatus.name].outline, companion)
 
     def numbering(prefix: str | None = None) -> DictionaryObject:
         style = DictionaryObject({NameObject("/S"): NameObject("/D"), NameObject("/St"): NumberObject(1)})
@@ -241,13 +244,13 @@ def merge_print(main: Path, apparatus: Path, destination: Path, doc: dict) -> di
             style[NameObject("/P")] = TextStringObject(prefix)
         return style
     writer._root_object.update({
-        NameObject("/Lang"): TextStringObject("nn-NO"),
+        NameObject("/Lang"): TextStringObject(language),
         NameObject("/Names"): DictionaryObject({NameObject("/Dests"): DictionaryObject({NameObject("/Names"): names})}),
         NameObject("/PageLabels"): DictionaryObject({NameObject("/Nums"): ArrayObject([
-            NumberObject(0), numbering(), NumberObject(first["merknader.pdf"]), numbering("M ")])}),
+            NumberObject(0), numbering(), NumberObject(first[apparatus.name]), numbering(words["companion"][0] + " ")])}),
         NameObject("/ViewerPreferences"): DictionaryObject({NameObject("/DisplayDocTitle"): BooleanObject(True)}),
     })
-    writer.add_metadata({"/Title": doc["title"] + " · med merknader", "/Author": doc["author"],
+    writer.add_metadata({"/Title": doc["title"] + words["joined"], "/Author": doc["author"],
                          "/Subject": "SourceHash: " + doc["sourceHash"],
                          "/Producer": "Formlære · XeLaTeX, pypdf"})
     writer.write(destination)
@@ -325,7 +328,7 @@ def package_latex(work: Path, figures: list[Path], bundle: Path, mathematics: di
             archive.writestr(info, path.read_bytes())
         # Carry the editable manuscript and its shared catalogs with the ready-to-compile edition.
         for name in ("tekst/formlaere.tex", "tekst/foreord.tex", "tekst/merknader.tex", "tekst/etterord.tex", "kjelder.json", "ordliste.json", "figurar.json", "edition.json", "layout/authoring.tex",
-                     *(ENGLISH + "/" + name for name in ("formlaere.tex", "foreword.tex", "afterword.tex", "apparat.json"))):
+                     *(ENGLISH + "/" + name for name in ("formlaere.tex", "foreword.tex", "afterword.tex", "notes.tex", "apparat.json"))):
             path = ROOT / name
             if path.is_file():
                 info = zipfile.ZipInfo("source/" + name, date_time=(2000, 1, 1, 0, 0, 0))
@@ -392,6 +395,8 @@ def build_pdf(doc: dict) -> None:
         if english:
             verify_print_links(work / "formlaere-en.pdf", work / "formlaere-en-notes.pdf", doc)
         quality["joined"] = merge_print(work / "formlaere.pdf", work / "merknader.pdf", work / JOINED, doc)
+        if english:
+            quality["english"]["joined"] = merge_print(work / "formlaere-en.pdf", work / "formlaere-en-notes.pdf", work / JOINED_ENGLISH, english)
         layout_assets += [notes_tex, work / "merknader.pdf", work / "formlaere.pdf"]
     else:
         quality = compile_text("formlaere", doc)
@@ -402,8 +407,8 @@ def build_pdf(doc: dict) -> None:
             shutil.copyfile(work / "merknader.pdf", stage / "merknader.pdf")
             shutil.copyfile(work / JOINED, stage / JOINED)
         if english:
-            for stem in TRANSLATED:
-                shutil.copyfile(work / (stem + ".pdf"), stage / (stem + ".pdf"))
+            for name in ENGLISH_PRINTS:
+                shutil.copyfile(work / name, stage / name)
         bundle = stage / "formlaere-latex.zip"
         package_latex(work, figures + layout_assets, bundle, doc.get("mathematics", {}))
         inputs = require_current_source(doc)
@@ -412,7 +417,7 @@ def build_pdf(doc: dict) -> None:
             outputs["merknader.pdf"] = digest(stage / "merknader.pdf")
             outputs[JOINED] = digest(stage / JOINED)
         if english:
-            outputs.update({stem + ".pdf": digest(stage / (stem + ".pdf")) for stem in TRANSLATED})
+            outputs.update({name: digest(stage / name) for name in ENGLISH_PRINTS})
         manifest = {"schemaVersion": 1, "sourceHash": doc["sourceHash"], "inputs": inputs,
                     "outputs": outputs,
                     "quality": quality, "engine": "XeLaTeX", "mathematics": doc.get("mathematics", {})}
@@ -436,7 +441,7 @@ def require_fresh_pdf(doc: dict) -> dict:
     if doc.get("traktatform"):
         expected_outputs |= {"merknader.pdf", JOINED}
     if translated(doc):
-        expected_outputs |= {stem + ".pdf" for stem in TRANSLATED}
+        expected_outputs |= set(ENGLISH_PRINTS)
     if set(manifest.get("outputs", {})) != expected_outputs:
         raise ValueError("Print release must contain the PDF and portable LaTeX bundle")
     for filename, expected in manifest["outputs"].items():
@@ -510,7 +515,7 @@ def page(template: str, doc: dict, resource: bool = False) -> str:
         notes = '<a href="/traktat/merknader.pdf" type="application/pdf">Merknader</a>'
         title = '<a href="/traktat/' + JOINED + '" type="application/pdf">formlære</a>'
         if translated(doc):
-            notes += ' <a href="/traktat/formlaere-en.pdf" hreflang="en" lang="en" type="application/pdf">English</a>'
+            notes += ' <a href="/traktat/' + JOINED_ENGLISH + '" hreflang="en" lang="en" type="application/pdf">English</a>'
         clean, n = re.subn(r'<a href="/kortversjon/"[^>]*>tl;dr</a>', title + ' ' + notes, template)
         if n != 1:
             raise ValueError("Reader edition link missing")
@@ -602,6 +607,8 @@ def build_web(doc: dict) -> None:
         if doc.get("traktatform"):
             precache = [item for item in precache if item not in {"/kort/", "/kortversjon/", "/kortversjon.css"}]
             precache += ["/traktat/merknader.pdf", "/traktat/" + JOINED]
+            if translated(doc):
+                precache.append("/traktat/" + JOINED_ENGLISH)
         worker = (pwa / "service-worker.template.js").read_text(encoding="utf-8")
         worker = worker.replace("__SOURCE_HASH__", doc["sourceHash"]).replace("__PRECACHE_ASSETS__", json.dumps(precache))
         (stage / "service-worker.js").write_text(worker, encoding="utf-8")

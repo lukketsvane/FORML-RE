@@ -29,7 +29,7 @@ def Residual (S : T → U → Prop) (Q : F → U → Prop) (f : F) (k : U) : Pro
 def Compatible (S : T → U → Prop) (Q : F → U → Prop) (D : U → Prop) : Prop :=
   (∀ t k, S t k → ¬ D k) ∧ (∀ f, ∃ k, Q f k ∧ D k)
 
---@ 7.1114 | M | Prøvesvara svarar nøyaktig til kandidatane og krava frå kvar mislukka prøve.
+--@ 7.1124 | M | Prøvesvara svarar nøyaktig til kandidatane og krava frå kvar mislukka prøve.
 theorem compatible_iff (S : T → U → Prop) (Q : F → U → Prop)
     (D : U → Prop) :
     Compatible S Q D ↔ Admissible (Candidate S) (Residual S Q) D := by
@@ -50,7 +50,7 @@ theorem compatible_iff (S : T → U → Prop) (Q : F → U → Prop)
       exact ⟨k, he.1, hd⟩
 
 /-- Consistency needs at least one surviving candidate in each failed trial. -/
---@ 7.1115 | M | Ei sams sviktmengd finst akkurat når kvar mislukka prøve har minst éin kandidat att.
+--@ 7.1125 | M | Ei sams sviktmengd finst akkurat når kvar mislukka prøve har minst éin kandidat att.
 theorem feasible_iff (C : U → Prop) (E : F → U → Prop)
     (within : ∀ f k, E f k → C k) :
     (∃ D, Admissible C E D) ↔ (∀ f, ∃ k, E f k) := by
@@ -63,7 +63,7 @@ theorem feasible_iff (C : U → Prop) (E : F → U → Prop)
       obtain ⟨k, he⟩ := h f
       exact ⟨k, he, within f k he⟩⟩
 
---@ 7.1115 | M | Prøvesvara kan kome frå modellen akkurat når alle restkrava er ikkje-tomme.
+--@ 7.1125 | M | Prøvesvara kan kome frå modellen akkurat når alle restkrava er ikkje-tomme.
 theorem transcript_feasible_iff (S : T → U → Prop) (Q : F → U → Prop) :
     (∃ D, Compatible S Q D) ↔ (∀ f, ∃ k, Q f k ∧ Candidate S k) := by
   constructor
@@ -76,7 +76,7 @@ theorem transcript_feasible_iff (S : T → U → Prop) (Q : F → U → Prop) :
     exact ⟨D, (compatible_iff S Q D).2 hd⟩
 
 /-- In a consistent transcript every surviving candidate is possible. -/
---@ 7.1116 | M | Ved foreinlege svar kan akkurat dei attverande kandidatane ha svikta.
+--@ 7.1126 | M | Ved foreinlege svar kan akkurat dei attverande kandidatane ha svikta.
 theorem possible_iff (C : U → Prop) (E : F → U → Prop)
     (within : ∀ f k, E f k → C k) (nonempty : ∀ f, ∃ k, E f k)
     (i : U) :
@@ -103,7 +103,7 @@ theorem omit_candidate (C : U → Prop) (E : F → U → Prop)
     exact ⟨k, he, within f k he, hne⟩
 
 /-- A condition is forced exactly when a residual failure clause is its singleton. -/
---@ 7.1116 | M | Eit vilkår må ha svikta akkurat når det står åleine i eit restkrav.
+--@ 7.1126 | M | Eit vilkår må ha svikta akkurat når det står åleine i eit restkrav.
 theorem forced_iff (C : U → Prop) (E : F → U → Prop)
     (within : ∀ f k, E f k → C k) (nonempty : ∀ f, ∃ k, E f k)
     (i : U) :
@@ -144,7 +144,7 @@ theorem fault_nonempty (C : U → Prop) (E : F → U → Prop)
   exact ⟨k, hd⟩
 
 /-- A failure wholly excluded by successful trials refutes the ideal model. -/
---@ 7.1115 | M | Ei mislukka prøve der alle vilkåra er utelukka av vellykka prøver, fell utanfor modellen.
+--@ 7.1125 | M | Ei mislukka prøve der alle vilkåra er utelukka av vellykka prøver, fell utanfor modellen.
 theorem covered_failure_refutes (S : T → U → Prop) (Q : F → U → Prop)
     (f : F) (covered : ∀ k, Q f k → ∃ t, S t k) :
     ¬ ∃ D, Compatible S Q D := by
@@ -162,7 +162,7 @@ def Fails (Q D : U → Prop) : Prop :=
   ∃ k, Q k ∧ D k
 
 /-- A new trial can fail exactly when it leaves some candidate uncorrected. -/
---@ 7.1118 | M | Ei ny prøve kan mislukkast akkurat når ho lèt minst éin kandidat stå urørt.
+--@ 7.1128 | M | Ei ny prøve kan mislukkast akkurat når ho lèt minst éin kandidat stå urørt.
 theorem failure_possible_iff (C : U → Prop) (E : F → U → Prop)
     (within : ∀ f k, E f k → C k) (nonempty : ∀ f, ∃ k, E f k)
     (Q : U → Prop) :
@@ -178,7 +178,7 @@ theorem failure_possible_iff (C : U → Prop) (E : F → U → Prop)
 
 /-- A new trial can move exactly when every old failed trial has a candidate
 outside the conditions the new trial leaves uncorrected. -/
---@ 7.1118 | M | Ei ny prøve kan gje rørsle akkurat når ho rettar minst éin kandidat frå kvart gammalt restkrav.
+--@ 7.1128 | M | Ei ny prøve kan gje rørsle akkurat når ho rettar minst éin kandidat frå kvart gammalt restkrav.
 theorem movement_possible_iff (C : U → Prop) (E : F → U → Prop)
     (within : ∀ f k, E f k → C k) (Q : U → Prop) :
     (∃ D, Admissible C E D ∧ Moves Q D) ↔
@@ -199,7 +199,7 @@ theorem movement_possible_iff (C : U → Prop) (E : F → U → Prop)
       exact hk.2 hq
 
 /-- Both answers remain possible exactly under the two explicit conditions. -/
---@ 7.1118 | M | Ei ny prøve skil sams forklaringar akkurat når både rørsle og vidare svikt står opne.
+--@ 7.1128 | M | Ei ny prøve skil sams forklaringar akkurat når både rørsle og vidare svikt står opne.
 theorem informative_iff (C : U → Prop) (E : F → U → Prop)
     (within : ∀ f k, E f k → C k) (nonempty : ∀ f, ∃ k, E f k)
     (Q : U → Prop) :

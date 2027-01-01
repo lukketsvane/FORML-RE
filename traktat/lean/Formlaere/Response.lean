@@ -46,7 +46,7 @@ theorem norm_relation (hm : ∀ x, 0 < μ x) (f : X → ℝ) (t : ℝ) :
   intro i _
   rw [prob,mul_right_comm,div_mul_cancel₀ _ (Z_pos hm f t).ne']
 
---@ 6.6101 6.643 | P | Den deriverte av eitt valsannsyn ved endring av berre éi fri vekt er sannsynet gonger skilnaden mellom middelestimatet og estimatet ved valet.
+--@ 6.633 | P | Den deriverte av eitt valsannsyn ved endring av berre éi fri vekt er sannsynet gonger skilnaden mellom middelestimatet og estimatet ved valet.
 theorem probability (hm : ∀ x, 0 < μ x) (f : X → ℝ) (t : ℝ) (x : X) :
     HasDerivAt (fun z => prob μ f z x)
       (-prob μ f t x * (f x - mean (prob μ f t) f)) t := by
@@ -58,7 +58,7 @@ theorem probability (hm : ∀ x, 0 < μ x) (f : X → ℝ) (t : ℝ) (x : X) :
   field_simp
   ring
 
---@ 6.643 6.644 6.645 6.71 | P | Den deriverte av kvart fast utfallsmål i middel er den negative kovariansen med estimatet.
+--@ 6.633 6.634 6.635 6.71 | P | Den deriverte av kvart fast utfallsmål i middel er den negative kovariansen med estimatet.
 theorem response (hm : ∀ x, 0 < μ x) (f g : X → ℝ) (t : ℝ) :
     HasDerivAt (expectation μ f g) (-cov (prob μ f t) g f) t := by
   have h := HasDerivAt.sum (u := Finset.univ)
@@ -105,7 +105,7 @@ theorem cov_expand (p f g : X → ℝ) (one : ∑ x, p x = 1) :
   ring
 
 omit [Nonempty X] in
---@ 6.645 6.712 | P | Når dei to måla ordnar kvart par i sams retning, er kovariansen ikkje-negativ. Likskapar er tillatne.
+--@ 6.635 6.712 | P | Når dei to måla ordnar kvart par i sams retning, er kovariansen ikkje-negativ. Likskapar er tillatne.
 theorem ordered_cov {p : X → ℝ} (pos : ∀ x, 0 ≤ p x) (one : ∑ x, p x = 1)
     (f g : X → ℝ) (order : ∀ i j, 0 ≤ (f i-f j)*(g i-g j)) : 0 ≤ cov p g f := by
   have h : 0 ≤ ∑ i, ∑ j, p i * p j * ((f i - f j) * (g i - g j)) :=
@@ -114,13 +114,13 @@ theorem ordered_cov {p : X → ℝ} (pos : ∀ x, 0 ≤ p x) (one : ∑ x, p x =
   rw [cov_expand p f g one] at h
   linarith
 
---@ 6.643 | P | Varians er ikkje-negativ for den normerte valfordelinga.
+--@ 6.633 | P | Varians er ikkje-negativ for den normerte valfordelinga.
 theorem var_nonneg (hm : ∀ x, 0 < μ x) (f : X → ℝ) (t : ℝ) :
     0 ≤ variance (prob μ f t) f :=
   ordered_cov (fun i => (prob_pos hm f t i).le) (sum_prob hm f t)
     f f (fun _ _ => mul_self_nonneg _)
 
---@ 6.643 | P | Aukar me ei fri vekt, er den deriverte av det tilhøyrande middelestimatet minus variansen og aldri positiv.
+--@ 6.633 | P | Aukar me ei fri vekt, er den deriverte av det tilhøyrande middelestimatet minus variansen og aldri positiv.
 theorem own (hm : ∀ x, 0 < μ x) (f : X → ℝ) (t : ℝ) :
     HasDerivAt (expectation μ f f) (-variance (prob μ f t) f) t ∧
       -variance (prob μ f t) f ≤ 0 :=

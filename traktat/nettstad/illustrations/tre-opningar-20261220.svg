@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="396" viewBox="0 0 1000 396" role="img" aria-labelledby="tre-tittel tre-omtale">
   <title id="tre-tittel">Tre par av stillingar</title>
-  <desc id="tre-omtale">Tre par av stillingar. I det første har x og y venstre kant sams. I det andre har y og z høgre kant sams. I det tredje har x og z same breidd. Forholdet mellom valsannsyna er to til ein i første paret og tre til ein i andre. Feltet under tredje paret er eit spørsmål.</desc>
+  <desc id="tre-omtale">Tre par av stillingar. I det fyrste har x og y venstre kant sams. I det andre har y og z høgre kant sams. I det tredje har x og z same breidd. Forholdet mellom valsannsyna er to til ein i fyrste paret og tre til ein i andre. Feltet under tredje paret er eit spørsmål.</desc>
   <rect x="0" y="0" width="1000" height="396" fill="#fff"/>
   <g transform="translate(0,0)" fill="#111" font-family="DejaVu Serif, Georgia, serif" font-size="32" text-anchor="middle">
     <text x="176" y="43">I</text>

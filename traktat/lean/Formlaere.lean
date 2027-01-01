@@ -2,6 +2,7 @@ import Formlaere.Absorption
 import Formlaere.Adjustment
 import Formlaere.Agent
 import Formlaere.Agreement
+import Formlaere.Aperture
 import Formlaere.Arc
 import Formlaere.Archive
 import Formlaere.Attainment
@@ -29,6 +30,7 @@ import Formlaere.Cuts
 import Formlaere.Cycle
 import Formlaere.Deduction
 import Formlaere.Design
+import Formlaere.Diagnosis
 import Formlaere.Diagonal
 import Formlaere.Direct
 import Formlaere.Dominated
@@ -115,5 +117,3 @@ import Formlaere.Walk
 import Formlaere.Witness
 
 /-! Maskinkontroll av presise delar av formlære. Sjå provregisteret for omfanget av kvart prov. -/
-import Formlaere.Diagnosis
-import Formlaere.Aperture

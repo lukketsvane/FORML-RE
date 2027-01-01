@@ -13,7 +13,7 @@ def poly (n : ℕ) (r : ℝ) :=
   ∑ k ∈ range (n+1), (n.choose k : ℝ) * r^(max k (n-k))
 def ratio (n : ℕ) := mark n / (1-mark n)
 
---@ 7.3218 7.32181 7.32182 | P | I oddsa for den nedre innstillinga er likninga for den beste prøva eit strengt veksande polynom lik éin.
+--@ 6.64318 6.643181 6.643182 | P | For kvart positivt tal på forsøk er oddsa for den nedre innstillinga positive og mindre enn éin, og polynomet for den beste prøva er lik éin der.
 theorem calibrated (hn : 0 < n) :
     0 < ratio n ∧ ratio n < 1 ∧ poly n (ratio n) = 1 := by
   obtain ⟨p,h,eq⟩ := mark_balanced hn
@@ -65,7 +65,7 @@ theorem away {k : ℕ} (different : k ≠ n-k) (hk : k ≤ n) (r : ℝ) :
       show max (k+1) (n+1-(k+1)) = k+1 by omega,max_eq_left h.le,pow_succ]
     ring
 
---@ 7.32182 | P | Etter eit oddetal kan ein observasjon til ikkje minske den midtre feilsjansen ved faste spegelvende merke. Den relative feilen vert gonga med éin pluss oddsa.
+--@ 6.643182 | P | Etter eit oddetal kan ein observasjon til ikkje minske den midtre feilsjansen ved faste spegelvende merke. Den relative feilen vert gonga med éin pluss oddsa.
 theorem odd_step (m : ℕ) (r : ℝ) :
     poly (2*m+1+1) r = (1+r)*poly (2*m+1) r := by
   unfold poly
@@ -76,7 +76,7 @@ theorem odd_step (m : ℕ) (r : ℝ) :
   rw [away (n := 2*m+1) (by omega) le]
   ring
 
---@ 7.32182 | P | Etter eit partal er det nøyaktig leddet med like mange av kvart utfall som bryt regelen for oddetala.
+--@ 6.643182 | P | Etter eit partal er det nøyaktig leddet med like mange av kvart utfall som bryt regelen for oddetala.
 theorem even_step (m : ℕ) (r : ℝ) :
     poly (2*m+1) r = (1+r)*poly (2*m) r - (1-r)*(2*m).choose m*r^m := by
   unfold poly
@@ -97,7 +97,7 @@ theorem even_step (m : ℕ) (r : ℝ) :
   · rw [if_neg eq,away (n := 2*m) (by omega) le]
     ring
 
---@ 7.32182 | P | Når talet på observasjonar går frå eit oddetal til neste partal, flyttar det beste nedre merket seg alltid mot null.
+--@ 6.643182 | P | Når talet på observasjonar går frå eit oddetal til neste partal, flyttar det beste nedre merket seg alltid mot null.
 theorem outward (m : ℕ) : mark (2*m+1+1) < mark (2*m+1) := by
   obtain ⟨a,_,s⟩ := calibrated (show 0 < 2*m+1 by omega)
   obtain ⟨b,_,t⟩ := calibrated (show 0 < 2*m+1+1 by omega)

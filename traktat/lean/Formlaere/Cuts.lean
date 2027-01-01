@@ -83,7 +83,7 @@ theorem tree (N k : ℕ) (l a : ℕ) (small : l ≤ 2^k) (fit : a+(2^k+l) ≤ N+
     rw [← e]
     ring
 
---@ 5.15225 5.15226 | P | Begge grensene kan nåast på akkurat den same opninga. Utan å føresetje retninga legg me forsøka i eit tre av delingar. Kvart par merke vert prøvd ved ei breidd som skil dei.
+--@ 5.15226 5.15227 | P | Båe grensene kan nåast på akkurat den same opninga. Utan å føresetje retninga legg me forsøka i eit tre av delingar. Kvart par merke vert prøvd ved ei breidd som skil dei.
 theorem same_body (k l : ℕ) (small : l ≤ 2^k) (e : N+1 = 2^k+l) :
     ∃ t : Trials (Fin (N+1)) (Fin N), t.out = threshold N ∧
       Forces t (N+1) ∧ cost t = (N+1)*k + 2*l := by

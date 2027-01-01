@@ -31,7 +31,7 @@ def Predict (φ : V → ℝ) (s : Sample V) : Prop := by
 
 def measured (s : Sample V) (x y : s.X) := diff s.observed s.μ s.β x y
 
---@ 6.6142 6.616 | P | I éin kropp er alle dei oppgjevne sannsyna rette nett når alle dei korrigerte parvise skilnadene er rette.
+--@ 6.6142 6.615 | P | I éin kropp er alle dei oppgjevne sannsyna rette nett når alle dei korrigerte parvise skilnadene er rette.
 theorem all_pairs (φ : V → ℝ) (s : Sample V) :
     Predict φ s ↔ ∀ i j, measured s i j = φ (s.body j) - φ (s.body i) := by
   letI : Fintype s.X := s.finite
@@ -64,7 +64,7 @@ theorem all_bodies (samples : B → Sample V) (φ : V → ℝ) :
       ⟨b,i,j,rfl,rfl,rfl,rfl⟩
     exact (sub_eq_zero.mp (abs_nonpos_iff.mp (h e))).symm
 
---@ 6.614 6.6142 6.615 6.616 6.617 | P | Ei vurdering som gjev dei fullstendige valfordelingane i alle kroppane, finst nett når kvar lukka samanlikning går opp. Styrkar og grunnvekter kan variere frå kropp til kropp.
+--@ 6.6142 6.615 6.616 6.617 | P | Ei vurdering som gjev dei fullstendige valfordelingane i alle kroppane, finst nett når kvar lukka samanlikning går opp. Styrkar og grunnvekter kan variere frå kropp til kropp.
 theorem global (samples : B → Sample V) :
     (∃ φ, ∀ b, Predict φ (samples b)) ↔ Test (paired (net samples)) :=
   (exists_congr (all_bodies samples)).trans (check_paired _)
@@ -79,7 +79,7 @@ theorem radius_zero {samples : B → Sample V} {x y : V} {d r : ℝ}
         rcases q with ⟨_,_,_,_,_,_,z⟩ | ⟨_,_,_,_,_,_,z⟩ <;> exact z
       rw [ih,zero h,add_zero]
 
---@ 7.31 7.32 7.3202 | P | Kvar to sams vurderingar skil seg med ein konstant i kvar samanhengande del. Alle slike endringar er usynlege i vala.
+--@ 6.641 6.643 6.64302 | P | Kvar to sams vurderingar skil seg med ein konstant i kvar samanhengande del. Alle slike endringar er usynlege i vala.
 theorem components_iff {samples : B → Sample V} {φ : V → ℝ} (ψ : V → ℝ)
     (h : ∀ b, Predict φ (samples b)) :
     (∀ b, Predict ψ (samples b)) ↔
@@ -101,7 +101,7 @@ theorem components_iff {samples : B → Sample V} {φ : V → ℝ} (ψ : V → �
     have k := same _ _ ⟨_,_,one (show paired (net samples) _ _ _ _ from Or.inl e)⟩
     linarith
 
---@ 7.32 7.3202 | P | Når to former ikkje heng saman, kan skilnaden mellom dei flyttast så mykje ein vil utan å flytte noko av vala.
+--@ 6.643 6.64302 | P | Når to former ikkje heng saman, kan skilnaden mellom dei flyttast så mykje ein vil utan å flytte noko av vala.
 theorem separate {samples : B → Sample V} {φ : V → ℝ} (h : ∀ b, Predict φ (samples b))
     {x y : V} (gap : ¬ Joined (paired (net samples)) x y) (c : ℝ) :
     ∃ ψ, (∀ b, Predict ψ (samples b)) ∧ ψ x = φ x + c ∧ ψ y = φ y := by

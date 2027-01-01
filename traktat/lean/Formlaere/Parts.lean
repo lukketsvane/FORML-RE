@@ -45,7 +45,7 @@ theorem rewrite (hs : Shape s) (ht : Shape t) {u : Set X} (hu : Shape u) :
     Shape (remove s t ∪ u) :=
   (operations (operations hs ht).2.2 hu).1
 
---@ 1.611 1.64 | P | Kvar ikkje-tom regulært lukka mengd i eit samanhengande Hausdorff-rom med minst to punkt har ei ekte, ikkje-tom regulært lukka delmengd.
+--@ 1.6101 | P | Kvar ikkje-tom regulært lukka mengd i eit samanhengande Hausdorff-rom med minst to punkt har ei ekte, ikkje-tom regulært lukka delmengd.
 theorem atomless [T2Space X] [PreconnectedSpace X] [Nontrivial X]
     (hs : Shape s) (full : s.Nonempty) :
     ∃ t : Set X, Shape t ∧ t.Nonempty ∧ t ⊂ s := by
@@ -79,13 +79,13 @@ theorem atomless [T2Space X] [PreconnectedSpace X] [Nontrivial X]
     closure_minimal (fun _ hw => Set.disjoint_left.mp uv hw.1) ov.isClosed_compl
   exact fun h => away h yv
 
---@ 1.611 | P | Satsen gjeld i kvar positiv endeleg dimensjon, så også i éin, to og tre.
+--@ 1.6101 | P | I kvar positiv endeleg dimensjon, så også i éin, to og tre, har kvar ikkje-tom regulært lukka mengd ei ekte, ikkje-tom regulært lukka delmengd.
 theorem euclidean (n : ℕ) {s : Set (Fin (n+1) → ℝ)}
     (hs : Shape s) (full : s.Nonempty) :
     ∃ t : Set (Fin (n+1) → ℝ), Shape t ∧ t.Nonempty ∧ t ⊂ s :=
   atomless hs full
 
---@ 1.6101 1.6103 1.611 | D | Eit stykke som kryssar skøyten ligg i summen. Det ligg i ingen av dei to opphavlege stykka. Det finst uavhengig av om skøyten vart lagra.
+--@ 1.6101 1.61011 | D | Eit stykke som kryssar skøyten ligg i summen. Det ligg i ingen av dei to opphavlege stykka. Det finst uavhengig av om skøyten vart lagra.
 theorem seam {a b c x y : ℝ} (ax : a < x) (xb : x < b) (by' : b < y) (yc : y < c) :
     Icc a b ∪ Icc b c = Icc a c ∧ Shape (Icc x y) ∧
     Icc x y ⊆ Icc a b ∪ Icc b c ∧ ¬ Icc x y ⊆ Icc a b ∧ ¬ Icc x y ⊆ Icc b c := by
@@ -97,7 +97,7 @@ theorem seam {a b c x y : ℝ} (ax : a < x) (xb : x < b) (by' : b < y) (yc : y <
   · exact fun h => not_le_of_gt by' (h (right_mem_Icc.mpr xy.le)).2
   · exact fun h => not_le_of_gt xb (h (left_mem_Icc.mpr xy.le)).1
 
---@ 1.6101 1.611 | P | Når ei delform er fjerna og sett inn att, får me nøyaktig den same forma. Også punkt på grensa er med.
+--@ 1.6101 | P | Når ei delform er fjerna og sett inn att, får me nøyaktig den same forma. Også punkt på grensa er med.
 theorem return_part (hs : Shape s) (ht : Shape t) (h : t ⊆ s) :
     remove s t ∪ t = s := by
   apply subset_antisymm (union_subset
@@ -114,7 +114,7 @@ theorem return_part (hs : Shape s) (ht : Shape t) (h : t ⊆ s) :
   have finish := closure_minimal cut ((closed (operations hs ht).2.2).union (closed ht))
   rwa [show closure (interior s) = s from hs] at finish
 
---@ 1.6101 1.6103 1.611 | P | Tek me ut eit stykke tvers over skøyten, er det dei to nye endepunkta som avgrensar restane. Den gamle skøyten finst ikkje att.
+--@ 1.6101 1.61011 | P | Tek me ut eit stykke tvers over skøyten, er det dei to nye endepunkta som avgrensar restane. Den gamle skøyten finst ikkje att.
 theorem cut {a b c x y : ℝ} (ax : a < x) (xb : x < b) (by' : b < y) (yc : y < c) :
     remove (Icc a b ∪ Icc b c) (Icc x y) = Icc a x ∪ Icc y c := by
   rw [(seam ax xb by' yc).1]

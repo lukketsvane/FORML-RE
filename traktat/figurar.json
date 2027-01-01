@@ -2,7 +2,7 @@
   "version": 1,
   "assets": [
     {
-      "after": "1.2215",
+      "after": "1.2211",
       "file": "tre-plater-20261220.svg",
       "alt": "Eitt av tre hol er tett i kvar plate. Dei tette hola er svarte med ein kross. Til venstre er det tredje holet ope i alle tre platene. Til høgre er det eitt ope hol gjennom kvart par, men ingen gjennomgang når alle tre ligg oppå kvarandre."
     },
@@ -19,22 +19,22 @@
     {
       "after": "1.61",
       "file": "formgrammatikk-20261222.svg",
-      "alt": "Tre reglar, kvar vist med bokstav til venstre og med prikk til høgre. Den første deler A i C og B. Den andre gjev B eit utspring til høgre. Den tredje gjev C eit innsnitt frå venstre. Nedst står startforma og forma reglane gjev til slutt, med innsnitt til venstre og utspring til høgre."
+      "alt": "Tre reglar, kvar vist med bokstav til venstre og med prikk til høgre. Den fyrste deler A i C og B. Den andre gjev B eit utspring til høgre. Den tredje gjev C eit innsnitt frå venstre. Nedst står startforma og forma reglane gjev til slutt, med innsnitt til venstre og utspring til høgre."
     },
     {
       "after": "5.1511",
       "file": "kantar-20261220.svg",
-      "alt": "Tre like opningar. Prikken markerer midten. Nedanfor er venstre kant flytt like langt mot høgre i alle tre. I den første følgjer høgre kant med, og breidda held seg. I den andre flyttar han seg mot venstre, og midten held seg. I den tredje ligg høgre kant i ro."
+      "alt": "Tre like opningar. Prikken markerer midten. Nedanfor er venstre kant flytt like langt mot høgre i alle tre. I den fyrste følgjer høgre kant med, og breidda held seg. I den andre flyttar han seg mot venstre, og midten held seg. I den tredje ligg høgre kant i ro."
     },
     {
       "after": "5.1519",
       "file": "steg-20261220.svg",
-      "alt": "Dei tre kurvene viser det største moglege utslaget frå null til sytten ved stega fem, seks og sju, rekna ovanfrå. Stipla vassrett line står ved fem. Den midtre kurva går over fem mellom femten og seksten. Ved sytten er ho nede i fire. Dei andre held seg innanfor fem og endar i fem."
+      "alt": "Dei tre kurvene viser det største moglege utslaget frå null til sytten ved stega fem, seks og sju, rekna ovanfrå. Ei stipla vassrett line står ved fem. Den midtre kurva går over fem mellom femten og seksten. Ved sytten er ho nede i fire. Dei andre held seg innanfor fem og endar i fem."
     },
     {
-      "after": "5.15225",
+      "after": "5.15226",
       "file": "atte-merke-20261220.svg",
-      "alt": "Kvar av dei tre teikningane har åtte rader med sju plassar på kvar. Radene svarar til merka frå minst øvst til størst nedst. Breidda aukar mot høgre. Ein open ring står for ro, ein fylt for utviding. Ein prikk er eit uprøvd par. Til venstre er berre dei to næraste merka prøvde ved kvar breidd. I midten er kvart merke prøvd tre gonger, først ved midten, så i midten av kvar ny del. Til høgre er alle svara gjevne. Under diagonalen er alle ringane fylte og over er alle opne."
+      "alt": "Kvar av dei tre teikningane har åtte rader med sju plassar på kvar. Radene svarar til merka frå minst øvst til størst nedst. Breidda aukar mot høgre. Ein open ring står for ro, ein fylt for utviding. Ein prikk er eit uprøvd par. Til venstre er berre dei to næraste merka prøvde ved kvar breidd. I midten er kvart merke prøvd tre gonger, fyrst ved midten, så i midten av kvar ny del. Til høgre er alle svara gjevne. Under diagonalen er alle ringane fylte og over er alle opne."
     },
     {
       "after": "5.22",
@@ -44,17 +44,17 @@
     {
       "after": "5.231",
       "file": "omhug-kapasitet-20261111.svg",
-      "alt": "For eitt omsyn gjev omhug og kapasitet saman mogleg hald. Omhug utan kapasitet er avmakt. Kapasitet utan omhug er likegyldigheit. Manglar begge, er det blindskap."
+      "alt": "For eitt omsyn gjev omhug og kapasitet saman mogleg hald. Omhug utan kapasitet er avmakt. Kapasitet utan omhug er likegyldigheit. Manglar båe, er det blindskap."
     },
     {
-      "after": "6.6151",
+      "after": "6.6171",
       "file": "tre-opningar-20261220.svg",
-      "alt": "Tre par av stillingar. I det første har x og y venstre kant sams. I det andre har y og z høgre kant sams. I det tredje har x og z same breidd. Forholdet mellom valsannsyna er to til ein i første paret og tre til ein i andre. Feltet under tredje paret er eit spørsmål."
+      "alt": "Tre par av stillingar. I det fyrste har x og y venstre kant sams. I det andre har y og z høgre kant sams. I det tredje har x og z same breidd. Forholdet mellom valsannsyna er to til ein i fyrste paret og tre til ein i andre. Feltet under tredje paret er eit spørsmål."
     },
     {
       "after": "6.711",
       "file": "svarkurve-20261223.svg",
-      "alt": "To svarkurver. Langs den vassrette aksen ligg biletet, langs den loddrette avviket hos den andre i middel. Til venstre stig kurva, til høgre fell ho.",
+      "alt": "To svarkurver. Langs den vassrette aksen ligg biletet, langs den loddrette avviket hjå den andre i middel. Til venstre stig kurva, til høgre fell ho.",
       "caption": "Den frie vekta på biletet aukar. Dei andre vektene står fast. Då kan det faktiske avviket i middel ikkje auke til venstre og ikkje minke til høgre."
     },
     {
@@ -74,12 +74,12 @@
       "alt": "Ei tidsline frå no. Tre vassrette strekar viser kor langt agenten føreseier, kor langt måla hans rekk, og kor lenge han kan halde. Streken for å føreseie er lengst, streken for å halde kortast. Ei stipla loddrett line viser når følgja kjem: innanfor det agenten føreseier og har som mål, men etter at haldet er slutt."
     },
     {
-      "after": "7.3216",
+      "after": "6.64316",
       "file": "tre-rom-20261220.svg",
       "alt": "Dei fire merka null, ein tredel, to tredelar og éin svarar til ein firedel, fem tolvdelar, sju tolvdelar og tre firedelar etter gjennomføringa. Kvar av dei tre avstandane er halvert. Det tjukke stykket viser kva ei sams vurdering kan gje."
     },
     {
-      "after": "7.32183",
+      "after": "6.643183",
       "file": "forsok-20261220.svg",
       "alt": "Det beste nedre merket ved eitt til tolv forsøk. Frå eit oddetal til neste partal fell det, frå eit partal til neste oddetal stig det. Dei fylte punkta står ved oddetala. Den stipla lina er grensa ved ein femdel."
     }

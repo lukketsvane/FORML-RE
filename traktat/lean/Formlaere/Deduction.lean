@@ -11,7 +11,7 @@ open scoped Classical
 
 variable {R S : Type}
 
---@ 5.15225 5.15226 | P | Er svaret elles fritt, kan me fastsetje alle svara nett når kvar einaste rute er prøvd. I ei open rute kan me snu svaret utan å endre noko av det me såg.
+--@ 5.15226 | P | Er svaret elles fritt, kan me fastsetje alle svara nett når kvar einaste rute er prøvd. I ei open rute kan me snu svaret utan å endre noko av det me såg.
 theorem everything (t : Trials R S) :
     (∀ g, Fits t g → g = t.out) ↔ ∀ r x, x ∈ t.sites r := by
   constructor
@@ -30,14 +30,14 @@ theorem everything (t : Trials R S) :
     funext r x
     exact p r x (h r x)
 
---@ 5.15225 5.15226 | P | Skal alle binære svar vere fastlagde utan vidare vilkår, er talet på prøvde ruter produktet av talet på merke og talet på breidder.
+--@ 5.15226 | P | Skal alle binære svar vere fastlagde utan vidare vilkår, er talet på prøvde ruter produktet av talet på merke og talet på breidder.
 theorem all_sites [Fintype R] [Fintype S] (t : Trials R S)
     (h : ∀ g, Fits t g → g = t.out) :
     cost t = Fintype.card R * Fintype.card S := by
   have full (r : R) : t.sites r = univ := eq_univ_of_forall ((everything t).mp h r)
   rw [cost,sum_const_nat (m := Fintype.card S) (fun r _ => by rw [full,card_univ]),card_univ]
 
---@ 5.15224 5.15225 5.15226 5.15228 | P | Med den gjevne retninga på svaret fastset dei to forsøka ved kvar breidd alle svara på alle prøvde breidder, også frå merke som aldri vart prøvde ved akkurat denne breidda.
+--@ 5.15225 5.15226 5.15227 5.15229 | P | Med den gjevne retninga på svaret fastset dei to forsøka ved kvar breidd alle svara på alle prøvde breidder, også frå merke som aldri vart prøvde ved akkurat denne breidda.
 theorem unique_ordered {n : ℕ} (f : Fin (n+1) → Fin n → Bool)
     (h : Fits (near n) f) (p : ∀ r, downward (f r)) :
     f = threshold n := by

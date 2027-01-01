@@ -2,46 +2,46 @@
 
 `tekst/formlaere.tex` er den samla kjelda til traktaten. Hovudskriftet følgjer argumentet frå 1 til 7.5. Prov, døme og utleiingar ligg i følgjeskriftet, under nummeret til den proposisjonen dei høyrer til. Teikningane følgjer adressene der dei vert brukte.
 
-Føreordet står før den første satsen, etterordet etter den siste. Lesekode, utleiingar, teiknforklaringar, ordliste, merknader og kjelder ligg i eit eige skrift. Oppslaga og provregisteret nyttar dei same adressene. Proposisjonane vart nummererte på nytt utan hol 23. desember 2026. Tabellen mellom gamle og nye nummer står i `endringsnotat-2026-12-23.md`. `apparatusPropositions` i `edition.json` vel kva proposisjonar som vert sette i følgjeskriftet; dei vert ikkje sletta frå kjelda eller dokumentmodellen. Bilete og tilvisingar følgjer den same delinga.
+Føreordet står før den første satsen, etterordet etter den siste. Lesekode, utleiingar, teiknforklaringar, ordliste, merknader og kjelder ligg i eit eige skrift. Oppslaga og provregisteret nyttar dei same adressene. Proposisjonane vart nummererte på nytt utan hol 23. og 31. desember 2026. Tabellane mellom gamle og nye nummer står i `endringsnotat-2026-12-23.md` og `endringsnotat-2026-12-31.md`. `apparatusPropositions` i `edition.json` vel kva proposisjonar som vert sette i følgjeskriftet; dei vert ikkje sletta frå kjelda eller dokumentmodellen. Bilete og tilvisingar følgjer den same delinga.
 
-`formlaere-samla.pdf` har begge skrifta i éi fil, med eigne innhaldssider og lenkjer på tvers. Vil ein lese dei kvar for seg, lyt `formlaere.pdf` og `merknader.pdf` liggje ved sida av kvarandre med dei kanoniske filnamna, så tilvisingane mellom dei verkar. Dei to ligg òg i den portable LaTeX-pakka.
+`formlaere-samla.pdf` har begge skrifta i éi fil, med eigne innhaldssider og lenkjer på tvers. Vil ein lese dei kvar for seg, lyt `formlaere.pdf` og `merknader.pdf` liggje ved sida av kvarandre med dei kanoniske filnamna, så tilvisingane mellom dei verkar. Dei to ligg òg i den portable LaTeX-pakka. `formlaere-en-samla.pdf` er den same samlinga på engelsk.
 
 ## Å arbeide med teksten
 
 | Fil | Innhald |
 | --- | --- |
 | `tekst/formlaere.tex` | Tittel, forfattaropplysningar og alle proposisjonar med matematikk, formatering og kjeldemarkørar. |
-| `tekst/foreord.tex`, `tekst/etterord.tex` | Føreordet og etterordet. Den fyrste `\section` er tittelen, dei andre er avsnittstitlar. |
-| `engelsk/` | Den engelske utgåva: proposisjonane, dei to essaya, kjeldeinnførslene og orda i teikningane. |
-| `tekst/merknader.tex` | Lesekode, teikn i modellen og merknader til etterordet. |
+| `tekst/foreord.tex`, `tekst/etterord.tex` | Føreordet og etterordet. Den fyrste `\section` er tittelen, dei andre er avsnittstitlar. `\bigskip` rett føre eit avsnitt gjev ei open line. |
+| `engelsk/` | Den engelske utgåva: proposisjonane, dei to essaya, merknadene, ordlista, kjeldeinnførslene og orda i teikningane. |
+| `tekst/merknader.tex` | Lesekode, teikn i modellen og merknader til føreordet og etterordet. |
 | `kjelder.json` | Bibliografi og merknader. Proposisjonsnummer er stabile tilvisingar. |
 | `figurar.json` | Plassering og omtale av kvar teikning. Filene ligg under `nettstad/illustrations/`. |
 | `ordliste.json` | Omgrep med ID, forklaring og tilvisingar. |
 | `edition.json` | Opplysningar om utgåva. `traktatform` vel den samanhengande teksten og eit eige skrift med merknader. |
 | `lean/` | Formelle satsar, kontroll av prova og kjelde til det elektroniske registeret. Sjå [kontrollrettleiinga](lean/README.md). |
 
-Traktaten er ei form. Kvar prenta proposisjon er ei allmenn setning i notid om omgrepa til boka. Eit omgrep kjem inn med definisjonen sin og er ikkje i bruk før det. Ein proposisjon tek opp eit ord frå den føregåande, og nummeret seier kva han er ein merknad til. Eit døme står etter det allmenne, kort, eller i merknadene.
+Traktaten er ei form. Kvar prenta proposisjon er ei allmenn setning i notid om omgrepa til boka. Eit omgrep kjem inn med definisjonen sin og er ikkje i bruk før det. Ein proposisjon tek opp eit ord frå den føregåande, og nummeret seier kva han er ein merknad til. Dømet står i setninga det gjeld, i ein kort parentes eller i merknadene. Nokre få proposisjonar er lange og tek lesaren gjennom ein tanke steg for steg. Har ein annan tenkt det same eller det motsette, står namnet der, og `kjelder.json` seier kvar det er henta.
 
 Skriv kvar proposisjon direkte. Lat påstanden bere dei vilkåra ein treng for å lese han rett. Ei avgrensing som avgjer om slutninga held, må vere synleg i traktaten. Utleiingar, litteratur og vidare samanlikning kan få plass i merknadene.
 
 ```latex
 \begin{formproposition}{1.323}{t}
-Kvar akse er målt utanfrå; kva noko er innanfrå, har altså ingen akse.
+Kvar akse er målt utanfrå; kva noko er innanfrå, har difor ingen akse.
 \grunnlag{1.231,1.235}
 \end{formproposition}
 ```
 
 Statusane er `d` for definisjon, `a` for postulat eller hypotese, `t` for følgje under oppgjevne vilkår, `o` for observasjon og `i` for illustrasjon. Desse opplysningane står i kjelda og i dei to registra. `\grunnlag{…}` på siste lina nemner dei proposisjonane han byggjer på, utanom dei han er ein merknad til. Dei vert prenta i satsregisteret og ikkje i traktaten. Bygget stoggar om ein proposisjon byggjer på noko som kjem etter han. Ei tom line skil avsnitt innanfor ein proposisjon. Utskrifta nyttar innrykk. Nummeret står åleine i margen.
 
-Skriv matematikk som `\(a+b\)` i ei line eller `\[ ... \]` i ei eiga likning. Prosauttrykk tek `\emph{kursiv}` og `\textbf{feit}`. Vern spesialteikn med `\%`, `\&` og `\_`. Parseren avviser ukjende kommandoar og uavslutta grupper. Makrodefinisjonar og vilkårleg `\input` høyrer til byggjarane.
+Skriv matematikk som `\(a+b\)` i ei line eller `\[ ... \]` i ei eiga likning. Prosauttrykk tek `\emph{kursiv}` og `\textbf{feit}`. Vern spesialteikn med `\%`, `\&` og `\_`. Eit `~` er hardt mellomrom. Parseren avviser ukjende kommandoar og uavslutta grupper. Makrodefinisjonar og vilkårleg `\input` høyrer til byggjarane.
 
 Kvar ny adresse treng ei rekkje i `lean/avgrensingar.tsv`. Adressene som høyrer saman, står i desimal rekkjefølgje. Ved endring av ei eksisterande adresse må både den gamle koplinga til prov og sjølve rekkjevidda lesast på nytt. Sjekk òg dei historiske kontrollane i `tests/`. Dei opphavlege adressene og dei medvitne tillegga er registrerte kvar for seg.
 
 ## Engelsk utgåve
 
-`engelsk/formlaere.tex`, `engelsk/foreword.tex` og `engelsk/afterword.tex` følgjer dei norske filene avsnitt for avsnitt. Byggjaren stoggar om dei to språka skil lag i adresse, rekkjefølgje, status, tal på avsnitt, kjeldemerke, tilvisingar eller matematikk, og om eit avsnitt står uomsett. Vert ei norsk setning endra, må den engelske endrast i same revisjon.
+`engelsk/formlaere.tex`, `engelsk/foreword.tex`, `engelsk/afterword.tex` og `engelsk/notes.tex` følgjer dei norske filene avsnitt for avsnitt. Byggjaren stoggar om dei to språka skil lag i adresse, rekkjefølgje, status, tal på avsnitt, kjeldemerke, tilvisingar eller matematikk, og om eit avsnitt står uomsett. Vert ei norsk setning endra, må den engelske endrast i same revisjon.
 
-`engelsk/apparat.json` gjev engelske innførslar for dei kjeldene som har norske ord, og engelske ord for orda i kvar teikning. Merknadene og ordlista finst berre på norsk. `python3 -m unittest discover -s tests -p test_translation.py` prøver samsvaret.
+`engelsk/apparat.json` gjev dei nummererte notata, ordlista og merkelappane deira på engelsk, engelske innførslar for dei kjeldene som har norske ord, og engelske ord for orda i kvar teikning og for figurtekstane. Byggjaren stoggar òg om eit notat, eit oppslag eller ein figurtekst vantar på engelsk. `python3 -m unittest discover -s tests -p test_translation.py` prøver samsvaret.
 
 ## Kjelder, omgrep og teikningar
 
@@ -88,7 +88,8 @@ python3 -B register.py
 | `pdf/merknader.pdf` | Det andre skriftet. Same PDF ligg i LaTeX-pakka. |
 | `pdf/formlaere-samla.pdf` | Begge skrifta i éi fil. |
 | `pdf/formlaere-en.pdf` | Traktaten på engelsk, i same form som den norske. |
-| `pdf/formlaere-en-notes.pdf` | Prov, døme, utleiingar, satsregister og kjelder på engelsk. |
+| `pdf/formlaere-en-notes.pdf` | Heile merknadsheftet på engelsk. |
+| `pdf/formlaere-en-samla.pdf` | Begge dei engelske skrifta i éi fil. |
 | `pdf/formlaere-parallell.pdf` | Norsk til venstre, engelsk til høgre, same adresse i same høgd. |
 | `pdf/formlaere-latex.zip` | LaTeX-filene til alle fem bøkene, merknads-PDF, aktive teikningar, fontar og handredigerte kjeldefiler i `source/`. |
 | `pdf/release.json` | Kjeldeavtrykk, kontrolltal og avtrykk av utskriftsfilene. |

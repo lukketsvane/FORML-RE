@@ -6,9 +6,9 @@
 
 Ved 5.1516 kan ein spørje om berre to steglengder er best. Opne `Formlaere/Gauge.lean` og les `Meets` og `Safe` først. Der står kva me veit om ei avlesing, kva eit prøvesteg er og kva det vil seie å sikre eit heilt stykke. Satsane `Formlaere.Gauge.seventeen`, `six` og `ceiling` i `BestStep.lean` gjev svar for alle reelle steglengder frå null og oppover. `Seventeen.lean` viser nøyaktig kvar garantien brest. Om dei to føresetnadene gjeld eit bestemt instrument, må avgjerast med instrumentet.
 
-Til merknaden ved 6.642 kan ein lese alle føresetnadene i `Formlaere.Laplace.covariance_limit` i `Curvature.lean`. Satsane i `Tangent.lean`, `ExactVariance.lean`, `Exchange.lean` og `Tails.lean` viser kva som kan hende utan den globale nedre grensa.
+Til merknaden ved 6.632 kan ein lese alle føresetnadene i `Formlaere.Laplace.covariance_limit` i `Curvature.lean`. Satsane i `Tangent.lean`, `ExactVariance.lean`, `Exchange.lean` og `Tails.lean` viser kva som kan hende utan den globale nedre grensa.
 
-Ved 7.3211 er det verdt å lese både `test_shared` og `test_rivals` i `Testability.lean`. Eit nytt forsøk kan skilje to forklaringar som begge står att. Å få eit resultat som feller alle forklaringane, er eit anna krav.
+Ved 6.64311 er det verdt å lese både `test_shared` og `test_rivals` i `Testability.lean`. Eit nytt forsøk kan skilje to forklaringar som begge står att. Å få eit resultat som feller alle forklaringane, er eit anna krav.
 
 | Merke i kjelda | Kva koplinga seier |
 | --- | --- |
@@ -43,7 +43,7 @@ Kontrollen stoppar ved avvik. Det nye resultatet går til `build/kontroll.json`.
 python3 -B register.py
 ```
 
-`build/Provregister.html` verkar utan nett. Sidelenkjene føreset at `FORMLÆRE.pdf` og `Merknader.pdf` ligg ved sida av HTML-fila. `build/register.json` gjev oppslaga som data.
+`build/Provregister.html` verkar utan nett. Sidelenkjene føreset at `formlaere.pdf` og `merknader.pdf` ligg ved sida av HTML-fila. `build/register.json` gjev oppslaga som data.
 
 ## Kva kontrollen gjer
 

@@ -35,7 +35,7 @@ theorem different {u : Fin b} {x : Fin n} {a c : Fin (n+1)}
   contradiction
 
 include ok in
---@ 5.15227 5.15228 | P | Kjem same varsel frå fleire opningsbreidder, må hjulet kunne sende minst éi melding meir enn det finst breidder som gjev nett det varselet. Dette gjeld når svaret skiftar ved kvart mellomrom.
+--@ 5.15228 5.15229 | P | Kjem same varsel frå fleire opningsbreidder, må hjulet kunne sende minst éi melding meir enn det finst breidder som gjev nett det varselet. Dette gjeld når svaret skiftar ved kvart mellomrom.
 theorem one_group (u : Fin b) : (univ.filter (fun x => back x = u)).card ≤ f := by
   let G := univ.filter (fun x => back x = u)
   let code (x : Fin n) := send u x.succ
@@ -59,7 +59,7 @@ theorem one_group (u : Fin b) : (univ.filter (fun x => back x = u)).card ≤ f :
   rw [card_insert_of_not_mem extra,card_image_of_injOn inj,Fintype.card_fin] at m
   exact Nat.le_of_succ_le_succ m
 
---@ 5.15228 | P | Med b moglege varsel om breidda og f pluss éi melding frå hjulet kan det vere høgst b gonger f mellomrom mellom merka.
+--@ 5.15229 | P | Med b moglege varsel om breidda og f pluss éi melding frå hjulet kan det vere høgst b gonger f mellomrom mellom merka.
 theorem return_limit (p : Returns n b f) : n ≤ b*f := by
   obtain ⟨v,h,s,w⟩ := p
   have r := sum_le_sum (s := univ) (fun u _ => one_group v h s w u)
@@ -67,7 +67,7 @@ theorem return_limit (p : Returns n b f) : n ≤ b*f := by
   simp only [sum_const,nsmul_eq_mul,Nat.cast_id,mul_one,card_univ,Fintype.card_fin] at l r
   exact l.ge.trans r
 
---@ 5.15227 5.15228 | P | Del dei moglege breiddene i samanhengande grupper. Varsle kva gruppe breidda høyrer til og svar kor mange breidder i den gruppa som ligg under det innstilte merket.
+--@ 5.15228 5.15229 | P | Er talet på mellomrom høgst b gonger f, er b varsel og f pluss éi melding nok. Del dei moglege breiddene i samanhengande grupper, varsle kva gruppe breidda høyrer til, og svar kor mange breidder i den gruppa som ligg under det innstilte merket.
 theorem groups (h : n ≤ b*f) : Returns n b f := by
   by_cases z : n = 0
   · subst n
@@ -90,10 +90,10 @@ theorem groups (h : n ≤ b*f) : Returns n b f := by
   rw [lt_min_iff]
   omega
 
---@ 5.15227 5.15228 | P | For n mellomrom, b moglege varsel og f pluss éi mogleg melding fram er n høgst b gonger f både nødvendig og nok.
+--@ 5.15228 5.15229 | P | For n mellomrom, b moglege varsel og f pluss éi mogleg melding fram er n høgst b gonger f både nødvendig og nok.
 theorem return_iff : Returns n b f ↔ n ≤ b*f := ⟨return_limit,groups⟩
 
---@ 5.15227 5.15228 | P | To varsel og to meldingar fram greier tre merke. Med sju mellomrom og to varsel kan hjulet trenge fem meldingar. Fire er då for lite.
+--@ 5.15228 5.15229 | P | To varsel og to meldingar fram greier tre merke. Med sju mellomrom og to varsel kan hjulet trenge fem meldingar. Fire er då for lite.
 theorem examples_return : Returns 2 2 1 ∧ Returns 7 2 4 ∧ ¬ Returns 7 2 3 := by
   rw [return_iff,return_iff,return_iff]
   decide

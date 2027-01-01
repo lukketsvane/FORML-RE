@@ -82,7 +82,7 @@ theorem best (p : 0 ≤ r) (c : nearHalf r n) :
     obtain ⟨k,b,_⟩ := certificate hh p s
     exact b.trans (compare c k)
 
---@ 5.1516 | P | Ved grensa fem er sytten den lengste sikre flyttinga for noko steg. Berre steglengdene fem og sju når så langt.
+--@ 5.1516 | P | Ved grensa fem er ei flytting på sytten sikra nett når steglengda er fem eller sju.
 theorem seventeen (hh : 0 ≤ h) :
     Safe h 17 5 ↔ h = 5 ∨ h = 7 := by
   constructor

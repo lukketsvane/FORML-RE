@@ -10,7 +10,7 @@ namespace Risk
 open Arc Real Filter Topology
 variable {n : ℕ} {p : ℝ}
 
---@ 7.32183 | P | I den beste prøva kan det nedre merket aldri liggje under ein femdel. Her er ei øvre grense ved kvadratrøter nok.
+--@ 6.643183 | P | I den beste prøva kan det nedre merket aldri liggje under ein femdel. Her er ei øvre grense ved kvadratrøter nok.
 theorem lower (hn : 0 < n) (bal : Balanced n p) : 1/5 ≤ p := by
   obtain ⟨hp,_,hq⟩ := mem bal
   have cmp := comparison hp hq n
@@ -25,7 +25,7 @@ theorem lower (hn : 0 < n) (bal : Balanced n p) : 1/5 ≤ p := by
   by_contra! h
   nlinarith [mul_pos (show 0 < 1-5*p by linarith) pos]
 
---@ 7.32183 | P | Med r lik oddsa for det nedre merket er r gonger (4r) i n-te potens høgst (n + 1) i andre potens. Kravet kjem frå det midtre leddet av binomialsummen.
+--@ 6.643183 | P | Med r lik oddsa for det nedre merket er r gonger (4r) i n-te potens høgst (n + 1) i andre potens. Kravet kjem frå det midtre leddet av binomialsummen.
 theorem power_bound (bal : Balanced n p) :
     (4*(p/(1-p)))^n * (p/(1-p)) ≤ (n+1:ℝ)^2 := by
   have q : 0 < 1-p := by linarith [bal.2.1]
@@ -58,7 +58,7 @@ theorem dies {a : ℝ} (pos : 0 ≤ a) (lt : a < 1) :
   simp only [mul_zero,add_zero] at h
   exact h.congr' (Eventually.of_forall fun i => by dsimp; ring)
 
---@ 7.32183 | P | Korleis merket enn flyttar seg frå steg til steg, ligg det til sist under kvart tal som er større enn ein femdel.
+--@ 6.643183 | P | Korleis merket enn flyttar seg frå steg til steg, ligg det til sist under kvart tal som er større enn ein femdel.
 theorem eventually_low {x : ℝ} (hx : 1/5 < x) :
     ∀ᶠ n : ℕ in atTop, ∀ p : ℝ, Balanced n p → p < x := by
   by_cases h : 1/2 ≤ x
@@ -90,7 +90,7 @@ theorem mark_balanced (hn : 0 < n) : Balanced n (mark n) := by
   rw [mark,dif_pos hn]
   exact (crossing hn).choose_spec
 
---@ 7.3218 7.32183 | P | Dei eintydig beste merka går mot ein femdel og fire femdelar når talet på uavhengige forsøk veks utan grense.
+--@ 6.64318 6.643183 | P | Dei beste merka går mot ein femdel og fire femdelar når talet på uavhengige forsøk veks utan grense.
 theorem asymptotic :
     (∀ n, 0 < n → Optimal n (mark n) (1-mark n)) ∧
     Tendsto mark atTop (𝓝 (1/5)) ∧

@@ -13,7 +13,7 @@ def applyStep (p : X → ℝ) (L : X → Y → ℝ) (y : Y) := ∑ x, p x * L x 
 def combine (T : X → Y → ℝ) (J : X → Y → Z → ℝ) (x : X) (z : Z) :=
   ∑ y, T x y * J x y z
 
---@ 5.7031 6.621 | P | Kvar rad i gjennomføringa summerer til éin når val og vilkårlege utfall gjer det.
+--@ 5.7041 | P | Kvar rad i gjennomføringa summerer til éin når val og vilkårsbundne utfall gjer det.
 theorem normalise {p : X → ℝ} {M : X → Y → ℝ}
     (one : ∑ x, p x = 1) (rows : ∀ x, ∑ y, M x y = 1) : ∑ y, applyStep p M y = 1 := by
   unfold applyStep
@@ -27,14 +27,14 @@ theorem nonnegative {p : X → ℝ} {M : X → Y → ℝ} (pos : ∀ x, 0 ≤ p 
   Finset.sum_nonneg fun x _ => mul_nonneg (pos x) (rows x y)
 
 omit [Fintype X] in
---@ 5.7032 | P | Dersom kvart val gjev nett det valde, er fordelinga av utfall lik fordelinga av val.
+--@ 5.7041 | P | Dersom kvart val gjev nett det valde, er fordelinga av utfall lik fordelinga av val.
 theorem faithful [DecidableEq Y] (T : X → Y → ℝ) :
     combine T (fun _ y z => if y = z then 1 else 0) = T := by
   funext x z
   simp [combine]
 
 omit [Fintype Z] in
---@ 5.7031 6.621 | P | Summerer me først over alle vegane til kvart utfall, får me same sannsyn som ved å føre kvart val gjennom sin eigen overgang.
+--@ 5.7041 | P | Summerer me fyrst over alle vegane til kvart utfall, får me same sannsyn som ved å føre kvart val gjennom sin eigen overgang.
 theorem three_stages (p : X → ℝ) (T : X → Y → ℝ) (J : X → Y → Z → ℝ) (z : Z) :
     applyStep p (combine T J) z = ∑ y, ∑ x, p x * T x y * J x y z := by
   unfold applyStep combine
@@ -42,7 +42,7 @@ theorem three_stages (p : X → ℝ) (T : X → Y → ℝ) (J : X → Y → Z �
   simp only [Finset.mul_sum,mul_assoc]
 
 omit [Fintype X] in
---@ 5.7031 5.7032 | P | L er ein overgang med radmasse éin når både T og J er det.
+--@ 5.7041 5.7042 | P | L er ein overgang med radmasse éin når både T og J er det.
 theorem transition {T : X → Y → ℝ} {J : X → Y → Z → ℝ}
     (t : ∀ x, ∑ y, T x y = 1) (j : ∀ x y, ∑ z, J x y z = 1) (x : X) :
     ∑ z, combine T J x z = 1 :=
@@ -71,7 +71,7 @@ theorem sketch_history :
     norm_num [applyStep,combine,Fintype.sum_bool] at e
 
 omit [Fintype Z] in
---@ 5.7311 | P | Like inngangar, val og gjennomføringar gjev like sannsyn. Ulike faktiske sannsyn ved like ledd er uforeinlege med denne framstillinga.
+--@ 5.7312 | P | Like inngangar, val og gjennomføringar gjev like sannsyn. Ulike faktiske sannsyn ved like ledd er uforeinlege med denne framstillinga.
 theorem fourth {p : X → ℝ} {T : X → Y → ℝ} {J : X → Y → Z → ℝ}
     {a b : Z → ℝ} (hne : a ≠ b) :
     ¬ (a = applyStep p (combine T J) ∧ b = applyStep p (combine T J)) :=

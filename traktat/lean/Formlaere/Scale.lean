@@ -13,13 +13,13 @@ theorem horizon {δ τ : ℝ} (pos : 0 < τ) :
   rw [div_le_iff₀ pos,lt_div_iff₀ pos,one_mul]
   exact ⟨Iff.rfl,Iff.rfl⟩
 
---@ 5.2311 7.131 7.132 | D | Same følgje etter åtte einingar ligg utanfor ein horisont på éi eining og innanfor ein på tolv. Ved målhorisont ni og haldshorisont fire ligg ho innanfor målet og utanfor haldet.
+--@ 5.2311 7.13 | D | Same følgje etter åtte einingar ligg utanfor ein horisont på éi eining og innanfor ein på tolv. Ved målhorisont ni og haldshorisont fire ligg ho innanfor målet og utanfor haldet.
 theorem windows :
     let delay : ℝ := 8
     delay / 1 = 8 ∧ 1 < delay / 1 ∧ delay / 12 ≤ 1 ∧ delay ≤ 9 ∧ 4 < delay := by
   norm_num
 
---@ 5.701 6.61 7.13 | P | Positiv sams endring av måleeining bevarer både det skalerte avviket og avgjerda om kva som fell innanfor.
+--@ 5.702 6.61 | P | Positiv sams endring av måleeining bevarer både det skalerte avviket og avgjerda om kva som fell innanfor.
 theorem units {a : ℝ} (ha : 0 < a) (e ε : ℝ) :
     a * e / (a * ε) = e / ε ∧ (a*e ≤ a*ε ↔ e ≤ ε) :=
   ⟨mul_div_mul_left _ _ ha.ne',
@@ -38,6 +38,7 @@ theorem same_cut :
   · intro h
     nlinarith
 
+--@ 7.22 | P | Kor liten gevinsten hjå kvar av dei er, og kor stort avviket hjå den eine, finst det eit tal på dei som får gevinsten, som gjer at summen kjem ut i pluss.
 theorem many {gain harm : ℝ} (g : 0 < gain) (h : 0 < harm) :
     ∃ n : ℕ, 0 < n ∧ harm / (n+1 : ℝ) < (n:ℝ)*gain/(n+1) := by
   obtain ⟨n,hg⟩ := exists_nat_gt (harm/gain)
@@ -46,7 +47,7 @@ theorem many {gain harm : ℝ} (g : 0 < gain) (h : 0 < harm) :
   exact ⟨n,hn,(div_lt_div_iff_of_pos_right (by positivity : 0 < (n:ℝ)+1)).2
     ((div_lt_iff₀ g).1 hg)⟩
 
---@ 5.22 5.23121 6.64 | D | Alle omsyn kan ha positiv vekt medan eitt av dei har over halvparten av den samla vekta. Ei jamnare fordeling kan gje akkurat den same mengda omsyn.
+--@ 5.22 | D | Alle omsyn kan ha positiv vekt medan eitt av dei har over halvparten av den samla vekta. Ei jamnare fordeling kan gje akkurat den same mengda omsyn.
 theorem concentrated :
     ∃ u v : Bool → ℝ, (∀ i, 0 < u i ∧ 0 < v i) ∧
       (∑ i, u i) = 1 ∧ (∑ i, v i) = 1 ∧ u false > 1/2 ∧ v false = v true := by

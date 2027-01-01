@@ -16,7 +16,7 @@ def loss (p q r : X → ℝ) := ∑ x, (p x * r x + q x * (1-r x))
 def common (p q : X → ℝ) := ∑ x, min (p x) (q x)
 def decideFor (p q : X → ℝ) (x : X) := if p x ≤ q x then (1:ℝ) else 0
 
---@ 7.3217 7.32171 7.32172 | P | For to like sannsynlege framlegg er det nok å velje det som gjev rekkja høgast sannsyn. Sjølv loddtrekking ut frå den observerte rekkja kan ikkje minske feilen vidare.
+--@ 6.643171 6.643172 | P | For to like sannsynlege framlegg er det nok å velje det som gjev rekkja høgast sannsyn. Sjølv loddtrekking ut frå den observerte rekkja kan ikkje minske feilen vidare.
 theorem best (p q : X → ℝ) :
     (∀ x, Prob (decideFor p q x)) ∧ loss p q (decideFor p q) = common p q ∧
     ∀ r : X → ℝ, (∀ x, Prob (r x)) → common p q ≤ loss p q r := by
@@ -64,7 +64,7 @@ theorem total (h : Channel k) (p q : X → ℝ) :
   rw [Finset.sum_comm]
   simp_rw [← Finset.mul_sum,h.one,mul_one]
 
---@ 5.1181 6.63 6.714 7.3217 | P | Ei sams, stokastisk omsetjing av to fordelingar kan aldri minske den lågaste feilsjansen ved valet mellom dei.
+--@ 5.1181 6.618 6.714 | P | Ei sams, stokastisk omsetjing av to fordelingar kan aldri minske den lågaste feilsjansen ved valet mellom dei.
 theorem garbling (h : Channel k) (p q : X → ℝ) :
     common p q ≤ common (applyK k p) (applyK k q) := by
   rw [total h p q]
@@ -72,7 +72,7 @@ theorem garbling (h : Channel k) (p q : X → ℝ) :
   intro y _
   exact le_min (pointwise h p q y) (by simpa only [min_comm] using pointwise h q p y)
 
---@ 6.63 7.3217 | P | Dersom kvar av to fordelingar er størst ein stad og ei melding kan kome frå alle tilstandane, aukar den minste feilsjansen strengt.
+--@ 6.618 6.64318 | P | Dersom kvar av to fordelingar er størst ein stad og ei melding kan kome frå alle tilstandane, aukar den minste feilsjansen strengt.
 theorem strictly (h : Channel k) {p q : X → ℝ}
     (d₁ : ∃ x, p x > q x) (d₂ : ∃ x, q x > p x) (atom : ∃ y, ∀ x, 0 < k x y) :
     common p q < common (applyK k p) (applyK k q) := by
@@ -87,7 +87,7 @@ theorem strictly (h : Channel k) {p q : X → ℝ}
 def twice (n : ℕ) (p q : ℝ) := common (joint n p) (joint n q)
 variable {s t : ℝ} {n : ℕ}
 
---@ 7.3217 | P | Den oppgjevne likskapen ved kvadratrøter er ei øvre grense for summen av dei to feilsannsyna ved beste avgjerd.
+--@ 6.643183 | P | Den oppgjevne likskapen ved kvadratrøter er ei øvre grense for summen av dei to feilsannsyna ved beste avgjerd.
 theorem comparison (hs : Prob s) (ht : Prob t) (n : ℕ) :
     twice n s t ≤ overlap n s t := error_bound hs ht n
 
@@ -100,7 +100,7 @@ theorem normed (hs : Prob s) (n : ℕ) (xs : Fin n → Bool) : joint n s xs ≤ 
   (Finset.single_le_sum (f := joint n s) (fun i _ => (probability hs n).1 i)
     (Finset.mem_univ xs)).trans (probability hs n).2.le
 
---@ 7.3217 | P | Mot eit låst utfall er det berre ei rekkje som kan gje feil. Summen av feilsannsyna er n-te potens av sannsynet for dette utfallet.
+--@ 6.64318 | P | Mot eit låst utfall er det berre ei rekkje som kan gje feil. Summen av feilsannsyna er n-te potens av sannsynet for dette utfallet.
 theorem anchored (hs : Prob s) (n : ℕ) :
     twice n 0 s = (1-s)^n ∧ twice n s 1 = s^n := by
   classical

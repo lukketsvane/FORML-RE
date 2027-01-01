@@ -132,7 +132,7 @@
   function sourcePreview(id){
     const source=sources.get(String(id));if(!source)return null;
     const doi=source.doi&&!source.citation.includes(source.doi)?"\n\nDOI: "+source.doi:"";
-    return {title:"Referanse "+source.number,text:source.citation+doi};
+    return {title:"Referanse "+source.number,text:source.citation+doi,plain:true};
   }
   const mathRuns=new Map();let mathSerial=0;
   const superDigits=new Map([..."⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺"].map((char,index)=>[char,"0123456789-+"[index]]));
@@ -168,8 +168,14 @@
           node.setAttribute("aria-label","Matematisk uttrykk; rull vassrett ved behov");
         }
         // Build-time Pandoc output is restricted to validated MathML elements.
-        node.innerHTML=expression.mathml;el.appendChild(node);
+        node.innerHTML=expression.mathml.replace(/stretchy="true" form="(prefix|postfix)"/g,'stretchy="false" form="$1"');
         cursor=match.index+match[0].length;
+        // Punctuation after an inline formula must not start the next line.
+        const tail=expression.display?"":text.slice(cursor).match(/^[.,;:)]+/)?.[0]||"";
+        if(tail){
+          const unit=make("span","math-unit");unit.appendChild(node);unit.appendChild(document.createTextNode(tail));
+          el.appendChild(unit);cursor+=tail.length;
+        }else el.appendChild(node);
       }
       appendMathText(el,text.slice(cursor));return;
     }
@@ -281,7 +287,8 @@
     let excerpt=full.length>335?full.slice(0,332).trimEnd():full;
     const partialMath=excerpt.lastIndexOf("⟦math:");
     if(partialMath>excerpt.lastIndexOf("⟧"))excerpt=excerpt.slice(0,partialMath).trimEnd();
-    appendMathText(body,excerpt+(excerpt.length<full.length?"…":""));
+    const visible=excerpt+(excerpt.length<full.length?"…":"");
+    if(content.plain)body.textContent=visible;else appendMathText(body,visible);
     forgetMath(preview);preview.replaceChildren(number,body);
     preview.hidden=false;
     const rect=anchor.getBoundingClientRect();
@@ -325,7 +332,11 @@
     const link=make(native?"a":"button","xref",n);link.dataset.ref=n;
     if(native)link.href="#"+n;else link.type="button";
     link.setAttribute("aria-label","Vis proposisjon "+n);
-    bindPreview(link,()=>propositionPreview(n),()=>go(n));
+    bindPreview(link,()=>propositionPreview(n),()=>{
+      clearTimeout(placeTimer);
+      try{const history=addressWindow.history;history.replaceState({top:read.scrollTop},"");history.pushState(null,"","#"+n);}catch(e){}
+      go(n);
+    });
     return link;
   }
   function addLinkedText(el,text){
@@ -341,7 +352,7 @@
       while((match=numberPattern.exec(inner))!==null){
         appendMathText(span,inner.slice(last,match.index));
         const n=match[0];
-        if(byNum.has(n)){
+        if(n.includes(".")&&byNum.has(n)){
           span.appendChild(propositionLink(n));
         }else span.appendChild(document.createTextNode(n));
         last=match.index+n.length;
@@ -382,7 +393,10 @@
   document.addEventListener("pointerdown",e=>{
     if(previewAnchor&&!previewAnchor.contains(e.target))closePreview();
   },{capture:true});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")closePreview();});
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape")closePreview();
+    else if(document.activeElement===document.body&&["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," "].includes(e.key))read.focus({preventScroll:true});
+  });
   window.addEventListener("resize",closePreview,{passive:true});
   function make(tag,cls,text){
     const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;
@@ -399,7 +413,7 @@
   let propositionSection=null;
   for(const tok of visibleTokens){
     if(tok.kind==="heading"){const sub=tok.part==="afterword"&&tok.text!=="Etterord",h=make(sub?"h3":"h2",sub?"essay-title":"section-title",tok.text);h.id=tok.text==="Føreord"?"introduksjon":"del-"+tok.text.toLowerCase().replace(/[^a-z0-9æøå]+/g,"-").replace(/^-|-$/g,"");stream.appendChild(h);}
-    else if(tok.kind==="paragraph"){const p=make("p","plain-paragraph");rich(p,tok.text);addNoteLinks(p,tok.notes);stream.appendChild(p);}
+    else if(tok.kind==="paragraph"){const p=make("p","plain-paragraph"+(tok.space?" space":""));rich(p,tok.text);addNoteLinks(p,tok.notes);stream.appendChild(p);}
     else if(tok.kind==="prop"){
       if(!propositionSection){
         propositionSection=make("section","proposition-section");
@@ -423,7 +437,7 @@
           const img=document.createElement("img");
           img.src="/traktat/illustrations/"+item.file;
           img.alt=item.alt;
-          img.loading="lazy";
+          img.loading="eager";
           img.decoding="async";
           const open=make("a","figure-open");
           open.href=img.src;open.target="_blank";open.rel="noopener noreferrer";
@@ -467,6 +481,7 @@
       }
     }
     svg.appendChild(g);
+    svg.setAttribute("aria-valuemax",order.length);svg.setAttribute("aria-valuenow",order.indexOf(current)+1);svg.setAttribute("aria-valuetext","Proposisjon "+current);
     read.style.setProperty("--tree-height",propositionStrip.offsetHeight+"px");
   }
   function paint(){
@@ -474,9 +489,16 @@
     drawTree();
   }
   function hashWrite(){
-    clearTimeout(hashTimer);
-    hashTimer=setTimeout(()=>{try{addressWindow.history.replaceState(null,"","#"+current);}catch(e){}},220);
+    clearTimeout(hashTimer);const n=current;
+    hashTimer=setTimeout(()=>{try{addressWindow.history.replaceState({top:read.scrollTop},"","#"+n);}catch(e){}},220);
   }
+  // The place is kept with the address, so that reload and Back return to it.
+  const kept=addressWindow.history.state?.top;let placeTimer=0;
+  function keepPlace(){
+    clearTimeout(placeTimer);
+    placeTimer=setTimeout(()=>{try{addressWindow.history.replaceState({top:read.scrollTop},"");}catch(e){}},220);
+  }
+  read.addEventListener("scroll",keepPlace,{passive:true});
   function shown(n){let d=byNum.get(n);while(d.depth>limit)d=byNum.get(d.parent);return d.n;}
   function applyDepth(v){
     limit=v;
@@ -518,7 +540,7 @@
       if(r.top>line){candidate=n;break;}
     }
     if(!candidate)candidate=shown(order[order.length-1]);
-    if(candidate!==current)setCurrent(candidate,false);
+    if(candidate!==current)setCurrent(candidate);
   }
   read.addEventListener("scroll",()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;currentFromScroll();});},{passive:true});
   for(const ev of ["wheel","touchstart","keydown"])read.addEventListener(ev,()=>{navUntil=0;},{passive:true});
@@ -551,6 +573,11 @@
   svg.addEventListener("pointerup",e=>{if(hold){endHold();scrubTo(e.clientX,e.clientY);}scrubbing=false;});
   svg.addEventListener("pointercancel",()=>{endHold();scrubbing=false;});
   svg.addEventListener("contextmenu",e=>e.preventDefault());
+  svg.addEventListener("keydown",e=>{
+    const rows=order.filter(n=>byNum.get(n).depth<=limit),at=rows.indexOf(current),main=roots.findIndex(r=>r.n===byNum.get(current).n[0]);
+    const next={ArrowRight:rows[at+1],ArrowDown:rows[at+1],ArrowLeft:rows[at-1],ArrowUp:rows[at-1],PageDown:roots[main+1]?.n,PageUp:roots[main-1]?.n,Home:rows[0],End:rows[rows.length-1]}[e.key];
+    if(next){e.preventDefault();go(next,"auto");}
+  });
   function span(e){return Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}
   read.addEventListener("touchstart",e=>{
     if(e.touches.length!==2||(window.visualViewport?.scale||1)>1.01)return;
@@ -559,6 +586,8 @@
   },{passive:true});
   read.addEventListener("touchmove",e=>{
     if(!pinch||e.touches.length!==2)return;
+    // With every proposition open, spreading two fingers enlarges the page.
+    if(limit===MAXDEPTH&&pinch.limit===MAXDEPTH&&span(e)>pinch.span){pinch=null;return;}
     if(e.cancelable)e.preventDefault();
     setDepth(pinch.limit+Math.round(Math.log(span(e)/pinch.span)/Math.log(1.3)));
   },{passive:false});
@@ -566,9 +595,20 @@
   read.addEventListener("gesturestart",e=>{if(pinch)e.preventDefault();});
   const h=hashNumber();if(byNum.has(h))current=h;
   paint();
-  if(byNum.has(h))requestAnimationFrame(()=>go(h,"auto"));
-  else if(h)requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({block:"start"}));
-  addressWindow.addEventListener("hashchange",()=>{clearTimeout(hashTimer);const n=hashNumber();if(byNum.has(n))setCurrent(n,false,true,"auto");else document.getElementById(n)?.scrollIntoView({block:"start"});});
+  // Fonts and figures move the text: land at once, and once more when they are in, unless the reader has moved.
+  let moved=false;for(const ev of ["wheel","touchstart","pointerdown","keydown"])window.addEventListener(ev,()=>{moved=true;},{capture:true,passive:true,once:true});
+  const land=()=>{
+    if(moved)return;
+    if(kept!==undefined)read.scrollTop=kept;
+    else if(byNum.has(h))go(h,"auto");
+    else if(h)document.getElementById(h)?.scrollIntoView({block:"start"});
+  };
+  requestAnimationFrame(()=>{land();Promise.all([document.fonts?.ready,...[...(document.images||[])].map(img=>img.decode().catch(()=>{}))]).then(()=>requestAnimationFrame(land));});
+  addressWindow.addEventListener("hashchange",()=>{
+    clearTimeout(hashTimer);clearTimeout(placeTimer);
+    const top=addressWindow.history.state?.top;if(top!==undefined){navUntil=0;read.scrollTop=top;return;}
+    const n=hashNumber();if(byNum.has(n))setCurrent(n,false,true,"auto");else document.getElementById(n)?.scrollIntoView({block:"start"});
+  });
 })().catch(err=>{const read=document.getElementById("read");if(read)read.textContent="Klarte ikkje laste formlære.";console.error(err);});
 
 if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){

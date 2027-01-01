@@ -26,13 +26,13 @@ def Possible (k : K) := b.aim k ∧ Can b k
 def Takes (p : P) (k : K) :=
   Possible b k ∧ ∀ d, b.disturb d → ∀ t, b.times t → b.meets p k d t
 
---@ 5.231 | P | Kvar akse fell i nøyaktig eitt av tilfella. Utanfor det moglege haldet finst tre kombinasjonar av omhug og kapasitet.
+--@ 5.231 | P | Eit omsyn ligg utanfor det moglege haldet nett når omhugen vantar, kapasiteten vantar, eller båe vantar. Det er dei tre tilfella i 5.231.
 theorem outside (k : K) :
     ¬ Possible b k ↔ (¬ b.aim k ∧ ¬ Can b k) ∨ (¬ b.aim k ∧ Can b k) ∨ (b.aim k ∧ ¬ Can b k) := by
   classical
   by_cases a : b.aim k <;> by_cases c : Can b k <;> simp [Possible,a,c]
 
---@ 5.231 | P | Alt ein vald, tilgjengeleg politikk held, ligg i den samla kapasiteten. Det individuelle kapasitetskravet fylgjer av same vitne.
+--@ 5.21 | P | Alt ein vald, tilgjengeleg politikk held, ligg i den samla kapasiteten. Det individuelle kapasitetskravet følgjer av same vitne.
 theorem realised {p : P} (hp : b.available p) :
     Works b.available b.meets (Takes b p) b.disturb b.times ∧
     ∀ k, Takes b p k ↔ b.aim k ∧ ∀ d, b.disturb d → ∀ t, b.times t → b.meets p k d t := by
@@ -47,7 +47,7 @@ theorem independence :
     rfl, by rintro ⟨p,_,h⟩; exact Bool.false_ne_true (h () trivial () trivial).symm,
     Bool.false_ne_true,(),trivial,fun _ _ _ _ => rfl⟩
 
---@ 5.21021 5.232 5.5212 | P | For éi avgjerd med minst éi tilgjengeleg handling er ein politikk mogleg nett når forstyrringane med same signal har ei sams handling. Ein ubrukt signalverdi legg ikkje til eit krav.
+--@ 5.21021 | P | For éi avgjerd med minst éi tilgjengeleg handling er ein politikk mogleg nett når forstyrringane med same signal har ei sams handling. Ein ubrukt signalverdi legg ikkje til eit krav.
 theorem criterion {O A : Type} [Nonempty A] (seen : D → O) (ok : D → A → Prop) :
     Control seen ok ↔ ∀ d, ∃ a, ∀ e, seen e = seen d → ok e a := by
   classical
@@ -61,7 +61,7 @@ theorem criterion {O A : Type} [Nonempty A] (seen : D → O) (ok : D → A → P
       exact h d
     · exact ⟨Classical.choice (inferInstance : Nonempty A),fun e he => (q ⟨e,he⟩).elim⟩
 
---@ 5.232 5.31 5.52 5.5211 | P | Ei utviding som endrar det umoglege til eit mogleg samla hald under elles same prøve, krev minst éin ny brukande politikk.
+--@ 5.21011 5.52 5.5213 | P | Ei utviding som endrar det umoglege til eit mogleg samla hald under elles same prøve, krev minst éin ny brukande politikk.
 theorem new_policy {old more : P → Prop} (needs : K → Prop)
     (earlier : ¬ Works old b.meets needs b.disturb b.times)
     (later : Works more b.meets needs b.disturb b.times) :
@@ -69,7 +69,7 @@ theorem new_policy {old more : P → Prop} (needs : K → Prop)
   obtain ⟨p,h,w⟩ := later
   exact ⟨p,h,fun was => earlier ⟨p,was,w⟩,w⟩
 
---@ 5.2102 5.31 | D | Eitt vellukka forsøk kan liggje utanfor det ein kan halde under alle forstyrringar, også når politikken er kjend og tilgjengeleg.
+--@ 5.21 | D | Eitt vellukka forsøk kan liggje utanfor det ein kan halde under alle forstyrringar, også når politikken er kjend og tilgjengeleg.
 theorem once :
     ∃ test : Unit → Bool → Prop, test () false ∧ ¬ ∃ p, ∀ d, test p d := by
   refine ⟨fun _ d => d = false, rfl, ?_⟩
@@ -81,17 +81,17 @@ theorem late {Γ τ t : Nat} {can : Nat → Prop} (upper : ∀ t, can t → t �
     (gap : τ < t) (active : t ≤ Γ) : (t ≤ Γ ∧ ¬ can t) :=
   ⟨active,fun h => Nat.not_le.mpr gap (upper t h)⟩
 
---@ 4.001 5.24 | M | Å leggje til eit steg i ei historie endrar aldri den lagra byrjinga. Kva handlingar som kan kome seinare, kan endre seg.
+--@ 1.412 5.24 | M | Å leggje til eit steg i ei historie endrar aldri den lagra byrjinga. Kva handlingar som kan kome seinare, kan endre seg.
 theorem past (h : List K) (z : K) : (h ++ [z]).take h.length = h := by simp
 
---@ 5.25 5.251 | D | Eit kjent avvik kan stå utanfor målet. To mål kan gje same svar på eit avgrensa sett prøver og ulike svar ved eit anna inngrep.
+--@ 5.22 5.25 | D | Eit kjent avvik kan stå utanfor målet. To mål kan gje same svar på eit avgrensa sett prøver og ulike svar ved eit anna inngrep.
 theorem goal_hidden :
     ∃ seen aim1 aim2 : Bool → Prop, seen true ∧ ¬ aim1 true ∧ aim2 true ∧
       (∀ k, k = false → (aim1 k ↔ aim2 k)) :=
   ⟨fun _ => True,(· = false),fun _ => True,trivial,Ne.symm Bool.false_ne_true,
       trivial,fun _ h => iff_of_true h trivial⟩
 
---@ 5.1161 5.1162 5.61 5.62 5.631 | D | To system kan ha same oppgjevne mål og same ytre tilstand i ro. Berre eitt av dei tek opp att arbeidet etter ei vald forstyrring.
+--@ 5.1161 5.1162 5.61 5.62 5.632 | D | To system kan ha same oppgjevne mål og same ytre tilstand i ro. Berre eitt av dei tek opp att arbeidet etter ei vald forstyrring.
 theorem resting :
     ∃ goal : Bool → Bool, ∃ resume : Bool → Bool → Bool,
       goal false = goal true ∧ resume false false = resume true false ∧

@@ -76,7 +76,7 @@ theorem compare {a b x y : I → ℝ} (h : ∀ i, a i ≤ b i)
   change x j - y j ≤ send m x j - send m y j
   linarith only [fx j,fy j,mul_le_mul_of_nonneg_left (h j) (m.hs j)]
 
---@ 6.7311 6.732 6.742 | P | Under vegvilkåret har likninga høgst éi løysing. Full gjensidig overføring utan eige omsyn oppfyller ikkje vegvilkåret.
+--@ 6.7311 6.7321 6.742 | P | Under vegvilkåret har likninga høgst éi løysing. Full gjensidig overføring utan eige omsyn oppfyller ikkje vegvilkåret.
 theorem unique {a x y : I → ℝ} (fx : Solves m a x) (fy : Solves m a y) :
     x = y := by
   funext i

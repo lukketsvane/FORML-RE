@@ -16,7 +16,7 @@ def Through (seen : X → Y) (response : X → Z) : Prop :=
 def SameFibre (seen : X → Y) (response : X → Z) : Prop :=
   ∀ x y, seen x = seen y → response x = response y
 
---@ 1.2122 1.3221 7.254 | M | Eit eintydig svar kan lesast av målet nett når det er likt på kvar fiber. Det er føresett eit mogleg svar også utanfor biletet.
+--@ 1.2122 1.3221 7.32 | M | Eit eintydig svar kan lesast av målet nett når det er likt på kvar fiber. Det er føresett eit mogleg svar også utanfor biletet.
 theorem through_iff [Nonempty Z] (seen : X → Y) (response : X → Z) :
     Through seen response ↔ SameFibre seen response := by
   classical
@@ -56,12 +56,12 @@ theorem faithful_change {r : X → Y} {f : Y → Z} (g : Z → Y)
     simpa only [inv] using congrArg g h
   · exact congrArg f
 
---@ 1.011 1.021 1.0211 | M | Eit skilje på to verdiar gjev to utfyllande sider. Ein del treng ikkje vere merkt på førehand.
+--@ 1.012 1.021 | M | Eit skilje på to verdiar legg kvart ledd på nett éi av to sider.
 theorem sides (mark : X → Bool) (x : X) :
     (mark x = true ∨ mark x = false) ∧ ¬ (mark x = true ∧ mark x = false) := by
   cases mark x <;> simp
 
---@ 1.1 1.11 | D | Same to ledd i ulik orden. Det usorterte innhaldet er likt, medan rekkjefølgja er ulik.
+--@ 1.11 | D | Same to ledd i ulik orden. Det usorterte innhaldet er likt, medan rekkjefølgja er ulik.
 theorem order_matters {x y : X} (h : x ≠ y) :
     (∀ z, z ∈ [x,y] ↔ z ∈ [y,x]) ∧ ([x,y] ≠ [y,x]) := by
   constructor
@@ -69,7 +69,7 @@ theorem order_matters {x y : X} (h : x ≠ y) :
     simp [Or.comm]
   · simp [h]
 
---@ 2.11 | M | Dersom eit mogleg alternativ ikkje har nokon annan mogleg nabo i heile utvalet, er valet eintydig.
+--@ 1.142 | M | Er eit alternativ tillate, og er ikkje noko anna tillate i heile utvalet, er valet eintydig.
 theorem unique_if_no_alternative (allowed : X → Prop) (x : X)
     (hx : allowed x) (h : ¬ ∃ y, allowed y ∧ y ≠ x) :
     ∀ y, allowed y ↔ y = x := by
@@ -87,7 +87,7 @@ def Entails (R : B → P → Prop) (p q : P) : Prop :=
 def Feasible (R : B → P → Prop) (p q : P) : Prop :=
   ∃ b, R b p ∧ ¬ R b q
 
---@ 3.004 3.0041 | P | Med minst eitt høve til p er det umogleg å tillate p og utelukke q nett når kvart høve til p òg gjev høve til q.
+--@ 3.003 | P | Med minst eitt høve til p er det umogleg å tillate p og utelukke q nett når kvart høve til p òg gjev høve til q.
 theorem access_iff {R : B → P → Prop} {p q : P} (existsP : ∃ b, R b p) :
     Entails R p q ↔ ¬ Feasible R p q := by
   classical
@@ -97,12 +97,12 @@ theorem access_iff {R : B → P → Prop} {p q : P} (existsP : ∃ b, R b p) :
   · intro h
     exact ⟨existsP, fun b hp => Classical.byContradiction (fun hn => h ⟨b,hp,hn⟩)⟩
 
---@ 3.004 | P | Ei kjede av slike høve kan førast saman. Eksistenskravet vert bevart.
+--@ 1.2222 | P | Følgjer q av p, og r av q, så følgjer r av p. Å følgje av krev her at p er med i minst eitt tilfelle, og at q er med i kvart tilfelle der p er med.
 theorem entails_trans {R : B → P → Prop} {p q r : P}
     (h : Entails R p q) (k : Entails R q r) : Entails R p r :=
   ⟨h.1, fun b hb => k.2 b (h.2 b hb)⟩
 
---@ 2.002 3.001 3.002 | P | Ei mengd kroppar kan kvar bere alle mønstera i ei mengd nett når kvart mønster kan berast av alle desse kroppane.
+--@ 2.001 3.001 3.002 | P | Ei mengd kroppar kan kvar bere alle mønstera i ei mengd nett når kvart mønster kan berast av alle desse kroppane.
 theorem turn_relation (R : B → P → Prop) (bodies : B → Prop) (patterns : P → Prop) :
     (∀ b, bodies b → ∀ p, patterns p → R b p) ↔
     (∀ p, patterns p → ∀ b, bodies b → R b p) :=
@@ -116,7 +116,7 @@ theorem fourth_corner :
   ⟨fun _ _ => True, fun b p => b = false ∨ p = false,
     fun _ _ h => ⟨trivial, h⟩, trivial, by simp⟩
 
---@ 2.0021 3.0041 | D | Ei fullstendig liste over mønstera som verkar no, kan passe både med og utan eit ubrukt høve.
+--@ 2.0011 3.003 | D | Ei fullstendig liste over mønstera som verkar no, kan passe både med og utan eit ubrukt høve.
 theorem unused_is_undecided :
     ∃ active R S : Bool → Prop,
       (∀ p, active p → R p ∧ S p) ∧ active false ∧ ¬ active true ∧ R true ∧ ¬ S true :=
@@ -139,7 +139,7 @@ theorem closed (R : B → P → Prop) (C : P → Prop) :
   · intro h b hb
     exact hb q h
 
---@ 1.2222 1.2224 2.003 5.11011 | M | Ein kan oppfylle alle følgjer av ei samling krav utan å ha ført kvar av dei opp som eit eige krav.
+--@ 1.2222 1.2223 2.002 | M | Ein kan oppfylle alle følgjer av ei samling krav utan å ha ført kvar av dei opp som eit eige krav.
 theorem consequence_without_extra_choice (R : B → P → Prop) (C : P → Prop) (b : B) :
     Allows R C b ↔ Allows R (Implied R C) b := by
   constructor

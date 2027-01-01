@@ -67,7 +67,7 @@ theorem cap_first : cap (s m) (v m) true = (1-m.r)/2 := by
     · intro k
       cases k <;> simp [s,v,now] <;> linarith [m.left]
 
---@ 6.7042 6.70421 6.7043 6.70431 | P | Flyttar me brøken r av vekta frå det eine målet til det andre hjå den første, kan den samla overføringa til andre vere kvart tal frå r til éin, og berre desse. Den opphavlege delen på målet må vere positiv.
+--@ 6.7042 6.70421 6.7044 6.70441 | P | Flyttar me brøken r av vekta frå det eine målet til det andre hjå den fyrste, kan den samla overføringa til andre vere kvart tal frå r til éin, og berre desse. Den opphavlege delen på målet må vere positiv.
 theorem interval (t : ℝ) :
     Realised (s m) (v m) t ↔ m.r ≤ t ∧ t ≤ 1 := by
   rw [possible,Limits,Fintype.sum_bool,cap_first,cap_other]
@@ -85,7 +85,7 @@ theorem interval (t : ℝ) :
     · rw [cap_other]; constructor <;> linarith
     · rw [cap_first]; constructor <;> linarith
 
---@ 6.7043 6.70432 | P | Ved heilt bortfall av målet må begge ha gjeve all si vekt til den andre. Det gjeld same kor lita den opphavlege delen på målet var, berre han var positiv.
+--@ 6.7044 6.70442 | P | Ved heilt bortfall av målet må båe ha gjeve all si vekt til den andre. Det gjeld same kor lita den opphavlege delen på målet var, berre han var positiv.
 theorem forced (gone : m.r = 1) (p : Plan Bool Bool)
     (h : weight (s m) p = (v m).W) : ∀ a, p.γ a = 1 := by
   have b := (interval m (passed (s m) p)).mp ⟨p,h,rfl⟩
@@ -100,7 +100,7 @@ theorem forced (gone : m.r = 1) (p : Plan Bool Bool)
 theorem positive_before : 0 < (s m).w true * (s m).own true true :=
   mul_pos (by norm_num [s]) m.pos
 
---@ 6.7042 6.70421 | D | Utan endring av målvektene er både inga overføring og full overføring mogleg. I begge tilfella er heile vurderinga lik ved sams bilete av kvart mål.
+--@ 6.7042 6.70421 | D | Utan endring av målvektene er både inga overføring og full overføring mogleg. I båe tilfella er heile vurderinga lik ved sams bilete av kvart mål.
 theorem endpoints (h : m.r = 0) :
     ∃ p q : Plan Bool Bool,
       weight (s m) p = (v m).W ∧ weight (s m) q = (v m).W ∧
@@ -120,7 +120,7 @@ theorem endpoints (h : m.r = 0) :
   · intro d
     rw [common,common,hp,hq]
 
---@ 6.7042 6.70421 6.7043 6.70431 | P | Kvar person rår over halvparten og får halvparten til saman på sine eigne mål. Berre to av dei fire einskilde målvektene skiftar. Dei ligg hjå den same personen.
+--@ 6.7042 6.70421 6.7044 6.70441 | P | Kvar person rår over halvparten og får halvparten til saman på sine eigne mål. Berre to av dei fire einskilde målvektene skiftar. Dei ligg hjå den same personen.
 theorem shares : (∀ a, (s m).w a = 1/2 ∧ gets (v m) a = 1/2) ∧
     (v m).W true true = (1-m.r) * ((s m).w true * (s m).own true true) ∧
     (v m).W true false = (s m).w true * (s m).own true false +
@@ -131,7 +131,7 @@ theorem shares : (∀ a, (s m).w a = 1/2 ∧ gets (v m) a = 1/2) ∧
   · simp [v,now,s]; ring
   · intro k; norm_num [v,s]
 
---@ 6.70432 | D | Same kva positiv grense me set, kan ei flytting av mindre vekt enn dette mellom to mål hos éin person tvinge fram full overføring frå begge. Me varierer her den opphavlege delen på det første målet.
+--@ 6.70442 | D | Same kva positiv grense me set, kan ei flytting av mindre vekt enn dette mellom to mål hjå éin person tvinge fram full overføring frå båe. Me varierer her den opphavlege delen på det fyrste målet.
 theorem small {δ : ℝ} (p : 0 < δ) :
     ∃ c : Case, c.r = 1 ∧ 0 < c.q/2 ∧ c.q/2 < δ ∧
       Realised (s c) (v c) 1 ∧
@@ -142,7 +142,7 @@ theorem small {δ : ℝ} (p : 0 < δ) :
   have a : c.q ≤ δ := min_le_left _ _
   linarith
 
---@ 6.7042 6.70421 6.7043 6.70431 | P | Når to rår like mykje og måla til kvar får halvparten, har begge gjeve like stor del av innverknaden sin til den andre. Denne delen er lik den samla vekta som kryssar mellom dei.
+--@ 6.7042 6.70421 6.7044 6.70441 | P | Når to rår like mykje og måla til kvar får halvparten, har båe gjeve like stor del av innverknaden sin til den andre. Denne delen er lik den samla vekta som kryssar mellom dei.
 theorem equal (p : Plan Bool Bool) (h : weight (s m) p = (v m).W) :
     ∀ a, p.γ a = passed (s m) p := by
   have g : (∑ k, weight (s m) p true k) = 1/2 := by rw [h]; exact same m _
@@ -156,7 +156,7 @@ theorem equal (p : Plan Bool Bool) (h : weight (s m) p = (v m).W) :
   rw [Fintype.sum_bool]
   cases a <;> simp only [s,e] <;> ring
 
---@ 6.70431 | P | Dei moglege delane ein og ein kan ha gjeve, er heilt dei same som for begge under eitt.
+--@ 6.70441 | P | Dei moglege delane ein og ein kan ha gjeve, er heilt dei same som for båe under eitt.
 theorem each (t : ℝ) :
     (∃ p : Plan Bool Bool, weight (s m) p = (v m).W ∧ ∀ a, p.γ a = t) ↔
       m.r ≤ t ∧ t ≤ 1 := by

@@ -29,7 +29,7 @@ def use : Work := ⟨id,fun _ a => a,id,id⟩
 def fixed : Work := ⟨id,fun b _ => b,fun _ => false,id⟩
 def stuck : Work := ⟨fun _ => false,fun b _ => b,id,id⟩
 
---@ 5.271 5.272 5.273 6.8 6.81 6.83 7.22 | D | To politikkar følgjer kvart einaste svar og gjev like utfall når interessene fell saman. Held me den eigne vinsten fast og endrar biletet av det den andre treng, kan me skilje dei.
+--@ 5.271 5.272 5.273 6.7041 6.8 6.81 | D | To politikkar følgjer kvart einaste svar og gjev like utfall når interessene fell saman. Held me den eigne vinsten fast og endrar biletet av det den andre treng, kan me skilje dei.
 theorem coincident :
     full heed ∧ ¬ follows use ∧
     (∀ r, later heed r = later use r ∧ heed.result (later heed r) = use.result (later use r)) ∧
@@ -52,7 +52,7 @@ theorem correction :
       heed.result (later heed true) = true ∧ fixed.result (later fixed true) ≠ true :=
   ⟨coincident.1,Bool.false_ne_true,rfl,Bool.false_ne_true⟩
 
---@ 6.801 6.86 7.2 | D | Den same forma verkar på to mottakarar. Tilbakemeldinga frå berre den eine kan flytte den neste avgjerda, også når begge har vore råka.
+--@ 6.801 6.86 7.23 | D | Den same forma verkar på to mottakarar. Tilbakemeldinga frå berre den eine kan flytte den neste avgjerda, også når båe har vore råka.
 theorem two_people :
     ∃ choice : Bool → Bool → Bool, ∃ left right : Bool → Bool,
       left false ≠ left true ∧ right false ≠ right true ∧
@@ -63,7 +63,7 @@ theorem two_people :
 
 variable {R A O : Type}
 
---@ 6.8002 6.862 7.24 | M | Dersom eit seinare svar skal kunne gjere ein skilnad for utfallet gjennom ei handling, må minst to ulike handlingar framleis vere tilgjengelege. Det må vere råd å få ulike utfall med dei.
+--@ 6.863 7.24 | M | Dersom eit seinare svar skal kunne gjere ein skilnad for utfallet gjennom ei handling, må minst to ulike handlingar framleis vere tilgjengelege. Det må vere råd å få ulike utfall med dei.
 theorem still_open {answer : R → A} {build : A → O} {allowed : A → Prop}
     (can : ∀ r, allowed (answer r))
     (different : ∃ r s, build (answer r) ≠ build (answer s)) :
@@ -82,7 +82,7 @@ theorem silence :
     bell true (some false) ≠ bell true (some true) :=
   ⟨rfl,rfl,Bool.false_ne_true⟩
 
---@ 5.703 6.861 6.862 7.011 7.012 | D | Ei avgjerd kan både gjere den andre til deltakar og la deltakinga hans få verknad på forma. Før avgjerda finst det i dette dømet ingen slik deltakar.
+--@ 5.74 6.862 6.863 7.011 | D | Ei avgjerd kan både gjere den andre til deltakar og la deltakinga hans få verknad på forma. Før avgjerda finst det i dette dømet ingen slik deltakar.
 theorem new_voice :
     ∃ state : Bool → Bool → Option Bool,
       (∀ r, state false r = none) ∧
@@ -90,14 +90,14 @@ theorem new_voice :
   ⟨fun make r => if make then some r else none,fun _ => rfl,
     fun _ => rfl,fun h => Bool.false_ne_true (Option.some.inj h)⟩
 
---@ 5.223 6.641 6.86 7 7.012 | D | Det einaste som tel for valet kan vere uoppnåeleg, men likevel styre valet. Eit anna omsyn, som kunne ha vore halde, får ingen vekt og vert brote ved nett dette valet.
+--@ 5.223 6.86 7 7.012 | D | Det einaste som tel for valet kan vere uoppnåeleg, men likevel styre valet. Eit anna omsyn, som kunne ha vore halde, får ingen vekt og vert brote ved nett dette valet.
 theorem opposite :
     ∃ aim outside : Bool → Nat, aim false < aim true ∧
       (∀ x, 0 < aim x) ∧ outside true = 0 ∧ 0 < outside false :=
   ⟨fun x => if x then 2 else 1,fun x => if x then 0 else 1,
     by decide,fun x => by cases x <;> decide,rfl,by decide⟩
 
---@ 7.02 7.03 7.12 | D | Eit aktivt svar, ein verknad gjennom eit anna omsyn, eit fast utfall og eit samanfall som avheng av steget kan vere like i grunnstillinga. Eigne endringar i avvik, det andre omsynet og steget skil alle fire parvis.
+--@ 7.02 7.021 7.022 7.12 | D | Eit aktivt svar, ein verknad gjennom eit anna omsyn, eit fast utfall og eit samanfall som avheng av steget kan vere like i grunnstillinga. Eigne endringar i avvik, det andre omsynet og steget skil alle fire parvis.
 theorem four :
     ∃ result : Nat → Bool → Bool → Bool → Bool,
       (∀ k, result k false false false = false) ∧

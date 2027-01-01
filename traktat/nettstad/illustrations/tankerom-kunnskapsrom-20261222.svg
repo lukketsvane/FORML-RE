@@ -42,9 +42,9 @@
     <rect x="1028" y="635" width="126" height="56" fill="#fff"/>
   </g>
   <g fill="#fff">
-    <rect x="435" y="104" width="98" height="42"/>
-    <rect x="584" y="344" width="98" height="36"/>
-    <rect x="556" y="458" width="98" height="36"/>
+    <rect x="425" y="104" width="118" height="42"/>
+    <rect x="574" y="344" width="118" height="36"/>
+    <rect x="546" y="458" width="118" height="36"/>
   </g>
   <g font-family="DejaVu Serif, EB Garamond, Georgia, 'Times New Roman', serif" font-weight="400">
     <text x="277" y="259" font-size="34" font-style="italic" text-anchor="end" fill="#080808" dx="6">C</text>
@@ -69,10 +69,10 @@
     <text x="886" y="58" font-size="38" text-anchor="middle" fill="#080808" font-style="italic">K</text>
     <text x="281" y="112" font-size="30" text-anchor="middle" fill="#080808">det tenkte</text>
     <text x="886" y="112" font-size="30" text-anchor="middle" fill="#080808">det kjende</text>
-    <text x="484" y="134" font-size="25" text-anchor="middle" fill="#080808">K → C</text>
-    <text x="634" y="370" font-size="25" text-anchor="middle" fill="#080808">K → C</text>
-    <text x="605" y="484" font-size="25" text-anchor="middle" fill="#080808">C → K</text>
-    <text x="196" y="354" font-size="25" text-anchor="end" fill="#080808">C → C</text>
-    <text x="640" y="704" font-size="25" text-anchor="start" fill="#080808">C → K</text>
+    <text x="484" y="134" font-size="32" text-anchor="middle" fill="#080808">K → C</text>
+    <text x="634" y="370" font-size="32" text-anchor="middle" fill="#080808">K → C</text>
+    <text x="605" y="484" font-size="32" text-anchor="middle" fill="#080808">C → K</text>
+    <text x="196" y="354" font-size="32" text-anchor="end" fill="#080808">C → C</text>
+    <text x="640" y="704" font-size="32" text-anchor="start" fill="#080808">C → K</text>
   </g>
 </svg>

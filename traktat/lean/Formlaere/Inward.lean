@@ -32,7 +32,7 @@ theorem finite_geom (hr : 0 < r) (m : ℕ) :
     (∑ i ∈ range m, r^i) * (1-r) ≤ 1 := by
   linarith [geom_sum_mul r m, pow_nonneg hr.le m]
 
---@ 7.32182 | P | Med odds r står rekkjene med like mange av kvart utfall for minst delen (1 − r)/(1 + r) av heile summen.
+--@ 6.643182 | P | Med odds r står rekkjene med like mange av kvart utfall for minst delen (1 − r)/(1 + r) av heile summen.
 theorem tie_bound (m : ℕ) (hr : 0 < r) (lt : r < 1) :
     poly (2*m) r * (1-r) ≤ (1+r)*((2*m).choose m)*r^m := by
   have cmp : poly (2*m) r ≤ ((2*m).choose m : ℝ) *
@@ -101,7 +101,7 @@ theorem place_between (hm : 0 < m) (hr : 0 < r)
     rw [t]
     exact test.2
 
---@ 7.32182 | P | Frå kvart positivt partal til neste oddetal flyttar det nedre merket seg alltid oppover.
+--@ 6.643182 | P | Frå kvart positivt partal til neste oddetal flyttar det nedre merket seg alltid oppover.
 theorem inward (hm : 0 < m) : mark (2*m) < mark (2*m+1) := by
   by_cases large : 5 ≤ m
   · have hn : 0 < 2*m := by omega

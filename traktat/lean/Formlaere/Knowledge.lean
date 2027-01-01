@@ -14,7 +14,7 @@ inductive Path (step : X → X → Prop) (s : X) : X → Prop
 
 variable {R S : X → X → Prop} {x y z : X}
 
---@ 1.431 1.6102 1.62 | P | To endelege vegar som møtest, kan fylgje etter kvarandre i den gjevne retninga.
+--@ 1.431 1.6102 | P | To endelege vegar som møtest, kan følgje etter kvarandre i den gjevne retninga.
 theorem append (a : Path R x y) (b : Path R y z) : Path R x z := by
   induction b with
   | here => exact a
@@ -38,7 +38,7 @@ theorem enter (inside : X → Prop) (p : Path R x y) (start : ¬ inside x) (fini
       exact ⟨u, v, p1, hu, e, hv, .next p2 h⟩
     · exact ⟨a, b, q, ha, h, finish, .here⟩
 
---@ 1.4311 | D | To posisjonar i ein region kan nå kvarandre utan at ein kan nå nokon av dei frå startforma. Eitt nytt steg inn opnar begge.
+--@ 1.4311 4.41 | D | To posisjonar i ein region kan nå kvarandre utan at ein kan nå nokon av dei frå startforma. Eitt nytt steg inn opnar båe.
 theorem island :
     ∃ R S : Nat → Nat → Prop,
       Path R 1 2 ∧ Path R 2 1 ∧ ¬ Path R 0 2 ∧ Path S 0 2 ∧
@@ -56,33 +56,33 @@ theorem island :
 theorem adjacent (h : R x y) : Path R x y :=
   .next .here h
 
---@ 1.4 1.41 1.42 1.43 | M | Å ha vore busett i går og å vere tillate i dag er ulike predikat. Ope krev både løyve og fråvær av tidlegare busetnad.
+--@ 1.4 1.41 1.42 1.43 | M | Ein posisjon er tillaten og ubusett nett når han korkje er forboden eller busett. Det opne er det som står att når dei to regionane er tekne bort.
 theorem partition (occupied allowed : X → Prop) (p : X) :
     (allowed p ∧ ¬ occupied p) ↔ ¬ (¬ allowed p ∨ occupied p) := by
   classical
   simp
 
---@ 1.4 1.423 | D | Ein posisjon kan liggje i arkivet og vere forboden i dag. Han kan vere tillaten i går og forboden i dag.
+--@ 1.4 | D | Ein posisjon kan liggje i arkivet og vere forboden i dag. Han kan vere tillaten i går og forboden i dag.
 theorem archive_not_permission :
     ∃ visited : Bool → Prop, ∃ allowed : Bool → Bool → Prop,
       visited true ∧ allowed false true ∧ ¬ allowed true true ∧ ¬ visited false ∧ allowed true false :=
   ⟨(· = true), fun t p => t = false ∨ p = false, rfl, .inl rfl, by simp, by simp, .inr rfl⟩
 
---@ 1.6101 1.6103 | M | Ein regel definert på noverande form kan nyttast likt etter to ulike historier som endar i same form.
+--@ 1.6101 | M | Ein regel definert på noverande form kan nyttast likt etter to ulike historier som endar i same form.
 theorem same_end {H : Type} (state : H → X) (r : X → X → Prop)
     (h k : H) (eq : state h = state k) : ∀ z, r (state h) z ↔ r (state k) z := by
   rw [eq]
   intro z
   exact Iff.rfl
 
---@ 1.223 1.6102 1.62 | P | Når ein eigenskap gjeld startforma og vert halden ved lag av kvar regel, gjeld han heile språket.
+--@ 1.223 1.6102 | P | Når ein eigenskap gjeld startforma og vert halden ved lag av kvar regel, gjeld han heile språket.
 theorem invariant (P : X → Prop) (start : P x)
     (keep : ∀ a b, P a → R a b → P b) (p : Path R x y) : P y := by
   induction p with
   | here => exact start
   | next _ step ih => exact keep _ _ ih step
 
---@ 1.621 1.63 | D | To steg kan gje ei form utanfor både eittstegsgrensa og mengda av førestilte former.
+--@ 1.6 1.631 | D | To steg kan gje ei form utanfor både eittstegsgrensa og mengda av førestilte former.
 theorem two_steps :
     ∃ R : Nat → Nat → Prop, ∃ thought : Nat → Prop,
       thought 0 ∧ thought 1 ∧ ¬ thought 2 ∧ Path R 0 2 ∧ ¬ R 0 2 :=
@@ -107,7 +107,7 @@ def K (v : View W w) (g : W → Prop) := Yes v g ∨ No v g
 def C (v : View W w) (g : W → Prop) := v.aware ∧ ¬ K v g
 def U (v : View W w) := ¬ v.aware
 
---@ 1.5 | M | Når den faktiske verda er mellom dei opne utfyllingane, er kjende ja og kjende nei uforeinlege.
+--@ 1.501 | M | Når den faktiske verda er mellom dei opne utfyllingane, er kjende ja og kjende nei uforeinlege.
 theorem consistent (v : View W w) (g : W → Prop) : ¬ (Yes v g ∧ No v g) :=
   fun h => h.2.2 w v.sound (h.1.2 w v.sound)
 
@@ -119,7 +119,7 @@ theorem known_yes (v : View W w) (g : W → Prop) : Yes v g ↔ K v g ∧ g w :=
     · exact h
     · exact (h.2 w v.sound hg).elim
 
---@ 1.5 1.512 1.53 | P | K, C og U dekkjer alle tilfelle utan overlapping. Eit førestilt tilfelle kan aldri liggje i U.
+--@ 1.501 1.512 1.53 | P | K, C og U dekkjer alle tilfelle utan overlapping. Eit førestilt tilfelle kan aldri liggje i U.
 theorem exhaustive (v : View W w) (g : W → Prop) :
     (K v g ∨ C v g ∨ U v) ∧ ¬ (K v g ∧ C v g) ∧ ¬ (U v ∧ (K v g ∨ C v g)) := by
   classical
@@ -139,7 +139,7 @@ def asked : View Bool true := ⟨True,fun _ => True,trivial⟩
 def known : View Bool true := ⟨True,(· = true),rfl⟩
 def good (w : Bool) := w = true
 
---@ 1.51 1.511 1.522 1.531 | D | Det same sanne utfallet kan vere utenkt, uavgjort eller kjent for tre ulike agentar. Eit sant kriterium aleine gjev ikkje K⁺.
+--@ 1.5 1.51 1.511 1.531 | D | Det same sanne utfallet kan vere utenkt, uavgjort eller kjent for tre ulike agentar. At kriteriet er oppfylt, er ikkje nok til at det er kjent.
 theorem three_views :
     good true ∧ U before ∧ ¬ Yes before good ∧ C asked good ∧ Yes known good := by
   refine ⟨rfl, fun h => h, fun h => h.1, ⟨trivial, ?_⟩, trivial, fun _ h => h⟩
@@ -147,7 +147,7 @@ theorem three_views :
   · exact Bool.false_ne_true (h.2 false trivial)
   · exact h.2 true trivial rfl
 
---@ 1.502 1.522 | D | Held me agenten fast, kan det eine spørsmålet stå ope og det andre vere avgjort på dei same opplysningane.
+--@ 1.5 1.522 | D | Held me agenten fast, kan det eine spørsmålet stå ope og det andre vere avgjort på dei same opplysningane.
 theorem two_questions :
     C asked good ∧ Yes asked (fun _ => True) ∧ No asked (fun _ => False) :=
   ⟨three_views.2.2.2.1, ⟨trivial, fun _ _ => trivial⟩, trivial, fun _ _ h => h⟩
@@ -157,7 +157,7 @@ theorem deduce {v : View W w} {f g : W → Prop} (hf : Yes v f)
     (imp : ∀ u, v.live u → f u → g u) : Yes v g :=
   ⟨hf.1, fun u hu => imp u hu (hf.2 u hu)⟩
 
---@ 1.512 1.55 | P | Så lenge spørsmålet står fast og ingen ny utfylling kjem til, går eit avgjort spørsmål ikkje attende til C.
+--@ 1.55 | P | Så lenge spørsmålet står fast og ingen ny utfylling kjem til, går eit avgjort spørsmål ikkje attende til C.
 theorem refine_known {v v' : View W w} (awake : v'.aware)
     (sub : ∀ u, v'.live u → v.live u) {g : W → Prop} (h : K v g) : ¬ C v' g := by
   intro c
@@ -171,7 +171,7 @@ theorem subgroup {A : Type} (group small : A → Prop) (views : A → View W w)
     (all : ∀ a, group a → K (views a) g) : ∀ a, small a → K (views a) g :=
   fun a h => all a (inc a h)
 
---@ 1.53 1.531 | D | Det kan vere kjent at eitt av to svar er rett, utan at noko av dei er kjent som det rette.
+--@ 1.53 | D | Det kan vere kjent at eitt av to svar er rett, utan at noko av dei er kjent som det rette.
 theorem exists_without_witness :
     Yes asked (fun u => ∃ a : Bool, a = u) ∧
     ¬ ∃ a : Bool, Yes asked (fun u => a = u) := by

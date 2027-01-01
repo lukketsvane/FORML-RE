@@ -8,7 +8,7 @@ namespace Formlaere
 namespace Risk
 open Arc Real
 
---@ 7.3217 7.32181 | P | For éin observasjon er den doble feilsjansen éin minus avstanden mellom sannsyna, i rett orden.
+--@ 6.643181 | P | For éin observasjon er den doble feilsjansen éin minus avstanden mellom sannsyna, i rett orden.
 theorem one {u v : ℝ} (le : u ≤ v) : twice 1 u v = 1-(v-u) := by
   let e : (Fin 1 → Bool) ≃ Bool :=
     ⟨fun f => f 0,fun j _ => j,by intro f; funext i; rw [Subsingleton.elim i (0:Fin 1)],fun _ => rfl⟩
@@ -19,7 +19,7 @@ theorem one {u v : ℝ} (le : u ≤ v) : twice 1 u v = 1-(v-u) := by
       min_eq_right (sub_le_sub_left le 1)]
   ring
 
---@ 7.32181 | P | Ved to observasjonar og to spegelvende sannsyn er den minste summen av dei to feilsannsyna nøyaktig den same som med éin observasjon.
+--@ 6.643181 | P | Ved to observasjonar og to spegelvende sannsyn er den minste summen av dei to feilsannsyna nøyaktig den same som med éin observasjon.
 theorem two_middle {p : ℝ} (small : p ≤ 1/2) : twice 2 p (1-p) = 2*p := by
   let f (x : Bool × Bool) :=
     min (law p x.1 * law p x.2) (law (1-p) x.1 * law (1-p) x.2)
@@ -35,7 +35,7 @@ theorem two_middle {p : ℝ} (small : p ≤ 1/2) : twice 2 p (1-p) = 2*p := by
       min_eq_left cmp,min_eq_right cmp,mul_comm (1-p) p,min_self]
   ring
 
---@ 7.32181 | P | Med éi avlesing er merka ved ein tredel og to tredelar eintydig best, også når dei to mellommerka står heilt fritt.
+--@ 6.643181 | P | Med éi avlesing er merka ved ein tredel og to tredelar dei beste, også når dei to mellommerka står heilt fritt. Feilsjansen er då ein tredel.
 theorem first :
     Optimal 1 (1/3) (2/3) ∧ worst 1 (1/3) (2/3) / 2 = 1/3 := by
   have h : Balanced 1 (1/3) := by
@@ -47,7 +47,7 @@ theorem first :
   norm_num at ok answer
   exact ⟨ok,by rw [answer]; norm_num⟩
 
---@ 7.32181 | P | Med to avlesingar er merka ved 2 − kvadratrota av 3 og kvadratrota av 3 − 1 eintydig best. Feilsjansen i kvart par er no 2 − kvadratrota av 3.
+--@ 6.643181 | P | Med to avlesingar er merka ved 2 − kvadratrota av 3 og kvadratrota av 3 − 1 dei beste. Den største av feilsjansane i dei tre para er då 2 − kvadratrota av 3.
 theorem second :
     Optimal 2 (2-√3) (√3-1) ∧ worst 2 (2-√3) (√3-1) / 2 = 2-√3 := by
   have sq := sq_sqrt (by norm_num : (0:ℝ) ≤ 3)
@@ -60,7 +60,7 @@ theorem second :
   rw [show √3-1 = 1-(2-√3) by ring,value h]
   exact ⟨optimum (by norm_num) h,by linarith⟩
 
---@ 7.32181 | D | Me kan halde fast på dei gamle merka etter den andre avlesinga. Då minkar feilen for dei to ytste para. For det midtre paret står han stille, og den verste av dei tre står òg stille.
+--@ 6.643181 | D | Står merka frå eitt forsøk i ro, er den største av dei tre feilsjansane framleis ein tredel etter to forsøk. Talet for dei beste nye merka, 2 − kvadratrota av 3, er mindre.
 theorem staying :
     worst 2 (1/3) (2/3) / 2 = 1/3 ∧ 2-√3 < (1:ℝ)/3 := by
   have a : Prob (1/3) := by norm_num [Prob]

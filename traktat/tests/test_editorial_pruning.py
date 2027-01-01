@@ -11,13 +11,13 @@ PROPOSITIONS = dict(re.findall(r"\\begin\{formproposition\}\{([\d.]+)\}\{[datio]
 
 class EditorialPruning(unittest.TestCase):
     def test_redundant_propositions_are_removed(self):
-        self.assertEqual(len(PROPOSITIONS), 637)
+        self.assertEqual(len(PROPOSITIONS), 705)
         for number in ("5.7221", "6.201", "6.5111"):
             self.assertNotIn(number, PROPOSITIONS)
 
     def test_glossary_references_survive(self):
         entry = next(e for e in GLOSSARY["entries"] if e["id"] == "negativ-tilbakekopling")
-        self.assertIn("6.122", entry["propositions"])
+        self.assertIn("6.123", entry["propositions"])
         self.assertNotIn("6.201", entry["propositions"])
 
     def test_unjustified_certainties_and_defence_are_gone(self):

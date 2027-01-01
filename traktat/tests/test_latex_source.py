@@ -73,6 +73,8 @@ Ei følgje krev premiss.
     def test_source_line_wrapping_is_whitespace_and_explicit_breaks_are_retained(self):
         self.assertEqual(inline("Eit langt\navsnitt", {}), "Eit langt avsnitt")
         self.assertEqual(inline(r"Eit langt\newline{}avsnitt", {}), "Eit langt\navsnitt")
+        self.assertEqual(inline(r"side~7, og \textasciitilde{}", {}), "side\u00a07, og ~")
+        self.assertEqual(Renderer({"schemaVersion": 1, "props": [], "sources": [], "notes": []}).prose("side\u00a07"), "side~7")
         tokens, _, _ = parse_latex("Eit% comment\navsnitt")
         self.assertEqual(tokens[0]["text"], "Eitavsnitt")
 

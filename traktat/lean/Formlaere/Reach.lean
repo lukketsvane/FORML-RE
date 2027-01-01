@@ -58,7 +58,7 @@ theorem absent {i j : I} (h : ¬ (Road m i j ∧ 0 < m.stop j)) :
   unfold χ finish
   simp only [zero,ciSup_const]
 
---@ 6.73 6.731 6.7311 6.732 | P | Det er positiv sannsynsmasse att hos ein mottakar nett når ein positiv veg når fram til han og han held att ei positiv eiga vekt.
+--@ 6.73 6.731 6.7311 6.7321 | P | Det er positiv sannsynsmasse att hjå ein mottakar nett når ein positiv veg når fram til han og han held att ei positiv eiga vekt.
 theorem endpoint (i j : I) :
     0 < χ m i j ↔ Road m i j ∧ 0 < m.stop j := by
   constructor

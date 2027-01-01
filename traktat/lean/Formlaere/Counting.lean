@@ -33,7 +33,7 @@ theorem collect (n : ℕ) (g : ℕ → ℝ) :
   simpa only [powerset_univ,card_univ,Fintype.card_fin,nsmul_eq_mul] using
     sum_powerset_apply_card (x := (univ : Finset (Fin n))) g
 
---@ 7.3217 7.32171 7.32172 7.3218 7.32181 | P | For n uavhengige forsøk har alle rekkjer med k treff same sannsyn. Det gjev ein sum med berre n + 1 ledd for den doble feilsjansen.
+--@ 6.643172 6.64318 6.643181 | P | For n uavhengige forsøk har alle rekkjer med k treff same sannsyn. Det gjev ein sum med berre n + 1 ledd for den doble feilsjansen.
 theorem formula (n : ℕ) (s t : ℝ) :
     twice n s t = ∑ k ∈ range (n+1),
       (n.choose k : ℝ) * min (word n k s) (word n k t) := by
@@ -48,7 +48,7 @@ theorem symm_word {p : ℝ} (pos : 0 < 1-p) {n k : ℕ} (h : k ≤ n) :
   simp only [word,sub_sub_cancel]
   constructor <;> field_simp <;> ring
 
---@ 7.3218 7.32181 7.32182 7.32183 | P | Delar me på feilen for dei låste ytterstillingane og brukar odds p delt på 1 − p, er kvart ledd ein binomialkoeffisient gonger ein potens av oddsa.
+--@ 6.64318 6.643181 6.643182 6.643183 | P | Delar me på feilen for dei låste ytterstillingane og brukar odds p delt på 1 − p, er kvart ledd ein binomialkoeffisient gonger ein potens av oddsa.
 theorem relative {p : ℝ} (pos : 0 < p) (low : p < 1/2) (n : ℕ) :
     twice n p (1-p) = (1-p)^n *
       ∑ k ∈ range (n+1), (n.choose k : ℝ) * (p/(1-p))^(max k (n-k)) := by
@@ -67,7 +67,7 @@ theorem relative {p : ℝ} (pos : 0 < p) (low : p < 1/2) (n : ℕ) :
   · rw [max_eq_left le,min_eq_left (mul_le_mul_of_nonneg_left (dec le) (pow_nonneg q.le _))]
     ring
 
---@ 7.3218 7.32182 7.32183 | P | Det midtre leddet av den relative summen aleine gjev ei nedre grense som held for alle n, både partal og oddetal.
+--@ 6.643183 | P | Det midtre leddet av den relative summen aleine gjev ei nedre grense som held for alle n, både partal og oddetal.
 theorem middle_bound {p : ℝ} (pos : 0 < p) (low : p < 1/2) (n : ℕ) :
     (n.choose (n/2) : ℝ) * (p/(1-p))^(n-n/2) ≤ twice n p (1-p) / (1-p)^n := by
   have q : 0 < 1-p := by linarith

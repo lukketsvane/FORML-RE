@@ -28,7 +28,7 @@ theorem better (hn : 0 < n) (h : mark n ≠ mark (n+1)) :
   exact div_lt_div_of_pos_right (strict_best (by omega) (mark_balanced (n := n+1) (by omega))
     a b.le c (fun e => h e.1)) (by norm_num)
 
---@ 7.32181 7.32182 | P | Etter eit oddetal forsøk gjev eitt til nøyaktig den same feilen mellom dei to frie innstillingane når merka står i ro.
+--@ 6.643181 6.643182 | P | Etter eit oddetal forsøk gjev eitt til nøyaktig den same feilen mellom dei to frie innstillingane når merka står i ro.
 theorem unchanged (m : ℕ) :
     twice (2*m+1+1) (mark (2*m+1)) (1-mark (2*m+1)) =
       (1-mark (2*m+1))^(2*m+1) := by
@@ -40,7 +40,7 @@ theorem unchanged (m : ℕ) :
     ring
   rw [h,mul_one]
 
---@ 7.32181 7.32182 | P | Etter kvart oddetal er den største av dei tre feilsjansane uendra med eitt forsøk til. Kan me flytte merka før me tek til, minkar han strengt.
+--@ 6.643181 6.643182 | P | Etter kvart oddetal er den største av dei tre feilsjansane uendra med eitt forsøk til. Kan me flytte merka før me tek til, minkar han strengt.
 theorem extra_odd (m : ℕ) :
     let k := 2*m+1
     kept k (k+1) = kept k k ∧ kept (k+1) (k+1) < kept k k := by
@@ -51,7 +51,7 @@ theorem extra_odd (m : ℕ) :
       unchanged,max_eq_left (outer_reduced hn).le,max_eq_right (outer_reduced hn).le]
   exact ⟨old,lt_of_lt_of_eq (better hn (outward m).ne') old⟩
 
---@ 7.32182 | P | Etter eit positivt partal minkar den verste feilsjansen alt ved eitt forsøk til. Me vinn endå meir ved å flytte merka.
+--@ 6.643182 | P | Etter eit positivt partal minkar den verste feilsjansen alt ved eitt forsøk til. Me vinn endå meir ved å flytte merka.
 theorem extra_even (hm : 0 < m) :
     let k := 2*m
     kept (k+1) (k+1) < kept k (k+1) ∧ kept k (k+1) < kept k k := by

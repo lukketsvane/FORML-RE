@@ -68,7 +68,7 @@ def inline(text: str, math: dict) -> str:
         if char != "\\":
             if char in "{}$&#_^":
                 raise ValueError("Unescaped TeX character outside mathematics: " + char)
-            result.append(" " if char == "\n" else char)
+            result.append({"\n": " ", "~": "\u00a0"}.get(char, char))
             index += 1
             continue
         if index + 1 < len(text) and text[index + 1] in ESCAPES:
@@ -147,7 +147,10 @@ def parse_latex(source: str) -> tuple[list[dict], list[dict], dict]:
                 raise ValueError("Unexpected manuscript structure")
             for paragraph in re.split(r"\n\s*\n", source[cursor:end].strip()):
                 if paragraph.strip():
-                    tokens.append({"kind": "paragraph", "text": inline(paragraph.strip(), math)})
+                    text = paragraph.strip().removeprefix(r"\bigskip")
+                    tokens.append({"kind": "paragraph", "text": inline(text.strip(), math)})
+                    if text != paragraph.strip():
+                        tokens[-1]["space"] = True
             cursor = end
     return tokens, props, math
 

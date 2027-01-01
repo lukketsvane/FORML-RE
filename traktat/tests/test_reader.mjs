@@ -350,6 +350,8 @@ test('native LaTeX math is rendered from the shared MathML and copied once as Te
   const native=descendants(paragraph).find(node=>node.classList.contains('native-math'));
   assert.equal(native.getAttribute('data-source'),tex);
   assert.ok(native.textContent.includes('<mfrac>'));
+  assert.ok(descendants(paragraph).some(node=>node.classList.contains('math-unit')&&node.contains(native)&&node.textContent.endsWith('.')),
+    'The full stop stays on the same line as the formula');
   const fragment=new Element('fragment');fragment.append(cloneElement(paragraph));
   app.window.getSelection=()=>({isCollapsed:false,rangeCount:1,anchorNode:paragraph.children[0],focusNode:paragraph.children.at(-1),
     containsNode:node=>paragraph.contains(node),getRangeAt:()=>({cloneContents:()=>fragment})});

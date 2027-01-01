@@ -39,7 +39,7 @@ theorem min_fits (hf : Fits R f) (hg : Fits R g) :
       le_min (by linarith) (by linarith)
     linarith
 
---@ 6.617 7.321 | P | Kvar mellomverdi kan realiserast. To moglege vurderingar er nok til å byggje ei tredje ved hjelp av forskyving og punktvis minimum.
+--@ 6.616 6.64313 | P | Kvar mellomverdi kan realiserast. To moglege vurderingar er nok til å byggje ei tredje ved hjelp av forskyving og punktvis minimum.
 theorem between {u v : ℝ} (low : Possible R x y u) (high : Possible R x y v)
     (hu : u ≤ d) (hv : d ≤ v) : Possible R x y d := by
   obtain ⟨f,hf,ef⟩ := low
@@ -50,7 +50,7 @@ theorem between {u v : ℝ} (low : Possible R x y u) (high : Possible R x y v)
     min_eq_right (by linarith : g x + -g x ≤ f x + (d - f y))]
   linarith
 
---@ 6.6162 6.617 7.321 | P | For to samanbundne former er heile det lukka intervallet frå den stramaste nedre til den stramaste øvre grensa mogleg. Nettet kan vere uendeleg.
+--@ 6.6152 6.616 6.64313 | P | For to samanbundne former er heile det lukka intervallet frå den stramaste nedre til den stramaste øvre grensa mogleg. Nettet kan vere uendeleg.
 theorem interval (sym : BothWays R) (ok : Test R) (j : Joined R x y) :
     Possible R x y d ↔ -dist R y x ≤ d ∧ d ≤ dist R x y := by
   have k := symmetric sym j
@@ -61,7 +61,7 @@ theorem interval (sym : BothWays R) (ok : Test R) (j : Joined R x y) :
     obtain ⟨f,hf,e⟩ := sharp sym ok k
     exact between ⟨f,hf,by linarith⟩ (sharp sym ok j) lo hi
 
---@ 6.617 7.32 7.3202 7.321 | P | Mellom to skilde delar kan den første samanlikninga få kva endeleg verdi som helst utan å velte dei andre. Ein heil del kan flyttast under eitt.
+--@ 6.616 6.643 6.64302 6.6431 | P | Mellom to skilde delar kan den fyrste samanlikninga få kva endeleg verdi som helst utan å velte dei andre. Ein heil del kan flyttast under eitt.
 theorem free (sym : BothWays R) (ok : Test R) (hj : ¬ Joined R x y) (d : ℝ) :
     Possible R x y d := by
   classical
@@ -78,7 +78,7 @@ theorem free (sym : BothWays R) (ok : Test R) (hj : ¬ Joined R x y) (d : ℝ) :
     simp only [a,if_pos yy,if_neg hj,c]
     linarith
 
---@ 6.617 7.253 7.321 | P | Ei samanlikning med feilgrense r kan felle ei elles mogleg sams vurdering nett når endane alt heng saman. Her kan den nye verdien variere fritt i dei reelle tala.
+--@ 5.7314 6.616 6.6431 | P | Ei samanlikning med feilgrense r kan felle ei elles mogleg sams vurdering nett når endane alt heng saman. Her kan den nye verdien variere fritt i dei reelle tala.
 theorem can_refute (sym : BothWays R) (ok : Test R) (hr : 0 ≤ r) :
     (∃ d : ℝ, ¬ ∃ f, Fits R f ∧ |(f y - f x) - d| ≤ r) ↔ Joined R x y := by
   constructor
@@ -91,7 +91,7 @@ theorem can_refute (sym : BothWays R) (ok : Test R) (hr : 0 ≤ r) :
     rintro ⟨f,hf,w⟩
     linarith [(abs_le.mp w).1,upper j hf]
 
---@ 6.6162 6.617 | P | Ei ny måling med tosidig toleranse passar nett når intervallet hennar møter intervallet frå alle dei gamle vegane under eitt.
+--@ 6.6152 6.616 | P | Ei ny måling med tosidig toleranse passar nett når intervallet hennar møter intervallet frå alle dei gamle vegane under eitt.
 theorem overlaps (sym : BothWays R) (ok : Test R) (j : Joined R x y) (hr : 0 ≤ r) :
     (∃ f, Fits R f ∧ |(f y - f x) - d| ≤ r) ↔
       d - r ≤ dist R x y ∧ -dist R y x ≤ d + r := by

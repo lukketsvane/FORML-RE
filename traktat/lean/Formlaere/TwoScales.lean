@@ -10,7 +10,7 @@ open Real Filter Topology Care
 
 def give (t : ℝ) := (2-t)/(2+t)
 
---@ 6.741 6.7411 | P | I familien i 6.7411 er delen som går til den andre, mellom null og éin. Når t er éin får me att delinga i 6.7404.
+--@ 6.7411 | P | I familien i 6.7411 er delen som går til den andre, mellom null og éin. Når t er éin får me att delinga i 6.7404.
 theorem valid {t : ℝ} (pos : 0 < t) (ht : t ≤ 2) :
     0 ≤ give t ∧ give t < 1 ∧ give 1 = 1/3 := by
   unfold give
@@ -36,7 +36,7 @@ theorem effective {t : ℝ} (pos : 0 < t) (ht : t ≤ 2) (x y : ℝ) :
     ring
   rw [e,e']
 
---@ 6.7411 | D | For kvar positiv t vert begge oddsforholda og valsannsyna ståande urørte når styrken er log 2 delt på t.
+--@ 6.7411 | D | For kvar positiv t vert båe oddsforholda og valsannsyna ståande urørte når styrken er log 2 delt på t.
 theorem persistent {t : ℝ} (pos : 0 < t) :
     0 < log 2 / t ∧
     exp (log 2 / t * t) = 2 ∧ exp (log 2 / t * (-t)) = 1/2 ∧
@@ -125,7 +125,7 @@ theorem positive (n : ℕ) : 0 < size n ∧ 2*size n ≤ 1 := by
   unfold size
   exact ⟨by positivity,by rw [pow_succ]; linarith⟩
 
---@ 6.7412 | D | Me kan skifte om kven som held dobbelt så mykje att, og likevel la begge eigenvektene minke strengt ved kvart steg og gå mot null.
+--@ 6.7412 | D | Me kan skifte om kven som held dobbelt så mykje att, og likevel la båe eigenvektene minke strengt ved kvart steg og gå mot null.
 theorem decreasing :
     (∀ n, 0 < first n ∧ first n ≤ 1 ∧ 0 < second n ∧ second n ≤ 1 ∧
        first (n+1) < first n ∧ second (n+1) < second n) ∧
@@ -148,7 +148,7 @@ theorem decreasing :
   · linarith
   · exact ⟨by linarith,by linarith,by linarith,by linarith,by linarith⟩
 
---@ 6.7412 | D | Ved kvart steg er tala det eintydige svaret på dei to likningane. Differansen mellom tala går mot null.
+--@ 6.7412 | D | Ved kvart steg løyser tala dei to likningane. Differansen mellom tala går mot null.
 theorem same_direction :
     (∀ n, x n = (1-first n)*y n ∧ y n = second n+(1-second n)*x n) ∧
     Tendsto (fun n => x n - y n) atTop (𝓝 0) := by
@@ -165,7 +165,7 @@ theorem same_direction :
     rw [eq]
     simpa [Function.comp_def] using (limits.1.comp tends).sub (limits.2.1.comp tends)
 
---@ 6.7412 | D | Ingen av dei to vurderingane har ei grense. På annankvart steg går dei mot ein tredel og på dei andre mot to tredelar.
+--@ 6.7412 | D | Ingen av dei to vurderingane har ei grense når stega held fram.
 theorem no_limit : ¬ (∃ r, Tendsto x atTop (𝓝 r)) ∧ ¬ (∃ r, Tendsto y atTop (𝓝 r)) := by
   have ev : Tendsto (fun n : ℕ => 2*n) atTop atTop :=
     tendsto_atTop_mono (f := id) (fun n => by dsimp; omega) tendsto_id

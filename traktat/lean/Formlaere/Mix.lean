@@ -77,7 +77,7 @@ def mh (p : X → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i j, 0 ≤ q i j)
   pos := transition_nonnegative hp hq rows
   rows := hold_sum _
 
---@ 6.62 | P | På kvar gjensidig positiv forslagskant har kjeda positiv straum og difor eit positivt steg begge vegar.
+--@ 6.62 | P | På kvar gjensidig positiv forslagskant har kjeda positiv straum og difor eit positivt steg båe vegar.
 theorem edge {p : X → ℝ} (hp : ∀ i, 0 < p i) (hq : ∀ i j, 0 ≤ q i j)
     (rows : ∀ i, ∑ j, q i j ≤ 1) {x y : X} (xy : 0 < q x y) (yx : 0 < q y x) :
     0 < (mh p (fun i => (hp i).le) hq rows).q x y := by
@@ -89,7 +89,7 @@ theorem edge {p : X → ℝ} (hp : ∀ i, 0 < p i) (hq : ∀ i j, 0 ≤ q i j)
       (Finset.sum_le_sum (fun z _ => (moved_range (fun i => (hp i).le) hq x z).2)) (rows x))
   · exact le_rfl
 
---@ 6.62 | P | Heile slutninga i 6.62 for ein fast endeleg grammatikk. Alle må nå eit punkt som kan stå i ro gjennom gjensidige positive framlegg.
+--@ 6.62 6.621 | P | Heile slutninga i 6.62 for ein fast endeleg grammatikk. Alle må nå eit punkt som kan stå i ro gjennom gjensidige positive framlegg.
 theorem gibbs_limit [Nonempty X] (hm : ∀ i, 0 < μ i) (φ : X → ℝ) (β : ℝ)
     (hq : ∀ i j, 0 ≤ q i j) (rows : ∀ i, ∑ j, q i j ≤ 1) (o i j : X)
     (reach : ∀ x, Access.Path (fun a b => 0 < q a b ∧ 0 < q b a) o x)

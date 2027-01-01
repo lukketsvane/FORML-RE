@@ -25,7 +25,7 @@ theorem under (f : (I → ℝ) → ℝ) {β : ℝ} (hb : 0 < β) (z : I → ℝ)
       mul_left_comm q.cap]
   exact mul_le_mul_of_nonneg_left le (norm_nonneg _)
 
---@ 6.642 | P | For kvart positivt val av styrke har både vekta og dei vekta momenta som vert nytta i grensa, endelege integral.
+--@ 3.1213 | M | For kvart positivt val av styrke har både vekta og dei vekta momenta som vert nytta i grensa, endelege integral.
 theorem finite_moment (known : Data f a) (ct : Continuous f) {β : ℝ} (hb : 0 < β) :
     Integrable (fun z => f z * localWeight q β z) :=
   (finite q known).mono' (ct.mul (local_cont q β)).aestronglyMeasurable
@@ -35,7 +35,7 @@ def constant := q.μ q.x * size I (1/2)
 
 theorem nonzero : 0 < constant q := mul_pos q.pos (size_pos I (by norm_num))
 
---@ 6.642 | P | Eit kvadratisk overslag på heile rommet lèt oss flytte grensa inn i integralet for kvart av dei tre momenta. Ho er rekna utan å føresetje at variansane konvergerer.
+--@ 3.1213 | M | Eit kvadratisk overslag på heile rommet lèt oss flytte grensa inn i integralet for kvart av dei tre momenta. Ho er rekna utan å føresetje at variansane konvergerer.
 theorem raw_limit (known : Data f a) (ct : Continuous f) :
     Tendsto (fun β => ∫ z, f z * localWeight q β z) atTop (𝓝 (constant q * a)) := by
   let l := fun z => q.μ q.x * (f z * shape (1/2) z)
@@ -60,7 +60,7 @@ theorem normalizer :
     Tendsto (fun β => ∫ z, localWeight q β z) atTop (𝓝 (constant q)) := by
   simpa only [one_mul,mul_one] using raw_limit q (Bell.unit I) continuous_const
 
---@ 6.642 | P | Normering fjernar både grunnvekta i minimumet og normeringsfaktoren for den kvadratiske forma. Nemnaren har ei strengt positiv grense i dei nye koordinatane.
+--@ 3.1213 | M | Normering fjernar både grunnvekta i minimumet og normeringsfaktoren for den kvadratiske forma. Nemnaren har ei strengt positiv grense i dei nye koordinatane.
 theorem normalized (known : Data f a) (ct : Continuous f) :
     Tendsto (fun β => localMean q β f) atTop (𝓝 a) := by
   have h := (raw_limit q known ct).div (normalizer q) (nonzero q).ne'

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="492" viewBox="0 26 1000 492" role="img" aria-labelledby="svarkurve-title svarkurve-desc">
   <title id="svarkurve-title">Svarkurva</title>
-  <desc id="svarkurve-desc">To svarkurver. Langs den vassrette aksen ligg biletet, langs den loddrette avviket hos den andre i middel. Til venstre stig kurva, til høgre fell ho.</desc>
+  <desc id="svarkurve-desc">To svarkurver. Langs den vassrette aksen ligg biletet, langs den loddrette avviket hjå den andre i middel. Til venstre stig kurva, til høgre fell ho.</desc>
   <rect x="0" y="0" width="1000" height="550" fill="#fff"/>
   <g fill="none" stroke="#080808" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
     <path d="M120 380 H432"/>

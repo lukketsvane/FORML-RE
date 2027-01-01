@@ -36,7 +36,7 @@ theorem diagonal {u v : E} (hn : u ≠ 0) (he : ‖u‖ = ‖v‖) (h : ⟪u,v�
     inner_add_left,h,real_inner_self_eq_norm_sq,← he,zero_add,add_zero,a,mul_comm (√2 * ‖u‖) ‖u‖,c,q]
   exact ⟨rfl,rfl,rfl⟩
 
---@ 1.0211 1.2221 1.2222 1.2224 | P | For kvart kvadrat med positiv sidelengd halverer same diagonal dei rette vinklane i begge endane. Ingen bestemt sidelengd eller orientering er vald.
+--@ 1.2222 1.2223 | P | For kvart kvadrat med positiv sidelengd halverer same diagonal dei rette vinklane i båe endane. Ingen bestemt sidelengd eller orientering er vald.
 theorem both_corners {u v : E} (hn : u ≠ 0) (he : ‖u‖ = ‖v‖) (h : ⟪u,v⟫ = 0) :
     angle u v = π/2 ∧ angle u (u+v) = π/4 ∧ angle (u+v) v = π/4 ∧
     angle (-u) (-v) = π/2 ∧ angle (-u) (-(u+v)) = π/4 ∧ angle (-(u+v)) (-v) = π/4 := by
@@ -44,7 +44,7 @@ theorem both_corners {u v : E} (hn : u ≠ 0) (he : ‖u‖ = ‖v‖) (h : ⟪u
   simp only [angle,inner_neg_neg,norm_neg] at *
   exact ⟨r,p,q,r,p,q⟩
 
---@ 3.101 | P | Mellom alle einingsretningar minimerer den normerte negative gradienten den lineære endringa. Med annan metrikk kan retninga vere ei anna.
+--@ 3.1212 | M | Går rørsla alltid brattast ned, er retninga den normerte negative gradienten. Satsen føreset at lengder kan målast i rommet, og det seier ikkje høgdene.
 theorem steepest [CompleteSpace E] {f : E → ℝ} {g x : E} (h : HasGradientAt f g x)
     (hg : g ≠ 0) :
     let down := ‖g‖⁻¹ • (-g)

@@ -3,15 +3,21 @@
 \usepackage[paperwidth=125mm,paperheight=200mm,top=16mm,bottom=20mm,left=30mm,right=14mm,headheight=12pt,headsep=6mm,footskip=9.5mm]{geometry}
 \usepackage{fontspec}
 % Bundle the exact optical fonts; never silently substitute a system font.
-% Common ligatures are disabled so copying and screen readers retain letters.
+% Common ligatures are disabled so copying and screen readers retain letters. The small cut
+% needs them: without them it leaves a hole after f, and a word is divided when it is copied.
 \setmainfont{EBGaramond12-Regular.otf}[Path=fonts/,ItalicFont=EBGaramond12-Italic.otf,AutoFakeBold=2.5,Numbers={Lining,Proportional},Ligatures={TeX,NoCommon},SmallCapsFeatures={LetterSpace=4}]
-\newfontfamily\smallbookfont{EBGaramond08-Regular.otf}[Path=fonts/,ItalicFont=EBGaramond08-Italic.otf,Numbers=Lining,AutoFakeBold=2.5,Ligatures={TeX,NoCommon}]
+\newfontfamily\smallbookfont{EBGaramond08-Regular.otf}[Path=fonts/,ItalicFont=EBGaramond08-Italic.otf,Numbers=Lining,AutoFakeBold=2.5,Ligatures={TeX,Common},NFSSFamily=smallbook]
 \setmonofont{Latin Modern Mono}[Scale=MatchLowercase]
 \usepackage{polyglossia}
 %%LANGUAGE%%
 \usepackage{amsmath}
 \usepackage{unicode-math}
 \setmathfont{Latin Modern Math}
+% A formula in the notes takes its letters and digits from the text, with and without an index.
+\DeclareSymbolFont{textletters}{TU}{smallbook}{m}{n}
+\newcount\letter
+\newcommand{\textletters}[2]{\letter=#1\relax
+  \loop\Umathcode\letter=0 \symtextletters\letter\ifnum\letter<#2\relax\advance\letter by 1\repeat}
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{tikz}
@@ -22,6 +28,10 @@
 \usepackage{fancyhdr}
 \usepackage{ragged2e}
 \usepackage[hidelinks,unicode]{hyperref}
+% A link leads to the top of the line and takes the number in the margin with it.
+\let\linetarget\hypertarget
+\renewcommand{\hypertarget}[2]{\ifvmode\linetarget{#1}{#2}\else
+  \llap{\raisebox{1.1\baselineskip}[0pt][0pt]{\linetarget{#1}{}}\hspace{17mm}}#2\fi}
 \hypersetup{pdfstartview=Fit,pdfdisplaydoctitle=true,bookmarksopen=false,pdftitle={%%TITLE%%},pdfauthor={%%AUTHOR%%},pdfsubject={SourceHash: %%SOURCE_HASH%%},pdfkeywords={sourceHash,%%SOURCE_HASH%%}}
 \definecolor{muted}{gray}{0.35}
 \setlength{\parindent}{0pt}
@@ -33,7 +43,10 @@
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
-\brokenpenalty=6000
+\brokenpenalty=10000
+% A short formula in the line is not divided at its signs.
+\relpenalty=10000
+\binoppenalty=10000
 \raggedbottom
 \pagestyle{fancy}
 \fancyhf{}
@@ -98,33 +111,39 @@
 % left alone at the foot of a page: it asks for room for what follows as well.
 \newsavebox{\unseen}
 \newlength{\blockheight}
+\newlength{\longblock}
+\newif\iffigureblock
+\newcommand{\dividedfrom}{.28}
 \newcommand{\measureblock}[1]{%
+  \global\figureblockfalse
   \setbox\unseen=\vbox{\hsize=\linewidth #1}%
   \setlength{\blockheight}{\dimexpr\ht\unseen+\dp\unseen\relax}}
 \newlength{\blockreserve}
 \newcommand{\keepwithnext}{\global\blockreserve=4\baselineskip}
 \newcommand{\requireblock}{%
-  \ifdim\blockheight>.62\textheight \setlength{\blockheight}{9\baselineskip}\fi
-  \Needspace{\dimexpr\blockheight+\blockreserve\relax}}
+  \setlength{\longblock}{\iffigureblock.9\else\dividedfrom\fi\textheight}%
+  \ifdim\blockheight>\longblock \setlength{\blockheight}{5\baselineskip}\fi
+  % The height of a block leaves out the space above its first line.
+  \Needspace{\dimexpr\blockheight+\blockreserve+.45\baselineskip\relax}}
 \newcommand{\keepblock}[1]{\measureblock{#1}\requireblock\global\blockreserve=0pt #1}
 \iftractate
 \NewDocumentEnvironment{proposition}{m m m m +b}{\par\keepblock{%
   \addvspace{#3pt}\noindent
   \llap{\makebox[16mm][l]{{\smallbookfont\fontsize{9.25}{10}\selectfont #1}}}\ignorespaces #5\par}}{}
 \else
-\newenvironment{proposition}[4]{%
-  \par\addvspace{#3pt}\Needspace{2.6\baselineskip}%
+\NewDocumentEnvironment{proposition}{m m m m +b}{\par\keepblock{%
+  \addvspace{#3pt}%
   \ifnum#3=0\relax
     \fontsize{15.7}{18.6}\selectfont\RaggedRight\hyphenpenalty=10000
     \noindent\llap{\makebox[16.8mm][l]{\hyperlink{sju}{#1}\hfill\statusmark{#2}\hspace{3mm}}}%
   \else
     \noindent\propnumber{#1}{#2}%
-  \fi\gutterlinks{#4}\ignorespaces
-}{\par}
+  \fi\gutterlinks{#4}\ignorespaces #5\par}}{}
 \fi
 \newenvironment{referenceentry}[3][5]{%
-  \par\addvspace{#1pt}\Needspace{4\baselineskip}%
-  \begin{adjustwidth}{-12mm}{0pt}\smallbookfont\fontsize{9.25}{11.75}\selectfont\noindent
+  \par\addvspace{#1pt}\Needspace{47pt}% four lines of its own
+  \begin{adjustwidth}{-12mm}{0pt}\smallbookfont\fontsize{9.25}{11.75}\selectfont
+  \textletters{`0}{`9}\textletters{`A}{`Z}\textletters{`a}{`z}\textletters{"391}{"3C9}\noindent
   \hypertarget{#2}{}\llap{\makebox[7mm][l]{{\fontsize{8}{10}\selectfont #3}}}%
   \ignorespaces
 }{\par\end{adjustwidth}}
@@ -132,9 +151,12 @@
 \newcommand{\entrylinks}[1]{\par\nobreak\vspace{2pt}{\fontsize{8}{10}\selectfont #1\par}}
 \newcommand{\sourceref}[1]{\nobreak\textsuperscript{\normalfont\fontsize{6.5}{8}\selectfont #1}}
 \newcommand{\noteref}[1]{\nobreak\hspace{2pt}\textsuperscript{\normalfont\color{muted}\fontsize{6.5}{8}\selectfont #1}}
-\newcommand{\numbernote}[1]{\begingroup\renewcommand{\thefootnote}{*}%
+\makeatletter
+\newcommand{\numbernote}[1]{\begingroup\renewcommand{\thefootnote}{*}\renewcommand{\@makefnmark}{\hbox{\@thefnmark}}%
   \renewcommand{\footnotesize}{\smallbookfont\fontsize{8.9}{11.75}\selectfont}\footnotetext{#1}\endgroup}
+\makeatother
 \newcommand{\tractparagraph}{\par\penalty800\noindent\hspace*{1.18em}}
+\newcommand{\essayspace}{\par\vspace{\baselineskip}\noindent}
 \newcommand{\bodyparagraph}{\par\addvspace{5pt}\noindent}
 \newcommand{\symbolsection}[1]{%
   \par\addvspace{7pt}\noindent{\fontsize{12.25}{14.5}\selectfont\itshape #1}\par\nobreak\addvspace{2pt}}
@@ -144,6 +166,7 @@
     \parbox[t]{57mm}{\RaggedRight #2\strut}\hfill
     {\smallbookfont\fontsize{8.25}{10}\selectfont\color{muted}#3}\par\endgroup}
 \newcommand{\bookfigure}[2]{%
+  \global\figureblocktrue
   \par\addvspace{5pt}\noindent\begin{minipage}{\linewidth}%
   \includegraphics[width=\linewidth,height=125mm,keepaspectratio]{#1}\par%
   \if\relax\detokenize{#2}\relax\else
@@ -156,6 +179,13 @@
 \fontsize{11}{14}\selectfont
 % Never leave or carry over two letters of a word.
 \lefthyphenmin=3\righthyphenmin=3
+% British word division, where the American patterns mislead. A short word is kept whole.
+\ifdefined\textenglish{\selectlanguage{english}\hyphenation{power-less-ness meas-ured meas-ure-ment
+  meas-ure-ments pos-sible im-pos-sible in-access-ible main-ten-ance valu-ation valu-ations devi-ation
+  devi-ations dis-cip-line dis-cip-lines bene-fit bene-fits prob-ab-il-ity prob-ab-il-it-ies dom-in-ated
+  resemb-lance bodhi-sattva forsknings-over-sikt problem problems}}\fi
+% The room about a sign in a formula does not stretch with the line.
+\thickmuskip=5mu \medmuskip=4mu
 \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}
 \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}
 \setlength{\abovedisplayshortskip}{4pt}

@@ -13,7 +13,7 @@ variable {X I : Type}
 def survivors (μ φ : X → ℝ) (low : ℝ) (x : X) :=
   if φ x = low then μ x else 0
 
---@ 3.101 6.611 | P | Etter at den lågaste vurderinga er trekt frå, går kvar unormalisert vekt mot den opphavlege grunnvekta for eit minimum, og mot null elles.
+--@ 6.611 | P | Etter at den lågaste vurderinga er trekt frå, går kvar unormalisert vekt mot den opphavlege grunnvekta for eit minimum, og mot null elles.
 theorem raw_limit (μ φ : X → ℝ) (low : ℝ) (x : X) (h : low ≤ φ x) :
     Tendsto (fun β : ℝ => raw μ (fun y => φ y-low) β x) atTop
       (𝓝 (survivors μ φ low x)) := by
@@ -26,7 +26,7 @@ theorem raw_limit (μ φ : X → ℝ) (low : ℝ) (x : X) (h : low ≤ φ x) :
 variable [Fintype X] [Nonempty X]
 
 omit [Nonempty X] in
---@ 5.72 6.611 6.72 | P | I grensa ved uendeleg styrke vert massen fordelt etter grunnvektene mellom alle og berre dei globale minima.
+--@ 6.611 6.72 | P | I grensa ved uendeleg styrke vert massen fordelt etter grunnvektene mellom alle og berre dei globale minima.
 theorem cold {μ φ : X → ℝ} (hm : ∀ i, 0 < μ i) (a : X)
     (low : ∀ i, φ a ≤ φ i) (x : X) :
     Tendsto (fun β : ℝ => prob μ φ β x) atTop
@@ -69,7 +69,7 @@ theorem decrease {p q : X → ℝ} (eq : ∑ i, p i = ∑ i, q i) (ne : p ≠ q)
     (ne_of_lt (Finset.sum_lt_sum (fun j _ => le j) ⟨i,Finset.mem_univ _,strict⟩) eq).elim
 
 omit [Fintype X] [Nonempty X] in
---@ 2.122 6.72 | P | Eit minimum av ein sum med ikkje-negative vekter kan ikkje betrast på eit positivt vekta estimat utan at eit anna vert verre.
+--@ 6.72 | P | Eit minimum av ein sum med ikkje-negative vekter kan ikkje betrast på eit positivt vekta estimat utan at eit anna vert verre.
 theorem pareto [Fintype I] (w : I → ℝ) (g : I → X → ℝ) (nw : ∀ i, 0 ≤ w i)
     (x y : X) (best : ∀ z, ∑ i, w i * g i x ≤ ∑ i, w i * g i z)
     (none_worse : ∀ i, g i y ≤ g i x) (k : I) (improved : g k y < g k x) :

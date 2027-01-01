@@ -19,7 +19,7 @@ variable {N n k r : ℕ}
 def Plate (N n : ℕ) := {s : Finset (Fin N) // s.card = n}
 def fits (p : Plate N n) (i : Fin N) := i ∉ p.val
 
---@ 6.1235 6.1236 | P | Kvar avtale med høgst n meldingar kan stengjast ute av ei plate med n stengde hol. Mottakaren kan også bruke same hol ved fleire meldingar.
+--@ 6.1284 6.1285 | P | Kvar avtale med høgst n meldingar kan stengjast ute av ei plate med n stengde hol. Mottakaren kan også bruke same hol ved fleire meldingar.
 theorem lower (hn : n ≤ N) (hk : k ≤ n) : ¬ Repertoire (@fits N n) (Fin k) := by
   intro possible
   obtain ⟨pick,h⟩ := cover.mp possible
@@ -33,7 +33,7 @@ theorem lower (hn : n ≤ N) (hk : k ≤ n) : ¬ Repertoire (@fits N n) (Fin k) 
   obtain ⟨i,hi⟩ := h ⟨t,ht⟩
   exact hi (st (mem_image.mpr ⟨i,mem_univ _,rfl⟩))
 
---@ 6.1235 6.1236 | P | Kva n + 1 ulike hol me enn avtalar, er eitt av dei ope i kvar plate. Me kan gje eit valt hol førsteplassen kvar gong det er ope.
+--@ 6.1284 6.1285 | P | Kva n + 1 ulike hol me enn avtalar, er eitt av dei ope i kvar plate. Me kan gje eit valt hol fyrsteplassen kvar gong det er ope.
 theorem prefer (hn : n < N) (x : Fin N) :
     ∃ f : Plate N n → Fin (n+1), Control f fits ∧
       ∃ label, ∀ p : Plate N n, fits p x → f p = label := by
@@ -59,7 +59,7 @@ theorem prefer (hn : n < N) (x : Fin N) :
   · intro p h
     simp [best,h]
 
---@ 6.1235 6.1236 | P | Nøyaktig n + 1 ulike meldingar er nødvendige og tilstrekkelege når det finst minst eitt ope hol.
+--@ 6.1284 6.1285 | P | Nøyaktig n + 1 ulike meldingar er nødvendige og tilstrekkelege når det finst minst eitt ope hol.
 theorem exact_size (hn : n < N) :
     Repertoire (@fits N n) (Fin k) ↔ n < k := by
   constructor
@@ -73,7 +73,7 @@ theorem exact_size (hn : n < N) :
     intro p
     simpa [pick,encode,(f p).isLt] using w p
 
---@ 6.1236 | P | Ei samling på r plater kan til saman stengje høgst r gongar n hol. Er det fleire, kan ei og same melding nyttast for alle dei valde platene i ein avtale som framleis er minst mogleg.
+--@ 6.1285 | P | Ei samling på r plater kan til saman stengje høgst r gongar n hol. Er det fleire, kan ei og same melding nyttast for alle dei valde platene i ein avtale som framleis er minst mogleg.
 theorem stack (hn : n < N) (many : r*n < N) (plates : Fin r → Plate N n) :
     ∃ f : Plate N n → Fin (n+1), Control f fits ∧ ∃ label, ∀ i, f (plates i) = label := by
   let holes (i : Fin r) := (plates i).val
@@ -84,7 +84,7 @@ theorem stack (hn : n < N) (many : r*n < N) (plates : Fin r → Plate N n) :
   obtain ⟨f,c,label,first⟩ := prefer hn x
   exact ⟨f,c,label,fun i => first _ (fun h => openAt (mem_biUnion.mpr ⟨i,mem_univ _,h⟩))⟩
 
---@ 1.01 6.1235 6.1236 | P | For kvart par av plater med 2n + 1 hol kan me velje ein avtale med berre n + 1 meldingar der paret får same melding. Ingen avtale med færre duger.
+--@ 6.1284 6.1285 | P | For kvart par av plater med 2n + 1 hol, der n er stengde i kvar, kan me velje ein avtale med berre n + 1 meldingar der paret får same melding. Ingen avtale med færre duger.
 theorem every_pair (n : ℕ) (p q : Plate (2*n+1) n) :
     (∃ f : Plate (2*n+1) n → Fin (n+1), Control f fits ∧ f p = f q) ∧
     ∀ k ≤ n, ¬ Repertoire (@fits (2*n+1) n) (Fin k) := by
@@ -96,7 +96,7 @@ theorem every_pair (n : ℕ) (p q : Plate (2*n+1) n) :
   have b : f q = label := by simpa [plates] using eq 1
   exact a.trans b.symm
 
---@ 6.1236 6.1237 | P | Når minst eitt hol er stengt, finst inga tilstrekkeleg inndeling i meldingar som vert grovare enn eller lik alle dei andre.
+--@ 6.1285 6.1286 | P | Når minst eitt hol er stengt, finst inga tilstrekkeleg inndeling i meldingar som vert grovare enn eller lik alle dei andre.
 theorem no_least (n : ℕ) (pos : 0 < n) :
     ¬ ∃ (V : Type) (g : Plate (2*n+1) n → V), Least fits g := by
   rintro ⟨V,g,l⟩

@@ -2,12 +2,17 @@
 % Every address stands at the same height on both.
 \usepackage{paracol}
 \setotherlanguage{english}
+\PolyglossiaSetup{english}{frenchspacing=true}
+% Each change of language would set these back to two letters.
+\setlanghyphenmins{norwegian}{3}{3}\setlanghyphenmins{english}{3}{3}
 \hypersetup{pdfpagelayout=TwoPageRight}
 \setlength{\partopsep}{0pt}
 \newenvironment{facingpages}{\clearpage\begin{paracol}[1]*{2}}{\end{paracol}\clearpage}
 \newcommand{\facingbreak}{\clearpage}
 \newcommand{\facingwide}[1]{\begin{widebody}#1\end{widebody}}
 \newlength{\leftheight}
+% A long proposition may be divided in a single book, but not across facing pages.
+\renewcommand{\dividedfrom}{.62}
 % The row measures itself. A single page is not to be measured inside it.
 \renewcommand{\keepblock}[1]{#1}
 % Running prose may be divided between pages; a proposition may not.
@@ -25,6 +30,6 @@
   \pdfbookmark[0]{#3}{chap.#2}\hypertarget{#2}{}\label{side-#2}%
   \begin{widebody}\noindent{\fontsize{17}{20}\selectfont #3}\par\vspace{16pt}\end{widebody}}
 \renewcommand{\contentspage}[4]{%
-  \gdef\contentstarget{innhald}\sectionlabel{#1}{#2}%
+  \gdef\contentstarget{\ifodd\value{page}en-innhald\else innhald\fi}\sectionlabel{#1}{#2}%
   \begin{widebody}\vspace{-2pt}#3\par\vspace{34pt}
   {\smallbookfont\fontsize{8.9}{11.75}\selectfont #4\par}\end{widebody}}

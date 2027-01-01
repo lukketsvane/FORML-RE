@@ -12,7 +12,7 @@ variable {low high a b ε x y : ℝ} {free shared : ℝ → Prop}
 def Possible (ε : ℝ) (x r : ℝ) := |r-x| ≤ ε
 def Apart (ε : ℝ) (x y : ℝ) := ¬ ∃ r, Possible ε x r ∧ Possible ε y r
 
---@ 6.631 7.3214 | P | Kvar sams avlesing er utelukka nett når avstanden er strengt større enn to gongar feilgrensa. Elles duger midtpunktet.
+--@ 6.6181 6.64314 | P | Kvar sams avlesing er utelukka nett når avstanden er strengt større enn to gongar feilgrensa. Elles duger midtpunktet.
 theorem exact_threshold (x y ε : ℝ) : Apart ε x y ↔ 2*ε < |x-y| := by
   constructor
   · intro h
@@ -36,7 +36,7 @@ theorem ordered (e : 0 ≤ ε) : (x < y ∧ Apart ε x y) ↔ x+2*ε < y := by
     rw [abs_of_neg (by linarith : x-y < 0)]
     linarith
 
---@ 7.3213 7.3214 | P | Eit avlese tal kan sameinast med eit lukka intervall nett når talet ligg i intervallet utvida med éi feilgrense på kvar side.
+--@ 6.64314 | P | Eit avlese tal kan sameinast med eit lukka intervall nett når talet ligg i intervallet utvida med éi feilgrense på kvar side.
 theorem report (e : 0 ≤ ε) (le : low ≤ high) (r : ℝ) :
     (∃ z, (low ≤ z ∧ z ≤ high) ∧ Possible ε z r) ↔
       low-ε ≤ r ∧ r ≤ high+ε := by
@@ -58,7 +58,7 @@ def Middle (shared : ℝ → Prop) (ε : ℝ) :=
 def Upper (free shared : ℝ → Prop) (ε : ℝ) :=
   ∃ y, free y ∧ ∀ x, shared x → x < y ∧ Apart ε x y
 
---@ 7.3214 | P | Eitt og same feilmål må duge for to sams vurderingar og for å felle alle frå kvar si side. Dei tre strenge ulikskapane er kvar for seg nødvendige og tilstrekkelege.
+--@ 6.64314 | P | Eitt og same feilmål må duge for to sams vurderingar og for å felle alle frå kvar si side. Dei tre strenge ulikskapane er kvar for seg nødvendige og tilstrekkelege.
 theorem widths (e : 0 ≤ ε) (l : b < low) (order : low ≤ high) (r : high < a)
     (openI : ∀ t, free t ↔ b < t ∧ t < a)
     (closedI : ∀ t, shared t ↔ low ≤ t ∧ t ≤ high) :
@@ -93,7 +93,7 @@ theorem widths (e : 0 ≤ ε) (l : b < low) (order : low ≤ high) (r : high < a
     · unfold y; linarith
     · unfold y; linarith [((closedI x).1 hx).2]
 
---@ 7.3211 7.3214 | P | Med berre eit ope intervall finst to sikkert skilde vurderingar nett når heile breidda er større enn det doble feilmålet.
+--@ 6.64311 6.64314 | P | Med berre eit ope intervall finst to sikkert skilde vurderingar nett når heile breidda er større enn det doble feilmålet.
 theorem open_width (e : 0 ≤ ε) (op : ∀ s, shared s ↔ b < s ∧ s < a) :
     Middle shared ε ↔ 2*ε < a-b := by
   constructor
@@ -108,7 +108,7 @@ theorem open_width (e : 0 ≤ ε) (op : ∀ s, shared s ↔ b < s ∧ s < a) :
 
 def narrow (b low high a : ℝ) := min (low-b) (min (high-low) (a-high))
 
---@ 7.3215 | P | Den smalaste av tre strekningar er høgst ein tredel av heile stykket. Likskap krev og er nok til at begge delingspunkta ligg ved tredelane.
+--@ 6.64315 | P | Den smalaste av tre strekningar er høgst ein tredel av heile stykket. Likskap krev og er nok til at båe delingspunkta ligg ved tredelane.
 theorem thirds (b low high a : ℝ) :
     narrow b low high a ≤ (a-b)/3 ∧
     (narrow b low high a = (a-b)/3 ↔ low = (2*b+a)/3 ∧ high = (b+2*a)/3) := by

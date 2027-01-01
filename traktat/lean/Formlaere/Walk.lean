@@ -42,7 +42,7 @@ variable [Nonempty X]
 theorem total : 0 < ∑ i, degree g i :=
   Finset.sum_pos (fun i _ => g.exits i) Finset.univ_nonempty
 
---@ 3.005 5.711 | P | Graden delt på summen av alle gradene er ei normalisert positiv fordeling.
+--@ 5.711 | P | Graden delt på summen av alle gradene er ei normalisert positiv fordeling.
 theorem shares : (∀ i, 0 < share g i) ∧ (∑ i, share g i) = 1 := by
   refine ⟨fun i => div_pos (g.exits i) (total g),?_⟩
   simp only [share,div_eq_mul_inv,← Finset.sum_mul]
@@ -55,7 +55,7 @@ theorem flow (i j : X) : share g i * go g i j = g.edge i j / ∑ z, degree g z :
   field_simp
   ring
 
---@ 5.711 | P | Gradfordelinga er stasjonær. Dette krev ikkje konvergens frå ein vilkårleg startfordeling.
+--@ 5.711 | P | Gradfordelinga er stasjonær. Dette krev ikkje konvergens frå ei vilkårleg startfordeling.
 theorem stationary (j : X) : ∑ i, share g i * go g i j = share g j := by
   have h (i j : X) : share g i * go g i j = share g j * go g j i := by
     rw [flow,flow,g.sym i j]
@@ -63,7 +63,7 @@ theorem stationary (j : X) : ∑ i, share g i * go g i j = share g j := by
     _ = ∑ i, share g j * go g j i := Finset.sum_congr rfl fun i _ => h i j
     _ = _ := by rw [← Finset.mul_sum,(law g j).2,mul_one]
 
---@ 5.711 6.641 | P | Ein større grad gjev strengt større stasjonær vekt.
+--@ 5.711 6.631 | P | Ein større grad gjev strengt større stasjonær vekt.
 theorem ranks (i j : X) : share g i < share g j ↔ degree g i < degree g j :=
   div_lt_div_iff_of_pos_right (total g)
 
@@ -84,7 +84,7 @@ theorem travel {x y : X} {f : X → ℝ} (nonneg : ∀ i, 0 ≤ f i) (good : 0 <
     obtain ⟨n,k⟩ := ih nn h
     exact ⟨n+1,by rwa [append]⟩
 
---@ 1.6102 1.62 5.3 5.73 | P | I ein endeleg overgangsmodell er ei form mogleg med positivt sannsyn etter eit endeleg tal steg nett når ein veg av steg med positivt sannsyn når fram til henne.
+--@ 1.6102 5.3 5.73 | P | I ein endeleg overgangsmodell er ei form mogleg med positivt sannsyn etter eit endeleg tal steg nett når ein veg av steg med positivt sannsyn når fram til henne.
 theorem accessible [DecidableEq X] (x y : X) :
     (∃ n, 0 < iter m n (mark y) x) ↔ Path (fun i j => 0 < m.q i j) x y := by
   have pos (j : X) : 0 ≤ mark y j := by unfold mark; split <;> norm_num

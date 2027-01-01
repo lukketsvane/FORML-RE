@@ -280,7 +280,7 @@
   function followHash() {
     let n=location.hash.slice(1);
     if(n==="leseflate")return;
-    if(!P.has(n)&&!S.has(n)) n="1.611";
+    if(!P.has(n)&&!S.has(n)) n="1.6101";
     visit(n,{initial:true});
   }
   function step(x) {

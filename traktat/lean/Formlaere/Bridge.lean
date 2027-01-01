@@ -27,7 +27,7 @@ theorem fits_paired (R : Net V) (f : V → ℝ) : Fits (paired R) f ↔ Fits R f
     · rw [show f y - f x - d = -(f x - f y - -d) by ring, abs_neg]
       exact h e
 
---@ 6.6162 | P | Kvar tosidig feilgrense kan lesast begge vegar. Ein lukka prøve må difor ta med omvendt leseretning, også der kroppen vart prøvd berre éin veg.
+--@ 6.6152 | P | Kvar tosidig feilgrense kan lesast båe vegar. Ein lukka prøve må difor ta med omvendt leseretning, også der kroppen vart prøvd berre éin veg.
 theorem check_paired (R : Net V) : (∃ f, Fits R f) ↔ Test (paired R) := by
   rw [← iff_cycles (paired_both R)]
   exact exists_congr fun f => (fits_paired R f).symm
@@ -42,7 +42,7 @@ inductive Gap (a l w r : ℝ) : Point → Point → ℝ → ℝ → Prop
   | width_kept : Gap a l w r left right 0 w
   | right_moved : Gap a l w r mark right a r
 
---@ 5.21011 5.21012 5.21013 5.210131 6.6161 | P | Krava til opninga gjev ein lukka veg med sprik a, og med dei tre toleransane til saman.
+--@ 5.21012 5.21013 5.21014 5.210141 6.6151 | P | Krava til opninga gjev ein lukka veg med sprik a, og med dei tre toleransane til saman.
 theorem opening_loop (a l w r : ℝ) :
     Walk (paired (Gap a l w r)) mark mark (-a) (l+w+r) := by
   have oneWay : paired (Gap a l w r) mark left 0 l := .inl .left_kept
@@ -73,12 +73,12 @@ theorem identify_opening (a l w r : ℝ) :
     | width_kept => simpa [f] using hw
     | right_moved => simpa [f,abs_sub_comm a v] using hv
 
---@ 5.21012 5.210131 5.210132 6.6161 6.6162 | P | Den fysiske oppgåva og alle dei lukka prøvene for dei tre avstandane har nøyaktig dei same løysingsvilkåra.
+--@ 5.21013 5.210141 5.210142 6.6151 6.6152 | P | Den fysiske oppgåva og alle dei lukka prøvene for dei tre avstandane har nøyaktig dei same løysingsvilkåra.
 theorem opening_iff (a l w r : ℝ) :
     (∃ u v, Opening.fits a l w r u v) ↔ Test (paired (Gap a l w r)) :=
   (identify_opening a l w r).symm.trans (check_paired _)
 
---@ 5.21012 5.210131 5.210132 6.6161 | P | For opninga er den eine runden ei fullstendig prøve. Det gjeld alle ikkje-negative toleransar, også når ein eller fleire er null.
+--@ 5.21013 5.210141 5.210142 6.6151 | P | For opninga er den eine runden ei fullstendig prøve. Det gjeld alle ikkje-negative toleransar, også når ein eller fleire er null.
 theorem one_loop_enough {a l w r : ℝ} (ha : 0 ≤ a) (hl : 0 ≤ l)
     (hw : 0 ≤ w) (hr : 0 ≤ r) :
     Test (paired (Gap a l w r)) ↔ a ≤ l+w+r := by

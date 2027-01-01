@@ -66,7 +66,7 @@ theorem backward (h x : ℝ) : edge h x - edge h (x+h) ≤ 1 := by
   simp only [sub_zero,zero_sub,abs_neg,abs_one] at p
   linarith
 
---@ 5.1518 | P | Det lågaste overslaget i kvar stilling er sjølv eit mål som held begge grensene. Det er definert på heile lina.
+--@ 5.1518 | P | Det lågaste overslaget i kvar stilling er sjølv eit mål som held båe grensene. Det er definert på heile lina.
 theorem fits (h : ℝ) : Meets h (edge h) := by
   constructor
   · intro x y

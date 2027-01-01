@@ -18,7 +18,7 @@ def surplus := insert 0 (Set.range (fun i => both s v i - 1))
 def least := sSup (entries s v)
 def most := 1 - sSup (surplus s v)
 
---@ 6.7044 6.7046 | P | Etter frådraget er alle tala ikkje-negative, og kolonnane har lik sum. Summen er éin minus alle frådraga.
+--@ 6.7047 | P | Etter frådraget er alle tala ikkje-negative, og kolonnane har lik sum. Summen er éin minus alle frådraga.
 theorem equal_columns :
     (∀ i, 0 ≤ give s v i ∧ 0 ≤ take s v i) ∧
     (∑ i, give s v i) = (∑ i, take s v i) ∧
@@ -65,7 +65,7 @@ theorem surplus_bounds (t : ℝ) :
     · change both s v i - 1 ≤ 1 - t
       linarith [f i]
 
---@ 6.7044 6.7045 6.7046 | P | Den største av kolonnesummen og radsummane etter frådraget er den minste moglege overføringa. Éin minus det største overskotet over éin i ei opphavleg rad, eller éin dersom ingen går over, er den største. Kvar verdi mellom dei er mogleg.
+--@ 6.7046 6.7047 | P | Den største av kolonnesummen og radsummane etter frådraget er den minste moglege overføringa. Éin minus det største overskotet over éin i ei opphavleg rad, eller éin dersom ingen går over, er den største. Kvar verdi mellom dei er mogleg.
 theorem all_and_only (t : ℝ) :
     Realised s v t ↔ least s v ≤ t ∧ t ≤ most s v := by
   have e : (entries s v).Nonempty := ⟨_,Set.mem_insert _ _⟩
@@ -85,7 +85,7 @@ theorem all_and_only (t : ℝ) :
   · rintro ⟨⟨l,g,m⟩,u,n⟩
     exact ⟨l,u,g,fun i => ⟨m i,n i⟩⟩
 
---@ 6.7045 6.7046 | P | Når tala kan ha kome frå ei slik fordeling, finst det to fordelingar som når kvar si grense. Fell grensene saman, er den samla overføringa fastlagd.
+--@ 6.7046 6.7047 | P | Når tala kan ha kome frå ei slik fordeling, finst det to fordelingar som når kvar si grense. Fell grensene saman, er den samla overføringa fastlagd.
 theorem endpoints (ok : ∃ t, Realised s v t) :
     Realised s v (least s v) ∧ Realised s v (most s v) ∧
     ((∃! t, Realised s v t) ↔ least s v = most s v) := by
@@ -106,7 +106,7 @@ theorem combined : (∑ i, both s v i) = 2 := by
   simp only [both,gets,sum_add_distrib,s.norm,v.norm]
   norm_num
 
---@ 6.7045 | P | Høgst éi rad kan ha sum større enn éin før frådraget. Då er det overskotet på denne rada som avgrensar overføringa ovanfrå.
+--@ 6.7046 | P | Høgst éi rad kan ha sum større enn éin før frådraget.
 theorem alone {a b : I} (u : 1 < both s v a) (h : 1 < both s v b) : a = b := by
   classical
   by_contra ne
@@ -117,7 +117,7 @@ theorem alone {a b : I} (u : 1 < both s v a) (h : 1 < both s v b) : a = b := by
   rw [combined,sum_insert (by simpa using ne),sum_singleton] at e
   linarith
 
---@ 6.7045 | P | Når inga rad går over éin, er den øvre grensa éin. Dersom tala er foreinlege, kan all vekta gå til andre.
+--@ 6.7046 | P | Når inga rad går over éin, er den øvre grensa éin. Dersom tala er foreinlege, kan all vekta gå til andre.
 theorem full (p : ∀ i, both s v i ≤ 1) : most s v = 1 := by
   have b : BddAbove (surplus s v) := (Set.finite_range _).insert _ |>.bddAbove
   have l := le_csSup b (show 0 ∈ surplus s v from Or.inl rfl)
@@ -130,7 +130,7 @@ theorem full (p : ∀ i, both s v i ≤ 1) : most s v = 1 := by
   unfold most
   linarith
 
---@ 6.7045 | P | Går ei rad over éin, er den øvre grensa éin minus overskotet på den rada. Tala må vere foreinlege for at grensa skal vere oppnåeleg.
+--@ 6.7046 | P | Går ei rad over éin, er den øvre grensa éin minus overskotet på den rada. Tala må vere foreinlege for at grensa skal vere oppnåeleg.
 theorem remainder {a : I} (p : 1 < both s v a) : most s v = 2 - both s v a := by
   have b : BddAbove (surplus s v) := (Set.finite_range _).insert _ |>.bddAbove
   have l := le_csSup b (show both s v a - 1 ∈ surplus s v from Or.inr ⟨a,rfl⟩)
@@ -146,7 +146,7 @@ theorem remainder {a : I} (p : 1 < both s v a) : most s v = 2 - both s v a := by
   unfold most
   linarith
 
---@ 6.7045 | P | For kvar opphavleg rad må summen av dei to tala, med frådraget trekt frå éin gong, vere høgst éin. Dette er òg nok. Høgst éi rad kan krevje eit positivt frådrag.
+--@ 6.7046 | P | For kvar opphavleg rad må summen av dei to tala, med frådraget trekt frå éin gong, vere høgst éin. Dette er òg nok. Høgst éi rad kan krevje eit positivt frådrag.
 theorem consistent :
     (∃ t, Realised s v t) ↔ ∀ i, both s v i - 1 ≤ cap s v i := by
   classical

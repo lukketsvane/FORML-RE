@@ -26,7 +26,7 @@ def flip : Device where
   a_mem := ⟨sub_nonneg.mpr T.a_mem.2,sub_le_self _ T.a_mem.1⟩
   b_mem := ⟨sub_nonneg.mpr T.b_mem.2,sub_le_self _ T.b_mem.1⟩
 
---@ 6.63 7.3213 | P | Vel me det motsette utfallet, skiftar a og b rekkjefølgje og sannsynet s vert 1 − s. Alle absolutte skilnader vert dei same.
+--@ 6.618 6.64313 | P | Vel me det motsette utfallet, skiftar a og b rekkjefølgje og sannsynet s vert 1 − s. Alle absolutte skilnader vert dei same.
 theorem complement (d e : ℝ) :
     output (flip T) d = 1 - output T d ∧
     |output (flip T) d - output (flip T) e| = |output T d - output T e| ∧
@@ -44,7 +44,7 @@ theorem chance_mem (d : ℝ) : 0 < chance T d ∧ chance T d < 1 := by
   unfold chance
   linarith [prob_pos T.pos (scores d) T.β true]
 
---@ 6.613 7.3213 | P | På den nye kroppen er logaritmen til oddsforholdet ein rett line med stigning lik styrken. Skjeringa er logaritmen til forholdet mellom grunnvektene.
+--@ 6.613 6.64313 | P | På den nye kroppen er logaritmen til oddsforholdet ein rett line med stigning lik styrken. Skjeringa er logaritmen til forholdet mellom grunnvektene.
 theorem line (d : ℝ) :
     log (chance T d / (1 - chance T d)) = bias T + T.β*d := by
   have h := sum_prob T.pos (scores d) T.β
@@ -82,7 +82,7 @@ theorem onto_chance (hb : 0 < T.β) {p : ℝ} (pos : 0 < p) (lt : p < 1) :
   rw [odds_map,mul_div_cancel₀ _ hb.ne',add_sub_cancel]
   exact Care.logistic_odds pos (sub_pos.mpr lt) (by ring)
 
---@ 6.631 7.3211 7.3213 | P | Alle lokalt moglege utfallssannsyn utgjer nett det opne intervallet frå b til a ved positiv styrke og b mindre enn a.
+--@ 6.6181 6.64311 6.64313 | P | Alle lokalt moglege utfallssannsyn utgjer nett det opne intervallet frå b til a ved positiv styrke og b mindre enn a.
 theorem open_range (h : Active T) {s : ℝ} :
     (∃ d, output T d = s) ↔ T.b < s ∧ s < T.a := by
   constructor
@@ -101,7 +101,7 @@ theorem open_range (h : Active T) {s : ℝ} :
 def SharedAt (R : Net V) (x y : V) (s : ℝ) :=
   ∃ f, Fits R f ∧ output T (f y - f x) = s
 
---@ 7.3212 7.3213 | P | Er endane bundne saman, fyller dei sams vurderingane heile det lukka intervallet mellom dei to endesvara. Kvar verdi er mogleg.
+--@ 6.64312 6.64313 | P | Er endane bundne saman, fyller dei sams vurderingane heile det lukka intervallet mellom dei to endesvara. Kvar verdi er mogleg.
 theorem closed_range (h : Active T) (sym : BothWays R) (ok : Test R) (j : Joined R x y)
     {s : ℝ} : SharedAt T R x y s ↔
       output T (-Cycle.dist R y x) ≤ s ∧ s ≤ output T (Cycle.dist R x y) := by
@@ -116,7 +116,7 @@ theorem closed_range (h : Active T) (sym : BothWays R) (ok : Test R) (j : Joined
     obtain ⟨f,fit,e⟩ := gap
     exact ⟨f,fit,congrArg (output T) e⟩
 
---@ 7.3211 7.3213 | P | Utan gamal veg er alle lokalt moglege utfallssannsyn òg moglege under ei sams vurdering.
+--@ 6.64311 | P | Utan gamal veg er alle lokalt moglege utfallssannsyn òg moglege under ei sams vurdering.
 theorem full_range (h : Active T) (sym : BothWays R) (ok : Test R) (j : ¬ Joined R x y)
     {s : ℝ} : SharedAt T R x y s ↔ T.b < s ∧ s < T.a := by
   rw [← open_range T h]

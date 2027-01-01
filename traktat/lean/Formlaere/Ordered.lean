@@ -73,7 +73,7 @@ theorem choose_fit (f : R → S → Bool) (fit : Fits t f) (legal : ∀ r, law (
     · unfold priceOf
       split <;> omega
 
---@ 5.15224 5.15225 5.15226 | P | Så lenge ei opning som alltid står, og ei som alltid vidar seg ut, er tillatne svar på ei melding, treng me minst to forsøk for kvar melding ut over den første. Tala må høve med minst éin lovleg regel.
+--@ 5.15225 5.15226 5.15227 | P | Så lenge ei opning som alltid står, og ei som alltid vidar seg ut, er tillatne svar på ei melding, treng me minst to forsøk for kvar melding ut over den fyrste. Tala må høve med minst éin lovleg regel.
 theorem second_lower {n : ℕ} (p : Within t law n) (ok : ∀ b, law (constant b)) :
     2*n ≤ cost t + 2 := by
   obtain ⟨⟨f,fit,legal⟩,m⟩ := p

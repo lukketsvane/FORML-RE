@@ -59,7 +59,7 @@ theorem line (n : ℕ) : Connected (@Fin.castSucc n) (@Fin.succ n) := by
 def follow (d : Fin n → ℝ) : Fin (n+1) → ℝ :=
   Fin.induction 0 (fun i a => a + d i)
 
---@ 6.617 7.321 | P | Kva skilnader ein enn legg inn i ei open kjede, finst det ei vurdering med nett dei skilnadene.
+--@ 6.616 6.6431 | P | Kva skilnader ein enn legg inn i ei open kjede, finst det ei vurdering med nett dei skilnadene.
 theorem realise (d : Fin n → ℝ) :
     ∃ φ : Fin (n+1) → ℝ, ∀ i : Fin n, φ i.succ - φ i.castSucc = d i := by
   refine ⟨follow d,fun i => ?_⟩
@@ -67,14 +67,14 @@ theorem realise (d : Fin n → ℝ) :
   rw [Fin.induction_succ]
   exact add_sub_cancel_left _ _
 
---@ 7.321 | P | Kvar strek i ei open kjede kan tildelast ein vilkårleg verdi medan alle dei andre held sine verdiar.
+--@ 6.6431 | P | Kvar strek i ei open kjede kan tildelast ein vilkårleg verdi medan alle dei andre held sine verdiar.
 theorem free_edge (d : Fin n → ℝ) (i : Fin n) (a : ℝ) :
     ∃ φ : Fin (n+1) → ℝ, φ i.succ - φ i.castSucc = a ∧
       ∀ j : Fin n, j ≠ i → φ j.succ - φ j.castSucc = d j := by
   obtain ⟨φ,h⟩ := realise (fun j => if j = i then a else d j)
   exact ⟨φ,by simpa using h i,fun j hj => by simpa [hj] using h j⟩
 
---@ 6.615 7.321 | P | Skilnaden mellom endepunkta er summen langs kjeda.
+--@ 6.617 6.6431 | P | Skilnaden mellom endepunkta er summen langs kjeda.
 theorem telescope (φ : Fin (n+1) → ℝ) :
     ∑ i : Fin n, (φ i.succ - φ i.castSucc) = φ (Fin.last n) - φ 0 := by
   have eq : φ 0 + ∑ i : Fin n, φ i.succ =
@@ -83,12 +83,12 @@ theorem telescope (φ : Fin (n+1) → ℝ) :
   rw [Finset.sum_sub_distrib]
   linarith
 
---@ 6.616 7.321 | P | Lèt me éin strek stå open i den lukka kjeda, får han éin mogleg verdi av alle dei andre.
+--@ 6.615 6.6431 | P | Lèt me éin strek stå open i den lukka kjeda, får han éin mogleg verdi av alle dei andre.
 theorem leave_one_out (d : Fin n → ℝ) (i : Fin n) (h : ∑ j, d j = 0) :
     d i = -∑ j ∈ Finset.univ.erase i, d j := by
   linarith [Finset.sum_erase_add _ d (Finset.mem_univ i)]
 
---@ 7.321 | P | Ei open rekkje med éin ekstra strek frå siste til første prikk har ei sams vurdering nett når heile summen er null.
+--@ 6.6431 | P | Ei open rekkje med éin ekstra strek frå siste til fyrste prikk har ei sams vurdering nett når heile summen er null.
 theorem close (d : Fin n → ℝ) (last : ℝ) :
     (∃ φ : Fin (n+1) → ℝ, (∀ i : Fin n, φ i.succ - φ i.castSucc = d i)
       ∧ φ 0 - φ (Fin.last n) = last) ↔ (∑ i, d i) + last = 0 := by

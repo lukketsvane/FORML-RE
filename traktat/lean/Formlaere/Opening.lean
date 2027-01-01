@@ -13,28 +13,28 @@ namespace Opening
 def width (l r : ℝ) := r - l
 def centre (l r : ℝ) := (l + r) / 2
 
---@ 1.2111 2.004 2.0041 5.151 5.1511 7.3301 | P | Endringane i breidd og midtpunkt fylgjer av dei to forskyvingane, uavhengig av utgangsstillinga.
+--@ 1.2113 2.003 2.0031 5.151 5.1511 6.64401 | P | Endringane i breidd og midtpunkt følgjer av dei to forskyvingane, uavhengig av utgangsstillinga.
 theorem displacement (l r u v : ℝ) :
     width (l+u) (r+v) - width l r = v-u ∧
     centre (l+u) (r+v) - centre l r = (u+v)/2 := by
   unfold width centre
   constructor <;> ring
 
---@ 1.2111 2.004 2.0041 3.0031 5.151 5.1511 | P | Breidda står fast nett ved like forskyvingar. Midten står fast nett ved motsette forskyvingar.
+--@ 1.2113 2.003 2.0031 3.0031 5.151 5.1511 | P | Breidda står fast nett ved like forskyvingar. Midten står fast nett ved motsette forskyvingar.
 theorem holding (l r u v : ℝ) :
     (width (l+u) (r+v) = width l r ↔ v = u) ∧
     (centre (l+u) (r+v) = centre l r ↔ v = -u) := by
   unfold width centre
   constructor <;> constructor <;> intro h <;> linarith
 
---@ 1.322 1.3221 1.3223 2.004 2.0041 | P | To fastlagde mål bestemmer begge kantane.
+--@ 1.322 1.3221 1.3223 2.003 2.0031 | P | To fastlagde mål bestemmer båe kantane.
 theorem both (l r l' r' : ℝ) (hw : width l r = width l' r')
     (hc : centre l r = centre l' r') : l = l' ∧ r = r' := by
   unfold width at hw
   unfold centre at hc
   constructor <;> linarith
 
---@ 1.22311 1.322 1.3223 2.004 2.0041 | D | Me kan halda breidda og endre midten. Ein stiv sambandsdel gjev ikkje ei endring av breidda.
+--@ 1.322 1.3223 2.003 2.0031 3.0031 | D | Flyttar me båe kantane like langt same vegen, står breidda ved lag, medan midten flyttar seg.
 theorem slide (l r u : ℝ) (h : u ≠ 0) :
     width (l+u) (r+u) = width l r ∧ centre (l+u) (r+u) ≠ centre l r := by
   refine ⟨(holding l r u u).1.mpr rfl, ?_⟩
@@ -42,7 +42,7 @@ theorem slide (l r u : ℝ) (h : u ≠ 0) :
   apply h
   linarith [(holding l r u u).2.mp c]
 
---@ 4.51 | P | Kvar sams føreseiing bommar med minst halve avstanden i eitt tilfelle.
+--@ 4.511 | P | Kvar sams føreseiing bommar med minst halve avstanden i eitt tilfelle.
 theorem half_gap (a b p : ℝ) :
     |a-b|/2 ≤ |p-a| ∨ |a-b|/2 ≤ |p-b| := by
   have t : |a-b| ≤ |p-a| + |p-b| := by
@@ -52,7 +52,7 @@ theorem half_gap (a b p : ℝ) :
   · exact Or.inl h
   · exact Or.inr (by linarith)
 
---@ 4.51 | P | Midtpunktet når grensa i begge tilfelle. Ingen større universell nedre grense går an.
+--@ 4.511 | P | Midtpunktet når grensa i båe tilfelle. Ingen større universell nedre grense går an.
 theorem best_common (a b : ℝ) :
     |(a+b)/2-a| = |a-b|/2 ∧ |(a+b)/2-b| = |a-b|/2 := by
   rw [show (a+b)/2-a = -((a-b)/2) by ring, show (a+b)/2-b = (a-b)/2 by ring]
@@ -63,7 +63,7 @@ tredje flytter høgre kant a. Ulik toleranse for kvart krav. -/
 def fits (a l w r u v : ℝ) :=
   |u| ≤ l ∧ |v-u| ≤ w ∧ |a-v| ≤ r
 
---@ 5.2101 5.21011 5.21013 | P | Kva to som helst av dei tre krava kan oppfyllast med null avvik. Når høgre kant skal flyttast, kan ikkje alle tre oppfyllast med null avvik.
+--@ 5.21012 5.21014 | P | Kva to som helst av dei tre krava kan oppfyllast med null avvik. Når høgre kant skal flyttast, kan ikkje alle tre oppfyllast med null avvik.
 theorem pairwise (a : ℝ) (ha : a ≠ 0) :
     (∃ u v : ℝ, u = 0 ∧ v-u = 0) ∧
     (∃ u v : ℝ, v-u = 0 ∧ v = a) ∧
@@ -74,7 +74,7 @@ theorem pairwise (a : ℝ) (ha : a ≠ 0) :
   simp [fits] at h
   exact ha (by obtain ⟨l,w,r⟩ := h; linarith)
 
---@ 5.2101 5.21012 5.210131 5.210132 | P | Tre krav til ei opning er sameinlege nett når flyttinga er høgst summen av toleransane. Den løysinga me bygg, let aldri kantane krysse kvarandre.
+--@ 5.21013 5.210141 5.210142 | P | Tre krav til ei opning er sameinlege nett når flyttinga er høgst summen av toleransane. Den løysinga me bygg, let aldri kantane krysse kvarandre.
 theorem tolerances {a l w r : ℝ} (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) (hr : 0 ≤ r) :
     (∃ u v, 0 ≤ u ∧ u ≤ v ∧ v ≤ a ∧ fits a l w r u v) ↔ a ≤ l+w+r := by
   constructor
@@ -95,7 +95,7 @@ theorem tolerances {a l w r : ℝ} (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) 
       · constructor <;> linarith
       · constructor <;> constructor <;> linarith
 
---@ 5.2101 5.21012 5.210131 5.210132 | P | Utan ekstra avgrensing på rørslene er a/3 den minste felles toleransen. Ved grensa er begge kantane eintydig fastlagde.
+--@ 5.21013 5.210141 5.210142 | P | Utan ekstra avgrensing på rørslene er a/3 den minste felles toleransen. Ved grensa er båe kantane eintydig fastlagde.
 theorem thirds (a : ℝ) (ha : 0 ≤ a) :
     fits a (a/3) (a/3) (a/3) (a/3) (2*a/3) ∧
     (∀ e u v, fits a e e e u v → a/3 ≤ e) ∧
@@ -111,7 +111,7 @@ theorem thirds (a : ℝ) (ha : 0 ≤ a) :
   · rintro u v ⟨h1,h2,h3⟩
     constructor <;> linarith [(abs_le.mp h1).2,(abs_le.mp h2).2,(abs_le.mp h3).2]
 
---@ 5.21011 5.21012 5.21013 5.210131 5.210132 | P | Ved flytting tre er minst eitt av dei absolutte avvika minst éin. Ei eining på kvart krav gjev nett løysinga (1, 2). Alle tre par av nullkrav kan møtast.
+--@ 5.21012 5.21013 5.21014 5.210141 5.210142 | P | Ved flytting tre er minst eitt av dei absolutte avvika minst éin. Ei eining på kvart krav gjev nett løysinga (1, 2). Alle tre par av nullkrav kan møtast.
 theorem three :
     (∀ u v : ℝ, u + (v-u) + (3-v) = 3 ∧ (1 ≤ |u| ∨ 1 ≤ |v-u| ∨ 1 ≤ |3-v|)) ∧
     (∀ u v : ℝ, fits 3 1 1 1 u v ↔ u = 1 ∧ v = 2) ∧
@@ -140,7 +140,7 @@ theorem remaining (l r d : ℝ) :
   unfold width
   constructor <;> intro h <;> linarith
 
---@ 3.303 3.3031 | P | Eit positivt fast forhold gjer at ei lengd skiftar nett når den andre gjer det.
+--@ 3.403 | P | Eit positivt fast forhold gjer at ei lengd skiftar nett når den andre gjer det.
 theorem ratio {a b k : ℝ} (hk : k ≠ 0) : k*a ≠ k*b ↔ a ≠ b :=
   not_congr (mul_right_inj' hk)
 

@@ -14,12 +14,12 @@ def right (p : Pair) : ℝ := p.2^2
 def bothEdges (p : Pair) : ℝ := (p.2-p.1)^2/2 + (p.2+p.1)^2/2
 def score (k : ℝ) (p : Pair) : ℝ := p.2^2 + k * p.1^2
 
---@ 7.3301 | P | Eit halvt kvadrat av endringa i breidda og eit halvt kvadrat av den doble endringa i midten har summen u²+v².
+--@ 6.64401 | P | Eit halvt kvadrat av endringa i breidda og eit halvt kvadrat av den doble endringa i midten har summen u²+v².
 theorem square_sum (p : Pair) : bothEdges p = right p + p.1^2 := by
   unfold bothEdges right
   ring
 
---@ 7.3 7.31 7.3301 | P | I kvar endeleg prøve der venstre kant er fast, er dei to fordelingsfunksjonane identiske, uavhengig av styrke, fastpunkt og grunnvekt.
+--@ 6.64 6.641 6.644 6.64401 | P | I kvar endeleg prøve der venstre kant er fast, er dei to fordelingsfunksjonane identiske, uavhengig av styrke, fastpunkt og grunnvekt.
 theorem fixed_left {I : Type} [Fintype I] (μ : I → ℝ) (β : ℝ)
     (trials : I → Pair) (u : ℝ) (fixed : ∀ i, (trials i).1 = u) :
     prob μ (bothEdges ∘ trials) β = prob μ (right ∘ trials) β := by
@@ -27,7 +27,7 @@ theorem fixed_left {I : Type} [Fintype I] (μ : I → ℝ) (β : ℝ)
   intro x
   simp only [Function.comp_apply,square_sum,fixed]
 
---@ 7.3301 7.3401 | P | Same resultat gjeld alle tilleggsledd som berre ser på den feste venstrekanten, også når kvar prøve festar han ein annan stad.
+--@ 6.64401 6.64402 | P | Same resultat gjeld alle tilleggsledd som berre ser på den feste venstrekanten, også når kvar prøve festar han ein annan stad.
 theorem arbitrary_hidden {I : Type} [Fintype I] (μ : I → ℝ) (β : ℝ)
     (φ : Pair → ℝ) (g : ℝ → ℝ) (trials : I → Pair) (u : ℝ) (fixed : ∀ i, (trials i).1 = u) :
     prob μ (fun i => φ (trials i) + g (trials i).1) β = prob μ (φ ∘ trials) β := by
@@ -41,7 +41,7 @@ def Z' : Pair := (1,1)
 def ratioAt (φ : Pair → ℝ) (β : ℝ) (x y : Pair) : ℝ :=
   exp (β * (φ y - φ x))
 
---@ 6.6151 7.3401 | P | Under begge vurderingane tvingar to mot éin i første opning fram styrken ln 2. Den positive løysinga er eintydig.
+--@ 6.64402 | P | Under båe vurderingane tvingar to mot éin i fyrste opning fram styrken ln 2. Den positive løysinga er eintydig.
 theorem first (β : ℝ) :
     (ratioAt right β X Y = 2 ↔ β = log 2) ∧
     (ratioAt bothEdges β X Y = 2 ↔ β = log 2) := by
@@ -53,13 +53,13 @@ theorem first (β : ℝ) :
       exact exp_log (by norm_num)
   norm_num [ratioAt,right,bothEdges,X,Y,k]
 
---@ 7.3301 7.3401 | P | Ved fast høgre kant gjev dei to vurderingane 1 og 2 i det andre valet. Ingen av dei gjev 3.
+--@ 6.644 6.64402 | P | Ved fast høgre kant gjev dei to vurderingane 1 og 2 i det andre valet. Ingen av dei gjev 3.
 theorem second :
     ratioAt right (log 2) Y Z' = 1 ∧ ratioAt bothEdges (log 2) Y Z' = 2 ∧
     ratioAt right (log 2) Y Z' ≠ 3 ∧ ratioAt bothEdges (log 2) Y Z' ≠ 3 := by
   norm_num [ratioAt,right,bothEdges,Y,Z',Real.exp_log (by norm_num : (0:ℝ) < 2)]
 
---@ 6.615 6.6151 6.6152 7.3401 | D | Dei to oppgjevne vurderingane kan svikte utan at alle sams vurderingar sviktar. Ei tredje gjev 2, 3 og 6 i rekkjefølgje.
+--@ 6.617 6.6171 6.6172 6.64402 | D | Dei to oppgjevne vurderingane kan svikte utan at alle sams vurderingar sviktar. Ei tredje gjev 2, 3 og 6 i rekkjefølgje.
 theorem other_score :
     ∃ φ : Pair → ℝ, ratioAt φ (log 2) X Y = 2 ∧ ratioAt φ (log 2) Y Z' = 3 ∧
       ratioAt φ (log 2) X Z' = 6 := by

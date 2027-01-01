@@ -23,7 +23,7 @@ def variance (p b : ℝ) := ∫ x : ℝ, (x - mean p b)^2 * density p b x
 
 variable {p b q : ℝ}
 
---@ 6.642 | P | Det unormerte absolutte momentet av orden q er rekna som eit integral over heile den reelle aksen for kvar positiv eksponent og kvart q større enn −1.
+--@ 3.1213 | M | Det unormerte absolutte momentet av orden q er rekna som eit integral over heile den reelle aksen for kvar positiv eksponent og kvart q større enn −1.
 theorem moment (hp : 0 < p) (hb : 0 < b) (hq : -1 < q) :
     (∫ x : ℝ, |x| ^ q * kernel p b x) =
     2 * (b ^ (-(q+1)/p) * (1/p) * Gamma ((q+1)/p)) := by
@@ -48,7 +48,7 @@ theorem mass_pos (hp : 0 < p) (hb : 0 < b) : 0 < mass p b := by
   have g := Gamma_pos_of_pos (one_div_pos.mpr hp)
   positivity
 
---@ 6.642 | P | Med positiv styrke og eksponent er den normerte tettleiken overalt positiv og det samla sannsynet éin.
+--@ 3.1213 | M | Med positiv styrke og eksponent er den normerte tettleiken overalt positiv og det samla sannsynet éin.
 theorem law (hp : 0 < p) (hb : 0 < b) :
     (∀ x, 0 < density p b x) ∧ (∫ x : ℝ, density p b x) = 1 := by
   exact ⟨fun _ => div_pos (exp_pos _) (mass_pos hp hb),by
@@ -56,7 +56,7 @@ theorem law (hp : 0 < p) (hb : 0 < b) :
     rw [integral_div]
     exact div_self (mass_pos hp hb).ne'⟩
 
---@ 6.642 | P | Første moment er absolutt konvergent og middelet ligg i målpunktet.
+--@ 3.1213 | M | Fyrste moment er absolutt konvergent og middelet ligg i målpunktet.
 theorem centred (hp : 0 < p) (hb : 0 < b) :
     Integrable (fun x : ℝ => x * density p b x) ∧ mean p b = 0 := by
   constructor
@@ -104,7 +104,7 @@ theorem absolute {β W ε : ℝ} (hb : 0 < β) (hw : 0 < W) (he : 0 < ε) :
   field_simp
   ring
 
---@ 6.642 | P | For eksakt kvadratisk spenning med positiv krumming H på ein fri akse er variansen 1/(βH). Tilnærming av andre landskap med dette kvadratet er eit eige steg.
+--@ 3.1213 | M | For eksakt kvadratisk spenning med positiv krumming H på ein fri akse er variansen 1/(βH). Tilnærming av andre landskap med dette kvadratet er eit eige steg.
 theorem quadratic {β H : ℝ} (hb : 0 < β) (hh : 0 < H) :
     variance 2 (β*H/2) = 1/(β*H) := by
   let c := β*H/2
@@ -122,7 +122,7 @@ theorem quadratic {β H : ℝ} (hb : 0 < β) (hh : 0 < H) :
   field_simp
   ring
 
---@ 6.642 | P | Dobla styrke på den eine aksen deler variansen på fire ved absolutt avvik og på to ved kvadratisk avvik. Ingen andre vekter vert flytta.
+--@ 3.1213 | M | Dobla fri vekt på den eine aksen deler variansen på fire ved absolutt avvik og på to ved kvadratisk avvik. Dei andre frie vektene står fast.
 theorem doubling {β W ε K : ℝ} (hb : 0 < β) (hw : 0 < W) (he : 0 < ε) (hk : 0 < K) :
     variance 1 (β*(2*W)/ε) = variance 1 (β*W/ε)/4 ∧
     variance 2 (β*((2*W)*K)/2) = variance 2 (β*(W*K)/2)/2 := by

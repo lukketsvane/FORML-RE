@@ -24,13 +24,13 @@ theorem add_logs {f : I → ℝ} (p : ∀ i, 0 < f i) :
     -log (∏ i, f i) = ∑ i, -log (f i) := by
   rw [Real.log_prod Finset.univ f (fun i _ => (p i).ne'), Finset.sum_neg_distrib]
 
---@ 6.61 | P | Delane av den positive samla styrken summerer seg til éin.
+--@ 6.61 6.6201 | P | Delane av den positive samla styrken summerer seg til éin.
 theorem weights {b : I → ℝ} (pos : 0 < ∑ i, b i) :
     ∑ i, b i/(∑ j, b j) = 1 := by
   simp only [div_eq_mul_inv, ← Finset.sum_mul]
   exact mul_inv_cancel₀ pos.ne'
 
---@ 6.6 | P | Samla styrke gonger vurderinga med normerte innverknader er summen av styrke gonger vurdering for kvar agent.
+--@ 6.6201 | P | Samla styrke gonger vurderinga med normerte innverknader er summen av styrke gonger vurdering for kvar agent.
 theorem pooled {b : I → ℝ} (pos : 0 < ∑ i, b i) (f : I → ℝ) :
     (∑ i, b i) * (∑ i, b i/(∑ j, b j) * f i) = ∑ i, b i * f i := by
   rw [Finset.mul_sum]
@@ -43,7 +43,7 @@ def extra (φ : I → X → ℝ) (b : I → ℝ) (x y : X) :=
 
 def total (φ : I → X → ℝ) (b : I → ℝ) (x : X) := ∑ i, b i * φ i x
 
---@ 6.62 | P | Produktet av sjølvstendige godkjenningar bevarer detaljert balanse med grunnvekta gonger den samla eksponentialvekta. Første overgang tek hand om asymmetriske forslag.
+--@ 6.6201 | P | Produktet av sjølvstendige godkjenningar bevarer detaljert balanse med grunnvekta gonger den samla eksponentialvekta. Fyrste overgang tek hand om asymmetriske forslag.
 theorem detailed {μ : X → ℝ} {q : X → X → ℝ}
     (hm : ∀ x, 0 ≤ μ x) (hq : ∀ x y, 0 ≤ q x y)
     (b : I → ℝ) (φ : I → X → ℝ) (x y : X) :

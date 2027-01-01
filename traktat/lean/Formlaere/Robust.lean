@@ -23,7 +23,7 @@ theorem endpoints (sym : BothWays R) (ok : Test R) (j : Joined R x y) :
   obtain ⟨f,fit⟩ := (iff_cycles sym).2 ok
   linarith [upper j fit,upper (symmetric sym j) fit]
 
---@ 7.3213 7.3214 | P | Etter ei bestemt avlesing av eit sannsyn finst ei sams vurdering nett når avlesinga ligg i det utvida bandet.
+--@ 6.64314 | P | Etter ei bestemt avlesing av eit sannsyn finst ei sams vurdering nett når avlesinga ligg i det utvida bandet.
 theorem after_reading (h : Active T) (sym : BothWays R) (ok : Test R)
     (j : Joined R x y) (e : 0 ≤ ε) (r : ℝ) :
     (∃ f, Fits R f ∧ Reading.Possible ε (output T (f y-f x)) r) ↔
@@ -36,7 +36,7 @@ theorem after_reading (h : Active T) (sym : BothWays R) (ok : Test R)
     obtain ⟨f,fit,rfl⟩ := (closed_range T h sym ok j).2 hs
     exact ⟨f,fit,near⟩
 
---@ 7.3213 7.3214 7.3215 | P | For ein fast kropp med kjende eigenskapar er alle tre oppgåvene moglege nett når to gongar feilgrensa er mindre enn den smalaste av dei tre strekningane.
+--@ 6.64314 6.64315 | P | For ein fast kropp med kjende eigenskapar er alle tre oppgåvene moglege nett når to gongar feilgrensa er mindre enn den smalaste av dei tre strekningane.
 theorem three_iff (h : Active T) (sym : BothWays R) (ok : Test R)
     (j : Joined R x y) (e : 0 ≤ ε) :
     Three T R x y ε ↔ 2*ε < margin T (-Cycle.dist R y x) (Cycle.dist R x y) := by
@@ -45,7 +45,7 @@ theorem three_iff (h : Active T) (sym : BothWays R) (ok : Test R)
       (inside T h _).2 (fun _ => open_range T h) (fun _ => closed_range T h sym ok j)
   rw [Three,bounds.1,bounds.2.1,bounds.2.2,margin,narrow,lt_min_iff,lt_min_iff]
 
---@ 7.3211 7.3214 | P | Utan gamal veg finst aldri rom for alle tre. Då er det likevel mogleg å skilje to attverande vurderingar når gjennomføringa gjev nok utslag.
+--@ 6.64311 6.64314 | P | Utan gamal veg finst aldri rom for alle tre. Då er det likevel mogleg å skilje to attverande vurderingar når gjennomføringa gjev nok utslag.
 theorem unjoined (h : Active T) (sym : BothWays R) (ok : Test R)
     (j : ¬ Joined R x y) (e : 0 ≤ ε) :
     ¬ Three T R x y ε ∧ (Middle (SharedAt T R x y) ε ↔ 2*ε < T.a-T.b) := by
@@ -54,7 +54,7 @@ theorem unjoined (h : Active T) (sym : BothWays R) (ok : Test R)
   have same := (full_range T h sym ok j).mpr ((open_range T h).mp hl)
   exact lt_irrefl s (w s same).1
 
---@ 7.3215 7.3216 | P | Med fast gjennomføring og fri positiv styrke og frie positive grunnvekter finst ei prøve for alle tre oppgåver nett når endane er bundne saman, fleire skilnader står opne og feilen er strengt mindre enn ein sjettedel av spennet.
+--@ 6.64316 | P | Med fast gjennomføring og fri positiv styrke og frie positive grunnvekter finst ei prøve for alle tre oppgåver nett når endane er bundne saman, fleire skilnader står opne og feilen er strengt mindre enn ein sjettedel av spennet.
 theorem existence (ab : T.b < T.a) (sym : BothWays R) (ok : Test R) (e : 0 ≤ ε) :
     (∃ S : Device, S.a = T.a ∧ S.b = T.b ∧ 0 < S.β ∧ Three S R x y ε) ↔
     Joined R x y ∧ -Cycle.dist R y x < Cycle.dist R x y ∧ ε < (T.a-T.b)/6 := by

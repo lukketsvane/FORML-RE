@@ -44,7 +44,7 @@ def Until (ok : P → D → ℕ → Prop) (n : ℕ) (p : P) :=
 
 def Always (ok : P → D → ℕ → Prop) (p : P) := ∀ d t, ok p d t
 
---@ 5.113 5.1132 5.2311 | P | For eitt krav til hald eller føreseiing og éin regel, er det nok å prøve alle endelege horisontar.
+--@ 5.113 5.1133 5.2311 | P | For eitt krav til hald eller føreseiing og éin regel, er det nok å prøve alle endelege horisontar.
 theorem all_times (ok : P → D → ℕ → Prop) (p : P) :
     Always ok p ↔ ∀ n, Until ok n p :=
   ⟨fun h _ d t _ => h d t,fun h d t => h t d t le_rfl⟩
@@ -103,7 +103,7 @@ theorem closed_by_answers [TopologicalSpace A] [DiscreteTopology A]
   · exact (isOpen_discrete ({p o} : Set A)).preimage (continuous_apply (π := fun _ : O => A) o)
   · exact Set.mem_iInter.mpr (fun _ => Set.mem_iInter.mpr fun _ => rfl)
 
---@ 5.11311 5.11313 5.11314 5.21021 | P | Det kan vere uendeleg mange reglar. Med endeleg mange svar, alle reglar tilgjengelege og kvart brot vitna av endeleg mange svar, rekk éin regel gjennom alle tidsrom.
+--@ 5.11311 5.11313 5.11314 | P | Det kan vere uendeleg mange reglar. Med endeleg mange svar, alle reglar tilgjengelege og kvart brot vitna av endeleg mange svar, finst det éin regel for alle tidsrom når det finst ein for kvart endeleg tidsrom.
 theorem full_table [Finite A] {ok : (O → A) → D → ℕ → Prop}
     (localFail : Witnessed ok) (holds : ∀ n, ∃ p, Until ok n p) :
     ∃ p, Always ok p := by
@@ -128,7 +128,7 @@ theorem must_stop :
   · rintro ⟨p,⟨t,stop⟩,h⟩
     exact Bool.false_ne_true ((h () t).symm.trans stop)
 
---@ 5.11315 5.21021 | P | Når ingen regel held, kan ei endeleg fast liste over prøver og svarstader vere nok til å felle kvar regel. Kva prøve som feller ein regel, kan avhenge av svara hans.
+--@ 5.11315 | P | Når ingen regel held, kan ei endeleg fast liste over prøver og svarstader vere nok til å felle kvar regel. Kva prøve som feller ein regel, kan avhenge av svara hans.
 theorem finite_refutation [Finite A] {ok : (O → A) → D → ℕ → Prop}
     (localFail : Witnessed ok) (failure : ¬ ∃ p, Always ok p) :
     ∃ (trials : Finset (D × ℕ)) (places : Finset O),

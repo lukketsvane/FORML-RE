@@ -8,7 +8,7 @@ namespace Formlaere
 namespace Limits
 open Filter Topology
 
---@ 6.741 6.742 | P | For ei jamt avgrensa fylgje av reelle vektorar er det nok å kjenne att kvar delgrense som den same vektoren.
+--@ 6.741 6.742 | P | For ei jamt avgrensa følgje av reelle vektorar er det nok å kjenne att kvar delgrense som den same vektoren.
 theorem determined {I N : Type} {L : Filter N} {F : N → I → ℝ} {a : I → ℝ}
     {l u : ℝ} (bounded : ∀ n i, l ≤ F n i ∧ F n i ≤ u)
     (test : ∀ (K : Filter N) [K.NeBot], K ≤ L → ∀ z, Tendsto F K (𝓝 z) → z = a) :

@@ -37,7 +37,7 @@ theorem odds_pair (T : Device) (hp : 0 < p) (low : p < 1/2) :
     rw [odds_map,odds_map,hl,hu]
     exact ⟨Care.logistic_odds hp q (by ring),Care.logistic_odds q hp (by ring)⟩
 
---@ 6.613 7.3216 7.3217 7.3218 | P | Kvar symmetrisk plassering strengt innanfor endane og med ulike merke krev éin styrke og eitt forhold mellom grunnvektene. Desse to vilkåra er òg nok.
+--@ 6.64316 6.64317 6.64318 | P | Kvar symmetrisk plassering strengt innanfor endane og med ulike merke krev éin styrke og eitt forhold mellom grunnvektene. Desse to vilkåra er òg nok.
 theorem symmetric (T : Device) (lt : l < u) (hp : 0 < p) (low : p < 1/2) :
     (chance T l = p ∧ chance T u = 1-p) ↔
       T.β = strength l u p ∧ bias T = placement l u p := by
@@ -62,7 +62,7 @@ theorem fixed_mark (hn : 0 < n) :
   have k := unique hn
   exact congrArg Prod.fst (k.unique (y₁ := (p,1-p)) (y₂ := (mark n,1-mark n)) o x)
 
---@ 7.3217 7.3218 | P | Når kvar stilling vert gjennomført som vald, er den beste innstillinga mellom alle apparat bestemt av dei same to tala som løysinga mellom alle par på sannsynslina.
+--@ 6.64318 | P | Når kvar stilling vert gjennomført som vald, er den beste innstillinga mellom alle apparat bestemt av dei same to tala som løysinga mellom alle par på sannsynslina.
 theorem adjustment (T : Device) (lt : l < u) (a : T.a = 1) (b : T.b = 0)
     (hn : 0 < n) :
     Optimal n (output T l) (output T u) ↔
@@ -90,13 +90,13 @@ def instrument (lt : l < u) (hn : 0 < n) : Device where
   a_mem := ⟨by norm_num,le_rfl⟩
   b_mem := ⟨le_rfl,by norm_num⟩
 
---@ 7.3217 7.3218 | P | Eit og same apparat kan stillast inn slik at det gjev begge dei beste merka ved dei to gamle grensene, for kvart positivt tal på forsøk.
+--@ 6.64318 | P | Eit og same apparat kan stillast inn slik at det gjev båe dei beste merka ved dei to gamle grensene, for kvart positivt tal på forsøk.
 theorem realise_optimum (lt : l < u) (hn : 0 < n) :
     Optimal n (output (instrument lt hn) l) (output (instrument lt hn) u) := by
   apply (adjustment _ lt rfl rfl hn).mpr
   exact ⟨rfl,by simp [instrument,bias]⟩
 
---@ 7.3215 7.32181 | P | Med eitt forsøk er den beste styrken og det beste forholdet mellom grunnvektene dei same som ved størst mogleg margin under ei fast feilgrense.
+--@ 6.643181 | P | Med eitt forsøk er den beste styrken og det beste forholdet mellom grunnvektene dei same som ved størst mogleg margin under ei fast feilgrense.
 theorem single (l u : ℝ) :
     strength l u (mark 1) = scale l u ∧ placement l u (mark 1) = offset l u := by
   have first_mark := fixed_mark (n := 1) (p := 1/3) (by decide)
@@ -107,7 +107,7 @@ theorem single (l u : ℝ) :
   rw [placement,e]
   exact ⟨rfl,rfl⟩
 
---@ 7.32183 | P | Når talet på forsøk veks utan grense, nærmar den beste styrken seg det doble av den beste styrken for eitt forsøk.
+--@ 6.643183 | P | Når talet på forsøk veks utan grense, nærmar den beste styrken seg det doble av den beste styrken for eitt forsøk.
 theorem doubling (l u : ℝ) :
     Tendsto (fun n => strength l u (mark n)) atTop (𝓝 (2*strength l u (mark 1))) := by
   have h := asymptotic.2.2.div asymptotic.2.1 (by norm_num : (1:ℝ)/5 ≠ 0)

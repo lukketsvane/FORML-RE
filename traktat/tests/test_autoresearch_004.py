@@ -2,14 +2,14 @@
 """AutoResearch 004: frosne kontrollar for rettingane i formlaere.tex (sak #32).
 
 Fila vart skriven og køyrd mot urørt manuskript (commit ead4959) før nokon
-proposisjon vart endra. Strukturen er frosen på nytt 23. desember 2026, etter
-at teksten vart kutta frå 656 til 637 proposisjonar og nummerert utan hol.
-Tabellen mellom gamle og nye nummer står i endringsnotat-2026-12-23.md. Dei
+proposisjon vart endra. Strukturen er frosen på nytt 31. desember 2026, etter
+at rekkja vart nummerert på nytt utan hol. Tabellane mellom gamle og nye
+nummer står i endringsnotat-2026-12-23.md og endringsnotat-2026-12-31.md. Dei
 matematiske kontrollane er uendra; adressene i dei følgjer den nye teksten.
 
 Tre slag kontrollar, haldne frå kvarandre:
 
-  STRUKTUR  637 adresser, type og rekkjefølgje, nummerering utan hol. Likningar
+  STRUKTUR  705 adresser, type og rekkjefølgje, nummerering utan hol. Likningar
             og kjeldemerke i dei fem granska proposisjonane er frosne.
             Litterær revisjon av andre proposisjonar er tillaten.
   FELT      Setningar som kritisk gransking 2026-11 og AutoResearch 003 alt har
@@ -41,14 +41,14 @@ LIKNING = re.compile(r"\\\[.*?\\\]", re.S)
 KJELDE = re.compile(r"\\kjelder\{[^}]*\}")
 
 # ---------------------------------------------------------------- frosne verdiar
-TAL = 637
-FORDELING = {"1": 124, "2": 34, "3": 37, "4": 25, "5": 171, "6": 161, "7": 85}
-ADRESSE_SHA = "9c5de1363665396c7c8032e8aa04f32d3af89833a8b92852cbeb37d6db4c193f"
-OPNE = ("6.613", "6.643", "6.644", "6.711", "6.72")
+TAL = 705
+FORDELING = {"1": 134, "2": 36, "3": 39, "4": 31, "5": 190, "6": 198, "7": 77}
+ADRESSE_SHA = "1b97d7827e3c911a3b99f75de403654661c79e63a3f04e90dd5afa02730a1e72"
+OPNE = ("6.613", "6.633", "6.634", "6.711", "6.72")
 LIKNING_SHA = {
-    "6.613": "e2d314ddeef2cf52583cc48d44a4ffbe4873539829a2aa3f64dc947f298febeb",
-    "6.643": "afe92adc4c8a44994ba4b6f0b013e3d047261eb83b11a5fca976a5dfd55de484",
-    "6.644": "a1e187f6a73db86c0e702d220233bf74b24fb094b2eec32c03ef1e47a500b198",
+    "6.613": "5b645b2807556c5e3861e3c962374c64d804ed7b169469b88f6287cf5cf1faed",
+    "6.633": "afe92adc4c8a44994ba4b6f0b013e3d047261eb83b11a5fca976a5dfd55de484",
+    "6.634": "a1e187f6a73db86c0e702d220233bf74b24fb094b2eec32c03ef1e47a500b198",
     "6.711": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "6.72": "a0eff8bee04fbd29c2e461a5bf7aa4a371036805dd75e26fe2729849d23e7fbb",
 }
@@ -186,7 +186,7 @@ class Struktur(unittest.TestCase):
 
 
 class Vektforskyving(unittest.TestCase):
-    """6.643, 6.644, 6.6451: fri vekt mot flytting under sum 1."""
+    """6.633, 6.634, 6.6351: fri vekt mot flytting under sum 1."""
 
     def test_e1_eksakt(self):
         mu, lk, lm = (1, 1), (0, 4), (0, 8)
@@ -217,8 +217,8 @@ class Vektforskyving(unittest.TestCase):
                         brot_transform += stig([forv(v, kvadrat) for v in vs])
                         feilvendt += stig([forv(v, omvendt) for v in vs])
         self.assertEqual(n, 4374)
-        self.assertEqual(brot, 0)            # 6.643, første setning
-        self.assertEqual(brot_transform, 0)  # 6.644 med rett ordna estimat
+        self.assertEqual(brot, 0)            # 6.633, første setning
+        self.assertEqual(brot_transform, 0)  # 6.634 med rett ordna estimat
         self.assertEqual(brot_risiko, 0)     # sviktrisikoen med rett ordna estimat
         self.assertGreater(feilvendt, 0)     # «eit feilvendt estimat kan»
 
@@ -235,7 +235,7 @@ class Vektforskyving(unittest.TestCase):
                     naiv_risiko += stig([forv(v, ind) for v in vs])
                     differanse += stig([forv(v, d) for v in vs])
         self.assertEqual(n, 2187)
-        self.assertGreater(naiv, 0)          # utan «hald dei andre faste» held ikkje 6.643 under sum 1
+        self.assertGreater(naiv, 0)          # utan «hald dei andre faste» held ikkje 6.633 under sum 1
         self.assertGreater(naiv_risiko, 0)   # det same gjeld sviktrisikoen
         self.assertEqual(differanse, 0)      # E[lk - lm] stig aldri ved flytting m -> k
 
@@ -330,7 +330,7 @@ def naboar(nodar, kantar):
 
 
 def kjerne(nodar, nab, mu, phi, beta):
-    """5.7 med r_A frå 5.702 og like sannsyn for kvart ope steg."""
+    """5.7 med r_A frå 5.703 og like sannsyn for kvart ope steg."""
     T = {x: {} for x in nodar}
     for x in nodar:
         rest = F(1)

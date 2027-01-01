@@ -27,7 +27,7 @@ theorem smooth (x t : ℝ) :
   · unfold energy
     fun_prop
 
---@ 4.101 4.11 | D | For kvar positiv parameter finst eit strengt lokalt minimum ved den positive rota og eit strengt lokalt maksimum ved den negative. Ved små positive parameter ligg begge i det tillatne området.
+--@ 4.101 4.11 | D | For kvar positiv parameter finst eit strengt lokalt minimum ved den positive rota og eit strengt lokalt maksimum ved den negative. Ved små positive parameter ligg båe i det tillatne området.
 theorem two {t : ℝ} (h : 0 < t) :
     (∀ x, -2*√t < x → x ≠ √t → energy t (√t) < energy t x) ∧
     (∀ x, x < 2*√t → x ≠ -√t → energy t x < energy t (-√t)) := by
@@ -55,7 +55,7 @@ theorem gone {t : ℝ} (h : t ≤ 0) : StrictMono (energy t) := by
   unfold energy
   linarith
 
---@ 3.122 3.21 4.11 | D | Kvar posisjon regelen vel er eit strengt lokalt minimum på halvaksen.
+--@ 3.122 4.11 | D | Kvar posisjon regelen vel er eit strengt lokalt minimum på halvaksen.
 theorem local_min (t : ℝ) : -1 ≤ rest t ∧
     ∃ r : ℝ, 0 < r ∧ ∀ x, -1 ≤ x → |x-rest t| < r → x ≠ rest t →
       energy t (rest t) < energy t x := by

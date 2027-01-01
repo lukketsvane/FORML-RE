@@ -30,14 +30,14 @@ theorem positive {p : Forecast} (h : Positive p) (past xs : List Bool) :
     · exact (h past).1
     · exact sub_pos.mpr (h past).2
 
---@ 7.3214 | P | Ein avgjerdsregel som aldri forkastar det første av to slike framlegg på ei mogleg rekkje, kan heller ikkje skilje det andre frå det første med visse.
+--@ 6.6411 | P | Ein avgjerdsregel som aldri forkastar det fyrste av to slike framlegg på ei mogleg rekkje, kan heller ikkje skilje det andre frå det fyrste med visse.
 theorem no_certainty {p q : Forecast} (hp : Positive p) (hq : Positive q)
     (reject : List Bool → Prop)
     (no_wrong : ∀ xs, 0 < weight p [] xs → ¬ reject xs) :
     ∀ xs, 0 < weight q [] xs ∧ ¬ reject xs :=
   fun xs => ⟨positive hq _ _,no_wrong xs (positive hp _ _)⟩
 
---@ 7.311 7.3213 | P | Dei innstilte tovegsprøvene med b mindre enn a har alltid begge utfall med positivt sannsyn, også når skilnaden skiftar med forhistoria.
+--@ 6.6411 6.64313 | P | Dei innstilte tovegsprøvene med b mindre enn a har alltid båe utfall med positivt sannsyn, også når skilnaden skiftar med forhistoria.
 theorem observation (T : Device) (h : Active T) (gap : List Bool → ℝ) :
     Positive (fun xs => output T (gap xs)) :=
   fun _ => ⟨lt_of_le_of_lt T.b_mem.1 (inside T h _).1,
@@ -53,7 +53,7 @@ theorem repeated (p : ℝ) (h : List Bool) (n : ℕ) :
     rw [List.replicate_succ,weight,ih]
     simp [same,pow_succ,mul_comm]
 
---@ 7.3216 | D | For sannsyn 7/12 og 5/12 har n treff av n eit sannsyn som er (7/5) i n-te potens gongar så stort i den eine modellen. Begge kan gje alle treffa.
+--@ 6.6411 | D | For sannsyn 7/12 og 5/12 har n treff av n eit sannsyn som er (7/5) i n-te potens gongar så stort i den eine modellen. Båe kan gje alle treffa.
 theorem repeated_ratio (n : ℕ) :
     0 < weight (same (5/12)) [] (List.replicate n true) ∧
     weight (same (7/12)) [] (List.replicate n true) /

@@ -16,14 +16,14 @@ def arch (h g w z : ℝ) := h + w*(g-z)
 def model (h g w z : ℝ) := h + g - (1-w)*(g-z)
 def read (a b h g w z : ℝ) := a*model h g w z + b*arch h g w z
 
---@ 6.3 6.301 6.3011 | M | Begge arbeida tek til med dei same to høgdene. Når avviket er borte, er den sams høgda avgjord av korleis arbeidet vart delt.
+--@ 6.3 6.301 | M | Båe arbeida tek til med dei same to høgdene. Når avviket er borte, er den sams høgda avgjord av korleis arbeidet vart delt.
 theorem ends (h g w : ℝ) :
     model h g w g = h+g ∧ arch h g w g = h ∧
     model h g w 0 = h+w*g ∧ arch h g w 0 = h+w*g := by
   refine ⟨?_,?_,?_,?_⟩ <;> simp [model,arch]
   ring
 
---@ 6.3 6.301 6.3011 | D | Me kan halde bogen fast eller halde malen fast. Avviket til kvar tid vert det same, medan dei to ferdige bogane er ulike ved ein innleiande skilnad.
+--@ 6.3 6.301 | D | Me kan halde bogen fast eller halde malen fast. Avviket til kvar tid vert det same, medan dei to ferdige bogane er ulike ved ein innleiande skilnad.
 theorem swap (h g : ℝ) (hg : g ≠ 0) :
     (∀ z, model h g 1 z = h+g ∧ arch h g 0 z = h ∧
       model h g 1 z - arch h g 1 z = model h g 0 z - arch h g 0 z) ∧
@@ -34,7 +34,7 @@ theorem swap (h g : ℝ) (hg : g ≠ 0) :
     refine ⟨?_,?_,?_⟩ <;> ring
   · simpa [arch] using hg
 
---@ 1.2122 6.301 6.3011 6.3012 | P | Eit mål på to høgder mistar alle sams forskyvingar nett når det er ein funksjon av skilnaden åleine.
+--@ 1.2122 6.301 6.302 | P | Eit mål på to høgder mistar alle sams forskyvingar nett når det er ein funksjon av skilnaden åleine.
 theorem factors (f : ℝ → ℝ → Y) :
     (∀ x y c : ℝ, f (x+c) (y+c) = f x y) ↔
     ∃ r : ℝ → Y, ∀ x y, f x y = r (x-y) := by
@@ -45,7 +45,7 @@ theorem factors (f : ℝ → ℝ → Y) :
   · rintro ⟨r,rule⟩ x y c
     rw [rule,rule,show (x+c)-(y+c) = x-y by ring]
 
---@ 6.301 6.3011 6.3012 | P | Heile tidsrekkja av målingar som berre samanliknar dei to høgdene, er uavhengig av fordelinga av rettinga. Rekkjene kan vere endelege eller uendelege.
+--@ 6.3 6.301 6.302 | P | Heile tidsrekkja av målingar som berre samanliknar dei to høgdene, er uavhengig av fordelinga av rettinga. Rekkjene kan vere endelege eller uendelege.
 theorem concealed (h g w v : ℝ) (d : T → ℝ) (f : ℝ → ℝ → Y)
     (inv : ∀ x y c, f (x+c) (y+c) = f x y) :
     (fun t => f (model h g w (d t)) (arch h g w (d t))) =
@@ -62,7 +62,7 @@ theorem difference (a b h g w z : ℝ) :
   unfold read model arch
   ring
 
---@ 6.301 6.3011 6.3012 | P | Eitt tilleggsmål med faste koeffisientar a og b skil alle fordelingar når avviket har endra seg og a + b er ulik null. Det trengst inga opplysning om opphavleg høgd.
+--@ 6.302 | P | Eitt tilleggsmål med faste koeffisientar a og b skil alle fordelingar når avviket har endra seg og a + b er ulik null. Det trengst inga opplysning om opphavleg høgd.
 theorem recover (a b h g w z : ℝ) (hab : a+b ≠ 0) (hz : z ≠ g) :
     w = ((read a b h g w z - read a b h g w g)/(g-z) + a)/(a+b) := by
   rw [difference, mul_div_cancel_right₀ _ (sub_ne_zero.mpr (Ne.symm hz)),sub_add_cancel]
@@ -73,7 +73,7 @@ def identifies (a b g : ℝ) (d : T → ℝ) :=
     (∀ t, read a b h g w (d t) - read a b h g w g =
       read a b k g v (d t) - read a b k g v g) → w = v
 
---@ 6.3012 | P | Nøyaktig vilkår for å finne den faste delen av rettinga som fell på bogen, når avvika er kjende og me ser kor mykje eitt mål på høgdene endrar seg frå starten.
+--@ 6.302 | P | Nøyaktig vilkår for å finne den faste delen av rettinga som fell på bogen, når avvika er kjende og me ser kor mykje eitt mål på høgdene endrar seg frå starten.
 theorem test (a b g : ℝ) (d : T → ℝ) :
     identifies a b g d ↔ a+b ≠ 0 ∧ ∃ t, d t ≠ g := by
   constructor
@@ -95,12 +95,12 @@ theorem test (a b g : ℝ) (d : T → ℝ) :
   · rintro ⟨ab,t,ht⟩ h k w v _ _ _ _ obs
     exact (recover a b h g w _ ab ht).trans (by rw [obs t]; exact (recover a b k g v _ ab ht).symm)
 
---@ 6.3012 | P | Følgjer me høgda på bogen mot ei fast line, kan me også finne korleis rettinga er delt, nett når spriket har endra seg.
+--@ 6.302 | P | Følgjer me høgda på bogen mot ei fast line, kan me også finne korleis rettinga er delt, nett når spriket har endra seg.
 theorem fixed_line (g : ℝ) (d : T → ℝ) :
     identifies 0 1 g d ↔ ∃ t, d t ≠ g := by
   simp [test]
 
---@ 6.31 6.311 | D | Eit innlært teikn kan gje rette svar på begge uttrykka i den gamle samlinga og gale svar på begge i den nye. Uttrykka er uendra.
+--@ 6.31 6.311 | D | Eit innlært teikn kan gje rette svar på båe uttrykka i den gamle samlinga og gale svar på båe i den nye. Uttrykka er uendra.
 theorem shift :
     ∃ code old new : Bool → Bool,
       (∀ x, code x = old x) ∧ (∀ x, code x ≠ new x) ∧
@@ -110,7 +110,7 @@ theorem shift :
     cases x <;> decide
   · exact (show Function.Involutive Bool.not from Bool.not_not).bijective
 
---@ 6.3012 | P | Endeleg høgd mot eit fast merke gjev heile nettoendringa til både bogen og malen. Korleis arbeidet har vore delt på vegen, er fritt.
+--@ 6.302 | P | Endeleg høgd mot eit fast merke gjev heile nettoendringa til både bogen og malen. Korleis arbeidet har vore delt på vegen, er fritt.
 theorem wall (h g m b : ℝ) (fit : m - b = 0) :
     (b-h) + ((h+g)-m) = g ∧ ∀ x : ℝ, (b-h) + x = g ↔ (h+g)-m = x := by
   constructor
@@ -118,7 +118,7 @@ theorem wall (h g m b : ℝ) (fit : m - b = 0) :
   · intro x
     constructor <;> intro e <;> linarith
 
---@ 3.31 6.31 6.311 | D | Sjølv ei fullstendig liste over ei samling med to uttrykk og kva dei hittil har gjort, er foreinleg med motsette svar på ei ny prøve. Ingen statistikk av den gamle samlinga kan åleine skilje dei.
+--@ 6.31 6.311 | D | Sjølv ei fullstendig liste over ei samling med to uttrykk og kva dei hittil har gjort, er foreinleg med motsette svar på ei ny prøve. Ingen statistikk av den gamle samlinga kan åleine skilje dei.
 theorem past_only :
     ∃ f g : Bool → Bool → Bool, f false = g false ∧
       (∀ x, f true x ≠ g true x) ∧
@@ -127,7 +127,7 @@ theorem past_only :
   intro x
   cases x <;> decide
 
---@ 3.302 3.31 | D | Ein kan trekkje eit periodeskilje mellom to uttrykk som ligg nærare kvarandre enn ei kva som helst oppgjeven positiv grense. På kvar side kan rekkja halde fram med same vesle steg.
+--@ 3.4021 | D | Ein kan trekkje eit periodeskilje mellom to uttrykk som ligg nærare kvarandre enn ei kva som helst oppgjeven positiv grense. På kvar side kan rekkja halde fram med same vesle steg.
 theorem cut (e : ℝ) (he : 0 < e) :
     ∃ x : ℤ → ℝ, (∀ i, |x (i+1) - x i| < e) ∧
       (∀ i, x i < 0 ↔ i ≤ 0) ∧ (∀ i j, i < j → x i < x j) := by

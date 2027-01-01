@@ -20,17 +20,17 @@ def proposition(number):
 
 class ClaimConsistency(unittest.TestCase):
     def test_cardinality(self):
-        self.assertEqual(SOURCE.count(r"\begin{formproposition}"), 637)
+        self.assertEqual(SOURCE.count(r"\begin{formproposition}"), 705)
 
     def test_6643_free_not_normalized(self):
-        text = proposition("6.643")
+        text = proposition("6.633")
         self.assertIn("Aukar den frie vekta", text)
         self.assertIn("medan dei andre står fast", text)
         self.assertNotIn("kan ikkje auke", text)
 
     def test_6441_normalized_weight_can_fail(self):
         # Skilnad éin og to toleransar, like grunnvekter, styrke log 2.
-        text = proposition("6.6451")
+        text = proposition("6.6351")
         self.assertIn("éin av fem gonger", text)
         self.assertIn("éin av tre", text)
         self.assertEqual(Fraction(1, 1 + 2 ** 2), Fraction(1, 5))
@@ -38,20 +38,20 @@ class ClaimConsistency(unittest.TestCase):
 
     def test_6711_free_not_care_transfer(self):
         text = proposition("6.711")
-        self.assertIn("når biletet får meir fri vekt", text)
-        self.assertIn("Stig ho heile vegen, minkar", text)
-        self.assertIn("fell ho heile vegen, veks", text)
+        self.assertIn("Meir fri vekt på biletet", text)
+        self.assertIn("Stig ho heile vegen, hjelper vekta", text)
+        self.assertIn("fell ho heile vegen, skader vekta", text)
         self.assertNotIn("meir omsorg", text)
 
     def test_6613_fixed_base_distribution(self):
         text = proposition("6.613")
-        self.assertIn(r"\ln\frac{\mu_{SG}(x)}{\mu_{SG}(y)}", text)
+        self.assertIn(r"\ln\frac{\mu_{SG}(x)}{\mu_{SG}(y)}", proposition("6.6133"))
         self.assertIn("dei to grunnvektene", text)
 
     def test_672_predicted_not_actual_harm(self):
         text = proposition("6.72")
-        self.assertIn("estimert avvik", text)
-        self.assertIn("hadde det inga vekt hos nokon med innverknad", text)
+        self.assertIn("var det nokon av dei som ikkje såg det", text)
+        self.assertIn("eller ingen av dei gav det vekt", text)
 
     def test_normalized_weight_counterexample(self):
         def expected(weight):

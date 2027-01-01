@@ -74,7 +74,7 @@ def Left (m u : I → ℝ) (t : ℝ) :=
   ∃ d : I → ℝ, (∀ i, 0 ≤ d i ∧ d i ≤ u i ∧ m i - 2*d i ≤ t) ∧
     ∑ i, d i = 1-t
 
---@ 6.7045 6.7046 | P | Kvar mellomverdi innanfor dei nedre og øvre grensene kan fordelast på dei som held att eiga vekt. Ingen ekstra føresetnad om fordelinga av desse delane trengst.
+--@ 6.7046 6.7047 | P | Kvar mellomverdi innanfor dei nedre og øvre grensene kan fordelast på dei som held att eiga vekt. Ingen ekstra føresetnad om fordelinga av desse delane trengst.
 theorem diagonal {m u : I → ℝ} {t : ℝ} (h : ∀ i, 0 ≤ m i)
     (s : ∑ i, m i = 2) (p : ∀ i, 0 ≤ u i) (q : ∑ i, u i ≤ 1) :
     Left m u t ↔ Limits m u t := by

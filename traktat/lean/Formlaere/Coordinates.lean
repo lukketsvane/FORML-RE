@@ -21,7 +21,7 @@ theorem det (e : Bᵀ * H * B = 1) : B.det ≠ 0 := by
   simp only [det_mul,bad,mul_zero,det_one] at t
   exact zero_ne_one t
 
---@ 6.642 | P | Gjer omskiftet B den kvadratiske forma til identiteten, er B gonger den transponerte nett den inverse av krummingsmatrisa.
+--@ 3.1213 | M | Gjer omskiftet B den kvadratiske forma til identiteten, er B gonger den transponerte nett den inverse av krummingsmatrisa.
 theorem inverse (e : Bᵀ * H * B = 1) : H⁻¹ = B * Bᵀ := by
   have a : B * (Bᵀ * H) = 1 := Matrix.mul_eq_one_comm.mp e
   exact Matrix.inv_eq_left_inv (by rw [Matrix.mul_assoc,a])
@@ -58,7 +58,7 @@ theorem positive (invert : B.det ≠ 0) {t : ℝ} (hp : 0 < t) :
   exact mul_pos (abs_pos.mpr (inv_ne_zero invert))
     (abs_pos.mpr (inv_ne_zero (pow_ne_zero _ hp.ne')))
 
---@ 6.642 | P | Ved flytting av origo, eit inverterbart lineært omskifte og felles skalering er faktoren for Lebesgue-integralet bestemt. Han er lik for alle dei kontinuerlege funksjonane i brøken.
+--@ 3.1213 | M | Ved flytting av origo, eit inverterbart lineært omskifte og felles skalering er faktoren for Lebesgue-integralet bestemt. Han er lik for alle dei kontinuerlege funksjonane i brøken.
 theorem change (x : I → ℝ) (invert : B.det ≠ 0) (t : ℝ)
     {f : (I → ℝ) → ℝ} (hf : Continuous f) :
     (∫ z, f (step x B t z)) = jacobian B t * ∫ z, f z := by

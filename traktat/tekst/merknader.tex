@@ -6,14 +6,6 @@ Prov, døme og utleiingar står i dette skriftet, under nummeret til den proposi
 
 \section{Teikn i modellen}
 
-\emph{Kropp og mønster}
-
-\(b\,\mathcal R\,p\) Kroppen \(b\) kan bere mønsteret \(p\) (2.001)
-
-\(\mathcal R(b)\) Kva kroppen kan bere (2.002)
-
-\(\mathcal R^{-1}(p)\) Kva som kan bere mønsteret (3.001)
-
 \emph{Form og tilgang}
 
 \(\mathbb M\) Formrommet til ein klasse (1.31)
@@ -26,9 +18,11 @@ Prov, døme og utleiingar står i dette skriftet, under nummeret til den proposi
 
 \(C,K\) Det tenkte og det kjende (1.55)
 
-\(SG\) Dei reglane som er kjende og i bruk (1.62)
+\(SG\) Den historiske grammatikken: ei startform og dei reglane som er kjende og i bruk (1.62)
 
 \(\mu_0,f_j\) Grunnvekta og faktoren frå kvart trykk (3.01)
+
+\(\mu(x)\) Sannsynet for ei form \(x\) under trykka (3.011)
 
 \(\Lambda\) Tilpassingslandskapet (3.1)
 
@@ -38,31 +32,35 @@ Prov, døme og utleiingar står i dette skriftet, under nummeret til den proposi
 
 \(A\) Ein agent (5.11)
 
-\(e_k\) Faktisk avvik frå målregionen (5.1103, 6.644)
+\(e_k\) Faktisk avvik frå målregionen (5.1103, 6.634)
 
 \(\omega_k(A)\) Vekta eit avvik har i arbeidet til agenten (5.2)
 
-\(\Gamma(A)\) Den kognitive lyskjegla (5.22)
+\(\Gamma(A)\) Lyskjegla til ein agent (5.22)
 
 \emph{Steg og val}
 
-\(q_A(x,x')\) Sannsynet for å føreslå \(x'\) frå \(x\) (5.7)
+\(q_A(x,x')\) Sannsynet for å føreslå \(x'\) frå \(x\) (5.701)
 
-\(T_A(x,x')\) Sannsynet for at steget vert føreslått og godteke (5.7)
+\(T_A(x,x')\) Sannsynet for at steget vert føreslått og godteke (5.701)
 
-\(r_A\) Faktoren for vegen attende (5.7, 5.702)
+\(r_A\) Faktoren for vegen attende (5.701, 5.7031)
 
-\(\Phi_A\) Vurderinga til ein agent (5.701)
+\(\Phi_A\) Vurderinga til ein agent (5.702)
 
-\(\hat e_{A,k}\) Estimatet av eit avvik (5.701)
+\(\hat e_{A,k}\) Estimatet av eit avvik (5.702)
 
-\(\beta\) Styrken (5.701, 6.601)
+\(\varepsilon_{A,k}\) Toleransen til agenten langs eit omsyn (5.702)
 
-\(J(z\mid x,y)\) Sannsynet for \(z\) når \(y\) er valt frå \(x\) (5.7031)
+\(\hat\Lambda_{A,k}\) Det estimerte avviket delt på toleransen (5.702)
 
-\(L_A(x,z)\) Sannsynet for utfallet \(z\) frå \(x\) (5.7031)
+\(I_\Gamma(A)\) Aksane i lyskjegla (5.702)
 
-\(N(x)\) Talet på vegar frå krysset \(x\) (5.711)
+\(\beta\) Styrken (5.702, 6.601)
+
+\(J(z\mid x,y)\) Sannsynet for \(z\) når \(y\) er valt frå \(x\) (5.7041)
+
+\(L_A(x,z)\) Sannsynet for utfallet \(z\) frå \(x\) (5.7041)
 
 \(P(x)\) Sannsynet for å velje forma \(x\) (6.6)
 
@@ -70,13 +68,15 @@ Prov, døme og utleiingar står i dette skriftet, under nummeret til den proposi
 
 \(D\) Formene som kan nåast (6.601)
 
-\(\mu_{SG}\) Grunnfordelinga over formene (5.702, 6.601)
+\(Z\) Talet som gjer at sannsyna summerer seg til 1 (6.6, 6.601)
+
+\(\mu_{SG}\) Grunnfordelinga over formene (5.7031, 6.601)
 
 \(w_i\) Innverknaden til agent \(i\) (6.61)
 
 \(\Phi_{A_i}\) Vurderinga til agent \(i\) (6.61)
 
-\(d_b(x,y)\) Skilnad rekna ut frå vala i kroppen \(b\) (6.6141)
+\(d_b(x,y)\) Skilnaden i vurdering, lesen av vala i kroppen~\(b\) (6.61411)
 
 \emph{Den andre}
 
@@ -86,33 +86,73 @@ Prov, døme og utleiingar står i dette skriftet, under nummeret til den proposi
 
 \(\gamma_A\) Omsorgsdelen til \(A\) (6.7311)
 
-\(\chi_{AB}\) Sannsynet for at omsorga frå \(A\) endar hos \(B\) (6.7311)
+\(\chi_{AB}\) Sannsynet for at omsorga frå \(A\) endar hjå \(B\) (6.7311)
 
-\(r\) Spennet mellom vurderingane (6.7401)
+\(g_i\) Skilnaden mellom \(z\) og \(x\) etter dei eigne omsyna til agent \(i\) (6.7401)
 
-\(\delta_{AB}\) Delen som ikkje fell saman (6.7402)
+\(r\) Spennet frå den minste til den største av skilnadene \(g_i\) (6.7401)
+
+\(\delta_{AB}\) Den delen av dei to fordelingane som ikkje fell saman (6.7402)
 
 \section{Merknader til teksten}
 
+\emph{Til føreordet}
+
+Dommen over faget er min. Dei som skreiv desse stadene, har ikkje skrive under på han.
+
+\emph{i hundre år}: i 1926 skreiv Walter Gropius at Bauhaus ville «derive the form of an object from its natural functions and limitations» (sitert hjå Michl 1995, s.~26). Dei tre orda vart slagord i USA midt i 1930-åra og i Europa sist i 1940-åra (s.~31).\kjelder{15}
+
+\emph{funksjonsomgrepet hjå funksjonalistane var tomt}: «the functionalist notion of function operated as a carte blanche: having been empty the notion made the architects and designers free to define it in ways that always legitimized their own aesthetic priorities» (Michl 1995, s.~20). Reyner Banham hadde alt kalla formelen ein «empty jingle»; i 1995, skriv Michl, var det «more or less taken for granted» (s.~31). I eit tillegg frå 2007 i nettutgåva har Michl ikkje noko imot formelen i den tydinga formelen ofte har no, men rår til å la dei tre orda liggje.\kjelder{15}
+
+\emph{Faget har ord mot dei}: designarar er «responsible for the safety of not only the end user of their products, but also of all those impacted by their designs», og skal tenkje på «incitement to addictive or compulsive behaviour» (International Council of Design 2020, s.~9). Reglane er «not intended to be legally enforced on individuals» (s.~2).\kjelder{239}
+
+\emph{låner omgrep}: «Sociology, ethnography, statistics and even the natural sciences have been imported into design to increase its scientificity» (Sevaldson 2017, s.~3).\kjelder{146}
+
+\emph{eit forskingsprogram i 1982}: «We need a ‘research programme’» (Cross 1982, s.~226).\kjelder{162}
+
+\emph{gode måtar å motseie kvarandre på}: «better formats for communicating, contesting, and developing this knowledge» (Höök mfl.~2015, s.~34).\kjelder{249}
+
+\emph{lesast baklengs ut av den ferdige forma}: i vitskapane er det slik at «the notion of function is born from observing existing forms or phenomena»; i den funksjonalistiske designteorien er det omvendt, «function is claimed to predate form» (Michl 1995, s.~28).\kjelder{15}
+
+\emph{Raseforskinga bygde på han}: Aurel von Török innvende det alt i 1901. Kyllingstad gjev han att slik: antropologien «rested on a circular argument: it took for granted what it was designed to demonstrate» (2014, s.~89). Boka kjem ikkje frå designfaget.\kjelder{252}
+
+\emph{ikkje kunne forklare kva dei dugande utøvarane kan}: «We are bound to an epistemology of practice which leaves us at a loss to explain, or even to describe, the competences to which we now give overriding importance» (Schön 1983, s.~20). Prøvinga av hypotesar gav han ikkje opp (s.~147), og etter hans syn er ho «not wholly self-fulfilling» (s.~150). Boka handlar om yrka i det heile, ikkje om design åleine.\kjelder{161}
+
+\emph{korkje stadfesta eller avvist av eksperimenta}: «our programs are not affirmed or rejected through our experiments», for «our interest lies with what it can \emph{do} for us» (Redström 2011, s.~4). Men programmet skal granskast kritisk, sett opp mot andre program (s.~6).\kjelder{253}
+
+\emph{ei kjensle av systemet}: «The value of such maps is not that they are resolved and logic in all aspects, but that they provide a sense of the system and create its Gestalt» (Sevaldson 2017, s.~8).\kjelder{146}
+
+\emph{ikkje korleis kunnskapen skulle stadfestast}: «the early articulations of RtD did not specify how to articulate, validate, and constitute the knowledge gained through design research» (Höök mfl.~2015, s.~33). Arbeidet med å finne kriterium er «well underway», skriv dei (s.~36).\kjelder{249}
+
+\emph{kasta og bytte ut like fort som dei vert laga}: «the vast majority of designed products, from plastic cups to cars, are manufactured, discarded, and replaced at such pace and in such quantities» at skaden kan sjå uoverkomeleg ut (Fallan 2025, s.~15). Noko tal står der ikkje.\kjelder{142}
+
+\emph{til naturen eller historia}: funksjonen viser hjå funksjonalistane, skriv Michl, til «the alleged intents, purposes and plans of such non-human entities as Nature or History» (1995, s.~26).\kjelder{15}
+
+\emph{ein reint menneskeleg praksis}: om vokskaka, blada og rosa skriv Victor Papanek: «But they are not design. Though they have pattern, order, and beauty, they lack conscious intention» (1971, kap.~1). At faget framleis går ut frå dette, er mi eiga lesing.\kjelder{393}
+
+\emph{der situasjonen svarar}: «the situation ‘talks back,’ and he responds to the situation’s back-talk» (Schön 1983, s.~79). Læraren i dømet vil ha studenten til å sjå at samanhengen ikkje finst på tomta, men «must be imposed upon it by the designer» (s.~163).\kjelder{161}
+
+For resten har eg ingen stad å vise til. At faget \emph{arva splittinga} og \emph{lét forklaringa liggje}, at vilkåra ofte vart liggjande att der dei lånte omgrepa kom frå, at kravet om å forklare \emph{vart frivillig}, og at ingenting er gjort sidan 1995, er mi eiga lesing, dei to fyrste av Semper og Thompson og av det som vart gjort med dei.\kjelder{1,2}
+
 \emph{Funksjon og form}
 
-Les Sullivan frå dei første økonomiske grunnane til det siste spørsmålet om å bryte lova. Skiljet eg gjer, går mellom det han vil leggje til sides for å skildre ein type, og det som trengst for å forklare ulikskapar innanfor typen. Michl er òg inne på kva læresetninga gjorde med undervisninga og med tilhøvet til historia.\kjelder{125,15,77,78,135,136}
+Les Sullivan frå dei fyrste økonomiske grunnane til det siste spørsmålet om å bryte lova. Skiljet eg gjer, går mellom det han vil leggje til side for å skildre ein type, og det som trengst for å forklare ulikskapar innanfor typen. Michl er òg inne på kva læresetninga gjorde med undervisninga og med tilhøvet til historia.\kjelder{125,15,77,78,135,136}
 
 \emph{Til etterordet}
 
-Lysingane hos Palantir er lesne 22. desember 2026. Slike sider vert tekne ned når stillinga er fylt.\kjelder{299}
+Lysingane hjå Palantir er lesne 22. desember 2026. Slike sider vert tekne ned når stillinga er fylt.\kjelder{299}
 
-Rapporten frå spesialrapportøren er ei vurdering av kva det er rimeleg grunn til å tru. Han er ikkje ein dom. Han viser i ein note til brevet frå selskapet, som nektar for å ha levert teknologien til systema Gospel og Lavender. Vedtaket mot TikTok kan prøvast for retten, og selskapet har sagt at det vil gjere det. Det som er sagt om designarane hos Amazon, er det dei amerikanske styresmaktene hevda i søksmålet. Saka vart avslutta med forlik.\kjelder{290,318,277,310,265}
+Rapporten frå spesialrapportøren er ei vurdering av kva det er rimeleg grunn til å tru. Han er ikkje ein dom. Han viser i ein note til brevet frå selskapet, som nektar for å ha levert teknologien til systema Gospel og Lavender. Vedtaket mot TikTok kan prøvast for retten, og selskapet har sagt at det vil gjere det. Det som er sagt om designarane hjå Amazon, er det dei amerikanske styresmaktene hevda i søksmålet. Saka vart avslutta med forlik.\kjelder{290,318,277,310,265}
 
 I dokumentet frå innvandringsetaten står det kva etaten kravde. Det seier ikkje kva som vart levert.\kjelder{283}
 
 Modellen i den nederlandske skatteetaten og Palantir er to ulike saker. Ordninga i Australia brukte ingen sjølvlærande modell. Reknemåten var nok.\kjelder{285,267}
 
-I larveforsøket gjekk 77 prosent av dei svermarane som lærte lukta i det siste larvestadiet, framleis utanom henne. I den gruppa var det 27.\kjelder{27}
+I larveforsøket gjekk 77 prosent av dei svermarane som lærte lukta i det siste larvestadiet, framleis utanom henne. Det var 27 i den gruppa.\kjelder{27}
 
 Reglane frå International Council of Design er lesne som ei fagleg norm.\kjelder{239}
 
-Det som er sagt om ein skule, byggjer på éin tale, éin e-post, eitt skriftleg svar, éin utviklingsavtale, éi oppgåvetekst og éi melding til studentane. «Ikke identifisert» tyder at skulen ikkje har funne noko slikt dokument. Det seier ikkje at ingen har tenkt på saka.\kjelder{295,296,298,311,312,313}
+Det som er sagt om ein skule, byggjer på éin tale, éin e-post, eitt skriftleg svar, éin utviklingsavtale, éin oppgåvetekst og éi melding til studentane. «Ikke identifisert» tyder at skulen ikkje har funne noko slikt dokument. Det seier ikkje at ingen har tenkt på saka.\kjelder{295,296,298,311,312,313}
 
 \emph{Føreseiingane}
 
@@ -120,35 +160,35 @@ Modellen står på føreseiingar som er førte opp før dei er prøvde. Ei føre
 
 1. Når vurderingar, styrke og forholdet mellom grunnvektene står fast, står òg forholdet mellom sannsyna for to former fast om andre alternativ kjem til eller fell bort (6.613).
 
-2. Ved ei lita auke i éi fri vekt endrar kvart estimerte avvik seg i middel med kovariansen målt på førehand, med motsett forteikn (6.643).
+2. Når éi fri vekt aukar litt og dei andre står fast, endrar kvart estimerte avvik seg i middel med auken gonga med kovariansen mellom dette avviket og det som fekk meir vekt, med motsett forteikn (6.633). Kovariansane er målte på førehand.
 
-3. Forteiknet på kovariansen mellom estimat og faktisk avvik føreseier kva veg avviket går når estimatet får meir fri vekt (6.644).
+3. Forteiknet på kovariansen mellom estimat og faktisk avvik føreseier kva veg avviket går i middel når estimatet får litt meir fri vekt (6.634).
 
 4. Nær eit minimum fell spreiinga langs ein akse med vekta etter ein eksponent som følgjer av avviksmålet. Han er oppgjeven før prøva. For absolutt avvik står ein firedel av variansen att når vekta vert dobla. For kvadratisk avvik står halvparten att.
 
-5. Ved direkte utforsking med fast styrke fell sannsynet for å godta eit føreslått steg oppover eksponentielt med den estimerte skilnaden. Når tilstanden er gjeven, har vegen fram til han ingen eigen verknad (5.7).
+5. Ved direkte utforsking med fast styrke fell sannsynet for å godta eit føreslått steg oppover eksponentielt med den estimerte skilnaden. Når tilstanden er gjeven, har vegen fram til han ingen eigen verknad (5.701).
 
 6. Svikt kjem oftare langs aksar som på førehand er fastsette som uhaldne og uverna, enn langs haldne (7.1).
 
 7. Blindskap, likegyldigheit og avmakt krev ulike inngrep. Meir kapasitet åleine rettar ikkje likegyldigheit, meir omhug åleine rettar ikkje avmakt (5.231).
 
-8. Svarkurva står fast når berre den frie vekta til biletet vert endra. Stig ho strengt over ulike verdiar som har positivt sannsyn, minskar meir fri vekt på biletet avviket hos den andre i middel (6.711).
+8. Svarkurva står fast når berre den frie vekta til biletet vert endra. Stig ho strengt over ulike verdiar som har positivt sannsyn, minskar meir fri vekt på biletet avviket hjå den andre i middel (6.711).
 
-9. Ved sams vurdering står valfordelinga fast under eit skifte av den som avgjer, alt anna likt. Der kanalen som ber avvika mellom delane, vert broten, held kvar del sitt eige medan det felles haldet fell (6.751).
+9. Ved sams vurdering står valfordelinga fast under eit skifte av den som avgjer, alt anna likt (6.74). Når koplinga som ber avvika mellom delane, vert broten, held kvar del sitt eige medan svikta veks i det dei heldt saman (6.751).
 
-10. Når generering, vekting og gjennomføring er fastsette kvar for seg, gjev eit fjerde ledd inga betring i føreseiinga av nye tilfelle (5.731).
+10. Når framlegga, vektinga og det som kjem ut av vala, er fastsette kvar for seg før prøva, gjev eit fjerde ledd inga betring i føreseiinga av nye tilfelle (5.731, 5.7312).
 
 11. Stilkategoriar som er fastsette utan å sjå på formmåla, føreseier nye former betre enn materialet gjer, med like mange parametrar.
 
-12. Tradisjonar utan overføring, men under same vilkår, ligg nærare kvarandre enn tilfeldig vandring frå same start gjev (3.41).
+12. Tradisjonar utan overføring, men under same vilkår, ligg nærare kvarandre enn tilfeldig vandring frå same start gjev (3.31).
 
-Eit brot på punkt 1 er eit resultat. Ei retting tel som framgang først når ho føreseier kva alternativ som flyttar forholdet, og kva veg.\kjelder{170}
+Eit brot på punkt 1 er eit resultat. Ei retting tel som framgang fyrst når ho føreseier kva alternativ som flyttar forholdet, og kva veg.\kjelder{170}
 
-Er storleiken på ei lita vektendring ukjend, kan me i punkt 2 samanlikne forholdet mellom to utslag med forholdet mellom to kovariansar når nemnarane er ulike null. Flyttar estimatet seg med prioriteringa, gjeld ikkje punkt 3 åleine.
+Er storleiken på ei lita vektendring ukjend, kan me i punkt 2 samanlikne forholdet mellom to utslag med forholdet mellom to kovariansar når nemnarane er ulike null. Flyttar estimatet seg med den frie vekta, gjeld ikkje punkt 3 åleine.
 
 \emph{Andre vegar inn}
 
-For den som vil fylgje eit arbeid utover den dagen det kjem på utstilling, er det fleire tider å halde frå kvarandre. Ei soge om korleis det norske vart definert og ei soge om korleis folk heldt hus, kan skrivast om dei same tinga.\kjelder{131,133,143,150} Levetida til tilfanget byrjar før forma på den ferdige tingen er fastsett, og held fram lenge etter at brukaren er ferdig med henne. Prøv å setje byrjinga ved uttaket av råstoffet.\kjelder{132,134,141,142,151,152,156}
+For den som vil følgje eit arbeid utover den dagen det kjem på utstilling, er det fleire tider å halde frå kvarandre. Ei soge om korleis det norske vart definert og ei soge om korleis folk heldt hus, kan skrivast om dei same tinga.\kjelder{131,133,143,150} Levetida til tilfanget byrjar før forma på den ferdige tingen er fastsett, og held fram lenge etter at brukaren er ferdig med han. Prøv å setje byrjinga ved uttaket av råstoffet.\kjelder{132,134,141,142,151,152,156}
 
 For spørsmålet om kva som kan førast vidare i ei undervisning, sjå arbeida om handverksforsking, designdidaktikk og doktorgradsarbeid i Norden.\kjelder{140,144,147,153,158} For spørsmålet om kva ein får undersøkt ved å gjere noko synleg, kan ein jamføre arbeidet med skipsbrua og arbeidet med å gjere ny teknologi sanseleg.\kjelder{157,159} Eit anna skilje går mellom metoden som er lagd fram, og det som vert att av han i ei verksemd eller ei teneste over tid.\kjelder{145,148,149}
 
@@ -156,8 +196,8 @@ For spørsmålet om kva som kan førast vidare i ei undervisning, sjå arbeida o
 
 Formlære hentar omgrep frå tektonikk og materialteknikk,\kjelder{1,26} morfogenese og geometriske morforom,\kjelder{2,10} formgrammatikk og atomlaus innleiring,\kjelder{11,18} adaptive og epigenetiske landskap,\kjelder{3,8} kybernetisk regulering,\kjelder{4,5,7} skiljet mellom det tenkte og det kjende,\kjelder{16,17} statistisk fysikk, aktiv inferens og fleirskala biologisk agens.\kjelder{19,21,22,83,86,113}
 
-Grensetilfella (6.611, 6.613) syner kvar somme av låna ligg. Utan seleksjon står formgrammatikken og grunnfordelinga att.\kjelder{11,18} Ei binær vekting kan skilje det kjende vellukka frå resten.\kjelder{16,17} Med fast grammatikk og full styring får me optimering i eit fast rom.\kjelder{119} Med rette estimat, full kapasitet og omhug langs alle omsyn står konflikten mellom mål att, som hos Christopher Alexander.\kjelder{120}
+Grensetilfella (6.611) syner kvar somme av låna ligg. Utan seleksjon står formgrammatikken og grunnfordelinga att.\kjelder{11,18} Ei binær vekting kan skilje det kjende vellukka frå resten.\kjelder{16,17} Med fast grammatikk og full styring får me optimering i eit fast rom.\kjelder{119} Med rette estimat, full kapasitet og omhug langs alle omsyn står konflikten mellom mål att, som hjå Christopher Alexander.\kjelder{120}
 
-Vurderinga av ein stil som spor, verkande mønster og teikn for brukaren (6.3, 2.0031, 6.31) fører vidare spørsmål frå stilhistorie og bruksstudiar.\kjelder{9,53,80} Skiljet mellom skissa og det irreversible steget (6.621) høyrer heime i arbeidet i verkstaden.\kjelder{14}
+Vurderinga av ein stil som spor (6.31), som verkande mønster (6.3, 2.0021) og som teikn for brukaren (6.31) fører vidare spørsmål frå stilhistorie og bruksstudiar.\kjelder{9,53,80} Skiljet mellom skissa og det irreversible steget (6.621) høyrer heime i arbeidet i verkstaden.\kjelder{14,26}
 
-Sambandet mellom omhug, lyskjegle og kapasitet (5.2–5.23)\kjelder{21,23,68} gjer det mogleg å spørje kven ein er designar for (6.8, 6.801). Kva ein kan få vite om den andre av si eiga vurdering, er meir avgrensa enn det kan sjå ut til (6.713).
+Sambandet mellom omhug, lyskjegle og kapasitet (5.2, 5.22, 5.23)\kjelder{21,23,68} gjer det mogleg å spørje kven ein er designar for (6.8, 6.801). Kva ein kan få vite om den andre av si eiga vurdering, er meir avgrensa enn det kan sjå ut til (6.713).

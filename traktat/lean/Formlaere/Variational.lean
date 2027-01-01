@@ -41,7 +41,7 @@ theorem strict {q p : X → ℝ} (hq : ∀ i, 0 ≤ q i) (hp : ∀ i, 0 < p i)
 
 variable [Nonempty X] {μ q : X → ℝ}
 
---@ 6.6 6.6011 6.612 | P | Kostnaden ved ei vilkårleg fordeling er summen av avstanden til den eksponentielle fordelinga og to kjende ledd for normalisering og venta spenning.
+--@ 6.6011 | P | Kostnaden ved ei vilkårleg fordeling er summen av avstanden til den eksponentielle fordelinga og to kjende ledd for normalisering og venta spenning.
 theorem separate (hm : ∀ i, 0 < μ i) (φ : X → ℝ) (β : ℝ)
     (sum : ∑ i, q i = 1) :
     KL q (prob μ φ β) = KL q μ + β * mean q φ + log (Z μ φ β) := by

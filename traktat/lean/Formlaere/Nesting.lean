@@ -64,7 +64,7 @@ theorem push (n : ℕ) (s a c : ℝ) :
   rw [Fintype.sum_bool]
   cases ys i <;> simp [law,recode] <;> ring
 
---@ 7.3217 7.3218 | P | For n positive, uavhengige forsøk aukar den minste feilsjansen strengt dersom ein flyttar dei to sannsyna inn i eit ekte delintervall.
+--@ 6.64318 | P | For n positive, uavhengige forsøk aukar den minste feilsjansen strengt dersom ein flyttar dei to sannsyna inn i eit ekte delintervall.
 theorem nesting (hs : Prob s) (ht : Prob t) (hn : 0 < n)
     (sl : s ≤ l) (lu : l ≤ u) (ut : u ≤ t) (proper : s < l ∨ u < t) :
     twice n s t < twice n l u := by

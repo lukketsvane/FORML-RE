@@ -66,7 +66,7 @@ theorem centered_pair {u v : ℝ} (hu : 0 < u) (hv : 0 < v) (h : v ≤ u) :
   apply (div_le_div_iff₀ (by positivity) (by positivity)).2
   linarith only [mul_nonneg (sub_nonneg.mpr h) (sq_nonneg (u*v-1))]
 
---@ 6.7403 | P | Ved fast skilnad i log-odds er avstanden mellom to valsannsyn størst når log-oddsa er motsette.
+--@ 6.7403 | P | Avstanden mellom to valsannsyn er høgst tangens hyperbolicus av ein firedel av skilnaden i log-odds.
 theorem logistic_bound (x y : ℝ) :
     |logistic x - logistic y| ≤ tanh (|x-y|/4) := by
   have ordered (s t : ℝ) (h : t ≤ s) :
@@ -112,7 +112,7 @@ theorem influence {p q g : I → ℝ} {l u β w : ℝ} (a b c : ℝ)
   rw [add_sub_add_left_eq_sub,← mul_sub,abs_mul,abs_of_nonneg (mul_nonneg bp wp),mul_assoc (β*w) (u-l)]
   exact mul_le_mul_of_nonneg_left (spread (onep.trans oneq.symm) lo hi) (mul_nonneg bp wp)
 
---@ 6.613 6.7403 | P | For to val er logistikkfunksjonen av log-oddsa det første valsannsynet.
+--@ 6.7403 | P | For to val er logistikkfunksjonen av log-oddsa det fyrste valsannsynet.
 theorem logistic_odds {p q : ℝ} (hp : 0 < p) (hq : 0 < q) (h : p+q = 1) :
     logistic (log (p/q)) = p := by
   rw [logistic,exp_log (div_pos hp hq)]

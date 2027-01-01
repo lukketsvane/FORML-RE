@@ -34,7 +34,7 @@ theorem Z_pos (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) :
     0 < Z μ φ β := by
   exact Finset.sum_pos (fun x _ => raw_pos hm φ β x) Finset.univ_nonempty
 
---@ 5.704 | P | Ingen av dei tillatne alternativa med positiv grunnvekt fell bort ved endeleg styrke.
+--@ 6.6 | P | Ingen av dei tillatne alternativa med positiv grunnvekt fell bort ved endeleg styrke.
 theorem prob_pos (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) (x : X) :
     0 < prob μ φ β x :=
   div_pos (raw_pos hm φ β x) (Z_pos hm φ β)
@@ -47,12 +47,12 @@ theorem sum_prob (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) :
   exact div_self (Z_pos hm φ β).ne'
 
 omit [Nonempty X] in
---@ 5.72 6.611 | P | Null styrke gjev dei normerte grunnvektene.
+--@ 5.71 6.611 6.612 | P | Null styrke gjev dei normerte grunnvektene.
 theorem zero_strength (μ φ : X → ℝ) (x : X) :
     prob μ φ 0 x = μ x / ∑ y, μ y := by
   simp [prob, raw, Z]
 
---@ 2.13 3.1 6.613 | P | Forholdet mellom to valsannsyn er uavhengig av normaliseringa, med den gjevne eksponentialvektinga.
+--@ 2.13 3.101 6.613 | P | Forholdet mellom to valsannsyn er uavhengig av normaliseringa, med den gjevne eksponentialvektinga.
 theorem odds (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) (x y : X) :
     prob μ φ β x / prob μ φ β y = μ x / μ y * exp (β * (φ y - φ x)) := by
   have z := (Z_pos hm φ β).ne'
@@ -61,14 +61,14 @@ theorem odds (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) (x y : X) :
   congr 2
   ring
 
---@ 6.613 | P | Likninga for logaritmen av forholdet mellom to valsannsyn.
+--@ 6.6133 | P | Likninga for logaritmen av forholdet mellom to valsannsyn.
 theorem log_odds (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) (x y : X) :
     log (prob μ φ β x / prob μ φ β y) =
       log (μ x / μ y) - β * (φ x - φ y) := by
   rw [odds hm, log_mul (div_pos (hm x) (hm y)).ne' (exp_pos _).ne', log_exp]
   ring
 
---@ 5.72 | P | Skiljet mellom null og éin i vurderinga gjev faktoren exp β ved lik grunnvekt.
+--@ 6.6 | P | Skiljet mellom null og éin i vurderinga gjev faktoren exp β ved lik grunnvekt.
 theorem binary (hm : ∀ x, 0 < μ x) (β : ℝ) {x y : X}
     (m : μ x = μ y) (a : φ x = 0) (b : φ y = 1) :
     prob μ φ β x / prob μ φ β y = exp β := by

@@ -20,7 +20,7 @@ def curveOf (p f g : X → ℝ) (u : ℝ) :=
 
 variable {μ f g : X → ℝ} {h : ℝ → ℝ}
 
---@ 6.711 | P | For kvar verdi som vert teken med positiv masse, svarar definisjonen med likskap av summar til det vanlege vilkårlege middelet.
+--@ 6.711 | P | For kvar verdi som vert teken med positiv masse, svarar definisjonen med likskap av summar til det vanlege vilkårsbundne middelet.
 theorem formula (hm : ∀ i, 0 < μ i) (f g : X → ℝ) : Curve μ f g (curveOf μ f g) := by
   intro u
   by_cases ne : (fibre f u).Nonempty
@@ -48,7 +48,7 @@ theorem fixed_curve (curve : Curve μ f g h) (t : ℝ) :
   rw [first,second,curve u]
   ring
 
---@ 6.711 6.712 | P | Det venta utfallet kan reknast ut ved å bruke vilkårleg middel i staden for kvart einskilt utfall.
+--@ 6.711 6.712 | P | Det venta utfallet kan reknast ut ved å bruke det vilkårsbundne middelet i staden for kvart einskilt utfall.
 theorem by_groups {p : X → ℝ} (curve : Curve p f g h) : mean p g = mean p (h ∘ f) := by
   let levels := Finset.univ.image f
   have maps : ∀ i ∈ (Finset.univ : Finset X), f i ∈ levels :=

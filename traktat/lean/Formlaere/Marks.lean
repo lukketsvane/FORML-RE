@@ -23,7 +23,7 @@ def NeedsOrdered (n m : ℕ) :=
   (∃ (A B : Type) (_ : Fintype A) (_ : Fintype B) (_ : LinearOrder B)
     (t : Trials A B), Within t downward n ∧ cost t = m)
 
---@ 5.15223 5.15225 5.15226 | P | For n lik to i k-te potens pluss l er n gonger k pluss to gonger l det minste talet på forsøk som kan krevje minst n meldingar. Me kan òg prøve fleire enn n merke.
+--@ 5.15224 5.15226 5.15227 | P | For n lik to i k-te potens pluss l, der l er høgst to i k-te, er n gonger k pluss to gonger l det minste talet på forsøk som kan krevje minst n meldingar. Me kan òg prøve fleire enn n merke.
 theorem least_unrestricted (k l : ℕ) (h : l ≤ 2^k) :
     Needs (2^k+l) ((2^k+l)*k + 2*l) := by
   constructor
@@ -34,7 +34,7 @@ theorem least_unrestricted (k l : ℕ) (h : l ≤ 2^k) :
   · obtain ⟨a,p,q⟩ := exhibit k l h
     exact ⟨Rows a,Option (Fin k),inferInstance,inferInstance,splitRows a,p,q⟩
 
---@ 5.15224 5.15225 5.15226 | P | Med den gjevne retninga på svaret er to forsøk per mellomrom mellom grannmerke både nødvendig i alt og tilstrekkeleg når me vel forsøka rett.
+--@ 5.15225 5.15226 5.15227 | P | Med den gjevne retninga på svaret er to forsøk per mellomrom mellom grannmerke både nødvendig i alt og tilstrekkeleg når me vel forsøka rett.
 theorem least_ordered (n : ℕ) : NeedsOrdered (n+1) (2*n) := by
   constructor
   · intro A B _ _ _ t h
@@ -43,7 +43,7 @@ theorem least_ordered (n : ℕ) : NeedsOrdered (n+1) (2*n) := by
   · exact ⟨Fin (n+1),Fin n,inferInstance,inferInstance,inferInstance,near n,
       near_forces n,near_cost n⟩
 
---@ 5.15222 5.15223 5.15224 5.15225 | P | For tre, åtte og seksten meldingar er dei to nøyaktige minste tala på forsøk høvesvis fem og fire, tjuefire og fjorten, sekstifire og tretti.
+--@ 5.15223 5.15224 5.15225 5.15226 | P | For tre, åtte og seksten meldingar er dei to nøyaktige minste tala på forsøk høvesvis fem og fire, tjuefire og fjorten, sekstifire og tretti.
 theorem examples :
     (Needs 3 5 ∧ NeedsOrdered 3 4) ∧ (Needs 8 24 ∧ NeedsOrdered 8 14) ∧
     (Needs 16 64 ∧ NeedsOrdered 16 30) :=
@@ -55,7 +55,7 @@ def five : Trials (Fin 3) (Fin 2) where
   sites i := if i = 0 then {0} else univ
   out := threshold 2
 
---@ 5.15221 5.15222 5.15223 | D | I dei fire forsøka kan første og tredje merket sende same melding. Opninga må då svare ulikt på henne ved dei to breiddene. Same merke på hjulet gjev same melding ved begge breiddene.
+--@ 5.15222 5.15223 5.15224 | D | I dei fire forsøka kan fyrste og tredje merket sende same melding. Opninga må då svare ulikt på henne ved dei to breiddene. Same merke på hjulet gjev same melding ved båe breiddene.
 theorem four_cells : cost (near 2) = 4 ∧
     ∃ send : Fin 3 → Bool, ∃ get : Bool → Fin 2 → Bool,
       send 0 = send 2 ∧ Fits (near 2) (fun r => get (send r)) := by
@@ -64,7 +64,7 @@ theorem four_cells : cost (near 2) = 4 ∧
   unfold Fits
   decide
 
---@ 5.15221 5.15222 5.15223 | P | Det femte forsøket gjev ei motseiing for kvart par som ein måtte prøve å gje éi felles melding. Dei fire første rutene er uendra.
+--@ 5.15222 5.15223 5.15224 | P | Det femte forsøket gjev ei motseiing for kvart par som ein måtte prøve å gje éi felles melding. Dei fire fyrste rutene er uendra.
 theorem five_cells : cost five = 5 ∧ (∀ r, (near 2).sites r ⊆ five.sites r) ∧
     (near 2).out = five.out ∧ Forces five 3 := by
   refine ⟨by decide,by decide,rfl,?_⟩

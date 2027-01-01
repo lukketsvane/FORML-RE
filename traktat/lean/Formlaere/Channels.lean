@@ -25,7 +25,7 @@ def Fits (f : R → S → Bool) := ∀ r, ∀ x ∈ t.sites r, f r x = t.out r x
 def Conflict (r s : R) :=
   ∃ x ∈ t.sites r, x ∈ t.sites s ∧ t.out r x ≠ t.out s x
 
---@ 5.15221 5.15222 | P | Ein fast kode kan gje dei svara me såg nett når to innstillingar som gav ulike svar i same stilling, sender ulike meldingar. Me treng ingen føresetnad om svara i dei uprøvde rutene.
+--@ 5.15222 5.15223 | P | Ein fast kode kan gje dei svara me såg nett når to innstillingar som gav ulike svar i same stilling, sender ulike meldingar. Me treng ingen føresetnad om svara i dei uprøvde rutene.
 theorem code (tag : R → U) :
     (∃ get : U → S → Bool, Fits t (fun r => get (tag r))) ↔
       ∀ a b, Conflict t a b → tag a ≠ tag b := by
@@ -44,7 +44,7 @@ theorem code (tag : R → U) :
       rintro ⟨a,ha,ax,atx⟩
       exact h a r ⟨x,ax,hx,by rw [atx,e]; decide⟩ ha
 
---@ 5.15227 | P | Dersom den som sender, sjølv ser stillinga, er to meldingar alltid nok i desse forsøka.
+--@ 5.15228 | P | Dersom den som sender, sjølv ser stillinga, er to meldingar alltid nok i desse forsøka.
 theorem sees : ∃ send : R → S → Bool, ∃ get : Bool → S → Bool,
     Fits t (fun r x => get (send r x) x) :=
   ⟨t.out,fun b _ => b,fun _ _ _ => rfl⟩
@@ -54,7 +54,7 @@ def cost := ∑ r, (t.sites r).card
 variable [Fintype S]
 def Forces (n : ℕ) := ∀ f, Fits t f → n ≤ (univ.image f).card
 
---@ 5.15222 5.15223 | P | Å tvinge fram minst n meldingar er det same som å krevje minst n ulike fullstendige svarrekkjer i kvar utfylling av dei opne rutene.
+--@ 5.15223 5.15224 | P | Å tvinge fram minst n meldingar er det same som å krevje minst n ulike fullstendige svarrekkjer i kvar utfylling av dei opne rutene.
 theorem forces_iff (n : ℕ) :
     Forces t n ↔ ∀ (T : Type) [DecidableEq T] (tag : R → T) (get : T → S → Bool),
     Fits t (fun r => get (tag r)) → n ≤ (univ.image tag).card := by
@@ -87,7 +87,7 @@ theorem charges : ∑ a ∈ univ.image f, (asked t f a).card ≤ cost t := by
   exact (sum_fiberwise_of_maps_to (g := f) (s := univ) (t := univ.image f)
     (fun r _ => mem_image_of_mem _ (mem_univ r)) (fun r => (t.sites r).card)).le
 
---@ 5.15223 | P | Vel ei utfylling med færrast ulike svarrekkjer. Kvar gruppe av like rekkjer krev visse svar. Ingen fullstendig rekkje møter krava til to grupper, for då kunne dei ha gått saman.
+--@ 5.15224 | P | Vel ei utfylling med færrast ulike svarrekkjer. Kvar gruppe av like rekkjer krev visse svar. Ingen fullstendig rekkje møter krava til to grupper, for då kunne dei ha gått saman.
 theorem separate (p : Fits t f)
     (minim : ∀ g, Fits t g → (univ.image f).card ≤ (univ.image g).card) :
     (↑(univ.image f) : Set (S → Bool)).PairwiseDisjoint (cells t f) := by

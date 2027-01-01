@@ -33,7 +33,7 @@ theorem product (n : ℕ) (g : Bool → ℝ) :
   have eq := Fintype.prod_sum (κ := fun _ : Fin n => Bool) (fun _ i => g i)
   simpa only [Fintype.sum_bool,Finset.prod_const,Finset.card_univ,Fintype.card_fin] using eq.symm
 
---@ 7.3217 | M | For uavhengige forsøk med same sannsyn har kvar ordna rekkje ikkje-negativ masse. Dei summerer seg til éin, også når talet på forsøk er null.
+--@ 6.643172 | M | For uavhengige forsøk med same sannsyn har kvar ordna rekkje ikkje-negativ masse. Dei summerer seg til éin, også når talet på forsøk er null.
 theorem probability (hs : Prob s) (n : ℕ) :
     (∀ xs, 0 ≤ joint n s xs) ∧ ∑ xs, joint n s xs = 1 := by
   refine ⟨fun _ => Finset.prod_nonneg (fun _ _ => nonneg hs _),?_⟩
@@ -47,7 +47,7 @@ theorem root (hs : Prob s) (n : ℕ) (xs : Fin n → Bool) :
     exact Finset.prod_congr rfl fun _ _ => sq_sqrt (nonneg hs _)
   rw [← e,sqrt_sq h]
 
---@ 7.3217 | P | For n uavhengige gjentakingar vert summen av dei geometriske middela den tilsvarande summen for eitt forsøk i n-te potens.
+--@ 6.643183 | P | For n uavhengige gjentakingar vert summen av dei geometriske middela den tilsvarande summen for eitt forsøk i n-te potens.
 theorem iid (hs : Prob s) (ht : Prob t) (n : ℕ) :
     overlap n s t = (√s * √t + √(1-s) * √(1-t))^n := by
   simp only [overlap,root hs,root ht,← Finset.prod_mul_distrib]
@@ -72,14 +72,13 @@ theorem back (h : Quarter x) : angle (point x) = x := by
   rw [angle,point,sqrt_sq (sin_nonneg_of_nonneg_of_le_pi h.1 (by linarith [h.2,pi_pos]))]
   exact arcsin_sin (by linarith [h.1,pi_pos]) h.2
 
---@ 7.3217 7.3218 | P | Eit utfallssannsyn gjev eit punkt på ein kvart sirkel. Likskapen mellom dei to fordelingane av rekkjer er cosinus til mellomvinkelen i n-te potens.
+--@ 6.643183 | P | Eit utfallssannsyn gjev eit punkt på ein kvart sirkel. Likskapen mellom dei to fordelingane av rekkjer er cosinus til mellomvinkelen i n-te potens.
 theorem cosine (hs : Prob s) (ht : Prob t) (n : ℕ) :
     overlap n s t = cos (angle t - angle s)^n := by
   rw [iid hs ht,cos_sub,(coords hs).1,(coords hs).2,(coords ht).1,(coords ht).2]
   congr 1
   ring
 
---@ 7.3217 7.3218 | P | Ved kvart positivt tal på forsøk gjev større mellomvinkel strengt mindre likskap i fordelinga av rekkjer.
 theorem declines {n : ℕ} (hn : 0 < n) :
     StrictAntiOn (fun x => cos x ^ n) (Set.Icc 0 (π/2)) := by
   intro x hx y hy lt
@@ -87,7 +86,7 @@ theorem declines {n : ℕ} (hn : 0 < n) :
     ⟨hx.1,by linarith [hx.2,pi_pos]⟩ ⟨hy.1,by linarith [hy.2,pi_pos]⟩ lt
   exact pow_lt_pow_left₀ h (cos_nonneg_of_mem_Icc ⟨by linarith [hy.1,pi_pos],hy.2⟩) hn.ne'
 
---@ 7.3217 7.3218 | P | Summen av dei minste massane gjev den minste moglege samla feilsjansen over to like vegne framlegg, før deling på to. Han er høgst summen av dei geometriske middela.
+--@ 6.643183 | P | Summen av dei minste massane gjev den minste moglege samla feilsjansen over to like vegne framlegg, før deling på to. Han er høgst summen av dei geometriske middela.
 theorem error_bound (hs : Prob s) (ht : Prob t) (n : ℕ) :
     (∑ xs, min (joint n s xs) (joint n t xs)) ≤ overlap n s t := by
   apply Finset.sum_le_sum

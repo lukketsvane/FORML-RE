@@ -106,7 +106,7 @@ theorem empty_spot (hr : ∀ i, 0 ≤ r i) (hc : ∀ i, 0 ≤ c i)
     · simp [move,ik,e]
 
 omit [DecidableEq I] in
---@ 6.7045 6.7046 | P | Skal ingen sende til seg sjølv, må det ein sender og tek imot til saman vere høgst det alle sender. Med like store totalar er desse grensene òg nok.
+--@ 6.7046 6.7047 | P | Skal ingen sende til seg sjølv, må det ein sender og tek imot til saman vere høgst det alle sender. Med like store totalar er desse grensene òg nok.
 theorem off_diagonal (hr : ∀ i, 0 ≤ r i) (hc : ∀ i, 0 ≤ c i)
     (rs : ∑ i, r i = M) (cs : ∑ i, c i = M) :
     (∃ X, Table r c X ∧ ∀ i, X i i = 0) ↔ ∀ i, r i + c i ≤ M := by

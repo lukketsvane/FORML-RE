@@ -36,7 +36,7 @@ theorem continuous_pair (n : ℕ) : Continuous (fun p => twice n p (1-p)) := by
   intro xs _
   exact (one xs).min ((one xs).comp (continuous_const.sub continuous_id))
 
---@ 7.3218 7.32181 | P | For kvart positivt tal på forsøk finst eit merke strengt mellom 0 og ein halv som jamnar ut dei tre feilsjansane.
+--@ 6.64318 6.643181 | P | For kvart positivt tal på forsøk finst eit merke strengt mellom 0 og ein halv som jamnar ut dei tre feilsjansane.
 theorem crossing (hn : 0 < n) : ∃ p, Balanced n p := by
   let g (p : ℝ) := twice n p (1-p) - (1-p)^n
   have cont : Continuous g := (continuous_pair n).sub (by fun_prop)
@@ -59,12 +59,12 @@ theorem mem (balanced : Balanced n p) :
   obtain ⟨h,g,_⟩ := balanced
   exact ⟨⟨h.le,by linarith⟩,by linarith,by constructor <;> linarith⟩
 
---@ 7.3218 | P | Dei tre vanskegradene er like ved den løysinga. Den doble feilsjansen er (1 − p) i n-te potens.
+--@ 6.64318 | P | Dei tre vanskegradene er like ved den løysinga. Den doble feilsjansen er (1 − p) i n-te potens.
 theorem value (balanced : Balanced n p) : worst n p (1-p) = (1-p)^n := by
   obtain ⟨l,_,u⟩ := mem balanced
   simp only [worst,(anchored l n).1,(anchored u n).2,balanced.2.2,max_self]
 
---@ 7.3218 7.32181 | P | Alle andre plasseringar av merka, også usymmetriske, aukar den største av dei tre feilsjansane strengt.
+--@ 6.64318 6.643181 | P | Alle andre plasseringar av merka, også usymmetriske, aukar den største av dei tre feilsjansane strengt.
 theorem strict_best (hn : 0 < n) (balanced : Balanced n p)
     (hu : Prob u) (ord : u ≤ v) (hv : Prob v) (other : ¬ (u = p ∧ v = 1-p)) :
     worst n p (1-p) < worst n u v := by
@@ -91,7 +91,7 @@ theorem optimum (hn : 0 < n) (balanced : Balanced n p) : Optimal n p (1-p) := by
     exact le_rfl
   · exact (strict_best hn balanced ha le hb e).le
 
---@ 7.3218 7.32181 | P | For kvart positivt tal på forsøk er dei to beste merka eintydige. Dei står symmetrisk og er gjevne av éi likning.
+--@ 6.64318 6.643181 | P | For kvart positivt tal på forsøk er dei to beste merka eintydige. Dei står symmetrisk og er gjevne av éi likning.
 theorem characterize (hn : 0 < n) : Optimal n u v ↔ Balanced n u ∧ v = 1-u := by
   constructor
   · obtain ⟨p,hp⟩ := crossing hn
@@ -105,7 +105,7 @@ theorem characterize (hn : 0 < n) : Optimal n u v ↔ Balanced n u ∧ v = 1-u :
   · rintro ⟨h,rfl⟩
     exact optimum hn h
 
---@ 7.3218 | P | Eit og berre eitt par er best blant alle ordna merke, også om ein kunne ha valt samanfallande merke.
+--@ 6.64318 | P | Eit og berre eitt par er best blant alle ordna merke, også om ein kunne ha valt samanfallande merke.
 theorem unique (hn : 0 < n) : ∃! pair : ℝ × ℝ, Optimal n pair.1 pair.2 := by
   obtain ⟨p,hp⟩ := crossing hn
   refine ⟨(p,1-p),optimum hn hp,?_⟩

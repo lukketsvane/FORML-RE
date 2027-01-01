@@ -129,7 +129,7 @@ theorem meet (fixed : ∀ n, Fixed b (m n))
   exact h _ (fixed n) a _ _ _ (d n) (fun i => lo i (Finset.mem_univ _))
     (fun i => hi i (Finset.mem_univ _)) (upper n) (eq n) u v
 
---@ 6.7402 6.741 | P | Heile fordelinga av endeleg vekt nærmar seg den same frå kvar start. Halve summen av dei absolutte skilnadene går mot null.
+--@ 6.7402 6.741 | P | Går alle eigenvektene i ein krins med faste vegar mot null, nærmar fordelingane av endeleg vekt frå to startar seg kvarandre. Halve summen av dei absolutte skilnadene går mot null.
 theorem shares [DecidableEq I] (fixed : ∀ n, Fixed b (m n))
     (small : ∀ i, Tendsto (fun n => (m n).stop i) L (𝓝 0)) (u v : I) :
     Tendsto (fun n => Care.delta (χ (m n) u) (χ (m n) v)) L (𝓝 0) := by
@@ -137,7 +137,7 @@ theorem shares [DecidableEq I] (fixed : ∀ n, Fixed b (m n))
     simpa using (meet b fixed small (fun n => hit (m n) j) u v).abs
   simpa [Care.delta] using (tendsto_finset_sum Finset.univ (fun j _ => h j)).div_const (2:ℝ)
 
---@ 6.7403 6.741 | P | For to alternativ går skilnaden mellom utfalla mot null sjølv om dei andre bidraga skiftar. Styrken og den flytta vekta er her faste.
+--@ 6.7403 6.741 | P | Går alle eigenvektene i ein krins med faste vegar mot null, går skilnaden mellom utfalla for to alternativ mot null, sjølv om dei andre bidraga skiftar. Styrken og den flytta vekta er her faste.
 theorem binary [DecidableEq I] (fixed : ∀ n, Fixed b (m n))
     (small : ∀ i, Tendsto (fun n => (m n).stop i) L (𝓝 0))
     (u v : I) (a c β w : ℝ) (g : I → ℝ) (other : N → ℝ) :
@@ -161,7 +161,7 @@ theorem binary [DecidableEq I] (fixed : ∀ n, Fixed b (m n))
   rw [Real.norm_eq_abs]
   exact Care.channel_bound a c le_rfl
 
---@ 6.74 6.741 | P | For kvar form i ei endeleg mengd går skilnaden mellom valsannsyna mot null når ein flyttar ei fast vekt frå ein i krinsen til ein annan og held styrken fast.
+--@ 6.741 | P | Går alle eigenvektene i ein krins med faste vegar mot null, går skilnaden mellom valsannsyna mot null for kvar form i ei endeleg mengd når ei fast vekt vert flytta frå ein i krinsen til ein annan. Styrken er fast.
 theorem all_choices {X : Type} [Fintype X] [Nonempty X]
     (fixed : ∀ n, Agreement.Fixed b (m n))
     (small : ∀ i, Tendsto (fun n => (m n).stop i) L (𝓝 0))

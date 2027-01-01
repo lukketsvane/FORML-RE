@@ -59,7 +59,7 @@ theorem two_answers : (∀ g, agrees S f g → matters g i) ↔
   simpa only [singleton_swing,pair,union_singleton] using
     (certificate (B := {i}) (S := S) (f := f))
 
---@ 5.11525 | P | Eit fullstendig svar treng ikkje vere henta direkte i ei prøve. Det avgjerande er om det følgjer av dei prøvene som alt er gjorde.
+--@ 5.11525 | P | Dei kjende svara viser at ein veg aldri kan gjere utslaget, nett når dei avgjer svaret for kvart utval og vegen ikkje gjer utslaget der. Eit svar treng ikkje vere prøvd, det er nok at det følgjer av dei prøvene som alt er gjorde.
 theorem all_answers (hf : Monotone f) :
     (∀ g, agrees S f g → ¬ matters g i) ↔
       (∀ a, ¬ undecidedAt S f a) ∧ ¬ matters f i := by

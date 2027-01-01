@@ -39,7 +39,7 @@ theorem join (k : Nat) (p q s : List X) :
   | nil => rfl
   | cons x p ih => simp only [List.cons_append,entries,List.append_assoc,ih]
 
---@ 1.41 1.411 4.01 4.011 4.0111 4.0112 | P | To forløp som kvar for seg gjev att dei siste k formene, kan bytast om. Alle teljingar av former med dei k føregåande formene vert dei same.
+--@ 1.411 4.0031 4.00311 4.003111 4.003112 | P | To forløp som kvar for seg gjev att dei siste k formene, kan bytast om. Alle teljingar av former med dei k føregåande formene vert dei same.
 theorem swap (u v : List X) (hu : (u++s).take k = s.take k)
     (hv : (v++s).take k = s.take k) :
     (entries k (u++v) s).Perm (entries k (v++u) s) := by
@@ -52,7 +52,7 @@ def history (p : List X) (a b : X) := (p ++ [a]) ++ ((p ++ [b]) ++ p)
 theorem block (p t : List X) (a : X) : ((p++[a])++t).take p.length = p := by
   rw [List.append_assoc,List.take_left]
 
---@ 1.411 4.01 4.011 4.0111 4.0112 4.3 4.5 | D | Same slutt og same tal av kvar registrering, men i ulik rekkjefølgje. Kvar endeleg felles blokk kan brukast. Han kan vere så lang ein vil.
+--@ 1.411 4.0031 4.00311 4.003111 4.003112 4.5 | D | Same slutt og same tal av kvar registrering, men i ulik rekkjefølgje. Kvar endeleg felles blokk kan brukast. Han kan vere så lang ein vil.
 theorem loops (p : List X) (a b : X) :
     (record p.length (history p a b)).Perm (record p.length (history p b a)) := by
   have h := swap (s := p) (k := p.length) (p++[a]) (p++[b])
@@ -73,14 +73,14 @@ theorem all_orders {p : List X} {k : Nat} (h : k ≤ p.length) (a b : X) :
   have e := (loops p a b).map (fun q => (q.1,q.2.take k))
   simpa only [record,u] using e
 
---@ 4.01 4.0111 4.52 4.521 | D | 01020 og 02010. Dei same fire overgangane, med motsett rekkjefølgje på dei to utslaga.
+--@ 4.0031 4.003111 4.52 4.521 | D | 01020 og 02010. Dei same fire overgangane, med motsett rekkjefølgje på dei to utslaga.
 theorem edge :
     (record 1 [0,2,0,1,0]).Perm (record 1 [0,1,0,2,0]) ∧
     ([0,2,0,1,0] : List Nat).take 1 = [0,1,0,2,0].take 1 ∧
     ([0,2,0,1,0] : List Nat)[1]? ≠ [0,1,0,2,0][1]? := by
   exact ⟨loops [0] 2 1,rfl,by decide⟩
 
---@ 1.41 1.411 4.01 4.011 4.0111 4.0112 4.5 4.52 4.521 | D | For kvar vald lengd finst to ulike historier med lik byrjing og slutt og har like mange av kvar blokk opp til og med lengda pluss éin. Ei endå eldre hending skil dei.
+--@ 1.411 4.0031 4.00311 4.003111 4.003112 4.5 4.52 4.521 | D | For kvar vald lengd finst det to ulike historier som har lik byrjing og slutt og like mange av kvar blokk opp til og med lengda pluss éin. Ei endå eldre hending skil dei.
 theorem any_length (n : Nat) :
     ∃ h g : List Nat, h ≠ g ∧ h.take n = g.take n ∧
       h.reverse.take n = g.reverse.take n ∧
@@ -106,7 +106,7 @@ theorem any_length (n : Nat) :
   · intro m hm e
     exact (all_orders (p := p) (k := m) (by rwa [len]) 1 2).countP_eq (· == e)
 
---@ 4.011 4.0112 4.52 4.521 | P | Ingen funksjon av den første og den siste blokka og alle teljingane kan alltid finne att den utelatne hendinga.
+--@ 4.00311 4.003112 4.52 4.521 | P | Ingen funksjon av den fyrste og den siste blokka og alle teljingane kan alltid finne att den utelatne hendinga.
 theorem lost (n : Nat) :
     ¬ ∃ decode : List Nat → List Nat → (Nat → Nat × List Nat → Nat) → Nat,
       ∀ h : List Nat,

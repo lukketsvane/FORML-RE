@@ -25,7 +25,7 @@ theorem on_each_side {n : ℕ} (x : Fin n) :
     omega
   rw [a,card_insert_of_not_mem (by simpa using e),card_singleton]
 
---@ 5.15224 5.15225 5.15226 | P | Med ei breidd mellom kvart par av grannmerke prøver me dei to merka på kvar si side av henne. Dette tek to forsøk per mellomrom.
+--@ 5.15225 5.15226 5.15227 | P | Med ei breidd mellom kvart par av grannmerke prøver me dei to merka på kvar si side av henne. Dette tek to forsøk per mellomrom.
 theorem near_cost (n : ℕ) : cost (near n) = 2*n := by
   unfold cost
   simp only [near,card_eq_sum_ones,sum_filter]
@@ -56,7 +56,7 @@ theorem apart {n : ℕ} (f : Fin (n+1) → Fin n → Bool)
   rw [e,eq] at l
   contradiction
 
---@ 5.15224 5.15225 5.15226 | P | Same kva dei uprøvde svara er, så lenge dei følgjer regelen om trongare opningar, må merka skiljast to og to. Kostnaden er difor den lågaste moglege.
+--@ 5.15225 5.15226 5.15227 | P | Same kva dei uprøvde svara er, så lenge dei følgjer regelen om trongare opningar, må merka skiljast to og to. Kostnaden er difor den lågaste moglege.
 theorem near_forces (n : ℕ) : Within (near n) downward (n+1) := by
   refine ⟨⟨threshold n,fun _ _ _ => rfl,ordered⟩,?_⟩
   intro f fit law

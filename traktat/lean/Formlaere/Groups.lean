@@ -38,7 +38,7 @@ theorem stationary (h : H) (z : I → ℝ) :
   intro j _
   simp_rw [← mul_assoc,← Finset.sum_mul,b.steady]
 
---@ 6.741 6.742 | P | Kvar funksjon som er lik sitt eige middel ved det faste interne steget, er konstant på kvar gruppe som er bunden saman i begge retningar.
+--@ 6.741 6.742 | P | Kvar funksjon som er lik sitt eige middel ved det faste interne steget, er konstant på kvar gruppe som er bunden saman i båe retningar.
 theorem consensus {z : I → ℝ} (harmonic : ∀ i, z i = act b.P z i)
     (u v : I) (same : b.group u = b.group v) : z u = z v := by
   classical

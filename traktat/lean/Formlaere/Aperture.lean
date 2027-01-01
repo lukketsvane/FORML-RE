@@ -42,7 +42,7 @@ theorem quiet_targets (initial : State) :
     omega
 
 /-- Closed ideal feedback restores the captured relation for every allocation. -/
---@ 6.126 6.1261 6.1262 6.127 6.1274 | M | Den ideelle oppdateringa på heiltalsrutenettet held akkurat breidda som vart lesen av ved koplinga.
+--@ 6.126 6.1261 6.1262 6.1274 | M | Den ideelle oppdateringa på heiltalsrutenettet held akkurat breidda som vart lesen av ved koplinga.
 theorem joint_invariant (initial current : State) (a : Int) :
     gap (joined (gap initial) a current) = gap initial := by
   simp only [joined,gap]
