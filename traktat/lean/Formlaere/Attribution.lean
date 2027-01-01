@@ -130,7 +130,7 @@ theorem move_plan (h : Allocation s v d Y) : given s (toPlan h) = Y := by
   · simp [given, toPlan]
     exact mul_div_cancel₀ _ z
 
---@ 6.701 6.702 6.7045 | P | Kvar tillaten fordeling av den faktiske vekta på eigne og andre sine mål kan skrivast med omsorgsvektene i likninga. Ein agent utan innverknad kan takast med.
+--@ 6.7021 6.7045 | P | Kvar tillaten fordeling av den faktiske vekta på eigne og andre sine mål kan skrivast med omsorgsvektene i likninga. Ein agent utan innverknad kan takast med.
 theorem accounting (s : Setting I K) (v : Outcome I K) (t : ℝ) :
     Realised s v t ↔ ∃ d Y, Allocation s v d Y ∧ (∑ i, d i) = 1-t := by
   constructor

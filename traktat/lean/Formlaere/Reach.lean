@@ -58,7 +58,7 @@ theorem absent {i j : I} (h : ¬ (Road m i j ∧ 0 < m.stop j)) :
   unfold χ finish
   simp only [zero,ciSup_const]
 
---@ 6.73 6.731 6.7311 6.7321 | P | Det er positiv sannsynsmasse att hjå ein mottakar nett når ein positiv veg når fram til han og han held att ei positiv eiga vekt.
+--@ 6.73 6.731 6.7311 6.73111 | P | Det er positiv sannsynsmasse att hjå ein mottakar nett når ein positiv veg når fram til han og han held att ei positiv eiga vekt.
 theorem endpoint (i j : I) :
     0 < χ m i j ↔ Road m i j ∧ 0 < m.stop j := by
   constructor
@@ -71,7 +71,7 @@ theorem endpoint (i j : I) :
 
 def gain (w : I → ℝ) (j : I) := ∑ i, w i * χ m i j
 
---@ 6.731 | P | Eit eige omsyn med positiv vekt hjå mottakaren har positiv samla vekt nett når han held noko att og det går ein veg, eventuelt av lengd null, frå nokon med positiv innverknad.
+--@ 6.7311 | P | Eit eige omsyn med positiv vekt hjå mottakaren har positiv samla vekt nett når han held noko att og det går ein veg, eventuelt av lengd null, frå nokon med positiv innverknad.
 theorem counted {w : I → ℝ} (hw : ∀ i, 0 ≤ w i) {a : ℝ} (ha : 0 ≤ a) (j : I) :
     0 < gain m w j * a ↔ 0 < a ∧ 0 < m.stop j ∧ ∃ i, 0 < w i ∧ Road m i j := by
   have nn (i : I) : 0 ≤ w i * χ m i j := mul_nonneg (hw i) (range m i j).1
@@ -90,7 +90,7 @@ theorem counted {w : I → ℝ} (hw : ∀ i, 0 ≤ w i) {a : ℝ} (ha : 0 ≤ a)
     have k := mul_pos yes ((endpoint m i j).2 ⟨road,stop⟩)
     exact mul_pos (k.trans_le (Finset.single_le_sum (fun i _ => nn i) (Finset.mem_univ i))) ap
 
---@ 6.731 6.7311 | P | Når omsorga tek med heile vurderinga i neste ledd, er summen av dei endelege vektene lik summen av dei opphavlege.
+--@ 6.7311 6.73111 | P | Når omsorga tek med heile vurderinga i neste ledd, er summen av dei endelege vektene lik summen av dei opphavlege.
 theorem total (w : I → ℝ) : ∑ j, gain m w j = ∑ i, w i := by
   unfold gain
   rw [Finset.sum_comm]

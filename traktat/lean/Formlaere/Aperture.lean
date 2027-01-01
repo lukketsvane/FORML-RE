@@ -31,7 +31,7 @@ def ownPosition (rightReference : Int) (s : State) : State :=
   { left := s.left, right := rightReference }
 
 /-- At quiet joining the competing retained targets have identical responses. -/
---@ 6.1261 | M | På heiltalsrutenettet gjev tre mål tekne frå same startform same stilleståande svar før inngrepet.
+--@ 6.211 | M | På heiltalsrutenettet gjev tre mål tekne frå same startform same stilleståande svar før inngrepet.
 theorem quiet_targets (initial : State) :
     joined (gap initial) 0 initial = initial ∧
     midpoint (total initial) initial = initial ∧
@@ -42,7 +42,7 @@ theorem quiet_targets (initial : State) :
     omega
 
 /-- Closed ideal feedback restores the captured relation for every allocation. -/
---@ 6.126 6.1261 6.1262 6.1274 | M | Den ideelle oppdateringa på heiltalsrutenettet held akkurat breidda som vart lesen av ved koplinga.
+--@ 6.21 6.211 6.212 6.224 | M | Den ideelle oppdateringa på heiltalsrutenettet held akkurat breidda som vart lesen av ved koplinga.
 theorem joint_invariant (initial current : State) (a : Int) :
     gap (joined (gap initial) a current) = gap initial := by
   simp only [joined,gap]
@@ -58,7 +58,7 @@ theorem clamped_response (l r delta : Int) :
 
 /-- With sensing absent and the right servo holding its cached command,
 a new left displacement changes width by the opposite amount. -/
---@ 6.126 6.1262 | M | Utan ny melding held høgre siste posisjon, og ei ny venstreforskyving endrar breidda.
+--@ 6.21 6.212 | M | Utan ny melding held høgre siste posisjon, og ei ny venstreforskyving endrar breidda.
 theorem sensing_cut (l r delta : Int) :
     gap (ownPosition r ⟨l+delta,r⟩) = (r-l)-delta := by
   simp only [ownPosition,gap]

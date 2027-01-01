@@ -49,7 +49,7 @@ theorem fixed_is_local :
     fun _ => iff_of_true trivial (.inl rfl), fun _ => ⟨trivial,.inr rfl⟩,
     trivial,by decide⟩
 
---@ 1.2321 1.2342 1.323 5.118 5.1181 6.713 6.714 6.83 | M | Dersom to tilfelle gjev same svar på alle tilgjengelege målingar, kan heller ingen etterfølgjande rekning på heile svarrekkja skilje dei.
+--@ 1.2321 1.2342 1.323 5.117 5.1171 6.712 6.713 6.83 | M | Dersom to tilfelle gjev same svar på alle tilgjengelege målingar, kan heller ingen etterfølgjande rekning på heile svarrekkja skilje dei.
 theorem no_extra {x y : X} (measure : X → K → Y)
     (h : ∀ k, measure x k = measure y k) (rule : (K → Y) → Z) :
     rule (measure x) = rule (measure y) :=
@@ -61,13 +61,13 @@ theorem expansion (r : X → X → Prop) (x : X) :
       (∀ a, r a y.1 = r a z.1) ∧ y.2 ≠ z.2 :=
   ⟨(x,false),(x,true),fun _ => rfl,fun _ => rfl,Bool.false_ne_true⟩
 
---@ 1.2353 | M | Om premissen om éi sams substans gjeld for alle ledd, gjeld identiteten til substansen òg for ei framstilling og det ho gjeld. Dette gjer ikkje ledda identiske.
+--@ 1.2352 | M | Om premissen om éi sams substans gjeld for alle ledd, gjeld identiteten til substansen òg for ei framstilling og det ho gjeld. Dette gjer ikkje ledda identiske.
 theorem common_ground (substance : X → Y) (field : Y)
     (one : ∀ x, substance x = field) (viewed : X → X) (x : X) :
     substance (viewed x) = substance x :=
   (one (viewed x)).trans (one x).symm
 
---@ 1.24 5.1183 | D | To avgrensingar i same felt kan ha kvar si innside og eit sams ytre. At dei har eit ytre saman, krev at det er noko att utanfor unionen.
+--@ 1.24 5.1173 | D | To avgrensingar i same felt kan ha kvar si innside og eit sams ytre. At dei har eit ytre saman, krev at det er noko att utanfor unionen.
 theorem regions : ∃ a b : Nat → Prop,
     a 0 ∧ b 1 ∧ (∀ x, ¬ (a x ∧ b x)) ∧ ∃ x, ¬ a x ∧ ¬ b x := by
   exact ⟨(· = 0),(· = 1),rfl,rfl,by simp,2,by decide⟩
@@ -83,7 +83,7 @@ theorem forbids {realised allowed : X → Prop} (needed : ∀ x, realised x → 
     (h : ¬ allowed x) : ¬ realised x :=
   fun r => h (needed x r)
 
---@ 1.54 1.631 5.73 | D | Eit tillate, utenkt steg, eit tenkt, uvalt steg og eit valt, ugjennomført steg er tre ulike tilfelle.
+--@ 1.631 5.73 | D | Eit tillate, utenkt steg, eit tenkt, uvalt steg og eit valt, ugjennomført steg er tre ulike tilfelle.
 theorem stages :
     ∃ allowed thought chosen done : Nat → Prop,
       (∀ x, chosen x → thought x) ∧ (∀ x, done x → chosen x) ∧
@@ -93,7 +93,7 @@ theorem stages :
     fun _ h => by omega,fun _ h => by omega,⟨trivial,by decide⟩,
     ⟨by decide,by decide⟩,⟨by decide,by decide⟩,by decide⟩
 
---@ 4.3 4.5 4.51 4.52 4.521 5.012 5.1152 | D | Same omriss og same svar i ro er foreinleg med ulike svar ved forstyrring. Slik kan eit minne vere skjult heilt til inngrepet.
+--@ 4.3 4.5 4.51 4.52 4.521 5.012 5.1151 | D | Same omriss og same svar i ro er foreinleg med ulike svar ved forstyrring. Slik kan eit minne vere skjult heilt til inngrepet.
 theorem hidden_history : ∃ outline : Bool → Bool, ∃ trial : Bool → Bool → Bool,
     outline true = outline false ∧ trial true false = trial false false ∧
     trial true true ≠ trial false true :=
@@ -109,7 +109,7 @@ theorem different_paths :
     ∃ p q : Bool → Bool, p false = q false ∧ p ≠ q ∧ p false ≠ p true :=
   ⟨id,fun _ => false,rfl,fun h => Bool.false_ne_true (congrFun h true).symm,Bool.false_ne_true⟩
 
---@ 5.114 5.1181 5.119 5.1191 | M | Dersom heile svaret går gjennom ei bestemt grense, krev eit ulikt svar ein skilnad ved grensa. Kausal retning er ein eigen føresetnad.
+--@ 5.115 5.1171 5.119 5.1191 | M | Dersom heile svaret går gjennom ei bestemt grense, krev eit ulikt svar ein skilnad ved grensa. Kausal retning er ein eigen føresetnad.
 theorem interface {interior : X → Y} {effect : X → Z}
     (factor : Through interior effect) {x y : X} (h : effect x ≠ effect y) :
     interior x ≠ interior y :=

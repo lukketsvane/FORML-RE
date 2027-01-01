@@ -32,7 +32,7 @@ variable (T : Device)
 def scores (d : ℝ) (i : Bool) : ℝ := if i then d else 0
 def output (d : ℝ) : ℝ := realise T.a T.b (prob T.μ (scores d) T.β false)
 
---@ 6.6142 6.618 | P | Kvar toverdivurdering gjev det same utfallet som den der fyrste verdi er null og andre verdi er skilnaden.
+--@ 6.6143 6.617 | P | Kvar toverdivurdering gjev det same utfallet som den der fyrste verdi er null og andre verdi er skilnaden.
 theorem normalize (φ : Bool → ℝ) :
     realise T.a T.b (prob T.μ φ T.β false) = output T (φ true - φ false) := by
   have e : prob T.μ (scores (φ true - φ false)) T.β = prob T.μ φ T.β := by
@@ -48,7 +48,7 @@ theorem constant (h : ¬ (0 < T.β ∧ T.a ≠ T.b)) (u v : ℝ) : output T u = 
     ring
   · rw [output,output,le_antisymm (not_lt.mp b) T.nonneg,zero_strength,zero_strength]
 
---@ 6.6181 | P | På ein fast tovegskropp skil utfallssannsynet alle ulike skilnader i vurdering nett når valet har positiv styrke og gjennomføringa skil dei to vala.
+--@ 6.6171 | P | På ein fast tovegskropp skil utfallssannsynet alle ulike skilnader i vurdering nett når valet har positiv styrke og gjennomføringa skil dei to vala.
 theorem separates : Function.Injective (output T) ↔ 0 < T.β ∧ T.a ≠ T.b := by
   constructor
   · intro inj
@@ -72,7 +72,7 @@ def Refutable (R : Net V) (x y : V) :=
 def Distinguishes (R : Net V) (x y : V) :=
   ∃ f g, Fits R f ∧ Fits R g ∧ output T (f y - f x) ≠ output T (g y - g x)
 
---@ 5.7314 6.616 6.6181 6.6431 6.64311 6.64312 | P | Eit lokalt mogleg utfallssannsyn kan stengje ute kvar sams vurdering nett når endane alt heng saman, valet har positiv styrke og gjennomføringa skil vala.
+--@ 5.7314 6.6153 6.6171 6.6431 6.64311 6.64312 | P | Eit lokalt mogleg utfallssannsyn kan stengje ute kvar sams vurdering nett når endane alt heng saman, valet har positiv styrke og gjennomføringa skil vala.
 theorem test_shared (sym : BothWays R) (ok : Test R) :
     Refutable T R x y ↔ Joined R x y ∧ 0 < T.β ∧ T.a ≠ T.b := by
   constructor
@@ -89,7 +89,7 @@ theorem test_shared (sym : BothWays R) (ok : Test R) :
     rintro ⟨f,fit,e⟩
     linarith [upper j fit,(separates T).2 h e]
 
---@ 5.7314 6.616 6.643 6.64302 6.6431 6.64311 6.64312 | P | To attverande vurderingar kan skiljast nett når kroppen skil verdiane og dei gamle krava lèt meir enn éin skilnad stå open. Det siste gjeld òg når ingen veg bind endane saman.
+--@ 5.7314 6.6153 6.643 6.64302 6.6431 6.64311 6.64312 | P | To attverande vurderingar kan skiljast nett når kroppen skil verdiane og dei gamle krava lèt meir enn éin skilnad stå open. Det siste gjeld òg når ingen veg bind endane saman.
 theorem test_rivals (sym : BothWays R) (ok : Test R) :
     Distinguishes T R x y ↔ (0 < T.β ∧ T.a ≠ T.b) ∧
       (¬ Joined R x y ∨ -Cycle.dist R y x < Cycle.dist R x y) := by

@@ -45,7 +45,7 @@ def share (a b : I) (k : K) :=
 def judge (u : I → I → K → ℝ) (a : I) :=
   (1-p.γ a) * ∑ k, s.own a k * u a a k + ∑ b, ∑ k, p.c a b k * u a b k
 
---@ 6.7 6.701 | P | Kvar agent fordeler éi eining på eigne og andre sine mål. Dei einskilde omsorgsvektene kan vere ulike også innanfor same mottakar.
+--@ 6.7 6.7021 | P | Kvar agent fordeler éi eining på eigne og andre sine mål. Dei einskilde omsorgsvektene kan vere ulike også innanfor same mottakar.
 theorem row (a : I) :
     (∀ b k, 0 ≤ share s p a b k) ∧ (∑ b, ∑ k, share s p a b k) = 1 := by
   constructor
@@ -66,7 +66,7 @@ theorem scoring (u : I → I → K → ℝ) (a : I) :
   rw [sum_comm]
   simp [mul_sum,mul_assoc]
 
---@ 6.702 6.703 | P | Den samla vekta på eitt mål er summen av dei delane kvar agent legg på målet, vekta med innverknaden til agenten. Det eigne bidraget kjem berre frå mottakaren.
+--@ 6.7021 6.703 | P | Den samla vekta på eitt mål er summen av dei delane kvar agent legg på målet, vekta med innverknaden til agenten. Det eigne bidraget kjem berre frå mottakaren.
 theorem column (b : I) (k : K) :
     weight s p b k = ∑ a, s.w a * share s p a b k := by
   simp [weight,share,part,given,mul_add,mul_ite,sum_add_distrib,mul_assoc]
@@ -84,7 +84,7 @@ theorem spends (a : I) : (∑ b, ∑ k, given s p a b k) = s.w a * p.γ a := by
   simp only [given,← mul_sum,p.norm]
 
 omit [DecidableEq I] in
---@ 6.701 6.7021 | P | Den vekta som vert halden att hjå kvar agent, pluss all vekta han sender til andre, er nett den innverknaden han rådde over.
+--@ 6.702 6.7021 | P | Den vekta som vert halden att hjå kvar agent, pluss all vekta han sender til andre, er nett den innverknaden han rådde over.
 theorem account (a : I) : part s p a + (∑ b, ∑ k, given s p a b k) = s.w a := by
   rw [spends,part]
   ring
@@ -94,7 +94,7 @@ theorem retained : ∑ a, part s p a = 1 - passed s p := by
   simp only [part,mul_sub,mul_one,sum_sub_distrib,s.norm,passed]
 
 omit [DecidableEq I] in
---@ 6.7021 | P | Den samla vekta på alle mål er éin. Dette krev inga semje om kor stort eit einaste avvik er.
+--@ 6.702 6.7021 | P | Den samla vekta på alle mål er éin. Dette krev inga semje om kor stort eit einaste avvik er.
 theorem conserved :
     (∀ b k, 0 ≤ weight s p b k) ∧ (∑ b, ∑ k, weight s p b k) = 1 := by
   classical
@@ -109,7 +109,7 @@ theorem conserved :
       _ = 1 := by simp only [← mul_sum,(row s p _).2,mul_one,s.norm]
 
 omit [DecidableEq I] in
---@ 6.702 6.7042 6.70421 | P | Når bileta av kvart mål er sams, går bidraga frå gjevarane opp i éin koeffisient per mål. Denne føresetnaden trengst fyrst når sjølve vurderinga skal reknast ut frå dei samla vektene.
+--@ 6.7021 6.7042 6.70421 | P | Når bileta av kvart mål er sams, går bidraga frå gjevarane opp i éin koeffisient per mål. Denne føresetnaden trengst fyrst når sjølve vurderinga skal reknast ut frå dei samla vektene.
 theorem common (u : I → K → ℝ) :
     (∑ a, s.w a * judge s p (fun _ => u) a) = ∑ b, ∑ k, weight s p b k * u b k := by
   classical
@@ -118,7 +118,7 @@ theorem common (u : I → K → ℝ) :
   exact Finset.sum_congr rfl fun b _ => sum_comm
 
 omit [DecidableEq I] in
---@ 6.7 6.702 6.703 | P | Utan eigen innverknad får eit mål positiv vekt nett når minst éin annan med positiv innverknad legg positiv vekt på akkurat dette målet.
+--@ 6.7 6.7021 6.703 | P | Utan eigen innverknad får eit mål positiv vekt nett når minst éin annan med positiv innverknad legg positiv vekt på akkurat dette målet.
 theorem voice {b : I} (z : s.w b = 0) (k : K) :
     0 < weight s p b k ↔ ∃ a : I, a ≠ b ∧ 0 < s.w a ∧ 0 < p.c a b k := by
   classical
@@ -153,7 +153,7 @@ theorem same_choices {X : Type} [Fintype X] (q : Plan I K)
   rw [f]
 
 omit [DecidableEq I] in
---@ 6.61011 | P | Utan omsorgsvekter summerer bidraga til eit omsyn seg til summen av produkta av innverknad og eiga vekt på omsynet. Til saman får omsyna éi eining.
+--@ 6.60121 | P | Utan omsorgsvekter summerer bidraga til eit omsyn seg til summen av produkta av innverknad og eiga vekt på omsynet. Til saman får omsyna éi eining.
 theorem basic (h : ∀ i, p.γ i = 0) :
     (∀ k, (∑ i, weight s p i k) = ∑ i, s.w i * s.own i k) ∧
     (∑ k, ∑ i, s.w i * s.own i k) = 1 := by

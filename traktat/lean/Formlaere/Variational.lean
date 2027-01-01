@@ -25,7 +25,7 @@ theorem log_cost {q p : ℝ} (hq : 0 ≤ q) (hp : 0 < p) (e : q ≠ p) :
   rw [log_div h.ne' hp.ne']
   linarith
 
---@ 5.1104 5.11041 6.6011 | P | Kvar annan normert konkurrent har positivt KL-avvik frå ei positiv fordeling. Konkurrenten kan setje sannsynet for nokre former til null.
+--@ 5.1143 5.11431 6.6011 | P | Kvar annan normert konkurrent har positivt KL-avvik frå ei positiv fordeling. Konkurrenten kan setje sannsynet for nokre former til null.
 theorem strict {q p : X → ℝ} (hq : ∀ i, 0 ≤ q i) (hp : ∀ i, 0 < p i)
     (oneq : ∑ i, q i = 1) (onep : ∑ i, p i = 1) (ne : q ≠ p) : 0 < KL q p := by
   have zero : ∑ i, (q i - p i) = 0 := by

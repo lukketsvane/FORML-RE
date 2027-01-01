@@ -59,6 +59,7 @@ import Formlaere.Knowledge
 import Formlaere.Landscape
 import Formlaere.Laplace
 import Formlaere.Ledger
+import Formlaere.Luce
 import Formlaere.Markov
 import Formlaere.Marks
 import Formlaere.Maximum

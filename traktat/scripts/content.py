@@ -242,6 +242,10 @@ def load_document(root: Path) -> dict:
         document["traktatform"] = True
     if "apparatusPropositions" in edition:
         document["apparatusPropositions"] = deepcopy(edition["apparatusPropositions"])
+    if edition.get("backCover"):
+        document["backCover"] = edition["backCover"]
+        if edition["backCover"] not in {prop["n"] for prop in proposition_partition(document)[0]}:
+            raise ValueError("The back cover needs a printed proposition: " + edition["backCover"])
     proposition_partition(document)
     # Placement markers are only used for section notes. Proposition notes
     # already have a stable target and must not acquire duplicate placements.

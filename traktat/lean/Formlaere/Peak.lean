@@ -1,7 +1,7 @@
 import Formlaere.Bell
 import Formlaere.Coordinates
 
-/-! Eit sett av tilstrekkelege vilkår for 6.672. Med ei fast matrise
+/-! Eit sett av tilstrekkelege vilkår for 3.1212. Med ei fast matrise
 for krumminga kan me gjere eit lokalt koordinatskifte. Langt frå
 minimumet brukar me ei eiga nedre grense for auken i vurderinga. -/
 set_option autoImplicit false
@@ -61,7 +61,7 @@ theorem weight_cont (β : ℝ) : Continuous (weight q β) :=
 theorem local_cont (β : ℝ) : Continuous (localWeight q β) :=
   (weight_cont q β).comp (step_cont q.x q.B (stepSize β))
 
---@ 3.1213 | M | Etter skalering med den omvende kvadratrota av styrken går auken i vurdering gonga med styrken mot halvparten av summen av kvadrata i dei nye koordinatane.
+--@ 3.1212 | M | Etter skalering med den omvende kvadratrota av styrken går auken i vurdering gonga med styrken mot halvparten av summen av kvadrata i dei nye koordinatane.
 theorem tangent (z : I → ℝ) :
     Tendsto (fun β => β * (q.Φ (step q.x q.B (stepSize β) z) - q.Φ q.x))
       atTop (𝓝 (square z / 2)) := by
@@ -71,7 +71,7 @@ theorem tangent (z : I → ℝ) :
   filter_upwards [eventually_gt_atTop (0:ℝ)] with β hb
   simp only [Function.comp_apply,step,scale_eq hb,div_inv_eq_mul,mul_comm]
 
---@ 3.1213 | M | Den skalerte vekta går punktvis mot ei sams konstant gonger den kvadratiske tettleiken utan normering.
+--@ 3.1212 | M | Den skalerte vekta går punktvis mot ei sams konstant gonger den kvadratiske tettleiken utan normering.
 theorem limit (z : I → ℝ) :
     Tendsto (fun β => localWeight q β z) atTop (𝓝 (q.μ q.x * shape (1/2) z)) := by
   have s : Tendsto stepSize atTop (𝓝 0) := small.mono_right nhdsWithin_le_nhds
@@ -82,7 +82,7 @@ theorem limit (z : I → ℝ) :
   rw [show -(square z / 2) = -(1/2) * square z by ring] at h
   simpa only [localWeight,weight,shape,Function.comp_apply,neg_mul] using h
 
---@ 3.1213 | M | Den globale nedre grensa for vurderinga gjev ei felles øvre grense for vekta også langt frå minimumet. Ho gjeld ved kvar positiv styrke.
+--@ 3.1212 | M | Den globale nedre grensa for vurderinga gjev ei felles øvre grense for vekta også langt frå minimumet. Ho gjeld ved kvar positiv styrke.
 theorem envelope {β : ℝ} (hb : 0 < β) (z : I → ℝ) :
     0 ≤ localWeight q β z ∧ localWeight q β z ≤ q.cap * shape q.c z := by
   have h := mul_le_mul_of_nonneg_left (q.floor (stepSize β • (q.B *ᵥ z))) hb.le

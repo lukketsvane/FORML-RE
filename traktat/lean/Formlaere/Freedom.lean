@@ -11,14 +11,14 @@ variable {I : Type} {S : Set (Set I)} {f g : Set I → Prop} {s : Set I} {i : I}
 def undecidedAt (S : Set (Set I)) (f : Set I → Prop) (s : Set I) :=
   openTo S f s ∧ ¬ enough S f s
 
---@ 5.11523 | P | Eit svar står ope nett når det finst to fullstendige utfyllingar av dei kjende svara, ei med ja og ei med nei i det aktuelle tilfellet.
+--@ 5.11514 | P | Eit svar står ope nett når det finst to fullstendige utfyllingar av dei kjende svara, ei med ja og ei med nei i det aktuelle tilfellet.
 theorem gap_iff (hf : Monotone f) :
     undecidedAt S f s ↔ (∃ h, agrees S f h ∧ h s) ∧ (∃ k, agrees S f k ∧ ¬ k s) := by
   refine ⟨fun h => ⟨⟨_,agree_high hf S,h.1⟩,⟨_,agree_low hf S,h.2⟩⟩,?_⟩
   rintro ⟨⟨_,u,y⟩,⟨_,v,n⟩⟩
   exact ⟨(bounds u).2 _ y,fun h => n ((bounds v).1 _ h)⟩
 
---@ 5.11523 | P | På dei uavgjorde utvala kan me bruke ein vilkårleg regel så lenge eit ja framleis gjeld når fleire vegar opnar seg. Dei kjende svara gjev ingen andre band.
+--@ 5.11514 | P | På dei uavgjorde utvala kan me bruke ein vilkårleg regel så lenge eit ja framleis gjeld når fleire vegar opnar seg. Dei kjende svara gjev ingen andre band.
 theorem fill (hf : Monotone f)
     (compatible : ∀ a b, undecidedAt S f a → undecidedAt S f b → a ⊆ b → g a → g b) :
     ∃ h, agrees S f h ∧ ∀ a, undecidedAt S f a → (h a ↔ g a) := by
@@ -53,13 +53,13 @@ theorem show_change (hf : Monotone f) (i : I) (S : Set (Set I)) :
 theorem singleton_swing : swing f {i} ↔ matters f i := by
   simp only [swing,matters,union_singleton]
 
---@ 5.11524 5.11525 | P | For éin namngjeven veg er to svar alltid nok når dei kjende svara i det heile viser at han kan gjere utslaget.
+--@ 5.11515 5.11516 | P | For éin namngjeven veg er to svar alltid nok når dei kjende svara i det heile viser at han kan gjere utslaget.
 theorem two_answers : (∀ g, agrees S f g → matters g i) ↔
     ∃ t ∈ S, ∃ s ∈ S, f t ∧ ¬ f s ∧ t ⊆ insert i s := by
   simpa only [singleton_swing,pair,union_singleton] using
     (certificate (B := {i}) (S := S) (f := f))
 
---@ 5.11525 | P | Dei kjende svara viser at ein veg aldri kan gjere utslaget, nett når dei avgjer svaret for kvart utval og vegen ikkje gjer utslaget der. Eit svar treng ikkje vere prøvd, det er nok at det følgjer av dei prøvene som alt er gjorde.
+--@ 5.11516 | P | Dei kjende svara viser at ein veg aldri kan gjere utslaget, nett når dei avgjer svaret for kvart utval og vegen ikkje gjer utslaget der. Eit svar treng ikkje vere prøvd, det er nok at det følgjer av dei prøvene som alt er gjorde.
 theorem all_answers (hf : Monotone f) :
     (∀ g, agrees S f g → ¬ matters g i) ↔
       (∀ a, ¬ undecidedAt S f a) ∧ ¬ matters f i := by
@@ -82,7 +82,7 @@ theorem tested_positive [Finite I] :
     obtain ⟨t,ht,sub⟩ := core ha
     exact ⟨t,h t ht,ht.1,sub⟩
 
---@ 5.11523 5.11525 | P | For endeleg mange vegar er alle svara avgjorde nett når me har prøvd kvar minste gruppe som held, og kvar minste gruppe av bortfall som bryt haldet.
+--@ 5.11514 5.11516 | P | For endeleg mange vegar er alle svara avgjorde nett når me har prøvd kvar minste gruppe som held, og kvar minste gruppe av bortfall som bryt haldet.
 theorem enough_tests (hf : Monotone f) [Finite I] :
     determined S f ↔
     (∀ a, exactSet f a → a ∈ S) ∧ (∀ b, exactSet (cut f) b → bᶜ ∈ S) := by

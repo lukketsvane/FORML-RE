@@ -45,7 +45,7 @@ theorem subtract (hp : 0 < β) (i j : I) :
   field_simp
   ring
 
---@ 3.1213 | M | Etter sentrering om det faktiske middelet, og med endelege moment, er kovariansen i dei nye koordinatane den gamle gonga med styrken.
+--@ 3.1212 | M | Etter sentrering om det faktiske middelet, og med endelege moment, er kovariansen i dei nye koordinatane den gamle gonga med styrken.
 theorem scaled (hp : 0 < β) (i j : I) :
     β * covariance q β i j =
       localMean q β (fun z => actual q i z * actual q j z) -
@@ -56,7 +56,7 @@ theorem scaled (hp : 0 < β) (i j : I) :
     ring
   rw [e,← mul_sub, mul_inv_cancel_left₀ hp.ne']
 
---@ 3.1213 | M | Under dei presise vilkåra i Peak går styrken gonga med kvar kovarians mot det tilsvarande elementet i den inverse krummingsmatrisa, i kvar endeleg dimensjon.
+--@ 3.1212 | M | Under dei presise vilkåra i Peak går styrken gonga med kvar kovarians mot det tilsvarande elementet i den inverse krummingsmatrisa, i kvar endeleg dimensjon.
 theorem limiting_covariance (i j : I) :
     Tendsto (fun β => β * covariance q β i j) atTop (𝓝 (q.H⁻¹ i j)) := by
   have h := (normalized q (transformed q.B i j) ((ac q i).mul (ac q j))).sub

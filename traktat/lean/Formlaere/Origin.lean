@@ -25,7 +25,7 @@ theorem finite_original (hp : 0 < β) (ct : Continuous f)
   have r := tr.comp_add_left (-q.x)
   simpa only [add_neg_cancel_left] using r
 
---@ 3.1213 | M | For kvar positiv styrke er det opphavlege normeringsintegralet endeleg og strengt positivt. Grunnvekta kan variere og kan vere null utanfor eit område rundt minimumet.
+--@ 3.1212 | M | For kvar positiv styrke er det opphavlege normeringsintegralet endeleg og strengt positivt. Grunnvekta kan variere og kan vere null utanfor eit område rundt minimumet.
 theorem law_exists (hp : 0 < β) :
     Integrable (weight q β) ∧ 0 < ∫ y, weight q β y := by
   have k := finite_moment q (Bell.unit I) continuous_const hp
@@ -78,7 +78,7 @@ theorem second (hp : 0 < β) (i j : I) :
   simp only [e]
   exact constantFactor q (fun z => actual q i z * actual q j z)
 
---@ 3.1213 | M | Også dei to fyrste absolutte momenta i dei opphavlege aksane, målte frå minimumet, er endelege ved kvar positiv styrke.
+--@ 3.1212 | M | Også dei to fyrste absolutte momenta i dei opphavlege aksane, målte frå minimumet, er endelege ved kvar positiv styrke.
 theorem finite_moments (hp : 0 < β) (i j : I) :
     Integrable (fun y => dev q i y * weight q β y) ∧
     Integrable (fun y => dev q i y * dev q j y * weight q β y) := by

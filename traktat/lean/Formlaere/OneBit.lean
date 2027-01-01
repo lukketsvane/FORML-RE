@@ -2,7 +2,7 @@ import Formlaere.Opening
 import Formlaere.Partition
 
 /-! Eitt krav gjeld om gongen. Berre sendaren kjenner kravet.
-Mottakaren har eitt grep. Alle tre flyttingane i 5.21012 er opne.
+Mottakaren har eitt grep. Alle tre flyttingane i 5.2113 er opne.
 -/
 set_option autoImplicit false
 noncomputable section
@@ -29,14 +29,14 @@ def move (a : ℝ) : Goal → Bool → ℝ × ℝ
 
 variable {a l w r : ℝ}
 
---@ 5.21012 6.1282 | P | Kva krav me enn spør om, er eitt ja eller nei nok. Det gjeld alle ikkje-negative toleransar og kvar flytting mot høgre.
+--@ 5.2111 6.242 | P | Kva krav me enn spør om, er eitt ja eller nei nok. Det gjeld alle ikkje-negative toleransar og kvar flytting mot høgre.
 theorem one_question (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) (hr : 0 ≤ r) (q : Goal) :
     Control (ask q) (fitsOne a l w r) := by
   refine ⟨move a q,?_⟩
   intro g
   cases g <;> cases q <;> simp [ask,move,fitsOne,ha,hl,hw,hr]
 
---@ 5.21013 5.210141 6.1282 6.1283 | P | Behovet for ei melding fell bort nett når summen av dei tre toleransane når den kravde flyttinga.
+--@ 5.2112 5.21131 6.242 6.243 | P | Behovet for ei melding fell bort nett når summen av dei tre toleransane når den kravde flyttinga.
 theorem threshold (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) (hr : 0 ≤ r) :
     Repertoire (fitsOne a l w r) Unit ↔ a ≤ l+w+r := by
   rw [silent,← tolerances ha hl hw hr]
@@ -51,7 +51,7 @@ theorem threshold (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) (hr : 0 ≤ r) :
     · exact hw'
     · exact hr'
 
---@ 5.21014 6.1282 | P | For kvart par av krav finst ei ja-eller-nei-melding som lèt paret gå i eitt og likevel løyser oppgåva for alle tre krava.
+--@ 5.2113 6.242 | P | For kvart par av krav finst ei ja-eller-nei-melding som lèt paret gå i eitt og likevel løyser oppgåva for alle tre krava.
 theorem any_pair (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) (hr : 0 ≤ r) (i j : Goal) :
     ∃ q, Control (ask q) (fitsOne a l w r) ∧ ask q i = ask q j := by
   have third : ∃ q, ask q i = ask q j := by
@@ -59,7 +59,7 @@ theorem any_pair (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) (hr : 0 ≤ r) (i 
   obtain ⟨q,h⟩ := third
   exact ⟨q,one_question ha hl hw hr q,h⟩
 
---@ 6.1282 6.1283 6.1286 | P | Det finst ei grovaste tilstrekkeleg melding for desse tre krava nett når ingen skilnad er nødvendig.
+--@ 6.242 6.243 6.246 | P | Det finst ei grovaste tilstrekkeleg melding for desse tre krava nett når ingen skilnad er nødvendig.
 theorem least_iff (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) (hr : 0 ≤ r) :
     (∃ (V : Type) (g : Goal → V), Least (fitsOne a l w r) g) ↔ a ≤ l+w+r := by
   rw [← threshold ha hl hw hr]
@@ -73,7 +73,7 @@ theorem least_iff (ha : 0 ≤ a) (hl : 0 ≤ l) (hw : 0 ≤ w) (hr : 0 ≤ r) :
   · rintro ⟨f,h⟩
     exact ⟨Unit,f,h,fun _ _ _ _ _ => Subsingleton.elim _ _⟩
 
---@ 5.210142 6.1282 6.1283 | P | Ved flytting tre og like toleransar er éi eining den nøyaktige grensa. Ved grensa er det berre eitt grep som kan ta plassen til meldinga.
+--@ 5.21132 6.242 6.243 | P | Ved flytting tre og like toleransar er éi eining den nøyaktige grensa. Ved grensa er det berre eitt grep som kan ta plassen til meldinga.
 theorem opening (e : ℝ) (he : 0 ≤ e) :
     (Repertoire (fitsOne 3 e e e) Unit ↔ 1 ≤ e) ∧
     (∀ q, Control (ask q) (fitsOne 3 e e e)) ∧

@@ -64,7 +64,7 @@ theorem total (h : Channel k) (p q : X → ℝ) :
   rw [Finset.sum_comm]
   simp_rw [← Finset.mul_sum,h.one,mul_one]
 
---@ 5.1181 6.618 6.714 | P | Ei sams, stokastisk omsetjing av to fordelingar kan aldri minske den lågaste feilsjansen ved valet mellom dei.
+--@ 5.1171 6.617 6.713 | P | Ei sams, stokastisk omsetjing av to fordelingar kan aldri minske den lågaste feilsjansen ved valet mellom dei.
 theorem garbling (h : Channel k) (p q : X → ℝ) :
     common p q ≤ common (applyK k p) (applyK k q) := by
   rw [total h p q]
@@ -72,7 +72,7 @@ theorem garbling (h : Channel k) (p q : X → ℝ) :
   intro y _
   exact le_min (pointwise h p q y) (by simpa only [min_comm] using pointwise h q p y)
 
---@ 6.618 6.64318 | P | Dersom kvar av to fordelingar er størst ein stad og ei melding kan kome frå alle tilstandane, aukar den minste feilsjansen strengt.
+--@ 6.617 6.64318 | P | Dersom kvar av to fordelingar er størst ein stad og ei melding kan kome frå alle tilstandane, aukar den minste feilsjansen strengt.
 theorem strictly (h : Channel k) {p q : X → ℝ}
     (d₁ : ∃ x, p x > q x) (d₂ : ∃ x, q x > p x) (atom : ∃ y, ∀ x, 0 < k x y) :
     common p q < common (applyK k p) (applyK k q) := by

@@ -39,7 +39,7 @@ theorem join (k : Nat) (p q s : List X) :
   | nil => rfl
   | cons x p ih => simp only [List.cons_append,entries,List.append_assoc,ih]
 
---@ 1.411 4.0031 4.00311 4.003111 4.003112 | P | To forløp som kvar for seg gjev att dei siste k formene, kan bytast om. Alle teljingar av former med dei k føregåande formene vert dei same.
+--@ 1.412 4.0031 4.00311 4.003111 4.003112 | P | To forløp som kvar for seg gjev att dei siste k formene, kan bytast om. Alle teljingar av former med dei k føregåande formene vert dei same.
 theorem swap (u v : List X) (hu : (u++s).take k = s.take k)
     (hv : (v++s).take k = s.take k) :
     (entries k (u++v) s).Perm (entries k (v++u) s) := by
@@ -52,7 +52,7 @@ def history (p : List X) (a b : X) := (p ++ [a]) ++ ((p ++ [b]) ++ p)
 theorem block (p t : List X) (a : X) : ((p++[a])++t).take p.length = p := by
   rw [List.append_assoc,List.take_left]
 
---@ 1.411 4.0031 4.00311 4.003111 4.003112 4.5 | D | Same slutt og same tal av kvar registrering, men i ulik rekkjefølgje. Kvar endeleg felles blokk kan brukast. Han kan vere så lang ein vil.
+--@ 1.412 4.0031 4.00311 4.003111 4.003112 4.5 | D | Same slutt og same tal av kvar registrering, men i ulik rekkjefølgje. Kvar endeleg felles blokk kan brukast. Han kan vere så lang ein vil.
 theorem loops (p : List X) (a b : X) :
     (record p.length (history p a b)).Perm (record p.length (history p b a)) := by
   have h := swap (s := p) (k := p.length) (p++[a]) (p++[b])
@@ -80,7 +80,7 @@ theorem edge :
     ([0,2,0,1,0] : List Nat)[1]? ≠ [0,1,0,2,0][1]? := by
   exact ⟨loops [0] 2 1,rfl,by decide⟩
 
---@ 1.411 4.0031 4.00311 4.003111 4.003112 4.5 4.52 4.521 | D | For kvar vald lengd finst det to ulike historier som har lik byrjing og slutt og like mange av kvar blokk opp til og med lengda pluss éin. Ei endå eldre hending skil dei.
+--@ 1.412 4.0031 4.00311 4.003111 4.003112 4.5 4.52 4.521 | D | For kvar vald lengd finst det to ulike historier som har lik byrjing og slutt og like mange av kvar blokk opp til og med lengda pluss éin. Ei endå eldre hending skil dei.
 theorem any_length (n : Nat) :
     ∃ h g : List Nat, h ≠ g ∧ h.take n = g.take n ∧
       h.reverse.take n = g.reverse.take n ∧

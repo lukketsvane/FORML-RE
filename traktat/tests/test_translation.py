@@ -47,6 +47,7 @@ def small_book(root):
         "vercel.json": {},
         "engelsk/apparat.json": {
             "sources": {"7": "A trial source. Accessed 1 May."}, "figures": {"diagram.svg": {"kant": "edge"}},
+            "alts": {"diagram.svg": "A drawing."},
             "notes": {"prop-1": "The width is free (1.1)."}, "labels": {"vilkår": "conditions", "Geometri": "Geometry"},
             "glossary": {"kant": {"term": "Edge", "definition": "Where the surface ends.", "connection": "The edge has one side."}}},
     }
@@ -133,7 +134,8 @@ class Parity(unittest.TestCase):
                               ("glossary", lambda table: table["glossary"].clear()),
                               ("kant: fields", lambda table: table["glossary"]["kant"].pop("connection")),
                               ("labels", lambda table: table["labels"].pop("Geometri")),
-                              ("captions", lambda table: table.update(captions={"diagram.svg": "Left over."}))):
+                              ("captions", lambda table: table.update(captions={"diagram.svg": "Left over."})),
+                              ("alts", lambda table: table["alts"].clear())):
             table = json.loads(original)
             damage(table)
             path.write_text(json.dumps(table), encoding="utf-8")
@@ -167,9 +169,14 @@ class Parity(unittest.TestCase):
     def test_the_reader_offers_the_english_book_only_where_there_is_one(self):
         template = (ROOT / "nettstad/reader.html").read_text(encoding="utf-8")
         with patch.object(build, "ROOT", self.root):
-            self.assertIn('href="/traktat/formlaere-en-samla.pdf"', build.page(template, self.doc))
+            norwegian, english = (build.page(template, book) for book in (self.doc, dict(self.doc, language="en")))
+            for book, words in ((norwegian, ('lang="nn"', 'href="/en/" hreflang="en"', "/traktat/formlaere-samla.pdf", ">Merknader<")),
+                                (english, ('lang="en"', 'href="/" hreflang="nn"', "/traktat/formlaere-en-samla.pdf", ">Notes<", "iverfinne.no/en/"))):
+                for word in words:
+                    self.assertIn(word, book)
+            self.assertNotRegex(english.split("<body>")[1].replace("Norsk", ""), "[æøå](?!re)|Proposisjon|traktaten")
             shutil.rmtree(self.root / "engelsk")
-            self.assertNotIn("formlaere-en", build.page(template, self.doc))
+            self.assertNotIn("/en/", build.page(template, self.doc))
 
     def test_a_figure_has_english_words_for_every_label_and_no_others(self):
         self.assertIn(">edge<", translate_figure(DRAWING, {"kant": "edge"}, "x"))
@@ -220,9 +227,12 @@ class CompiledTranslation(unittest.TestCase):
         self.assertNotIn("/GoToR", {a.get_object()["/A"]["/S"] for p in joined.pages for a in p.get("/Annots", [])})
         self.assertGreaterEqual(joined.get_destination_page_number(joined.named_destinations["referanse-7"]), offset)
 
-    def test_the_two_subtitles_stand_on_a_line_each(self):
-        cover = self.read("formlaere-parallell")[0].pages[0].extract_text()
-        self.assertLessEqual({"Ei prøve", "A trial"}, {line.strip() for line in cover.splitlines()})
+    def test_each_language_has_a_title_page_on_its_own_side(self):
+        pages = self.read("formlaere-parallell")[0].pages
+        for page, own, other in ((1, "Ei prøve", "A trial"), (2, "A trial", "Ei prøve")):
+            lines = {line.strip() for line in pages[page].extract_text().splitlines()}
+            self.assertIn(own, lines)
+            self.assertNotIn(other, lines)
 
     def test_each_address_stands_on_facing_pages_at_the_same_height(self):
         book, text = self.read("formlaere-parallell")

@@ -44,7 +44,7 @@ theorem both_corners {u v : E} (hn : u ≠ 0) (he : ‖u‖ = ‖v‖) (h : ⟪u
   simp only [angle,inner_neg_neg,norm_neg] at *
   exact ⟨r,p,q,r,p,q⟩
 
---@ 3.1212 | M | Går rørsla alltid brattast ned, er retninga den normerte negative gradienten. Satsen føreset at lengder kan målast i rommet, og det seier ikkje høgdene.
+--@ 3.1213 | M | Går rørsla alltid brattast ned, er retninga den normerte negative gradienten. Satsen føreset at lengder kan målast i rommet, og det seier ikkje høgdene.
 theorem steepest [CompleteSpace E] {f : E → ℝ} {g x : E} (h : HasGradientAt f g x)
     (hg : g ≠ 0) :
     let down := ‖g‖⁻¹ • (-g)

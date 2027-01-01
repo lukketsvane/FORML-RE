@@ -35,7 +35,7 @@ theorem agree_low (hf : Monotone f) (S : Set (Set I)) : agrees S f (enough S f) 
 theorem agree_high (hf : Monotone f) (S : Set (Set I)) : agrees S f (openTo S f) :=
   ⟨upper_mono S f, fun _ a => ⟨fun h => h _ a Subset.rfl,fun h _ _ k => hf k h⟩⟩
 
---@ 5.11521 5.11523 | P | Eit halde tilfelle avgjer alle med fleire høve. Ei svikt avgjer alle med færre. Kvar regel som respekterer utviding og stemmer med dei kjende svara, ligg mellom desse to grensene.
+--@ 5.11512 5.11514 | P | Eit halde tilfelle avgjer alle med fleire høve. Ei svikt avgjer alle med færre. Kvar regel som respekterer utviding og stemmer med dei kjende svara, ligg mellom desse to grensene.
 theorem bounds (h : agrees S f g) : enough S f ≤ g ∧ g ≤ openTo S f := by
   constructor
   · rintro _ ⟨t,known,w,y⟩
@@ -69,7 +69,7 @@ theorem freely (S : Set (Set I)) (f : Set I → Prop) (B : Set I) :
   · rintro ⟨s,no,t,a,b,c⟩
     exact no ⟨t,a,b,by simpa only [union_assoc,union_self] using c⟩
 
---@ 5.11524 | P | Alle forklaringar av dei kjende svara krev at gruppa kan gjere utslaget nett når to av prøvene viser det. Utanfor gruppa kan den vellukka prøva ha færre vegar opne enn den mislukka.
+--@ 5.11515 | P | Alle forklaringar av dei kjende svara krev at gruppa kan gjere utslaget nett når to av prøvene viser det. Utanfor gruppa kan den vellukka prøva ha færre vegar opne enn den mislukka.
 theorem certificate :
     (∀ g, agrees S f g → swing g B) ↔ pair S f B := by
   constructor
@@ -98,7 +98,7 @@ theorem mixed (hf : Monotone f) (S : Set (Set I)) (i : I) : agrees S f (vary S f
     rw [vary,(agree_low hf S).2 s known,(agree_high hf S).2 s known]
     exact ⟨fun h => h.elim id And.right, Or.inl⟩
 
---@ 5.11525 | P | Står svaret ope for eitt utval, kan me peike på ein vilkårleg veg. Det finst ei forklaring som stemmer med alle svara og der nett denne vegen kan gjere utslaget.
+--@ 5.11516 | P | Står svaret ope for eitt utval, kan me peike på ein vilkårleg veg. Det finst ei forklaring som stemmer med alle svara og der nett denne vegen kan gjere utslaget.
 theorem undecided (hf : Monotone f) (h : ¬ determined S f) (i : I) :
     ∃ g, agrees S f g ∧ matters g i := by
   have gap : ∃ s, openTo S f s ∧ ¬ enough S f s := by
@@ -122,7 +122,7 @@ theorem in_group (hf : Monotone f) (a : matters f i) (hi : i ∈ B) : swing f B 
   obtain ⟨s,no,yes⟩ := a
   exact ⟨s,no,hf (insert_subset (Or.inr hi) subset_union_left) yes⟩
 
---@ 5.11525 | P | Kan me slutte at ei ikkje-tom gruppe aldri kan gjere utslaget, er svaret for kvart utval av vegar avgjort. Dette gjeld også når me berre spør om éin veg.
+--@ 5.11516 | P | Kan me slutte at ei ikkje-tom gruppe aldri kan gjere utslaget, er svaret for kvart utval av vegar avgjort. Dette gjeld også når me berre spør om éin veg.
 theorem silence (hf : Monotone f) (ne : B.Nonempty) :
     (∀ g, agrees S f g → ¬ swing g B) ↔ determined S f ∧ ¬ swing f B := by
   refine ⟨fun no => ⟨?_,no f ⟨hf,fun _ _ => Iff.rfl⟩⟩,?_⟩

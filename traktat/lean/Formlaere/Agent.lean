@@ -19,7 +19,7 @@ def Single (available : P → Prop) (meets : P → K → D → T → Prop) (k : 
 variable {available : P → Prop} {meets : P → K → D → T → Prop}
   {needs : K → Prop} {disturb : D → Prop} {times : T → Prop}
 
---@ 5.21 5.2101 | P | Kvar del av ei samling ein politikk held, kan haldast av den same politikken, også under færre forstyrringar og i kortare tid.
+--@ 5.21 5.211 | P | Kvar del av ei samling ein politikk held, kan haldast av den same politikken, også under færre forstyrringar og i kortare tid.
 theorem restrict (h : Works available meets needs disturb times)
     {ks : K → Prop} {ds : D → Prop} {ts : T → Prop}
     (hk : ∀ k, ks k → needs k) (hd : ∀ d, ds d → disturb d) (ht : ∀ t, ts t → times t) :
@@ -33,7 +33,7 @@ theorem each (h : Works available meets needs disturb times) (k : K) (hk : needs
   obtain ⟨p,hp,w⟩ := h
   exact ⟨p,hp,w k hk⟩
 
---@ 2.122 2.1222 5.2101 | D | To politikkar kan halde kvart sitt omsyn utan at nokon av dei kan halde båe.
+--@ 2.122 2.1222 5.211 | D | To politikkar kan halde kvart sitt omsyn utan at nokon av dei kan halde båe.
 theorem individual_not_joint :
     ∃ r : Bool → Bool → Unit → Unit → Prop,
       (∀ k, Single (fun _ => True) r k (fun _ => True) (fun _ => True)) ∧
@@ -63,7 +63,7 @@ theorem missed (h : ¬ Works available meets needs disturb times) (p : P) (hp : 
 def Control (seen : D → O) (ok : D → A → Prop) :=
   ∃ policy : O → A, ∀ d, ok d (policy (seen d))
 
---@ 1.3221 5.21 5.21021 | P | I ei avgjerd finst ein politikk nett når kvar samling av forstyrringar som ser like ut, har minst eitt sams brukande svar.
+--@ 1.322 5.21 5.2121 | P | I ei avgjerd finst ein politikk nett når kvar samling av forstyrringar som ser like ut, har minst eitt sams brukande svar.
 theorem common_action (seen : D → O) (ok : D → A → Prop) :
     Control seen ok ↔ ∀ o, ∃ a, ∀ d, seen d = o → ok d a := by
   constructor
@@ -72,21 +72,21 @@ theorem common_action (seen : D → O) (ok : D → A → Prop) :
   · intro h
     exact ⟨fun o => (h o).choose, fun d => (h (seen d)).choose_spec d rfl⟩
 
---@ 5.21 5.2102 | P | Eit skilje er naudsynt når to forstyrringar krev uforeinlege svar og politikken må verke ved båe.
+--@ 5.21 5.212 | P | Eit skilje er naudsynt når to forstyrringar krev uforeinlege svar og politikken må verke ved båe.
 theorem need_signal {seen : D → O} {ok : D → A → Prop} {x y : D}
     (control : Control seen ok) (incompat : ∀ a, ok x a → ¬ ok y a) : seen x ≠ seen y := by
   rintro eq
   obtain ⟨a,h⟩ := (common_action _ _).1 control (seen y)
   exact incompat a (h x eq) (h y rfl)
 
---@ 5.21 5.2102 | D | For kvar forstyrring kan det finnast ei berging sjølv om ingen politikk på dei tilgjengelege signala bergar alle.
+--@ 5.21 5.212 | D | For kvar forstyrring kan det finnast ei berging sjølv om ingen politikk på dei tilgjengelege signala bergar alle.
 theorem each_disturbance :
     (∀ d : Bool, ∃ a : Bool, a = d) ∧ ¬ Control (fun _ : Bool => ()) (fun d a => a = d) := by
   refine ⟨fun d => ⟨d,rfl⟩, ?_⟩
   rintro ⟨p,h⟩
   exact Bool.false_ne_true ((h false).symm.trans (h true))
 
---@ 5.21012 | D | Sjølv om kvart par av tre krav har eit svar, kan det mangle eit svar på alle tre.
+--@ 5.2111 | D | Sjølv om kvart par av tre krav har eit svar, kan det mangle eit svar på alle tre.
 theorem all_pairs :
     ∃ r : Fin 3 → Fin 3 → Prop,
       (∀ i j, ∃ a, r i a ∧ r j a) ∧ ¬ ∃ a, ∀ i, r i a := by
@@ -100,7 +100,7 @@ theorem all_pairs :
   · rintro ⟨a,h⟩
     exact h a rfl
 
---@ 5.1132 | D | Ein kan halde noko med eit sams svar utan å kunne føreseie forstyrringa. Ein kan òg kjenne henne fullt ut og mangle ei verkande handling.
+--@ 5.1142 | D | Ein kan halde noko med eit sams svar utan å kunne føreseie forstyrringa. Ein kan òg kjenne henne fullt ut og mangle ei verkande handling.
 theorem predict_and_hold :
     (Control (fun _ : Bool => ()) (fun _ a => a = true) ∧
       ¬ Control (fun _ : Bool => ()) (fun d a => a = d)) ∧
@@ -111,13 +111,13 @@ theorem predict_and_hold :
   rintro ⟨p,h⟩
   exact (Ne.symm Bool.false_ne_true) (h true)
 
---@ 5.1132 | D | Ein fast politikk på eitt bit kan halde ved lag eit mål i alle endelege tidsrom. Det same minnet kan gje ein annan politikk som sviktar med ein gong.
+--@ 5.1142 | D | Ein fast politikk på eitt bit kan halde ved lag eit mål i alle endelege tidsrom. Det same minnet kan gje ein annan politikk som sviktar med ein gong.
 theorem one_bit :
     ∃ p q : Bool → Bool, (∀ d : Nat → Bool, ∀ t, p (d t) = d t) ∧
       ∃ d : Nat → Bool, q (d 0) ≠ d 0 :=
   ⟨id,fun _ => false, fun _ _ => rfl, fun _ => true, Bool.false_ne_true⟩
 
---@ 5.112 5.152 | D | To reglar gjev same rørsle når signalet svarar til tilstanden. Endrar ein signalet åleine, vert svara ulike.
+--@ 5.113 5.152 | D | To reglar gjev same rørsle når signalet svarar til tilstanden. Endrar ein signalet åleine, vert svara ulike.
 theorem feedback_test :
     ∃ controller linkage : Bool → Bool → Bool,
       (∀ x, controller x x = linkage x x) ∧
@@ -126,7 +126,7 @@ theorem feedback_test :
       (∀ x r q, linkage x r = linkage x q) :=
   ⟨fun _ r => r, fun x _ => x, fun _ => rfl, fun _ _ h => h, fun _ _ _ => rfl, fun _ _ _ => rfl⟩
 
---@ 5.142 5.143 | D | Eit stille signal er foreinleg både med oppfylt mål og med broten måling.
+--@ 5.141 5.142 | D | Eit stille signal er foreinleg både med oppfylt mål og med broten måling.
 theorem quiet :
     ∃ signal : Bool → Bool → Bool, signal false true = signal true false ∧
       signal true true ≠ signal false true :=

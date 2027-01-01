@@ -8,7 +8,7 @@
 \hypersetup{pdfpagelayout=TwoPageRight}
 \setlength{\partopsep}{0pt}
 \newenvironment{facingpages}{\clearpage\begin{paracol}[1]*{2}}{\end{paracol}\clearpage}
-\newcommand{\facingbreak}{\clearpage}
+\newcommand{\facingbreak}{\ifdim\pagetotal>1pt\clearpage\fi}
 \newcommand{\facingwide}[1]{\begin{widebody}#1\end{widebody}}
 \newlength{\leftheight}
 % A long proposition may be divided in a single book, but not across facing pages.

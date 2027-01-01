@@ -152,12 +152,12 @@ theorem two_questions :
     C asked good ∧ Yes asked (fun _ => True) ∧ No asked (fun _ => False) :=
   ⟨three_views.2.2.2.1, ⟨trivial, fun _ _ => trivial⟩, trivial, fun _ _ h => h⟩
 
---@ 1.52 1.55 | P | Ei slutning som gjeld alle attståande utfyllingar, kan avgjere eit nytt spørsmål utan ny realisering.
+--@ 1.52 1.54 | P | Ei slutning som gjeld alle attståande utfyllingar, kan avgjere eit nytt spørsmål utan ny realisering.
 theorem deduce {v : View W w} {f g : W → Prop} (hf : Yes v f)
     (imp : ∀ u, v.live u → f u → g u) : Yes v g :=
   ⟨hf.1, fun u hu => imp u hu (hf.2 u hu)⟩
 
---@ 1.55 | P | Så lenge spørsmålet står fast og ingen ny utfylling kjem til, går eit avgjort spørsmål ikkje attende til C.
+--@ 1.54 | P | Så lenge spørsmålet står fast og ingen ny utfylling kjem til, går eit avgjort spørsmål ikkje attende til C.
 theorem refine_known {v v' : View W w} (awake : v'.aware)
     (sub : ∀ u, v'.live u → v.live u) {g : W → Prop} (h : K v g) : ¬ C v' g := by
   intro c

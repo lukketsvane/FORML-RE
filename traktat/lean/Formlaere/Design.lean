@@ -75,7 +75,7 @@ def bell (line : Bool) : Option Bool → Bool
   | none => false
   | some bad => line && bad
 
---@ 5.142 5.143 7.201 | D | Eit oppfylt krav, eit brot på sambandet og fråvær av den som skulle ha svart, kan alle gje same stille signal. Eit faktisk avvik med ope samband gjev eit anna svar.
+--@ 5.141 5.142 7.201 | D | Eit oppfylt krav, eit brot på sambandet og fråvær av den som skulle ha svart, kan alle gje same stille signal. Eit faktisk avvik med ope samband gjev eit anna svar.
 theorem silence :
     bell true (some false) = bell false (some true) ∧
     bell true (some false) = bell true none ∧

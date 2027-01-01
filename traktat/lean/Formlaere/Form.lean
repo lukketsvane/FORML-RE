@@ -16,7 +16,7 @@ def Through (seen : X → Y) (response : X → Z) : Prop :=
 def SameFibre (seen : X → Y) (response : X → Z) : Prop :=
   ∀ x y, seen x = seen y → response x = response y
 
---@ 1.2122 1.3221 7.32 | M | Eit eintydig svar kan lesast av målet nett når det er likt på kvar fiber. Det er føresett eit mogleg svar også utanfor biletet.
+--@ 1.2122 1.322 7.153 | M | Eit eintydig svar kan lesast av målet nett når det er likt på kvar fiber. Det er føresett eit mogleg svar også utanfor biletet.
 theorem through_iff [Nonempty Z] (seen : X → Y) (response : X → Z) :
     Through seen response ↔ SameFibre seen response := by
   classical
@@ -39,7 +39,7 @@ theorem no_reader {seen : X → Y} {response : X → Z} {x y : X}
   apply hr
   rw [← h x, ← h y, hs]
 
---@ 1.22311 1.3221 | M | Ei finare måling kan gjere alle dei skilja den grovare gjer. Her tyder finare at den grove målinga kan reknast ut frå den fine.
+--@ 1.22311 1.322 | M | Ei finare måling kan gjere alle dei skilja den grovare gjer. Her tyder finare at den grove målinga kan reknast ut frå den fine.
 theorem refine {fine : X → Y} {coarse : X → Z} {question : X → I}
     (forget : Through fine coarse) (answer : Through coarse question) :
     Through fine question := by
@@ -116,7 +116,7 @@ theorem fourth_corner :
   ⟨fun _ _ => True, fun b p => b = false ∨ p = false,
     fun _ _ h => ⟨trivial, h⟩, trivial, by simp⟩
 
---@ 2.0011 3.003 | D | Ei fullstendig liste over mønstera som verkar no, kan passe både med og utan eit ubrukt høve.
+--@ 2.0012 3.003 | D | Ei fullstendig liste over mønstera som verkar no, kan passe både med og utan eit ubrukt høve.
 theorem unused_is_undecided :
     ∃ active R S : Bool → Prop,
       (∀ p, active p → R p ∧ S p) ∧ active false ∧ ¬ active true ∧ R true ∧ ¬ S true :=

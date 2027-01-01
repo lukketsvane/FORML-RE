@@ -40,7 +40,7 @@ theorem subtract (z z' : I → ℝ) (i : I) :
     send m (fun j => z j - z' j) i = send m z i - send m z' i := by
   simp only [send,mul_sub,Finset.sum_sub_distrib]
 
---@ 6.7311 6.741 6.742 | P | I eit endeleg nett der alle når eit eige omsyn, kan ein funksjon som ingen stad er større enn det han får att gjennom overføring, ikkje ha positivt maksimum.
+--@ 6.73111 6.741 6.742 | P | I eit endeleg nett der alle når eit eige omsyn, kan ein funksjon som ingen stad er større enn det han får att gjennom overføring, ikkje ha positivt maksimum.
 theorem maximum {z : I → ℝ} (upper : ∀ i, z i ≤ send m z i) (x : I) : z x ≤ 0 := by
   by_contra neg
   have h := not_le.mp neg
@@ -66,7 +66,7 @@ theorem maximum {z : I → ℝ} (upper : ∀ i, z i ≤ send m z i) (x : I) : z 
   rw [constant] at back
   nlinarith [upper k,mul_pos leave pos]
 
---@ 6.7311 6.742 | P | Ei høgare vurdering av kvart eige omsyn kan ikkje gje ei lågare samla vurdering nokon stad når vektene er uendra.
+--@ 6.73111 6.742 | P | Ei høgare vurdering av kvart eige omsyn kan ikkje gje ei lågare samla vurdering nokon stad når vektene er uendra.
 theorem compare {a b x y : I → ℝ} (h : ∀ i, a i ≤ b i)
     (fx : Solves m a x) (fy : Solves m b y) (i : I) : x i ≤ y i := by
   apply sub_nonpos.mp
@@ -76,7 +76,7 @@ theorem compare {a b x y : I → ℝ} (h : ∀ i, a i ≤ b i)
   change x j - y j ≤ send m x j - send m y j
   linarith only [fx j,fy j,mul_le_mul_of_nonneg_left (h j) (m.hs j)]
 
---@ 6.7311 6.7321 6.742 | P | Under vegvilkåret har likninga høgst éi løysing. Full gjensidig overføring utan eige omsyn oppfyller ikkje vegvilkåret.
+--@ 6.73 6.73111 6.742 | P | Under vegvilkåret har likninga høgst éi løysing. Full gjensidig overføring utan eige omsyn oppfyller ikkje vegvilkåret.
 theorem unique {a x y : I → ℝ} (fx : Solves m a x) (fy : Solves m a y) :
     x = y := by
   funext i
@@ -88,7 +88,7 @@ theorem constant_solves (a : ℝ) : Solves m (fun _ => a) (fun _ => a) := by
   rw [constant]
   ring
 
---@ 6.7311 6.741 6.742 | P | Alle samla vurderingar ligg mellom dei same grensene som dei eigne vurderingane.
+--@ 6.73111 6.741 6.742 | P | Alle samla vurderingar ligg mellom dei same grensene som dei eigne vurderingane.
 theorem between {a x : I → ℝ} {l u : ℝ} (fx : Solves m a x)
     (lo : ∀ i, l ≤ a i) (hi : ∀ i, a i ≤ u) (i : I) : l ≤ x i ∧ x i ≤ u :=
   ⟨compare m lo (constant_solves m l) fx i,compare m hi fx (constant_solves m u) i⟩

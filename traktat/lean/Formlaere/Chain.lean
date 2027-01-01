@@ -59,7 +59,7 @@ theorem line (n : ℕ) : Connected (@Fin.castSucc n) (@Fin.succ n) := by
 def follow (d : Fin n → ℝ) : Fin (n+1) → ℝ :=
   Fin.induction 0 (fun i a => a + d i)
 
---@ 6.616 6.6431 | P | Kva skilnader ein enn legg inn i ei open kjede, finst det ei vurdering med nett dei skilnadene.
+--@ 6.6153 6.6431 | P | Kva skilnader ein enn legg inn i ei open kjede, finst det ei vurdering med nett dei skilnadene.
 theorem realise (d : Fin n → ℝ) :
     ∃ φ : Fin (n+1) → ℝ, ∀ i : Fin n, φ i.succ - φ i.castSucc = d i := by
   refine ⟨follow d,fun i => ?_⟩
@@ -74,7 +74,7 @@ theorem free_edge (d : Fin n → ℝ) (i : Fin n) (a : ℝ) :
   obtain ⟨φ,h⟩ := realise (fun j => if j = i then a else d j)
   exact ⟨φ,by simpa using h i,fun j hj => by simpa [hj] using h j⟩
 
---@ 6.617 6.6431 | P | Skilnaden mellom endepunkta er summen langs kjeda.
+--@ 6.616 6.6431 | P | Skilnaden mellom endepunkta er summen langs kjeda.
 theorem telescope (φ : Fin (n+1) → ℝ) :
     ∑ i : Fin n, (φ i.succ - φ i.castSucc) = φ (Fin.last n) - φ 0 := by
   have eq : φ 0 + ∑ i : Fin n, φ i.succ =

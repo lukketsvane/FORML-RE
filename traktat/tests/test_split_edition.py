@@ -60,7 +60,7 @@ class CompiledSplitEdition(unittest.TestCase):
         objects = {
             "edition.json": {"schemaVersion": 1, "title": "formlære", "author": "Testforfattar",
                              "language": "nn", "traktatform": True, "requireReferencedSources": True,
-                             "apparatusPropositions": ["1.1"]},
+                             "backCover": "1.2", "apparatusPropositions": ["1.1"]},
             "kjelder.json": {"sources": [{"id": "7", "citation": "Ei prøvekjelde."}],
                              "notes": [{"id": "prove", "proposition": "1.1", "note": "Eit notat om (1.1) og (1.2).", "sources": ["7"]}]},
             "ordliste.json": {"schemaVersion": 1, "entries": []},
@@ -128,23 +128,37 @@ class CompiledSplitEdition(unittest.TestCase):
     def test_foreword_and_afterword_frame_the_theses_and_both_volumes_open_on_an_index(self):
         main, apparatus = PdfReader(self.main), PdfReader(self.apparatus)
         page = lambda r, name: r.get_destination_page_number(r.named_destinations[name])
-        self.assertEqual(page(main, "innhald"), 1)
-        self.assertEqual(page(main, "del-foreord"), 2)
+        self.assertEqual(page(main, "innhald"), 2)
+        self.assertEqual(page(main, "del-foreord"), 3)
         self.assertLess(page(main, "del-foreord"), page(main, "1"))
         self.assertLess(page(main, "1.2"), page(main, "del-etterord"))
         self.assertEqual(page(apparatus, "innhald-merknader"), 1)
         for name in ("del-foreord", "del-etterord"):
             self.assertNotIn(name, apparatus.named_destinations)
-        index = main.pages[1].extract_text()
+        index = main.pages[2].extract_text()
         for line in ("Innhald", "Føreord", "Etterord"):
             self.assertIn(line, index)
-        self.assertIn("Innleiinga", main.pages[2].extract_text())
+        self.assertIn("Innleiinga", main.pages[3].extract_text())
         essay = main.pages[page(main, "del-etterord")].extract_text()
         self.assertIn("Essayteksten", essay)
         self.assertIn("Nedst på arket", essay)
         for name in ("del-foreord", "del-etterord"):
             targets = {a.get_object().get("/A", {}).get("/D") for a in main.pages[page(main, name)]["/Annots"]}
             self.assertLessEqual({"1.2", "referanse-7"}, targets)
+
+    def test_the_book_lies_between_a_cover_and_the_proposition_the_edition_names(self):
+        front, *_, back = [re.sub(r"\s+", "", page.extract_text() or "") for page in PdfReader(self.main).pages]
+        self.assertEqual(front, "Testforfattarformlære")
+        self.assertTrue(back.startswith("1.2Framhaldet"), back)
+        path = self.root / "edition.json"
+        original = path.read_text()
+        for address in ("1.1", "9"):
+            try:
+                path.write_text(json.dumps(dict(json.loads(original), backCover=address)))
+                with self.subTest(address), self.assertRaisesRegex(ValueError, "back cover"):
+                    load_document(self.root)
+            finally:
+                path.write_text(original)
 
     def test_joined_edition_holds_both_volumes_and_needs_no_other_file(self):
         parts = [PdfReader(self.main), PdfReader(self.apparatus)]

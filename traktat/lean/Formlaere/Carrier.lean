@@ -16,7 +16,7 @@ def holds (use : P → Set I) (ok : P → Prop) (meetGoal : P → K → D → T 
     (needs : K → Prop) (disturb : D → Prop) (times : T → Prop) (s : Set I) :=
   Agent.Works (fun p => ok p ∧ use p ⊆ s) meetGoal needs disturb times
 
---@ 5.11521 5.21 | P | Held me dei same prøvene, tidsromma og politikkane faste, er det å klare seg med eit sett av vegar nett det at det rommar vegane for minst éin vellukka politikk.
+--@ 5.11512 5.21 | P | Held me dei same prøvene, tidsromma og politikkane faste, er det å klare seg med eit sett av vegar nett det at det rommar vegane for minst éin vellukka politikk.
 theorem translate (use : P → Set I) (ok : P → Prop) (meetGoal : P → K → D → T → Prop)
     (needs : K → Prop) (disturb : D → Prop) (times : T → Prop) :
     holds use ok meetGoal needs disturb times =
@@ -28,14 +28,14 @@ theorem translate (use : P → Set I) (ok : P → Prop) (meetGoal : P → K → 
   · rintro ⟨p,⟨allowed,good⟩,sub⟩
     exact ⟨p,⟨allowed,sub⟩,good⟩
 
---@ 5.11521 5.11523 5.21 | P | Evna til å halde alle dei same krava kan berre vekse når fleire vegar vert tilgjengelege og alle dei gamle politikkane framleis er tillatne.
+--@ 5.11512 5.11514 5.21 | P | Evna til å halde alle dei same krava kan berre vekse når fleire vegar vert tilgjengelege og alle dei gamle politikkane framleis er tillatne.
 theorem holds_more (use : P → Set I) (ok : P → Prop) (meetGoal : P → K → D → T → Prop)
     (needs : K → Prop) (disturb : D → Prop) (times : T → Prop) :
     Monotone (holds use ok meetGoal needs disturb times) := by
   rw [translate]
   exact availability _ _
 
---@ 5.11521 5.11523 | P | Kvar svarrekkje som respekterer utviding, kan gjevast av ei samling politikkar med bestemte krav til opne vegar.
+--@ 5.11512 5.11514 | P | Kvar svarrekkje som respekterer utviding, kan gjevast av ei samling politikkar med bestemte krav til opne vegar.
 theorem implements (f : Set I → Prop) :
     Monotone f ↔ ∃ (P : Type) (use : P → Set I) (good : P → Prop), f = possible use good := by
   constructor
@@ -49,7 +49,7 @@ theorem implements (f : Set I → Prop) :
   · rintro ⟨P,use,good,rfl⟩
     exact availability _ _
 
---@ 5.11521 5.11523 | P | Ved endeleg mange vegar er det nok med ein politikk for kvar gruppe som er akkurat nok.
+--@ 5.11512 5.11514 | P | Ved endeleg mange vegar er det nok med ein politikk for kvar gruppe som er akkurat nok.
 theorem implements_min [Finite I] {f : Set I → Prop} (hf : Monotone f) :
     f = possible id (exactSet f) := by
   ext s
@@ -85,7 +85,7 @@ theorem right (i : Source) (s : Set Source) :
         cases i <;> cases j <;> first | exact h hj | exact k hj
       exact ⟨iff_of_false (by simp) e,by simp⟩
 
---@ 5.1151 5.1152 5.11522 | D | To ordningar held hinna under nøyaktig dei same bortfalla. Når båe vegane er opne, gjer den eine alt arbeidet innanfrå og den andre alt utanfrå.
+--@ 5.1151 5.11513 5.1164 | D | To ordningar held hinna under nøyaktig dei same bortfalla. Når båe vegane er opne, gjer den eine alt arbeidet innanfrå og den andre alt utanfrå.
 theorem all_outcomes :
     (∀ s, act inner s ≠ none ↔ act outer s ≠ none) ∧
     (∀ i s j, act i s = some j → j ∈ s) ∧
@@ -93,7 +93,7 @@ theorem all_outcomes :
   refine ⟨fun s => (right inner s).1.trans (right outer s).1.symm,
           fun i s => (right i s).2,?_,?_⟩ <;> simp [act]
 
---@ 5.11522 | D | Ingen regel som berre får heile tabellen over kva bortfall hinna toler, kan avgjere kvar arbeidet skjer i desse to ordningane.
+--@ 5.11513 | D | Ingen regel som berre får heile tabellen over kva bortfall hinna toler, kan avgjere kvar arbeidet skjer i desse to ordningane.
 theorem cannot_recover :
     ¬ ∃ decode : (Set Source → Prop) → Source,
       ∀ i, decode (fun s => act i s ≠ none) = i := by

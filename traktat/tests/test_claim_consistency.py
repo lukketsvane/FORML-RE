@@ -20,24 +20,24 @@ def proposition(number):
 
 class ClaimConsistency(unittest.TestCase):
     def test_cardinality(self):
-        self.assertEqual(SOURCE.count(r"\begin{formproposition}"), 705)
+        self.assertEqual(SOURCE.count(r"\begin{formproposition}"), 710)
 
     def test_6643_free_not_normalized(self):
-        text = proposition("6.633")
+        text = proposition("6.634")
         self.assertIn("Aukar den frie vekta", text)
         self.assertIn("medan dei andre står fast", text)
         self.assertNotIn("kan ikkje auke", text)
 
     def test_6441_normalized_weight_can_fail(self):
         # Skilnad éin og to toleransar, like grunnvekter, styrke log 2.
-        text = proposition("6.6351")
+        text = proposition("6.6321")
         self.assertIn("éin av fem gonger", text)
         self.assertIn("éin av tre", text)
         self.assertEqual(Fraction(1, 1 + 2 ** 2), Fraction(1, 5))
         self.assertEqual(Fraction(1, 1 + 2 ** 1), Fraction(1, 3))
 
     def test_6711_free_not_care_transfer(self):
-        text = proposition("6.711")
+        text = proposition("6.714")
         self.assertIn("Meir fri vekt på biletet", text)
         self.assertIn("Stig ho heile vegen, hjelper vekta", text)
         self.assertIn("fell ho heile vegen, skader vekta", text)
@@ -45,8 +45,8 @@ class ClaimConsistency(unittest.TestCase):
 
     def test_6613_fixed_base_distribution(self):
         text = proposition("6.613")
-        self.assertIn(r"\ln\frac{\mu_{SG}(x)}{\mu_{SG}(y)}", proposition("6.6133"))
-        self.assertIn("dei to grunnvektene", text)
+        self.assertIn(r"\ln\frac{\mu_{SG}(x)}{\mu_{SG}(y)}", proposition("6.6134"))
+        self.assertIn("kan det berre endre gjennom grunnvektene", text)
 
     def test_672_predicted_not_actual_harm(self):
         text = proposition("6.72")

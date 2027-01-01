@@ -9,7 +9,7 @@ namespace Formlaere
 namespace Care
 open Real Outcome
 
---@ 6.73 6.7311 6.7404 | P | Etter alle omvegane mellom to som gjev kvarandre delen c, er vekta hjå den andre c/(1+c). Båe vurderingane er eintydige for 0 ≤ c < 1.
+--@ 6.731 6.73111 6.7404 | P | Etter alle omvegane mellom to som gjev kvarandre delen c, er vekta hjå den andre c/(1+c). Båe vurderingane er eintydige for 0 ≤ c < 1.
 theorem two {x y c a b : ℝ} (hc : 0 ≤ c) (lt : c < 1) :
     (x = (1-c)*a+c*y ∧ y = (1-c)*b+c*x) ↔
     (x = (a+c*b)/(1+c) ∧ y = (b+c*a)/(1+c)) := by
@@ -27,12 +27,12 @@ theorem two {x y c a b : ℝ} (hc : 0 ≤ c) (lt : c < 1) :
   · rintro ⟨rfl,rfl⟩
     constructor <;> field_simp <;> ring
 
---@ 6.732 6.7321 | P | Ved full gjensidig overføring er alt og berre det dei to er samde om, ei løysing.
+--@ 6.73 | P | Ved full gjensidig overføring er alt og berre det dei to er samde om, ei løysing.
 theorem circular (a b x y : ℝ) :
     (x = (1-(1:ℝ))*a+1*y ∧ y = (1-(1:ℝ))*b+1*x) ↔ x = y := by
   simp [eq_comm]
 
---@ 6.732 6.741 | P | I det symmetriske tilfellet går dei to vurderingane til det same aritmetiske middelet, sjølv om likninga ved full overføring let alle sams verdiar stå opne.
+--@ 6.73 6.741 | P | I det symmetriske tilfellet går dei to vurderingane til det same aritmetiske middelet, sjølv om likninga ved full overføring let alle sams verdiar stå opne.
 theorem two_limit (a b : ℝ) :
     Filter.Tendsto (fun c : ℝ => (a+c*b)/(1+c))
       (nhds 1) (nhds ((a+b)/2)) := by

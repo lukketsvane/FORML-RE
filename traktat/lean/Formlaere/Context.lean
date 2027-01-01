@@ -34,7 +34,7 @@ theorem coarsest {r : X → X → Prop} (h : Stable put read r) (related : r x y
   | nil => exact h.1 x y related
   | cons k w ih => exact ih (h.2 x y k related)
 
---@ 1.2215 1.3221 | P | Når ei skildring gjev same namn til to delar som ei prøve skil, kan ho ikkje åleine gje rette svar og oppdaterast rett etter kvart steg.
+--@ 1.2215 1.322 | P | Når ei skildring gjev same namn til to delar som ei prøve skil, kan ho ikkje åleine gje rette svar og oppdaterast rett etter kvart steg.
 theorem lost_distinction (name : X → V) (identify : name x = name y) (w : List S)
     (diff : test put read x w ≠ test put read y w) :
     ¬ ∃ (out : V → Y) (step : V → S → V),
@@ -91,7 +91,7 @@ theorem separate_fits :
       pin < oldHole ∧ oldPin < hole ∧ hole < pin :=
   ⟨1,4,3,2,by decide⟩
 
---@ 1.22 1.2213 | M | To oppgåver som har same svar ved kvar utfylling av ein tom plass, har same moglege kombinasjonar når kvar kombinasjon har minst éin plass.
+--@ 1.2213 1.2214 | M | To oppgåver som har same svar ved kvar utfylling av ein tom plass, har same moglege kombinasjonar når kvar kombinasjon har minst éin plass.
 theorem by_slots {I : Type} [Nonempty I] [DecidableEq I] {fits fits' : (I → X) → Prop}
     (h : ∀ (i : I) (rest : I → X) x,
       fits (fun j => if j = i then x else rest j) ↔
@@ -106,7 +106,7 @@ theorem by_slots {I : Type} [Nonempty I] [DecidableEq I] {fits fits' : (I → X)
 /-- I plate i er holet blocked i stengt. Dei same stadene ligg over kvarandre. -/
 def pass (blocked : X → X) (group : X → Prop) := ∃ h, ∀ i, group i → h ≠ blocked i
 
---@ 1.2211 6.1285 | D | To seriar kan gje same svar i kvar prøve der minst éi plate er lagd til side, og ulike svar når alle platene ligg på plass.
+--@ 1.2211 6.245 | D | To seriar kan gje same svar i kvar prøve der minst éi plate er lagd til side, og ulike svar når alle platene ligg på plass.
 theorem missing_one {a b : X} (ne : a ≠ b) :
     (∀ g : X → Prop, (∃ i, ¬ g i) → pass id g ∧ pass (fun _ => a) g) ∧
     ¬ pass (@id X) (fun _ => True) ∧ pass (fun _ : X => a) (fun _ => True) := by

@@ -28,7 +28,7 @@ theorem min_flow {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
 
 variable {p : X → ℝ} {q : X → X → ℝ}
 
---@ 5.701 5.7031 6.62 | P | Akseptert straum er den minste av dei to framlagde straumane i kvar retning.
+--@ 5.702 5.7031 6.62 | P | Akseptert straum er den minste av dei to framlagde straumane i kvar retning.
 theorem flux (hp : ∀ x, 0 ≤ p x) (hq : ∀ x y, 0 ≤ q x y) (x y : X) :
     p x * moved p q x y = min (p x*q x y) (p y*q y x) := by
   rw [moved,accept,← mul_assoc]
@@ -45,7 +45,7 @@ theorem moved_range (hp : ∀ x, 0 ≤ p x) (hq : ∀ x y, 0 ≤ q x y) (x y : X
 
 variable [Fintype X]
 
---@ 5.701 5.7031 6.62 | P | Set ein inn den normaliserte fordelinga, vert aksepten nøyaktig den i boka med faktoren r frå forslag og grunnvekter.
+--@ 5.702 5.7031 6.62 | P | Set ein inn den normaliserte fordelinga, vert aksepten nøyaktig den i boka med faktoren r frå forslag og grunnvekter.
 theorem gibbs_accept [Nonempty X] {μ : X → ℝ}
     (hm : ∀ i, 0 < μ i) (φ : X → ℝ) (β : ℝ) (q : X → X → ℝ) (x y : X) :
     accept (prob μ φ β) q x y =
@@ -58,11 +58,11 @@ variable [DecidableEq X]
 def hold (a : X → X → ℝ) (x y : X) :=
   a x y + if x = y then 1 - ∑ z, a x z else 0
 
---@ 5.701 6.62 | P | Etter at restmassen er lagd på diagonalen, summerer kvar rad til éin.
+--@ 5.702 6.62 | P | Etter at restmassen er lagd på diagonalen, summerer kvar rad til éin.
 theorem hold_sum (a : X → X → ℝ) (x : X) : ∑ y, hold a x y = 1 := by
   simp [hold,Finset.sum_add_distrib]
 
---@ 5.701 6.62 | P | Når forslagsmassane er ikkje-negative og summerer til høgst éin, har steget berre ikkje-negative sannsyn.
+--@ 5.702 6.62 | P | Når forslagsmassane er ikkje-negative og summerer til høgst éin, har steget berre ikkje-negative sannsyn.
 theorem transition_nonnegative (hp : ∀ x, 0 ≤ p x) (hq : ∀ x y, 0 ≤ q x y)
     (stochastic : ∀ x, ∑ y, q x y ≤ 1) (x y : X) :
     0 ≤ hold (moved p q) x y := by

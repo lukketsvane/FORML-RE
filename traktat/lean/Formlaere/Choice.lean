@@ -47,7 +47,7 @@ theorem sum_prob (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) :
   exact div_self (Z_pos hm φ β).ne'
 
 omit [Nonempty X] in
---@ 5.71 6.611 6.612 | P | Null styrke gjev dei normerte grunnvektene.
+--@ 5.71 6.61 6.612 | P | Null styrke gjev dei normerte grunnvektene.
 theorem zero_strength (μ φ : X → ℝ) (x : X) :
     prob μ φ 0 x = μ x / ∑ y, μ y := by
   simp [prob, raw, Z]
@@ -61,7 +61,7 @@ theorem odds (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) (x y : X) :
   congr 2
   ring
 
---@ 6.6133 | P | Likninga for logaritmen av forholdet mellom to valsannsyn.
+--@ 6.6134 | P | Likninga for logaritmen av forholdet mellom to valsannsyn.
 theorem log_odds (hm : ∀ x, 0 < μ x) (φ : X → ℝ) (β : ℝ) (x y : X) :
     log (prob μ φ β x / prob μ φ β y) =
       log (μ x / μ y) - β * (φ x - φ y) := by

@@ -13,10 +13,10 @@ IDS = [m.group(1) for m in PROPS]
 class DesignerConclusion(unittest.TestCase):
     def test_unique_and_new_order(self):
         self.assertEqual(len(IDS), len(set(IDS)))
-        self.assertEqual(len(IDS), 705)
+        self.assertEqual(len(IDS), 710)
         self.assertEqual(IDS[IDS.index("6.01") + 1:IDS.index("6.1") + 1], ["6.011", "6.012", "6.1"])
         self.assertEqual(IDS[IDS.index("6.753") + 1], "6.8")
-        self.assertEqual(IDS[IDS.index("6.86"):IDS.index("7") + 1], ["6.86", "6.861", "6.862", "6.8621", "6.8622", "6.863", "6.8631", "6.8632", "6.8633", "6.864", "7"])
+        self.assertEqual(IDS[IDS.index("6.86"):IDS.index("7") + 1], ["6.86", "6.8601", "6.861", "6.862", "6.8621", "6.8622", "6.863", "6.8631", "6.8632", "6.8633", "6.864", "7"])
         self.assertFalse(set(("6.02","6.0201","6.021","6.0211","6.022","6.023","6.0231","6.024","6.025","6.026","6.027")) & set(IDS))
 
     def test_note_and_inline_references(self):

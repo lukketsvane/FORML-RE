@@ -20,7 +20,7 @@ def curveOf (p f g : X → ℝ) (u : ℝ) :=
 
 variable {μ f g : X → ℝ} {h : ℝ → ℝ}
 
---@ 6.711 | P | For kvar verdi som vert teken med positiv masse, svarar definisjonen med likskap av summar til det vanlege vilkårsbundne middelet.
+--@ 6.714 | P | For kvar verdi som vert teken med positiv masse, svarar definisjonen med likskap av summar til det vanlege vilkårsbundne middelet.
 theorem formula (hm : ∀ i, 0 < μ i) (f g : X → ℝ) : Curve μ f g (curveOf μ f g) := by
   intro u
   by_cases ne : (fibre f u).Nonempty
@@ -29,7 +29,7 @@ theorem formula (hm : ∀ i, 0 < μ i) (f g : X → ℝ) : Curve μ f g (curveOf
     rw [mul_div_cancel₀ _ nz.ne']
   · simp [Finset.not_nonempty_iff_eq_empty.mp ne]
 
---@ 6.711 | P | Den same svarkurva gjeld etter kvar fri endring i vekta som berre skil mellom verdiar av biletet.
+--@ 6.714 | P | Den same svarkurva gjeld etter kvar fri endring i vekta som berre skil mellom verdiar av biletet.
 theorem fixed_curve (curve : Curve μ f g h) (t : ℝ) :
     Curve (prob μ f t) f g h := by
   intro u
@@ -48,7 +48,7 @@ theorem fixed_curve (curve : Curve μ f g h) (t : ℝ) :
   rw [first,second,curve u]
   ring
 
---@ 6.711 6.712 | P | Det venta utfallet kan reknast ut ved å bruke det vilkårsbundne middelet i staden for kvart einskilt utfall.
+--@ 6.711 6.714 | P | Det venta utfallet kan reknast ut ved å bruke det vilkårsbundne middelet i staden for kvart einskilt utfall.
 theorem by_groups {p : X → ℝ} (curve : Curve p f g h) : mean p g = mean p (h ∘ f) := by
   let levels := Finset.univ.image f
   have maps : ∀ i ∈ (Finset.univ : Finset X), f i ∈ levels :=
@@ -71,7 +71,7 @@ theorem grouped_expectation (curve : Curve μ f g h) :
 
 variable [Nonempty X]
 
---@ 6.711 6.712 | P | Når svarkurva ingen stad fell på dei målte verdiane, kan auka fri vekt ikkje auke det faktiske avviket i middel.
+--@ 6.711 6.714 | P | Når svarkurva ingen stad fell på dei målte verdiane, kan auka fri vekt ikkje auke det faktiske avviket i middel.
 theorem rising (hm : ∀ i, 0 < μ i) (curve : Curve μ f g h)
     (sgn : ∀ i j, 0 ≤ (f i-f j)*(h (f i)-h (f j))) :
     Antitone (expectation μ f g) := by
@@ -83,7 +83,7 @@ theorem rising (hm : ∀ i, 0 < μ i) (curve : Curve μ f g h)
     exact neg_nonpos.mpr (ordered_cov (fun i => (prob_pos hm _ t i).le)
       (sum_prob hm _ t) f (h ∘ f) sgn)
 
---@ 6.711 6.7132 | P | Når svarkurva ingen stad stig, kan auka fri vekt ikkje minske det faktiske avviket i middel.
+--@ 6.7122 6.714 | P | Når svarkurva ingen stad stig, kan auka fri vekt ikkje minske det faktiske avviket i middel.
 theorem falling (hm : ∀ i, 0 < μ i) (curve : Curve μ f g h)
     (sgn : ∀ i j, (f i-f j)*(h (f i)-h (f j)) ≤ 0) :
     Monotone (expectation μ f g) := by

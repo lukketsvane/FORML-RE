@@ -2,7 +2,7 @@
 
 `tekst/formlaere.tex` er den samla kjelda til traktaten. Hovudskriftet følgjer argumentet frå 1 til 7.5. Prov, døme og utleiingar ligg i følgjeskriftet, under nummeret til den proposisjonen dei høyrer til. Teikningane følgjer adressene der dei vert brukte.
 
-Føreordet står før den første satsen, etterordet etter den siste. Lesekode, utleiingar, teiknforklaringar, ordliste, merknader og kjelder ligg i eit eige skrift. Oppslaga og provregisteret nyttar dei same adressene. Proposisjonane vart nummererte på nytt utan hol 23. og 31. desember 2026. Tabellane mellom gamle og nye nummer står i `endringsnotat-2026-12-23.md` og `endringsnotat-2026-12-31.md`. `apparatusPropositions` i `edition.json` vel kva proposisjonar som vert sette i følgjeskriftet; dei vert ikkje sletta frå kjelda eller dokumentmodellen. Bilete og tilvisingar følgjer den same delinga.
+Føreordet står før den første satsen, etterordet etter den siste. Lesekode, utleiingar, teiknforklaringar, ordliste, merknader og kjelder ligg i eit eige skrift. Oppslaga og provregisteret nyttar dei same adressene. Proposisjonane vart nummererte på nytt utan hol 23. og 31. desember 2026 og 1. januar 2027. Tabellane mellom gamle og nye nummer står i `endringsnotat-2026-12-23.md`, `endringsnotat-2026-12-31.md` og `endringsnotat-2027-01-01.md`. `apparatusPropositions` i `edition.json` vel kva proposisjonar som vert sette i følgjeskriftet; dei vert ikkje sletta frå kjelda eller dokumentmodellen. Bilete og tilvisingar følgjer den same delinga.
 
 `formlaere-samla.pdf` har begge skrifta i éi fil, med eigne innhaldssider og lenkjer på tvers. Vil ein lese dei kvar for seg, lyt `formlaere.pdf` og `merknader.pdf` liggje ved sida av kvarandre med dei kanoniske filnamna, så tilvisingane mellom dei verkar. Dei to ligg òg i den portable LaTeX-pakka. `formlaere-en-samla.pdf` er den same samlinga på engelsk.
 
@@ -17,7 +17,8 @@ Føreordet står før den første satsen, etterordet etter den siste. Lesekode, 
 | `kjelder.json` | Bibliografi og merknader. Proposisjonsnummer er stabile tilvisingar. |
 | `figurar.json` | Plassering og omtale av kvar teikning. Filene ligg under `nettstad/illustrations/`. |
 | `ordliste.json` | Omgrep med ID, forklaring og tilvisingar. |
-| `edition.json` | Opplysningar om utgåva. `traktatform` vel den samanhengande teksten og eit eige skrift med merknader. |
+| `edition.json` | Opplysningar om utgåva. `traktatform` vel den samanhengande teksten og eit eige skrift med merknader. `backCover` er nummeret til den proposisjonen som står bak på boka. |
+| `ressurssider/sida.html`, `ressurssider/page.html` | Arket etterordet krev til kvar leveranse, på norsk og engelsk. Det vert ikkje ein del av boka. Nettstaden har det på `/sida/` og `/page/`. |
 | `lean/` | Formelle satsar, kontroll av prova og kjelde til det elektroniske registeret. Sjå [kontrollrettleiinga](lean/README.md). |
 
 Traktaten er ei form. Kvar prenta proposisjon er ei allmenn setning i notid om omgrepa til boka. Eit omgrep kjem inn med definisjonen sin og er ikkje i bruk før det. Ein proposisjon tek opp eit ord frå den føregåande, og nummeret seier kva han er ein merknad til. Dømet står i setninga det gjeld, i ein kort parentes eller i merknadene. Nokre få proposisjonar er lange og tek lesaren gjennom ein tanke steg for steg. Har ein annan tenkt det same eller det motsette, står namnet der, og `kjelder.json` seier kvar det er henta.
@@ -26,7 +27,7 @@ Skriv kvar proposisjon direkte. Lat påstanden bere dei vilkåra ein treng for �
 
 ```latex
 \begin{formproposition}{1.323}{t}
-Kvar akse er målt utanfrå; kva noko er innanfrå, har difor ingen akse.
+Kvar akse er målt utanfrå; kva noko er innanfrå, har ingen akse.
 \grunnlag{1.231,1.235}
 \end{formproposition}
 ```
@@ -49,7 +50,7 @@ Skriv `\kjelder{3,8,58}` ved den utsegna det gjeld. Kjelde-ID-ar står ved lag n
 
 Ordlista forklarer innlånte fagomgrep og tilhøvet mellom tydingar i fleire fag. Kvar oppføring har ei unik `id`, eit `term`, ein `definition`, og `propositions` og `sources` der dei trengst. Felta `symbol`, `fields` og `connection` kan utfylle oppføringa. Skil mellom eit bilete og ei presis fagleg tyding.
 
-I `figurar.json` vel `after` adresse og `file` biletfil. Skriv `alt` slik at ein kan følgje teikninga utan å sjå henne. `caption` er valfri synleg tekst. Standardbreidda er tekstkolonnen. `printWidth` med verdien `wide` gjev 101 mm. Nettlesaren nyttar SVG direkte. CairoSVG lagar vektor-PDF av SVG-filene for trykk. Berre aktive teikningar vert med i denne utgåva.
+I `figurar.json` vel `after` adresse og `file` biletfil. Skriv `alt` slik at ein kan følgje teikninga utan å sjå henne. `caption` er valfri synleg tekst. Standardbreidda er tekstkolonnen. `printWidth` med verdien `wide` gjev 101 mm. Nettlesaren nyttar SVG direkte. CairoSVG lagar vektor-PDF av SVG-filene for trykk. Skrifta på teikningane ligg i kvar SVG-fil, og `scripts/teikn/` har koden som teiknar dei. Berre aktive teikningar vert med i denne utgåva.
 
 ## Bygg frå arbeidsmappa
 
@@ -61,7 +62,7 @@ make all
 make check-generated
 ```
 
-På Ubuntu trengst mellom anna `texlive-xetex`, `texlive-latex-extra`, `texlive-lang-european`, `texlive-fonts-recommended`, `fonts-dejavu-core`, `poppler-utils`, `libcairo2` og `pandoc`. Fontane for bokteksten er EB Garamond 08 og 12. Versjon, opphav og SIL Open Font License ligg under `layout/fonts/` og i LaTeX-pakka.
+På Ubuntu trengst mellom anna `texlive-xetex`, `texlive-latex-extra`, `texlive-lang-european`, `texlive-fonts-recommended`, `fonts-dejavu-core`, `poppler-utils`, `libcairo2` og `pandoc`. Fontane for bokteksten er EB Garamond 08 og 12. Formlane er sette i Garamond-Math. Versjon, opphav og SIL Open Font License ligg under `layout/fonts/` og i LaTeX-pakka.
 
 | Kommando | Kva han gjer |
 | --- | --- |
@@ -94,7 +95,7 @@ python3 -B register.py
 | `pdf/formlaere-latex.zip` | LaTeX-filene til alle fem bøkene, merknads-PDF, aktive teikningar, fontar og handredigerte kjeldefiler i `source/`. |
 | `pdf/release.json` | Kjeldeavtrykk, kontrolltal og avtrykk av utskriftsfilene. |
 | `build/document.json` | Felles validert dokument med MathML frå dei same formlane som i boka. |
-| `nettstad/dist/` | Nettlesar med dei prenta proposisjonane, og med eiga lenkje til merknadene. |
+| `nettstad/dist/` | Nettutgåva, på norsk og på engelsk under `/en/`. Nummeret til ein proposisjon opnar det merknadene har om han. |
 | `lean/build/kontroll.json` | Resultat frå ny gjennomgang av dei formelle deklarasjonane. |
 | `lean/build/Provregister.html` | Søkbar utgåve med oppslag for kvar adresse og kvar namngjeven sats. |
 
@@ -112,5 +113,5 @@ done
 
 Utskriftsfilene i `pdf/` og kjeldene som høyrer til dei, skal inn i same lokale revisjon. Byggjarane kontrollerer at kjeldene står i ro under bygging. Tidlegare trykkfiler vert liggjande til heile det nye settet er klart. Nettbyggjet nyttar det kontrollerte MathML-innhaldet frå LaTeX-pakka. Ingen av dei lokale kommandoane publiserer teksten.
 
-`archive/2026-11-01/` ligg fast som migreringsgrunnlag for tidlegare utgåver. Dei eldre lesarane for korttekstar kan framleis prøvast mot historiske data. Dei er utelatne i den samanhengande utgåva. Dei to stolsidene, `/stol-db/` og `/stolen-i-profil/`, ligg framleis på nettstaden. Dei er ikkje ein del av utgåva, og framsida lenkjer ikkje til dei. Detaljar om førre tekstgrunnlag finst i `endringsnotat-2026-11-11.md`. Arbeidsutgåva frå 20. desember er omtalt i `endringsnotat-2026-12-20.md`, og kortinga, traktatforma, føreordet, etterordet og den engelske utgåva i `endringsnotat-2026-12-23.md`.
+`archive/2026-11-01/` ligg fast som migreringsgrunnlag for tidlegare utgåver. Dei eldre lesarane for korttekstar kan framleis prøvast mot historiske data. Dei er utelatne i den samanhengande utgåva. Dei to stolsidene, `/stol-db/` og `/stolen-i-profil/`, ligg framleis på nettstaden. Dei er ikkje ein del av utgåva, og framsida lenkjer ikkje til dei. Detaljar om førre tekstgrunnlag finst i `endringsnotat-2026-11-11.md`. Arbeidsutgåva frå 20. desember er omtalt i `endringsnotat-2026-12-20.md`, kortinga, traktatforma, føreordet, etterordet og den engelske utgåva i `endringsnotat-2026-12-23.md`, og dei to siste omarbeidingane i `endringsnotat-2026-12-31.md` og `endringsnotat-2027-01-01.md`.
 

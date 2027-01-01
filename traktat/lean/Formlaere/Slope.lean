@@ -9,7 +9,7 @@ namespace Response
 open Choice Real
 variable {X : Type} [Fintype X] [Nonempty X] {μ : X → ℝ}
 
---@ 6.635 6.712 | P | Same rekkjefølgje er nok for alle aukar i fri vekt. Avvika kan ha ulik skala og det kan vere band.
+--@ 6.632 6.711 | P | Same rekkjefølgje er nok for alle aukar i fri vekt. Avvika kan ha ulik skala og det kan vere band.
 theorem ordered (hm : ∀ x, 0 < μ x) (f g : X → ℝ)
     (order : ∀ i j, 0 ≤ (f i-f j)*(g i-g j)) :
     Antitone (expectation μ f g) := by
@@ -20,7 +20,7 @@ theorem ordered (hm : ∀ x, 0 < μ x) (f g : X → ℝ)
     exact neg_nonpos.mpr (ordered_cov (fun i => (prob_pos hm f t i).le)
       (sum_prob hm f t) f g order)
 
---@ 6.633 | P | Veks middelestimatet ved auke av den tilhøyrande frie vekta, kan ikkje båe målingane vere modellverdiane med dei andre ledda faste.
+--@ 6.634 | P | Veks middelestimatet ved auke av den tilhøyrande frie vekta, kan ikkje båe målingane vere modellverdiane med dei andre ledda faste.
 theorem contradiction {t u x y : ℝ} (hm : ∀ i, 0 < μ i) (f : X → ℝ)
     (h : t ≤ u) (inc : x < y) :
     ¬ (expectation μ f f t = x ∧ expectation μ f f u = y) := by
@@ -43,7 +43,7 @@ theorem risk_ordered (hm : ∀ i, 0 < μ i) (f e : X → ℝ) (ε : ℝ)
     linarith
   · simp
 
---@ 6.6351 | P | Flyttar me vekt frå m til k, er den nye retninga skilnaden k−m, skalert med styrke og innverknad. Dei andre ledda må stå fast.
+--@ 6.6321 | P | Flyttar me vekt frå m til k, er den nye retninga skilnaden k−m, skalert med styrke og innverknad. Dei andre ledda må stå fast.
 theorem moving (hm : ∀ x, 0 < μ x) (k m g : X → ℝ) (β w t : ℝ) :
     HasDerivAt (fun s => expectation μ (fun x => k x-m x) g (β*w*s))
       (-β*w * cov (prob μ (fun x => k x-m x) (β*w*t)) g (fun x => k x-m x)) t := by
@@ -60,7 +60,7 @@ theorem care_difference (hm : ∀ x, 0 < μ x) (other own : X → ℝ)
   exact ordered hm _ _ (fun _ _ => mul_self_nonneg _)
     (mul_le_mul_of_nonneg_left le (mul_nonneg hb hw))
 
---@ 6.633 6.6351 | D | To alternativ med normert vekt. Meir vekt på det fyrste avviket kan auke det fyrste avviket i middel.
+--@ 6.6321 6.634 | D | To alternativ med normert vekt. Meir vekt på det fyrste avviket kan auke det fyrste avviket i middel.
 theorem transfer_counterexample :
     ∃ p k m : Bool → ℝ, (∀ x, 0 < p x) ∧ (∀ x, 0 ≤ k x ∧ 0 ≤ m x) ∧
       mean (prob p (fun x => (1/4)*k x+(3/4)*m x) (log 2)) k = 4/129 ∧

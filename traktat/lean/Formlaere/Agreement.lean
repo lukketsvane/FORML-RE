@@ -71,7 +71,7 @@ theorem decompose (m : Model I) (fixed : Fixed b m) (z : I → ℝ) (i : I) :
     send m z i = (1-m.stop i) * act b.P z i := by
   simp only [send,act,fixed i,Finset.mul_sum,mul_assoc]
 
---@ 6.73 6.741 | P | Når alle eigne vurderingar ligg i eit gjeve intervall, avvik kvar vurdering frå middelverdien hjå dei andre med høgst eigenvekta gonger lengda av intervallet.
+--@ 6.731 6.741 | P | Når alle eigne vurderingar ligg i eit gjeve intervall, avvik kvar vurdering frå middelverdien hjå dei andre med høgst eigenvekta gonger lengda av intervallet.
 theorem one_step {m : Model I} (fixed : Fixed b m) {a z : I → ℝ} {l h : ℝ}
     (eq : Solves m a z) (lo : ∀ i, l ≤ a i) (hi : ∀ i, a i ≤ h) (i : I) :
     |z i - act b.P z i| ≤ m.stop i * (h-l) := by

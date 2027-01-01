@@ -10,7 +10,7 @@ namespace Laplace
 open Matrix Real Filter Topology MeasureTheory
 variable {I : Type} [Fintype I] [DecidableEq I]
 
---@ 3.1213 | M | Kvar positivt definitt reell krummingsmatrise tillèt eit omskifte som gjer den kvadratiske forma til summen av kvadrat. Ingen føresetnad om uavhengige aksar trengst.
+--@ 3.1212 | M | Kvar positivt definitt reell krummingsmatrise tillèt eit omskifte som gjer den kvadratiske forma til summen av kvadrat. Ingen føresetnad om uavhengige aksar trengst.
 theorem coordinates {H : Matrix I I ℝ} (pos : H.PosDef) :
     ∃ B : Matrix I I ℝ, Bᵀ * H * B = 1 := by
   obtain ⟨A,hA⟩ := Matrix.posSemidef_iff_eq_transpose_mul_self.mp pos.posSemidef
@@ -25,7 +25,7 @@ theorem coordinates {H : Matrix I I ℝ} (pos : H.PosDef) :
   refine ⟨A⁻¹,?_⟩
   rw [hA,← Matrix.mul_assoc,← Matrix.transpose_mul,e,Matrix.transpose_one,one_mul,e]
 
---@ 3.1213 | M | Den lokale andreordensgrensa, ei global kvadratisk nedre grense og ein avgrensa og kontinuerleg grunntettleik som er positiv i minimumet, gjev kovariansgrensa for kvar akse og kvart par av aksar.
+--@ 3.1212 | M | Den lokale andreordensgrensa, ei global kvadratisk nedre grense og ein avgrensa og kontinuerleg grunntettleik som er positiv i minimumet, gjev kovariansgrensa for kvar akse og kvart par av aksar.
 theorem covariance_limit (x : I → ℝ) (μ Φ : (I → ℝ) → ℝ) (H : Matrix I I ℝ)
     (hc : H.PosDef) (hcμ : Continuous μ) (hcΦ : Continuous Φ)
     (hμ : 0 < μ x) (h0 : ∀ y, 0 ≤ μ y) (bounded : ∃ K : ℝ, ∀ y, μ y ≤ K)

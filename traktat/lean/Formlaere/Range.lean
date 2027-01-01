@@ -26,7 +26,7 @@ def flip : Device where
   a_mem := ⟨sub_nonneg.mpr T.a_mem.2,sub_le_self _ T.a_mem.1⟩
   b_mem := ⟨sub_nonneg.mpr T.b_mem.2,sub_le_self _ T.b_mem.1⟩
 
---@ 6.618 6.64313 | P | Vel me det motsette utfallet, skiftar a og b rekkjefølgje og sannsynet s vert 1 − s. Alle absolutte skilnader vert dei same.
+--@ 6.617 6.64313 | P | Vel me det motsette utfallet, skiftar a og b rekkjefølgje og sannsynet s vert 1 − s. Alle absolutte skilnader vert dei same.
 theorem complement (d e : ℝ) :
     output (flip T) d = 1 - output T d ∧
     |output (flip T) d - output (flip T) e| = |output T d - output T e| ∧
@@ -82,7 +82,7 @@ theorem onto_chance (hb : 0 < T.β) {p : ℝ} (pos : 0 < p) (lt : p < 1) :
   rw [odds_map,mul_div_cancel₀ _ hb.ne',add_sub_cancel]
   exact Care.logistic_odds pos (sub_pos.mpr lt) (by ring)
 
---@ 6.6181 6.64311 6.64313 | P | Alle lokalt moglege utfallssannsyn utgjer nett det opne intervallet frå b til a ved positiv styrke og b mindre enn a.
+--@ 6.6171 6.64311 6.64313 | P | Alle lokalt moglege utfallssannsyn utgjer nett det opne intervallet frå b til a ved positiv styrke og b mindre enn a.
 theorem open_range (h : Active T) {s : ℝ} :
     (∃ d, output T d = s) ↔ T.b < s ∧ s < T.a := by
   constructor

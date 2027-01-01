@@ -3,7 +3,7 @@
 formlaere.tex, foreword.tex, afterword.tex and notes.tex in engelsk/ mirror the
 Norwegian files block by block. engelsk/apparat.json holds the words that lie
 outside them: the numbered notes, the glossary, the labels of both, the source
-entries with Norwegian words, and the words in and under the figures.
+entries with Norwegian words, and the words in, under and about the figures.
 """
 from __future__ import annotations
 
@@ -94,7 +94,8 @@ def load_translation(root: Path, document: dict) -> dict | None:
     needed = {"notes": {note["id"] for note in document["notes"]}, "glossary": {entry["id"] for entry in document["glossary"]},
               "labels": {note["relation"] for note in document["notes"] if note.get("relation")}
               | {field for entry in document["glossary"] for field in entry.get("fields", [])},
-              "captions": {figure["file"] for figure in document["figures"] if figure.get("caption")}}
+              "captions": {figure["file"] for figure in document["figures"] if figure.get("caption")},
+              "alts": {figure["file"] for figure in document["figures"]}}
     for kind, names in needed.items():
         odd = names ^ set(apparatus.get(kind, {}))
         if odd:
@@ -117,15 +118,19 @@ def load_translation(root: Path, document: dict) -> dict | None:
              for note in document["notes"]]
     glossary = sorted((dict(entry, **apparatus["glossary"][entry["id"]], fields=[apparatus["labels"][field] for field in entry.get("fields", [])])
                        for entry in document["glossary"]), key=lambda entry: entry["term"].casefold().replace("–", ""))
-    figures = [dict(figure, labels=apparatus["figures"].get(figure["file"], {}), caption=apparatus.get("captions", {}).get(figure["file"], ""))
+    figures = [dict(figure, labels=apparatus["figures"].get(figure["file"], {}), caption=apparatus.get("captions", {}).get(figure["file"], ""),
+                    alt=apparatus["alts"][figure["file"]])
                for figure in document["figures"]]
     return {**document, "language": "en", "tokens": front + essays["foreword"] + body + essays["afterword"] + essays["notes"],
             "props": props, "sources": sources, "figures": figures, "mathematics": shared,
             "notes": notes, "glossary": glossary, "sourceAliases": {}}
 
 
-def translate_figure(svg: str, labels: dict[str, str], name: str) -> str:
+def translate_figure(svg: str, labels: dict[str, str], name: str, description: str | None = None) -> str:
     """The same drawing with English words. An unknown word stops the build."""
+    if description is not None:  # On the page the drawing also says what it shows.
+        svg = re.sub(r"(<title\b[^>]*>)[^<]*", r"\1formlære", svg, count=1)
+        svg = re.sub(r"(<desc\b[^>]*>)[^<]*", lambda match: match[1] + escape(description), svg, count=1)
     used = set()
 
     def label(match: re.Match) -> str:

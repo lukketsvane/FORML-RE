@@ -16,15 +16,15 @@ variable {E P D O A : Type}
 /-- Eitt element av E kan vere eit par av tidspunkt og forstyrring. -/
 def worst (err : E → ℝ) : ℝ := ⨆ i, err i
 
---@ 5.1103 5.21 | P | For ei ikkje-tom og avgrensa prøve er heile avviket innanfor toleransen nett når kvart avvik er det. Ein treng ikkje eit tidspunkt då den øvre grensa er nådd.
+--@ 5.21 5.213 | P | For ei ikkje-tom og avgrensa prøve er heile avviket innanfor toleransen nett når kvart avvik er det. Ein treng ikkje eit tidspunkt då den øvre grensa er nådd.
 theorem within [Nonempty E] {err : E → ℝ} (h : BddAbove (Set.range err)) (tol : ℝ) :
     worst err ≤ tol ↔ ∀ i, err i ≤ tol := ciSup_le_iff h
 
---@ 5.1103 5.21 | P | Kvar streng overskriding av toleransen ved den minste øvre grensa har eit vitne i prøva.
+--@ 5.21 5.213 | P | Kvar streng overskriding av toleransen ved den minste øvre grensa har eit vitne i prøva.
 theorem breach [Nonempty E] {err : E → ℝ} (h : BddAbove (Set.range err)) (tol : ℝ) :
     tol < worst err ↔ ∃ i, tol < err i := lt_ciSup_iff h
 
---@ 5.1103 | D | Avvika kan alle liggje strengt under 1 sjølv om den minste øvre grensa er 1.
+--@ 5.213 | D | Avvika kan alle liggje strengt under 1 sjølv om den minste øvre grensa er 1.
 theorem sharp_open : ∃ f : ℕ → ℝ, BddAbove (Set.range f) ∧ worst f = 1 ∧
     ∀ n, 0 ≤ f n ∧ f n < 1 := by
   let f (n : ℕ) := 1 - 1 / ((n : ℝ) + 1)
@@ -44,19 +44,19 @@ def Until (ok : P → D → ℕ → Prop) (n : ℕ) (p : P) :=
 
 def Always (ok : P → D → ℕ → Prop) (p : P) := ∀ d t, ok p d t
 
---@ 5.113 5.1133 5.2311 | P | For eitt krav til hald eller føreseiing og éin regel, er det nok å prøve alle endelege horisontar.
+--@ 5.11321 5.1144 5.2313 | P | For eitt krav til hald eller føreseiing og éin regel, er det nok å prøve alle endelege horisontar.
 theorem all_times (ok : P → D → ℕ → Prop) (p : P) :
     Always ok p ↔ ∀ n, Until ok n p :=
   ⟨fun h _ d t _ => h d t,fun h d t => h t d t le_rfl⟩
 
---@ 5.113 5.1131 5.11312 | D | Ein einaste naturleg parameter kan avgjere kor mange steg regelen held. Då kan kvart endeleg tidsrom dekkjast utan at nokon av reglane dekkjer alle.
+--@ 5.1132 5.11321 5.11323 | D | Ein einaste naturleg parameter kan avgjere kor mange steg regelen held. Då kan kvart endeleg tidsrom dekkjast utan at nokon av reglane dekkjer alle.
 theorem finite_only :
     ∃ ok : ℕ → Unit → ℕ → Prop, (∀ n, ∃ p, Until ok n p) ∧ ¬ ∃ p, Always ok p := by
   refine ⟨fun p _ t => t ≤ p, fun n => ⟨n,fun _ _ h => h⟩, ?_⟩
   rintro ⟨p,hp⟩
   exact Nat.not_succ_le_self p (hp () (p+1))
 
---@ 5.113 5.11311 5.11313 | P | I ei kompakt mengd politikkar med lukka krav for kvart tidspunkt og kvar forstyrring er éin politikk nok for alle tider om kvar endeleg horisont kan haldast.
+--@ 5.11321 5.11322 5.11324 | P | I ei kompakt mengd politikkar med lukka krav for kvart tidspunkt og kvar forstyrring er éin politikk nok for alle tider om kvar endeleg horisont kan haldast.
 theorem compact [TopologicalSpace P] [T2Space P] {available : Set P} {ok : P → D → ℕ → Prop}
     (c : IsCompact available) (closed : ∀ d t, IsClosed {p | ok p d t})
     (holds : ∀ n, ∃ p ∈ available, Until ok n p) :
@@ -78,7 +78,7 @@ theorem compact [TopologicalSpace P] [T2Space P] {available : Set P} {ok : P →
   have h' := Set.mem_iInter.mp h
   exact ⟨p,(h' 0).1,(all_times ok p).mpr (fun i => (h' i).2)⟩
 
---@ 5.11311 5.11313 | P | Med endeleg mange tilgjengelege politikkar treng me inga føresetnad om kva samanheng det er mellom dei.
+--@ 5.11322 5.11324 | P | Med endeleg mange tilgjengelege politikkar treng me inga føresetnad om kva samanheng det er mellom dei.
 theorem finite_rules {available : Set P} {ok : P → D → ℕ → Prop}
     (c : available.Finite) (holds : ∀ n, ∃ p ∈ available, Until ok n p) :
     ∃ p ∈ available, Always ok p := by
@@ -103,7 +103,7 @@ theorem closed_by_answers [TopologicalSpace A] [DiscreteTopology A]
   · exact (isOpen_discrete ({p o} : Set A)).preimage (continuous_apply (π := fun _ : O => A) o)
   · exact Set.mem_iInter.mpr (fun _ => Set.mem_iInter.mpr fun _ => rfl)
 
---@ 5.11311 5.11313 5.11314 | P | Det kan vere uendeleg mange reglar. Med endeleg mange svar, alle reglar tilgjengelege og kvart brot vitna av endeleg mange svar, finst det éin regel for alle tidsrom når det finst ein for kvart endeleg tidsrom.
+--@ 5.11322 5.11324 5.11325 | P | Det kan vere uendeleg mange reglar. Med endeleg mange svar, alle reglar tilgjengelege og kvart brot vitna av endeleg mange svar, finst det éin regel for alle tidsrom når det finst ein for kvart endeleg tidsrom.
 theorem full_table [Finite A] {ok : (O → A) → D → ℕ → Prop}
     (localFail : Witnessed ok) (holds : ∀ n, ∃ p, Until ok n p) :
     ∃ p, Always ok p := by
@@ -115,7 +115,7 @@ theorem full_table [Finite A] {ok : (O → A) → D → ℕ → Prop}
   obtain ⟨p,_,hp⟩ := compact isCompact_univ (closed_by_answers localFail) h
   exact ⟨p,hp⟩
 
---@ 5.11312 5.11314 | D | To svar er nok til eit motdøme når berre reglar som ein gong stoggar, er tilgjengelege. Kvart brot er synleg i eitt svar.
+--@ 5.11323 5.11325 | D | To svar er nok til eit motdøme når berre reglar som ein gong stoggar, er tilgjengelege. Kvart brot er synleg i eitt svar.
 theorem must_stop :
     ∃ (ok : (ℕ → Bool) → Unit → ℕ → Prop) (available : Set (ℕ → Bool)),
       Witnessed ok ∧ (∀ n, ∃ p ∈ available, Until ok n p) ∧
@@ -128,7 +128,7 @@ theorem must_stop :
   · rintro ⟨p,⟨t,stop⟩,h⟩
     exact Bool.false_ne_true ((h () t).symm.trans stop)
 
---@ 5.11315 | P | Når ingen regel held, kan ei endeleg fast liste over prøver og svarstader vere nok til å felle kvar regel. Kva prøve som feller ein regel, kan avhenge av svara hans.
+--@ 5.11326 | P | Når ingen regel held, kan ei endeleg fast liste over prøver og svarstader vere nok til å felle kvar regel. Kva prøve som feller ein regel, kan avhenge av svara hans.
 theorem finite_refutation [Finite A] {ok : (O → A) → D → ℕ → Prop}
     (localFail : Witnessed ok) (failure : ¬ ∃ p, Always ok p) :
     ∃ (trials : Finset (D × ℕ)) (places : Finset O),

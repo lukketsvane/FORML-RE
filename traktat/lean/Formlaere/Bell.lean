@@ -48,7 +48,7 @@ variable [DecidableEq I]
 
 def pick (i k : I) (x : ℝ) : ℝ := if i=k then x else 1
 
---@ 3.1213 | M | Kvar einskild koordinat i produktet av dei sentrerte, kvadratiske tettleikane har middel null.
+--@ 3.1212 | M | Kvar einskild koordinat i produktet av dei sentrerte, kvadratiske tettleikane har middel null.
 theorem single (hb : 0 < b) (i : I) :
     Integrable (fun z : I → ℝ => z i * bell b z) ∧
     (∫ z : I → ℝ, z i * bell b z) = 0 := by
@@ -66,7 +66,7 @@ theorem single (hb : 0 < b) (i : I) :
   · apply prod_eq_zero (mem_univ i)
     simpa only [f,pick,if_true,mean] using (centred zero_lt_two hb).2
 
---@ 3.1213 | M | For produktet av like sentrerte normalfordelingar er det andre momentet for to ulike koordinatar null. Langs diagonalen står variansen på den eine aksen.
+--@ 3.1212 | M | For produktet av like sentrerte normalfordelingar er det andre momentet for to ulike koordinatar null. Langs diagonalen står variansen på den eine aksen.
 theorem cross (hb : 0 < b) (i j : I) :
     Integrable (fun z : I → ℝ => z i * z j * bell b z) ∧
     (∫ z : I → ℝ, z i * z j * bell b z) =
@@ -95,7 +95,7 @@ theorem cross (hb : 0 < b) (i j : I) :
       simpa only [f,pick,if_true,if_neg (Ne.symm same),mul_one,mean] using
         (centred zero_lt_two hb).2
 
---@ 3.1213 | M | Med ein halv som koeffisient i det kvadratiske uttrykket får me varians éin.
+--@ 3.1212 | M | Med ein halv som koeffisient i det kvadratiske uttrykket får me varians éin.
 theorem unit_variance : variance 2 (1/2) = 1 := by
   have h := quadratic (by norm_num : (0:ℝ) < 1) (by norm_num : (0:ℝ) < 1)
   norm_num at h

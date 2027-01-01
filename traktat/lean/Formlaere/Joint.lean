@@ -24,7 +24,7 @@ theorem add_logs {f : I → ℝ} (p : ∀ i, 0 < f i) :
     -log (∏ i, f i) = ∑ i, -log (f i) := by
   rw [Real.log_prod Finset.univ f (fun i _ => (p i).ne'), Finset.sum_neg_distrib]
 
---@ 6.61 6.6201 | P | Delane av den positive samla styrken summerer seg til éin.
+--@ 6.601 6.6201 | P | Delane av den positive samla styrken summerer seg til éin.
 theorem weights {b : I → ℝ} (pos : 0 < ∑ i, b i) :
     ∑ i, b i/(∑ j, b j) = 1 := by
   simp only [div_eq_mul_inv, ← Finset.sum_mul]
@@ -78,6 +78,15 @@ theorem not_same_transition :
   have a : exp (-1) < 1 := exp_lt_one_iff.mpr (by norm_num)
   have c : 1 < exp 1 := one_lt_exp_iff.mpr (by norm_num)
   simp [pass,Fintype.prod_bool,Fintype.sum_bool,min_eq_left c.le,min_eq_right a.le]
+
+omit [Fintype I] in
+--@ 7.151 | P | Må alle seie ja, stansar eitt nei steget, kva dei andre enn svarar. Er eitt ja nok, og er det minst éin annan, finst det svar hjå dei andre som fører steget fram same kva den eine svarar.
+theorem one_no [DecidableEq I] (i : I) :
+    (∀ yes : I → Prop, ¬ yes i → ¬ ∀ j, yes j) ∧
+    ((∃ j, j ≠ i) → ∃ others : I → Prop, ∀ mine : Prop, ∃ j, Function.update others i mine j) := by
+  refine ⟨fun yes no all => no (all i), fun ⟨j,h⟩ => ⟨fun _ => True,fun mine => ⟨j,?_⟩⟩⟩
+  rw [Function.update_of_ne h]
+  trivial
 
 end Joint
 end Formlaere

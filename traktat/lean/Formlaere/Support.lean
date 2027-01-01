@@ -12,7 +12,7 @@ variable {I P : Type}
 def possible (uses : P → Set I) (works : P → Prop) (s : Set I) :=
   ∃ p, works p ∧ uses p ⊆ s
 
---@ 5.11523 5.21 | M | Gjer me fleire vegar tilgjengelege og kan la dei stå ubruka, kan kvar vellukka politikk enno nyttast. Kva som vil verte valt, kan likevel skifte.
+--@ 5.11514 5.21 | M | Gjer me fleire vegar tilgjengelege og kan la dei stå ubruka, kan kvar vellukka politikk enno nyttast. Kva som vil verte valt, kan likevel skifte.
 theorem availability (uses : P → Set I) (works : P → Prop) :
     Monotone (possible uses works) := by
   rintro _ _ h ⟨p,hp,u⟩
@@ -52,7 +52,7 @@ theorem sufficient [Finite I] (hf : Monotone f) :
   rintro ⟨t,h,u⟩
   exact hf u h.1
 
---@ 5.11523 | P | I ei endeleg samling er eit bortfall nok til at haldet sviktar nett når det tek minst éin veg frå kvar gruppe som er akkurat nok.
+--@ 5.11514 | P | I ei endeleg samling er eit bortfall nok til at haldet sviktar nett når det tek minst éin veg frå kvar gruppe som er akkurat nok.
 theorem hits_all [Finite I] (hf : Monotone f) :
     cut f s ↔ ∀ t, exactSet f t → touches t s := by
   refine ⟨fun h t ht => meet hf ht.1 h,?_⟩
@@ -61,7 +61,7 @@ theorem hits_all [Finite I] (hf : Monotone f) :
   obtain ⟨x,hx,c⟩ := hit t ht
   exact u hx c
 
---@ 5.11523 | P | Eit utval er nok til å halde nett når det møter kvart av dei minste bortfalla som kunne ha brote haldet. Kvar av dei to listene avgjer heile den andre.
+--@ 5.11514 | P | Eit utval er nok til å halde nett når det møter kvart av dei minste bortfalla som kunne ha brote haldet. Kvar av dei to listene avgjer heile den andre.
 theorem hits_all_cuts [Finite I] (hf : Monotone f) :
     f s ↔ ∀ t, exactSet (cut f) t → touches t s := by
   have h := hits_all (s := s) (dual hf)
@@ -80,7 +80,7 @@ theorem fires (hf : Monotone f) (hs : exactSet f s) (hi : i ∈ s) :
     · exact Or.inl h
     · exact Or.inr ⟨hx,h⟩
 
---@ 5.11524 | P | Ein veg kan gjere utslaget i ei eller anna prøve nett når han er med i ei gruppe som er akkurat nok.
+--@ 5.11515 | P | Ein veg kan gjere utslaget i ei eller anna prøve nett når han er med i ei gruppe som er akkurat nok.
 theorem essential [Finite I] (hf : Monotone f) :
     matters f i ↔ ∃ t, exactSet f t ∧ i ∈ t := by
   constructor
@@ -97,7 +97,7 @@ theorem essential [Finite I] (hf : Monotone f) :
   · rintro ⟨s,hs,h⟩
     exact ⟨_,fires hf hs h⟩
 
---@ 5.11524 | P | Til kvar veg i ei gruppe som er akkurat nok til å halde, finst eit minste brot som råkar gruppa berre i denne eine vegen.
+--@ 5.11515 | P | Til kvar veg i ei gruppe som er akkurat nok til å halde, finst eit minste brot som råkar gruppa berre i denne eine vegen.
 theorem single_meeting [Finite I] (hf : Monotone f) (hs : exactSet f s) (hi : i ∈ s) :
     ∃ t, exactSet (cut f) t ∧ s ∩ t = {i} := by
   have no := (fires hf hs hi).1
@@ -112,7 +112,7 @@ theorem single_meeting [Finite I] (hf : Monotone f) (hs : exactSet f s) (hi : i 
   exact ⟨t,ht,Set.Subset.antisymm (fun j hj => only j hj.1 hj.2)
     (singleton_subset_iff.mpr ⟨hi,tx⟩)⟩
 
---@ 5.11524 | P | Kva vegar som i det heile kan gjere utslaget, er det same om me går ut frå det som held eller frå det som kan få haldet til å breste.
+--@ 5.11515 | P | Kva vegar som i det heile kan gjere utslaget, er det same om me går ut frå det som held eller frå det som kan få haldet til å breste.
 theorem dual_essential [Finite I] (hf : Monotone f) : matters f i ↔ matters (cut f) i := by
   have one (g : Set I → Prop) (hg : Monotone g) : matters g i → matters (cut g) i := by
     intro h

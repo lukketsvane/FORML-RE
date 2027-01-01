@@ -54,7 +54,7 @@ theorem reverse (sym : BothWays R) (a : Walk R x y d r) :
     rw [show -(t+v) = -v + -t by linarith,add_comm u w]
     exact q
 
---@ 6.615 6.6152 6.616 6.617 | P | Kvar veg gjev eit intervall for den samla skilnaden. Radiusen er summen av toleransane.
+--@ 6.615 6.6152 6.6153 6.616 | P | Kvar veg gjev eit intervall for den samla skilnaden. Radiusen er summen av toleransane.
 theorem along (fit : Fits R f) (p : Walk R x y d r) :
     |(f y - f x) - d| ≤ r := by
   induction p with
@@ -114,7 +114,7 @@ theorem triangle (sym : BothWays R) (test : Test R)
     csInf_le (bounded sym test ⟨_,_,q⟩) ⟨_,_,q,rfl⟩
   linarith
 
---@ 6.615 6.6152 6.616 | P | Frå eit fast utgangspunkt i kvar del gjev infimum av øvre grenser ei vurdering som møter alle intervalla samtidig.
+--@ 6.615 6.6152 6.6153 | P | Frå eit fast utgangspunkt i kvar del gjev infimum av øvre grenser ei vurdering som møter alle intervalla samtidig.
 theorem build (sym : BothWays R) (test : Test R)
     (base : V → V) (h : ∀ a, Joined R (base a) a)
     (eq : ∀ ⦃a b⦄, Joined R a b → base a = base b) :
@@ -128,7 +128,7 @@ theorem build (sym : BothWays R) (test : Test R)
   rw [abs_le]
   constructor <;> linarith
 
---@ 6.615 6.6152 6.616 | P | Ei sams vurdering finst nett når absoluttverdien av summen rundt kvar lukka vandring er høgst summen av toleransane. For null toleranse må kvar sum vere null.
+--@ 6.615 6.6152 6.6153 | P | Ei sams vurdering finst nett når absoluttverdien av summen rundt kvar lukka vandring er høgst summen av toleransane. For null toleranse må kvar sum vere null.
 theorem iff_cycles (sym : BothWays R) : (∃ f, Fits R f) ↔ Test R := by
   constructor
   · rintro ⟨f,fit⟩
@@ -136,14 +136,14 @@ theorem iff_cycles (sym : BothWays R) : (∃ f, Fits R f) ↔ Test R := by
   · intro test
     exact ⟨_,build sym test (root sym) (root_connected sym) (fun _ _ h => root_same sym h)⟩
 
---@ 6.615 6.617 6.643 6.64302 | P | Når toleransen på vegen er null, er skilnaden tvinga. To vurderingar har då same avstand mellom verdiane sine ved båe endar.
+--@ 6.615 6.616 6.643 6.64302 | P | Når toleransen på vegen er null, er skilnaden tvinga. To vurderingar har då same avstand mellom verdiane sine ved båe endar.
 theorem exact_path (a : Fits R f) (b : Fits R g) (p : Walk R x y d 0) :
     f y - f x = d ∧ g y - f y = g x - f x := by
   have h := abs_le.mp (along a p)
   have k := abs_le.mp (along b p)
   constructor <;> linarith
 
---@ 6.615 6.6152 6.616 | P | I ein tillaten krins er infimum for å kome tilbake null, sidan ein kan stå i ro.
+--@ 6.615 6.6152 6.6153 | P | I ein tillaten krins er infimum for å kome tilbake null, sidan ein kan stå i ro.
 theorem dist_self (test : Test R) (a : V) : dist R a a = 0 := by
   have b : ∀ u ∈ Costs R a a, 0 ≤ u := by
     rintro u ⟨d,r,h,rfl⟩
@@ -152,13 +152,13 @@ theorem dist_self (test : Test R) (a : V) : dist R a a = 0 := by
   · exact csInf_le ⟨0,b⟩ ⟨0,0,.stay,add_zero _⟩
   · exact le_csInf (populated (show Joined R a a from ⟨0,0,.stay⟩)) b
 
---@ 6.616 | P | Den trongaste øvre grensa ein kan få ved å leggje saman grenser langs vegar, gjeld kvar mogleg vurdering.
+--@ 6.6153 | P | Den trongaste øvre grensa ein kan få ved å leggje saman grenser langs vegar, gjeld kvar mogleg vurdering.
 theorem upper (h : Joined R x y) (fit : Fits R f) : f y - f x ≤ dist R x y := by
   refine le_csInf (populated h) ?_
   rintro _ ⟨d,r,p,rfl⟩
   linarith [(abs_le.mp (along fit p)).2]
 
---@ 6.616 | P | Grensa er skarp. Ei sams vurdering kan nå henne, også om ingen einskild veg gjev det trongaste intervallet.
+--@ 6.6153 | P | Grensa er skarp. Ei sams vurdering kan nå henne, også om ingen einskild veg gjev det trongaste intervallet.
 theorem sharp (sym : BothWays R) (test : Test R) (h : Joined R x y) :
     ∃ f, Fits R f ∧ f y - f x = dist R x y := by
   classical
@@ -177,7 +177,7 @@ theorem sharp (sym : BothWays R) (test : Test R) (h : Joined R x y) :
   have xx : Joined R x x := ⟨0,0,.stay⟩
   simp [base,h,xx,dist_self test]
 
---@ 6.615 6.6152 6.616 | P | Fråværet av ei sams vurdering gjev ein endeleg lukka veg som vitne, også for uendelege nett.
+--@ 6.615 6.6152 6.6153 | P | Fråværet av ei sams vurdering gjev ein endeleg lukka veg som vitne, også for uendelege nett.
 theorem witness (sym : BothWays R) (bad : ¬ ∃ f, Fits R f) :
     ∃ a d r, Walk R a a d r ∧ r < |d| := by
   classical

@@ -108,7 +108,7 @@ theorem eventually_positive {o : X} (hub : Hub m o) (i : X) :
     · exact lt_of_lt_of_le (mul_pos step (h k (Nat.le_of_succ_le_succ le)))
         (lower_step m pos k b a)
 
---@ 6.62 | P | I eit endeleg nett som kan nå eitt punkt med positiv sløyfe, finst ei sams steglengd der alle har positiv sjanse for å vere i dette punktet.
+--@ 6.623 | P | I eit endeleg nett som kan nå eitt punkt med positiv sløyfe, finst ei sams steglengd der alle har positiv sjanse for å vere i dette punktet.
 theorem minorise {o : X} (hub : Hub m o) :
     ∃ n : ℕ, ∃ d : ℝ, 0 < d ∧ d ≤ 1 ∧ ∀ i, d ≤ iter m n (mark o) i := by
   choose time h using eventually_positive m hub
@@ -119,7 +119,7 @@ theorem minorise {o : X} (hub : Hub m o) :
   have range (j : X) : 0 ≤ mark o j ∧ mark o j ≤ 1 := by unfold mark; split <;> norm_num
   exact ⟨n,_,h i n hi,(window m range n i).2,fun j => mi j (Finset.mem_univ _)⟩
 
---@ 6.62 | P | Når alle kan nå det same punktet med sannsyn minst d, vert eit intervall som rommar alle venta verdiar, smalare med faktoren 1−d eller meir.
+--@ 6.623 | P | Når alle kan nå det same punktet med sannsyn minst d, vert eit intervall som rommar alle venta verdiar, smalare med faktoren 1−d eller meir.
 theorem shrink {o : X} {d l u : ℝ} {n : ℕ} {f : X → ℝ}
     (minor : ∀ i, d ≤ iter m n (mark o) i) (h : ∀ i, l ≤ f i ∧ f i ≤ u) (i : X) :
     l+(f o-l)*d ≤ iter m n f i ∧ iter m n f i ≤ u+(f o-u)*d := by

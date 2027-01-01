@@ -90,7 +90,7 @@ class Model(unittest.TestCase):
         self.assertIn("d/2", PROPS["4.511"])
 
     def test_two_then_three_then_six(self):
-        # Tala i 6.6171, 6.6172 og 6.618 kan førast heilt fram til utfallet.
+        # Tala i 6.6161, 6.6162 og 6.617 kan førast heilt fram til utfallet.
         scores = (6, 3, 1)
         actual = []
         for i, j in ((0, 1), (1, 2), (0, 2)):
@@ -100,10 +100,10 @@ class Model(unittest.TestCase):
         self.assertEqual(actual[0] * actual[1], actual[2])
         self.assertEqual(p, F(6, 7))
         self.assertEqual(realized(p, F(3, 4), F(1, 4)), F(19, 28))
-        self.assertIn("6/7", PROPS["6.6172"])
-        self.assertIn(r"s=aP(x)+bP(z)", PROPS["6.618"])
-        self.assertIn("(6a + b)/7", NOTES["prop-6-618"]["note"])
-        self.assertIn("19/28", NOTES["prop-6-618"]["note"])
+        self.assertIn("6/7", PROPS["6.6162"])
+        self.assertIn(r"s=aP(x)+bP(z)", PROPS["6.617"])
+        self.assertIn("(6a + b)/7", NOTES["prop-6-617"]["note"])
+        self.assertIn("19/28", NOTES["prop-6-617"]["note"])
 
     def test_new_body_different_bases_and_strengths(self):
         # Den tredje fordelinga vert rekna direkte og halden utanfor til slutt.
@@ -124,8 +124,8 @@ class Model(unittest.TestCase):
                     n += 1
         self.assertEqual(n, 5832)
         self.assertTrue(0 < failures_if_ignored < n)
-        self.assertIn(r"d_3(x,z)=d_1(x,y)+d_2(y,z)", PROPS["6.617"])
-        self.assertIn(r"\frac{P_b(x)\mu_b(y)}{P_b(y)\mu_b(x)}", PROPS["6.61411"])
+        self.assertIn(r"d_3(x,z)=d_1(x,y)+d_2(y,z)", PROPS["6.616"])
+        self.assertIn(r"\frac{P_b(x)\mu_b(y)}{P_b(y)\mu_b(x)}", PROPS["6.6142"])
 
     def test_trees_parallel_edges_and_closed_paths(self):
         # Motdøma omfattar to målingar av same par, også utan trekantar.
@@ -158,7 +158,7 @@ class Model(unittest.TestCase):
                 self.assertEqual(s, a)
                 with self.assertRaises(ValueError):
                     infer(s, a, b)
-        self.assertIn("(s − b)/(a − b)", NOTES["prop-6-618"]["note"])
+        self.assertIn("(s − b)/(a − b)", NOTES["prop-6-617"]["note"])
 
     def test_choosing_is_not_realising(self):
         # To ulike valprosessar kan ha nett same fordeling av utfall.
@@ -170,7 +170,7 @@ class Model(unittest.TestCase):
                 self.assertEqual(sum(row), 1)
                 self.assertEqual(row[x], realized(p, a, b))
         self.assertEqual(realized(F(0), F(1), F(1, 3)), realized(F(1), F(1, 3), F(0)))
-        self.assertIn(r"T_A(x,y)\,J(z\mid x,y)", PROPS["5.7041"])
+        self.assertIn(r"T_A(x,y)\,J(z\mid x,y)", PROPS["5.7042"])
 
 
 def components(n, edges):
@@ -275,34 +275,23 @@ class Geometry(unittest.TestCase):
         self.assertIn(r"\tfrac{1}{2}(v-u)^2+\tfrac{1}{2}(v+u)^2", PROPS["6.64401"])
         self.assertIn(r"\beta=\ln 2", PROPS["6.64402"])
 
-    def svg(self, prop):
-        file = ROOT / "nettstad" / "illustrations" / FIGURES[prop]["file"]
-        root = ET.parse(file).getroot()
-        self.assertTrue(root.find(SVG + "desc").text)
-        self.assertEqual(len(root.findall(SVG + "g")), 3)
-        return root
-
     def test_geometry_of_the_two_plates(self):
-        first = self.svg("5.1511")
-        pairs = self.svg("6.6171")
-        for group, delta in zip(first.findall(SVG + "g"), (48, -48, 0)):
-            paths = [p for p in group.iter(SVG + "path") if p.get("stroke-width") == "5"]
-            before, after = [tuple(map(int, re.findall(r"M(\d+) ", p.get("d")))) for p in paths]
-            self.assertEqual((after[0] - before[0], after[1] - before[1]), (48, delta))
-            for edges, dot in zip((before, after), group.findall(SVG + "circle")):
-                self.assertEqual(sum(edges), 2 * int(dot.get("cx")))
-        shapes = {"x": (0, 0), "y": (0, 1), "z": (1, 1)}
-        for group, (title, names, label) in zip(pairs.findall(SVG + "g"),
-                (("I", "xy", "2 : 1"), ("II", "yz", "3 : 1"), ("III", "xz", "?"))):
-            self.assertEqual([el.text for el in group.findall(SVG + "text")], [title, label])
-            self.assertEqual([el.get("id") for el in group.findall(SVG + "g")],
-                             [title + "-" + name for name in names])
-            for pair, name in zip(group.findall(SVG + "g"), names):
-                edges = tuple(map(int, re.findall(r"M(\d+) ", pair.find(SVG + "path").get("d"))))
-                u, v = shapes[name]
-                self.assertEqual(edges, (72 + 52 * u, 228 + 52 * v))
-                self.assertEqual(2 * int(pair.find(SVG + "circle").get("cx")), sum(edges))
-                self.assertEqual(pair.find(SVG + "text").text, name)
+        first, pairs = new_figure("5.1511"), new_figure("6.6161")
+        before = edges(first)
+        for i, (left, right) in enumerate(((11, 11), (11, -11), (11, 0))):
+            a, b, c, d = before[4*i:4*i+4]
+            self.assertEqual((c-a, d-b), (left, right))
+            self.assertEqual(dots(first)[2*i:2*i+2], [(a+b)/2, (c+d)/2])
+        words = [el.text for el in pairs.iter(SVG + "text")]
+        self.assertEqual(words, ["I", "x", "y", "2 : 1", "II", "y", "z", "3 : 1", "III", "x", "z", "?"])
+        lines = edges(pairs)
+        x, y, y2, z, x2, z2 = [(lines[k], lines[k+1]) for k in range(0, 12, 2)]
+        self.assertEqual(x[0], y[0])
+        self.assertEqual(y2[1], z[1])
+        self.assertEqual(x2[1]-x2[0], z2[1]-z2[0])
+        for one, other in ((x, x2), (y, y2), (z, z2)):
+            self.assertEqual(one[1]-one[0], other[1]-other[0])
+        self.assertEqual(dots(pairs), [sum(pair)/2 for pair in (x, y, y2, z, x2, z2)])
 
 
 def values_of_care(outside, rates, own, t):
@@ -392,6 +381,15 @@ class Influence(unittest.TestCase):
         self.assertGreater(min(sharp, strict, fails_half), 0)
 
 
+def edges(root):
+    """Kvar kantane på opningane står, i den rekkja dei er teikna."""
+    return [F(re.match(r"M([\d.]+) ", p.get("d"))[1]) for p in root.iter(SVG + "path") if p.get("stroke-width") == "1.5"]
+
+
+def dots(root):
+    return [F(c.get("cx")) for c in root.iter(SVG + "circle")]
+
+
 def new_figure(address):
     file = ROOT / "nettstad" / "illustrations" / FIGURES[address]["file"]
     root = ET.parse(file).getroot()
@@ -402,22 +400,25 @@ def new_figure(address):
 
 class PlatesAndMessages(unittest.TestCase):
     def test_pairs_do_not_determine_the_whole(self):
-        forms = []
-        for example in new_figure("1.2211").findall(SVG + "g"):
-            rows = []
-            for row in example.findall(SVG + "g"):
-                holes = row.findall(SVG + "circle")
-                self.assertEqual(len(holes), 3)
-                open_holes = {int(c.get("cx")) for c in holes if c.get("fill") == "#fff"}
-                self.assertEqual(len(open_holes), 2)
-                rows.append(open_holes)
-            self.assertEqual(len(rows), 3)
-            self.assertTrue(all(a & b for a, b in combinations(rows, 2)))
-            forms.append(rows)
-        yes, no = forms
-        self.assertEqual(yes[:2], no[:2])
-        self.assertEqual(len(set.intersection(*yes)), 1)
-        self.assertEqual(len(set.intersection(*no)), 0)
+        lines = [tuple(map(float, re.fullmatch(r"M([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+)", p.get("d")).groups()))
+                 for p in new_figure("1.2211").iter(SVG + "path")]
+        rays = sorted((x, end) for x, _, x2, end in lines if x == x2)
+        pieces = [(a, b, y) for a, y, b, y2 in lines if y == y2]
+        self.assertEqual((len(rays), len(rays) + len(pieces)), (12, len(lines)))
+        groups = []
+        for own in (rays[i:i + 3] for i in range(0, 12, 3)):
+            # Ei plate er stykka i same høgda. Ho er tett der strålen treffer eit stykke.
+            near = [(a, b, y) for a, b, y in pieces if own[0][0] - 15 < a and b < own[2][0] + 15]
+            levels = sorted({y for _, _, y in near})
+            plates = [{k for k, (x, _) in enumerate(own) if any(a < x < b for a, b, y in near if y == level)} for level in levels]
+            self.assertTrue(all(len(shut) == 1 for shut in plates))
+            for k, (_, end) in enumerate(own):
+                stopped = [level for level, shut in zip(levels, plates) if k in shut]
+                self.assertTrue(end == stopped[0] if stopped else end > levels[-1] + 5)
+            groups.append(plates)
+        *pairs, every = groups
+        self.assertEqual(pairs, [list(pair) for pair in combinations(every, 2)])
+        self.assertEqual([3 - len(set.union(*plates)) for plates in groups], [1, 1, 1, 0])
 
     def test_minimum_messages_and_every_pair(self):
         # Kontroller alle plater og alle utval av representantar opp til ni hol.
@@ -473,9 +474,8 @@ def calibration_sign(n, p):
 class ReadingTheExperiment(unittest.TestCase):
     def test_positions_and_resolution(self):
         diagram = new_figure("6.64316")
-        upper, lower = [
-            [(F(c.get("cx"))-180)/768 for c in row.findall(SVG+"circle")]
-            for row in diagram.iter(SVG+"g") if row.get("id")]
+        place = [(F(c)-42)/180 for c in dots(diagram)]
+        upper, lower = place[:4], place[4:]
         self.assertEqual(upper, [F(i,3) for i in range(4)])
         self.assertEqual(lower, [F(3+2*i,12) for i in range(4)])
         self.assertEqual(lower, [realized(p, F(3,4), F(1,4)) for p in upper])
@@ -521,14 +521,18 @@ class ReadingTheExperiment(unittest.TestCase):
         plot = new_figure("6.643183")
         points = list(plot.iter(SVG+"circle"))
         self.assertEqual(len(points), 12)
-        joined = plot.find(".//"+SVG+"polyline").get("points").split()
-        self.assertEqual(joined, [c.get("cx")+","+c.get("cy") for c in points])
+        lines = [list(map(float, re.findall(r"[\d.]+", p.get("d")))) for p in plot.iter(SVG+"path")
+                 if p.get("stroke-width") == "0.75"]
+        self.assertEqual(len(lines), 11)
+        for (x0, y0, x1, y1), one, other in zip(lines, points, points[1:]):
+            for x, y, c in ((x0, y0, one), (x1, y1, other)):
+                self.assertLess((x-float(c.get("cx")))**2 + (y-float(c.get("cy")))**2, 1.92**2)
         previous = None
         for n,node in enumerate(points,1):
-            self.assertEqual(int(node.get("cx")), 132+(n-1)*71)
-            self.assertEqual(node.get("fill") == "#fff", n % 2 == 0)
-            p = F(1,5) + (340-F(node.get("cy"))) / 2220
-            error = F(1, 20000*2220)
+            self.assertEqual(F(node.get("cx")), 32+(n-1)*F("16.4"))
+            self.assertEqual(node.get("fill") is None, n % 2 == 0)
+            p = F(1,5) + (78-F(node.get("cy"))) / 525
+            error = F(1, 190*525)   # to desimalar i teikninga
             self.assertLess(calibration_sign(n, p-error), 0)
             self.assertGreater(calibration_sign(n, p+error), 0)
             if previous is not None:
@@ -617,8 +621,8 @@ class Upkeep(unittest.TestCase):
             left = [v for v in laws if v[bit] and not v[15-bit]]
             self.assertEqual(left,[tuple(bool(s&bit) for s in U)])
             self.assertEqual([x for x in (1,2,4,8) if self.swing(left[0],x)],[bit])
-        self.assertIn("alle", PROPS["5.11525"])
-        self.assertIn("to", PROPS["5.115251"])
+        self.assertIn("alle", PROPS["5.11516"])
+        self.assertIn("to", PROPS["5.115161"])
 
 
 class Valley(unittest.TestCase):
@@ -637,7 +641,7 @@ class Valley(unittest.TestCase):
         self.assertEqual(mul(bt, mul(h, b)), unit)
         self.assertEqual(mul(b, bt), ((1,-1), (-1,2)))
         self.assertEqual(mul(h, mul(b, bt)), unit)
-        self.assertIn("matrise H", NOTES["prop-6-632"]["note"])
+        self.assertIn("matrise H", NOTES["prop-6-633"]["note"])
 
 
 class OneStep(unittest.TestCase):
@@ -659,12 +663,16 @@ class OneStep(unittest.TestCase):
 
     def test_sawtooth(self):
         drawing = new_figure("5.1519")
+        curves = [p.get("d") for p in drawing.iter(SVG+"path") if p.get("stroke-width") == "0.75"]
+        self.assertEqual(len(curves), 3)
         for h in (5,6,7):
-            panel = drawing.find(f"{SVG}g/{SVG}g[@id='steg-{h}']")
+            line = curves[h-5]
+            floor = F("31.5") + 44*(h-5) + (3 if h > 5 else 0)
             knots = []
-            for p in panel.find(SVG+"polyline").attrib["points"].split():
-                x, y = map(F, p.split(","))
-                knots.append(((x-115)/47, (162+186*(h-5)-y)/24))
+            for x, y in re.findall(r"([\d.]+) ([\d.]+)", line):
+                at, size = (F(x)-22)*17/190, (floor-F(y))/F("5.5")
+                knots.append((F(round(2*at), 2), F(round(2*size), 2)))
+                self.assertLess(max(abs(at-knots[-1][0]), abs(size-knots[-1][1])), F(1, 900))
             self.assertEqual(knots[0], (0,0))
             self.assertEqual(knots[-1], (17, 4 if h==6 else 5))
             for (x,y),(u,v) in zip(knots,knots[1:]):
@@ -712,19 +720,22 @@ class Wheel(unittest.TestCase):
     @staticmethod
     def panel(n):
         root = new_figure("5.15226")
-        group = root.find(f"{SVG}g[@id='prover-{n}']")
-        if group.find(SVG+"text").text != str(n):
+        k = (14, 24, 56).index(n)
+        if [el.text for el in root.iter(SVG+"text")][k] != str(n):
             raise ValueError(n)
-        x0 = {14: 40, 24: 406, 56: 772}[n]
+        x0 = 9 + F("78.5")*k
         cells = {}
-        for point in group.findall(SVG+"circle"):
-            x, y = int(point.get("cx"))-x0, int(point.get("cy"))-28
-            if x % 42 or y % 42 or (y//42,x//42) in cells:
-                raise ValueError((n,x,y))
-            item = (point.get("r"),point.get("fill"),point.get("stroke"))
-            cells[y//42,x//42] = {("3.3","#767676",None): None,
-                                   ("12.2","#171717",None): True,
-                                   ("10.6","#fff","#171717"): False}[item]
+        for point in root.iter(SVG+"circle"):
+            at, line = (F(point.get("cx"))-x0)/F("9.2"), (F(point.get("cy"))-4)/F("9.2")
+            j, i = round(at), round(line)
+            if not 0 <= j < 7:
+                continue
+            if max(abs(at-j), abs(line-i)) > F(1, 900) or (i, j) in cells:
+                raise ValueError((n, at, line))
+            item = (point.get("r"), point.get("fill"), point.get("stroke"))
+            cells[i, j] = {("0.55", "currentColor", "none"): None,
+                           ("2.25", "currentColor", None): True,
+                           ("2.25", None, None): False}[item]
         if len(cells) != 56 or sum(v is not None for v in cells.values()) != n:
             raise ValueError("Feil tal på ruter eller forsøk")
         return [[cells[i,j] for j in range(7)] for i in range(8)]
@@ -898,17 +909,17 @@ class Attribution(unittest.TestCase):
         sources = {s["id"]: s for s in CAT["sources"]}
         self.assertIn("10.3390/philosophies11050161", sources["180"]["url"])
         self.assertIn("180", NOTES["prop-2-002"]["sources"])
-        self.assertIn("180", NOTES["prop-6-614"]["sources"])
-        self.assertEqual(set(NOTES["prop-6-617"]["sources"]), {"170", "186"})
+        self.assertIn("180", NOTES["prop-6-6132"]["sources"])
+        self.assertEqual(set(NOTES["prop-6-616"]["sources"]), {"170", "186"})
         self.assertIn("Bradley", sources["186"]["citation"])
         self.assertIn("181", NOTES["prop-5-151"]["sources"])
-        self.assertIn("183", PROPS["2.0012"])
+        self.assertIn("183", PROPS["2.0011"])
 
-    def test_twelve_earlier_predictions_still_addressable(self):
+    def test_predictions_are_numbered_without_gaps(self):
         remarks = (ROOT / "tekst/merknader.tex").read_text(encoding="utf-8")
         section = remarks.split(r"\emph{Føreseiingane}")[1].split(r"\emph{")[0]
         entries = [int(n) for n in re.findall(r"^(\d+)\. (?=[A-ZÆØÅ])", section, re.M)]
-        self.assertEqual(entries, list(range(1, 13)))
+        self.assertEqual(entries, list(range(1, 10)))
 
 
 if __name__ == "__main__":

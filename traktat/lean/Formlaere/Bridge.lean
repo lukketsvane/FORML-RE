@@ -42,7 +42,7 @@ inductive Gap (a l w r : ℝ) : Point → Point → ℝ → ℝ → Prop
   | width_kept : Gap a l w r left right 0 w
   | right_moved : Gap a l w r mark right a r
 
---@ 5.21012 5.21013 5.21014 5.210141 6.6151 | P | Krava til opninga gjev ein lukka veg med sprik a, og med dei tre toleransane til saman.
+--@ 5.2111 5.2112 5.2113 5.21131 6.6151 | P | Krava til opninga gjev ein lukka veg med sprik a, og med dei tre toleransane til saman.
 theorem opening_loop (a l w r : ℝ) :
     Walk (paired (Gap a l w r)) mark mark (-a) (l+w+r) := by
   have oneWay : paired (Gap a l w r) mark left 0 l := .inl .left_kept
@@ -73,12 +73,12 @@ theorem identify_opening (a l w r : ℝ) :
     | width_kept => simpa [f] using hw
     | right_moved => simpa [f,abs_sub_comm a v] using hv
 
---@ 5.21013 5.210141 5.210142 6.6151 6.6152 | P | Den fysiske oppgåva og alle dei lukka prøvene for dei tre avstandane har nøyaktig dei same løysingsvilkåra.
+--@ 5.2112 5.21131 5.21132 6.6151 6.6152 | P | Den fysiske oppgåva og alle dei lukka prøvene for dei tre avstandane har nøyaktig dei same løysingsvilkåra.
 theorem opening_iff (a l w r : ℝ) :
     (∃ u v, Opening.fits a l w r u v) ↔ Test (paired (Gap a l w r)) :=
   (identify_opening a l w r).symm.trans (check_paired _)
 
---@ 5.21013 5.210141 5.210142 6.6151 | P | For opninga er den eine runden ei fullstendig prøve. Det gjeld alle ikkje-negative toleransar, også når ein eller fleire er null.
+--@ 5.2112 5.21131 5.21132 6.6151 | P | For opninga er den eine runden ei fullstendig prøve. Det gjeld alle ikkje-negative toleransar, også når ein eller fleire er null.
 theorem one_loop_enough {a l w r : ℝ} (ha : 0 ≤ a) (hl : 0 ≤ l)
     (hw : 0 ≤ w) (hr : 0 ≤ r) :
     Test (paired (Gap a l w r)) ↔ a ≤ l+w+r := by

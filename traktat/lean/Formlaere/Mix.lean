@@ -38,7 +38,7 @@ theorem mean_bounds {f p : X → ℝ} {l u : ℝ} (pos : ∀ i, 0 ≤ p i)
   rw [← Finset.sum_mul,one,one_mul] at a b
   exact ⟨a,b⟩
 
---@ 6.62 | P | For kvar start, kvar endeleg røynleg funksjon og kvar stasjonær fordeling går middelverdien mot det stasjonære middelet. Eitt felles nåeleg punkt med positiv sløyfe er nok.
+--@ 6.623 | P | For kvar start, kvar endeleg røynleg funksjon og kvar stasjonær fordeling går middelverdien mot det stasjonære middelet. Eitt felles nåeleg punkt med positiv sløyfe er nok.
 theorem mix {o : X} (hub : Hub m o) {p : X → ℝ} (pos : ∀ i, 0 ≤ p i)
     (one : ∑ i, p i = 1) (inv : Invariant m p) (f : X → ℝ) (i : X) :
     Tendsto (fun n => iter m n f i) atTop (𝓝 (mean p f)) := by
@@ -64,7 +64,7 @@ theorem mix {o : X} (hub : Hub m o) {p : X → ℝ} (pos : ∀ i, 0 ≤ p i)
   rw [abs_lt]
   constructor <;> linarith
 
---@ 6.62 | P | Vel me ein indikator, får me konvergens av sannsynet for kvar einskild sluttposisjon.
+--@ 6.623 | P | Vel me ein indikator, får me konvergens av sannsynet for kvar einskild sluttposisjon.
 theorem positions {o : X} (hub : Hub m o) {p : X → ℝ} (pos : ∀ i, 0 ≤ p i)
     (one : ∑ i, p i = 1) (inv : Invariant m p) (i j : X) :
     Tendsto (fun n => iter m n (mark j) i) atTop (𝓝 (p j)) := by
@@ -77,7 +77,7 @@ def mh (p : X → ℝ) (hp : ∀ i, 0 ≤ p i) (hq : ∀ i j, 0 ≤ q i j)
   pos := transition_nonnegative hp hq rows
   rows := hold_sum _
 
---@ 6.62 | P | På kvar gjensidig positiv forslagskant har kjeda positiv straum og difor eit positivt steg båe vegar.
+--@ 6.62 6.623 | P | På kvar gjensidig positiv forslagskant har kjeda positiv straum og difor eit positivt steg båe vegar.
 theorem edge {p : X → ℝ} (hp : ∀ i, 0 < p i) (hq : ∀ i j, 0 ≤ q i j)
     (rows : ∀ i, ∑ j, q i j ≤ 1) {x y : X} (xy : 0 < q x y) (yx : 0 < q y x) :
     0 < (mh p (fun i => (hp i).le) hq rows).q x y := by
@@ -89,7 +89,7 @@ theorem edge {p : X → ℝ} (hp : ∀ i, 0 < p i) (hq : ∀ i j, 0 ≤ q i j)
       (Finset.sum_le_sum (fun z _ => (moved_range (fun i => (hp i).le) hq x z).2)) (rows x))
   · exact le_rfl
 
---@ 6.62 6.621 | P | Heile slutninga i 6.62 for ein fast endeleg grammatikk. Alle må nå eit punkt som kan stå i ro gjennom gjensidige positive framlegg.
+--@ 6.62 6.623 | P | Heile slutninga i 6.62 og 6.623 for ein fast endeleg grammatikk. Alle må nå eit punkt som kan stå i ro gjennom gjensidige positive framlegg.
 theorem gibbs_limit [Nonempty X] (hm : ∀ i, 0 < μ i) (φ : X → ℝ) (β : ℝ)
     (hq : ∀ i j, 0 ≤ q i j) (rows : ∀ i, ∑ j, q i j ≤ 1) (o i j : X)
     (reach : ∀ x, Access.Path (fun a b => 0 < q a b ∧ 0 < q b a) o x)

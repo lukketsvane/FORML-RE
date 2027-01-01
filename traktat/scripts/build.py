@@ -264,6 +264,8 @@ def merge_print(main: Path, apparatus: Path, destination: Path, doc: dict) -> di
 
 def convert_svg(source: Path, destination: Path, labels: dict[str, str] | None = None) -> None:
     """Keep the drawing vector-based and remove converter clock metadata."""
+    letters = Path(__file__).resolve().parents[1] / "layout" / "fonts" / "figur" / "fonts.conf"
+    os.environ.setdefault("FONTCONFIG_FILE", str(letters))  # read once, before the first drawing
     import cairosvg
     from pypdf import PdfReader, PdfWriter
 
@@ -509,16 +511,43 @@ def require_fresh_pdf(doc: dict) -> dict:
     return manifest
 
 
+# The reading page in English. Each Norwegian passage stands once in reader.html, or the build stops.
+READER_ENGLISH = {
+    '<html lang="nn">': '<html lang="en">',
+    '<meta name="description" content="Form er ei ordning av skilnader. Ein traktat om form, i sju tesar: kva som ber ei form, kva som held henne, og kven som kan seie nei til henne.">':
+        '<meta name="description" content="Form is an arrangement of differences. A treatise on form in seven theses: what bears a form, what holds it, and who can say no to it.">',
+    '<meta property="og:description" content="Form er ei ordning av skilnader. Ein traktat om form, i sju tesar: kva som ber ei form, kva som held henne, og kven som kan seie nei til henne.">':
+        '<meta property="og:description" content="Form is an arrangement of differences. A treatise on form in seven theses: what bears a form, what holds it, and who can say no to it.">',
+    '<link rel="canonical" href="https://traktat.iverfinne.no/">': '<link rel="canonical" href="https://traktat.iverfinne.no/en/">',
+    'aria-label="Dokument og nettstad"': 'aria-label="Document and website"',
+    'aria-label="Treet i traktaten"': 'aria-label="The tree of the treatise"',
+    'aria-valuetext="Proposisjon 1"': 'aria-valuetext="Proposition 1"',
+    'aria-label="formlære, heile teksten"': 'aria-label="formlære, the whole text"',
+}
+
+
 def page(template: str, doc: dict, resource: bool = False) -> str:
     if doc.get("traktatform") and not resource:
         import re
-        notes = '<a href="/traktat/merknader.pdf" type="application/pdf">Merknader</a>'
-        title = '<a href="/traktat/' + JOINED + '" type="application/pdf">formlære</a>'
+        english = doc.get("language") == "en"
+        words = ("Notes", "The page", "page") if english else ("Merknader", "Sida", "sida")
+        links = ['<a href="/traktat/' + (JOINED_ENGLISH if english else JOINED) + '" type="application/pdf">formlære</a>',
+                 '<a href="/traktat/' + ("formlaere-en-notes.pdf" if english else "merknader.pdf") + '" type="application/pdf">' + words[0] + '</a>']
+        if (ROOT / "ressurssider" / (words[2] + ".html")).is_file():
+            links.append('<a href="/' + words[2] + '/">' + words[1] + '</a>')
         if translated(doc):
-            notes += ' <a href="/traktat/' + JOINED_ENGLISH + '" hreflang="en" lang="en" type="application/pdf">English</a>'
-        clean, n = re.subn(r'<a href="/kortversjon/"[^>]*>tl;dr</a>', title + ' ' + notes, template)
+            links.append('<a id="other-language" href="/" hreflang="nn" lang="nn">Norsk</a>' if english else
+                         '<a id="other-language" href="/en/" hreflang="en" lang="en">English</a>')
+        clean, n = re.subn(r'<a href="/kortversjon/"[^>]*>tl;dr</a>', " ".join(links), template)
         if n != 1:
             raise ValueError("Reader edition link missing")
+        if translated(doc):
+            both = "".join('<link rel="alternate" hreflang="' + code + '" href="https://traktat.iverfinne.no/' + path + '">\n' for code, path in (("nn", ""), ("en", "en/")))
+            clean = clean.replace('<meta name="formlaere-source"', both + '<meta name="formlaere-source"')
+        for mine, other in READER_ENGLISH.items() if english else ():
+            if clean.count(mine) != 1:
+                raise ValueError("Reader passage without its English counterpart: " + mine)
+            clean = clean.replace(mine, other)
         return clean.replace("@@SOURCE_HASH@@", doc["sourceHash"])
     links = "".join(
         '<a href="' + escape(item["url"]) + '"' + (' target="_blank" rel="noopener"' if item["url"].startswith("http") else "") + ">" + escape(item["tittel"]) + "</a>"
@@ -542,6 +571,13 @@ def build_web(doc: dict) -> None:
         if template.count("@@SOURCE_HASH@@") != 1:
             raise ValueError("Reader source-hash placeholder is missing or duplicated")
         (stage / "index.html").write_text(page(template, doc), encoding="utf-8")
+        english = load_translation(ROOT, doc) if translated(doc) else None
+        if english:
+            if set(english["mathematics"]) != set(doc["mathematics"]):
+                raise ValueError("The English edition has a formula of its own. Keep words out of the formulas.")
+            english["mathematics"] = doc["mathematics"]
+            (stage / "en").mkdir()
+            (stage / "en" / "index.html").write_text(page(template, english), encoding="utf-8")
         if not doc.get("traktatform"):
             short_template = (ROOT / "nettstad" / "kort.html").read_text(encoding="utf-8")
             if short_template.count("@@SOURCE_HASH@@") != 1:
@@ -580,6 +616,13 @@ def build_web(doc: dict) -> None:
         images.mkdir()
         for figure in doc["figures"]:
             shutil.copyfile(ROOT / "nettstad" / "illustrations" / figure["file"], images / figure["file"])
+        if english:
+            (images / "en").mkdir()
+            for figure in english["figures"]:
+                drawing = (ROOT / "nettstad" / "illustrations" / figure["file"]).read_text(encoding="utf-8")
+                figure["file"] = "en/" + figure["file"]
+                (images / figure["file"]).write_text(translate_figure(drawing, figure.pop("labels"), figure["file"], figure["alt"]), encoding="utf-8")
+            write_json(data / "document.en.json", english)
         for filename, expected in manifest["outputs"].items():
             shutil.copyfile(PDF / filename, data / filename)
             if digest(data / filename) != expected:
@@ -607,8 +650,9 @@ def build_web(doc: dict) -> None:
         if doc.get("traktatform"):
             precache = [item for item in precache if item not in {"/kort/", "/kortversjon/", "/kortversjon.css"}]
             precache += ["/traktat/merknader.pdf", "/traktat/" + JOINED]
-            if translated(doc):
-                precache.append("/traktat/" + JOINED_ENGLISH)
+            if english:
+                precache += ["/en/", "/traktat/document.en.json", "/traktat/formlaere-en-notes.pdf", "/traktat/" + JOINED_ENGLISH,
+                             *["/traktat/illustrations/" + figure["file"] for figure in english["figures"]]]
         worker = (pwa / "service-worker.template.js").read_text(encoding="utf-8")
         worker = worker.replace("__SOURCE_HASH__", doc["sourceHash"]).replace("__PRECACHE_ASSETS__", json.dumps(precache))
         (stage / "service-worker.js").write_text(worker, encoding="utf-8")

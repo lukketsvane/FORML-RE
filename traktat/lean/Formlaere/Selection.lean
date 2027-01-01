@@ -13,7 +13,7 @@ variable {X I : Type}
 def survivors (μ φ : X → ℝ) (low : ℝ) (x : X) :=
   if φ x = low then μ x else 0
 
---@ 6.611 | P | Etter at den lågaste vurderinga er trekt frå, går kvar unormalisert vekt mot den opphavlege grunnvekta for eit minimum, og mot null elles.
+--@ 6.61 | P | Etter at den lågaste vurderinga er trekt frå, går kvar unormalisert vekt mot den opphavlege grunnvekta for eit minimum, og mot null elles.
 theorem raw_limit (μ φ : X → ℝ) (low : ℝ) (x : X) (h : low ≤ φ x) :
     Tendsto (fun β : ℝ => raw μ (fun y => φ y-low) β x) atTop
       (𝓝 (survivors μ φ low x)) := by
@@ -26,7 +26,7 @@ theorem raw_limit (μ φ : X → ℝ) (low : ℝ) (x : X) (h : low ≤ φ x) :
 variable [Fintype X] [Nonempty X]
 
 omit [Nonempty X] in
---@ 6.611 6.72 | P | I grensa ved uendeleg styrke vert massen fordelt etter grunnvektene mellom alle og berre dei globale minima.
+--@ 6.61 6.72 | P | I grensa ved uendeleg styrke vert massen fordelt etter grunnvektene mellom alle og berre dei globale minima.
 theorem cold {μ φ : X → ℝ} (hm : ∀ i, 0 < μ i) (a : X)
     (low : ∀ i, φ a ≤ φ i) (x : X) :
     Tendsto (fun β : ℝ => prob μ φ β x) atTop

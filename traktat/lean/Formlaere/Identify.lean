@@ -50,7 +50,7 @@ theorem linear (p : X → ℝ) (e : J → X → ℝ) (u : J → ℝ) (f : X → 
 theorem symmetry (p f g : X → ℝ) : cov p f g = cov p g f := by
   simp only [cov,mul_comm (mean p f),mul_comm (f _)]
 
---@ 6.641 | P | Den kvadratiske forma til kovariansmatrisa langs ein vektor er variansen til den tilsvarande kombinasjonen av estimata.
+--@ 6.6412 | P | Den kvadratiske forma til kovariansmatrisa langs ein vektor er variansen til den tilsvarande kombinasjonen av estimata.
 theorem quadratic (p : X → ℝ) (e : J → X → ℝ) (u : J → ℝ) :
     form p e u = variance p (score e u) := by
   rw [variance,linear]
@@ -62,7 +62,7 @@ theorem quadratic (p : X → ℝ) (e : J → X → ℝ) (u : J → ℝ) :
   ring
 
 variable [Nonempty X] {p μ : X → ℝ}
---@ 6.633 | P | Ved positiv masse på kvar form er ein varians positiv nett når verdien varierer mellom minst to former.
+--@ 6.634 | P | Ved positiv masse på kvar form er ein varians positiv nett når verdien varierer mellom minst to former.
 theorem varies (hp : ∀ i, 0 < p i) (one : ∑ i, p i = 1) (f : X → ℝ) :
     0 < variance p f ↔ ¬ (∃ c, ∀ x, f x = c) := by
   constructor
@@ -92,7 +92,7 @@ theorem difference (e : J → X → ℝ) (u v : J → ℝ) (x : X) :
     score e (v-u) x = score e v x - score e u x := by
   simp only [score,Pi.sub_apply,sub_mul,Finset.sum_sub_distrib]
 
---@ 6.641 | P | To profilar av frie vekter gjev dei same vala nett når kovariansforma er null langs skilnaden mellom profilane.
+--@ 6.6412 | P | To profilar av frie vekter gjev dei same vala nett når kovariansforma er null langs skilnaden mellom profilane.
 theorem equal (hm : ∀ i, 0 < μ i) (hp : ∀ i, 0 < p i) (one : ∑ i, p i = 1)
     (e : J → X → ℝ) (u v : J → ℝ) :
     prob μ (score e u) 1 = prob μ (score e v) 1 ↔ ¬ 0 < form p e (v-u) := by

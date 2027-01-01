@@ -216,6 +216,7 @@ class Renderer:
         self.numbers = {str(item["n"]) for item in document["props"]}
         self.main_props, self.apparatus_props = proposition_partition(document)
         self.moved = {prop["n"] for prop in self.apparatus_props}
+        self.after_thesis = {b["n"] for a, b in zip(self.main_props, self.main_props[1:]) if "." not in a["n"]}
         self.places = self.source_places() if apparatus else {}
 
     def proposition_link(self, number: str) -> str:
@@ -347,6 +348,15 @@ class Renderer:
         blocks = self.essay_blocks(part)
         return [blocks[0], r"\begin{widebody}", *blocks[1:], r"\end{widebody}"] if blocks else []
 
+    def cover(self) -> str:
+        return r"\bookcover{" + tex_escape(self.document["title"]) + "}{" + tex_escape(self.document["author"]) + "}"
+
+    def back(self, *others: "Renderer") -> str:
+        """The back cover, with the proposition the edition names, in each language of the book."""
+        number = self.document.get("backCover", "")
+        said = [r.prose(" ".join(prop["paragraphs"]), cite=False) for r in (self, *others) for prop in r.main_props if prop["n"] == number]
+        return r"\bookback{" + number + "}{" + r"\\[7pt]".join(said) + "}"
+
     def figures_after(self, number: str) -> list[str]:
         output = []
         for figure in self.document["figures"]:
@@ -367,7 +377,7 @@ class Renderer:
         """One numbered proposition of the tractate, with its figures."""
         n = str(token["n"])
         depth = len(n.partition(".")[2]) if "." in n else 0
-        spacing = 15 if depth == 0 else (11 if depth == 1 else 7)
+        spacing = 14 if depth < 2 or n in self.after_thesis else 7
         def display_block(p: str) -> bool:
             m = re.fullmatch(r"⟦math:([a-f0-9]+)⟧", p.strip())
             return bool(m and self.document["mathematics"][m[1]]["display"])
@@ -503,15 +513,18 @@ class Renderer:
             subtitle, _, publication = front[0]["text"].partition("\n")
             author, _, place = publication.partition(" · ")
             place = r"\\".join(self.prose(bit) for bit in place.split(" · "))
+            if self.pure:
+                output.append(self.cover())
             output.append(r"\editioncover{" + tex_escape(self.document["title"]) + "}{"
                           + self.prose(subtitle) + "}{" + self.prose(author) + "}{" + place + "}")
         body = tokens[start:]
         if self.pure:
             foreword, afterword = self.essay("foreword"), self.essay("afterword")
             output.append(self.contents(self.entries(), self.words["guide"] if afterword else ""))
-            if foreword:
-                output += foreword + [r"\clearpage"]
-            output += [self.thesis(prop) for prop in self.main_props] + afterword
+            output += foreword
+            for prop in self.main_props:
+                output += ([] if "." in prop["n"] else [r"\clearpage"]) + [self.thesis(prop)]
+            output += afterword + [self.back()]
             return "\n".join(output)
         elif self.apparatus:
             body = [t for t in body if t["kind"] != "prop" and t.get("part", "notes") == "notes"]
@@ -627,20 +640,24 @@ class FacingRenderer(Renderer):
                     + [r"\facingdividesfalse"]) if left else []
 
         both = (self, self.other)
-        front = [next(token["text"] for token in r.document["tokens"] if token["kind"] == "paragraph") for r in both]
-        (subtitle, _, publication), (other_subtitle, _, _) = (text.partition("\n") for text in front)
-        author, _, place = publication.partition(" · ")
-        output = [r"\editioncover{" + tex_escape(self.document["title"]) + r"}{\parbox[t]{115mm}{\centering " + self.prose(subtitle)
-                  + r"\\[3pt]" + self.prose(other_subtitle) + "}}{" + self.prose(author) + "}{"
-                  + r"\\".join(self.prose(bit) for bit in place.split(" · ")) + "}",
-                  r"\begin{facingpages}"]
+        output = [self.cover()]
+        for r in both:
+            front = next(token["text"] for token in r.document["tokens"] if token["kind"] == "paragraph")
+            subtitle, _, publication = front.partition("\n")
+            author, _, place = publication.partition(" · ")
+            output.append(r"\editioncover{" + tex_escape(self.document["title"]) + "}{" + r.prose(subtitle) + "}{" + r.prose(author) + "}{"
+                          + r"\\".join(r.prose(bit) for bit in place.split(" · ")) + "}")
+        output.append(r"\begin{facingpages}")
         output += rows(*[[r.contents(r.entries(), r.words["guide"])] for r in both], "")
-        for section in (essay("foreword"),
-                        rows(*[[r.thesis(prop) for prop in r.main_props] for r in both], ""),
-                        essay("afterword")):
+        sections = [essay("foreword")]
+        for prop, row in zip(self.main_props, rows(*[[r.thesis(prop) for prop in r.main_props] for r in both], "")):
+            if "." not in prop["n"]:
+                sections.append([])
+            sections[-1].append(row)
+        for section in (*sections, essay("afterword")):
             if section:
                 output += [r"\facingbreak", *section]
-        output.append(r"\end{facingpages}")
+        output += [r"\end{facingpages}", self.back(self.other)]
         return "\n".join(output)
 
 

@@ -702,14 +702,6 @@
       "verification_note": "Arbeider for eit sjølvstendig designfag og eksplisitte kriterium for kunnskapsproduksjon; ikkje ein avvising av forsking."
     },
     {
-      "id": "164",
-      "citation": "Universitetet i Oslo, Institutt for medisinske basalfag. (2022). Sami remains held at the Schreiner Collection.",
-      "year": "2022",
-      "url": "https://www.med.uio.no/imb/english/research/about/biological-anthropology-collection/collection/sami.html",
-      "verified_on": "2026-11-01",
-      "verification_note": "UiO stadfestar innsamlingshistoria, koplinga til raseforsking og lokal motstand."
-    },
-    {
       "id": "167",
       "citation": "Mayo, D. G. (2018). Statistical Inference as Severe Testing: How to Get Beyond the Statistics Wars. Cambridge University Press.",
       "year": "2018",
@@ -1000,7 +992,7 @@
       "doi": "10.1007/s00211-020-01131-1",
       "url": "https://link.springer.com/article/10.1007/s00211-020-01131-1",
       "verified_on": "2026-12-20",
-      "verification_note": "Tittel, forfattarar, dato, sider og DOI kontrollerte hjå Springer. Definisjonen av Laplace-tilnærminga og sats 1 gjeld den kvadratiske tilnærminga og vilkår for konvergens. Den direkte grensa for dei andre momenta i 6.632 har eigne føresetnader og eige prov."
+      "verification_note": "Tittel, forfattarar, dato, sider og DOI kontrollerte hjå Springer. Definisjonen av Laplace-tilnærminga og sats 1 gjeld den kvadratiske tilnærminga og vilkår for konvergens. Den direkte grensa for dei andre momenta i 6.633 har eigne føresetnader og eige prov."
     },
     {
       "id": "205",
@@ -1063,7 +1055,7 @@
       "doi": "10.1561/0100000099",
       "url": "https://doi.org/10.1561/0100000099",
       "verified_on": "2026-12-20",
-      "verification_note": "Bibliografiske opplysningar kontrollerte hjå utgjevaren. Gjennomgangen av støyfri gruppetesting og reglane COMP og DD er kjeldegrunnlag for utelukkinga og eineresten i 7.1124 og 7.1126. Den avgrensa kantprøva, dei fem mangelsetta og vala av rettingar er utforma særskilt her. Tilvisinga inneber ingen påstand om prioritet."
+      "verification_note": "Bibliografiske opplysningar kontrollerte hjå utgjevaren. Gjennomgangen av støyfri gruppetesting og reglane COMP og DD er kjeldegrunnlag for utelukkinga og eineresten i 7.11233 og 7.11235. Den avgrensa kantprøva, dei fem mangelsetta og vala av rettingar er utforma særskilt her. Tilvisinga inneber ingen påstand om prioritet."
     },
     {
       "id": "225",
@@ -1099,14 +1091,6 @@
       "url": "https://doi.org/10.1145/2824892",
       "verified_on": "2026-12-22",
       "verification_note": "Side 33–34 om kva som vantar i dei tidlege programma for forsking gjennom design."
-    },
-    {
-      "id": "252",
-      "citation": "Kyllingstad, J. R. (2014). Measuring the Master Race: Physical Anthropology in Norway, 1890–1945. Open Book Publishers.",
-      "year": "2014",
-      "url": "https://doi.org/10.11647/OBP.0051",
-      "verified_on": "2026-12-22",
-      "verification_note": "Side 89 om ringslutninga i raseforskinga, slik Török peika på henne; side 121–122, 182–185 og 190–191 om Arbo, Bryn og korleis funna vart tolka. Side 184: «Without being aware of it, Bryn had made a circular argument»."
     },
     {
       "id": "253",
@@ -1293,28 +1277,12 @@
       "verification_note": "Side 1 om kva systemet skal gjere: «streamlining selection and apprehension operations of illegal aliens based on ICE enforcement priorities—especially affiliates of known transnational criminal organizations (TCOs), violent criminals, and visa overstays». Tildelt Palantir 11. april 2025. Teksten er det ICE kravde, ikkje det som vart levert."
     },
     {
-      "id": "284",
-      "citation": "Palantir Technologies. Blueprint: A React-based UI toolkit for the web. Lese 22. desember 2026.",
-      "year": "2026",
-      "url": "https://github.com/palantir/blueprint",
-      "verified_on": "2026-12-22",
-      "verification_note": "Open programvare under Apache 2.0; laga for tette datagrensesnitt, med pakkar for fargar, ikon og komponentar."
-    },
-    {
       "id": "285",
       "citation": "Autoriteit Persoonsgegevens. (2020). Belastingdienst/Toeslagen: De verwerking van de nationaliteit van aanvragers van kinderopvangtoeslag. Rapport z2018-22445.",
       "year": "2020",
       "url": "https://www.autoriteitpersoonsgegevens.nl/uploads/imported/onderzoek_belastingdienst_kinderopvangtoeslag.pdf",
       "verified_on": "2026-12-22",
       "verification_note": "Side 14–17 om den sjølvlærande modellen, risikotalet mellom 0 og 1, nasjonalitet og sakshandsamaren; side 50."
-    },
-    {
-      "id": "286",
-      "citation": "Ministerie van Financiën. (2026, 18. september). Voortgangsrapportage hersteloperatie toeslagen, januari–juni 2026 (23e VGR).",
-      "year": "2026",
-      "url": "https://www.eerstekamer.nl/bijlage/20260918/voortgangsrapportage/document3/f=/vn11kkbagwib.pdf",
-      "verified_on": "2026-12-22",
-      "verification_note": "Side 6: 44 045 foreldre er godkjende som skadelidne."
     },
     {
       "id": "287",
@@ -1829,22 +1797,6 @@
       "verification_note": "Spørsmålet om maskiner kan tenkje, «is about as relevant as the question of whether Submarines Can Swim». Lesen i avskrifta."
     },
     {
-      "id": "362",
-      "citation": "Mies van der Rohe, L. (1923). Bauen. G: Material zur elementaren Gestaltung, 2, 1.",
-      "year": "1923",
-      "url": "https://www.theologie-und-kirche.de/garhammer-guardini-mies-van-der-rohe.pdf",
-      "verified_on": "2026-12-31",
-      "verification_note": "«Die Form ist nicht das Ziel, sondern das Resultat unserer Arbeit.» Lesen i ein artikkel som siterer heftet."
-    },
-    {
-      "id": "363",
-      "citation": "The Architectural Forum. (1952, november). Mies van der Rohe’s New Buildings. 97(5), 93–111.",
-      "year": "1952",
-      "url": "https://usmodernist.org/AF/AF-1952-11.PDF",
-      "verified_on": "2026-12-31",
-      "verification_note": "S. 99, Mies sitert i artikkelen, om stålprofilane på hjørnesøylene: «it did not look right. … Now, of course, that’s a very good reason, but the other reason is the real reason.» Lesen i skanninga."
-    },
-    {
       "id": "365",
       "citation": "Saint-Exupéry, A. de. (1939). Terre des hommes. Gallimard.",
       "year": "1939",
@@ -1907,14 +1859,6 @@
       "url": "https://doi.org/10.1093/mind/XXXVII.146.137",
       "verified_on": "2026-12-31",
       "verification_note": "S. 144: «Any collection of things can be organised so as to have the structure W, provided there are the right number of them.» Same poenget står på s. 140, der Newman legg til at det som er verdt å vite, er strukturen til ein bestemt relasjon. Russell gav han rett i eit brev 24. april 1928. Artikkelen er lesen i skanninga av heftet."
-    },
-    {
-      "id": "383",
-      "citation": "Whitehead, A. N. (1929). Process and Reality. Macmillan.",
-      "year": "1929",
-      "url": "https://archive.org/details/processrealityes0000alfr_m9u7",
-      "verified_on": "2026-12-31",
-      "verification_note": "S. 34: «The term ‘ingression’ refers to the particular mode in which the potentiality of an eternal object is realized in a particular actual entity». Ordet brukar han alt i The Concept of Nature (1920), s. 144. Lesen i skanninga av eit seinare opptrykk med same sidetal."
     },
     {
       "id": "384",
@@ -2011,6 +1955,538 @@
       "url": "https://doi.org/10.1002/jez.1401000310",
       "verified_on": "2026-12-31",
       "verification_note": "S. 447: Tverrsnitta av røyra er «approximately the same in young haploid, diploid, and pentaploid larvae of Triturus viridescens because of the progressive reduction in cell number with increasing cell size». Fig. 1 på s. 448 syner kjernane. Lesen i artikkelen."
+    },
+    {
+      "id": "396",
+      "citation": "Navas, S. et al. (Particle Data Group) (2024). Searches for Quark and Lepton Compositeness. In Review of Particle Physics. Physical Review D, 110, 030001.",
+      "year": "2024",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-searches-quark-lep-compositeness.pdf",
+      "doi": "10.1103/PhysRevD.110.030001",
+      "verified_on": "2027-01-01",
+      "verification_note": "Oversyn 91, revidert i oktober 2023 av K. Hikasa, M. Tanabashi, K. Terashi og N. Varelas. Ho gjev berre nedre grenser for energien der ein indre struktur kunne syne seg, og melder ikkje om noko funn av delar i elektronet. Lesen i fulltekst."
+    },
+    {
+      "id": "397",
+      "citation": "Polit, A. & Bizzi, E. (1978). Processes controlling arm movements in monkeys. Science, 201(4362), 1235–1237.",
+      "year": "1978",
+      "url": "https://doi.org/10.1126/science.99813",
+      "verified_on": "2027-01-01",
+      "verification_note": "Samandraget er kontrollert mot PubMed 99813."
+    },
+    {
+      "id": "398",
+      "citation": "Polit, A. & Bizzi, E. (1979). Characteristics of motor programs underlying arm movements in monkeys. Journal of Neurophysiology, 42(1), 183–194.",
+      "year": "1979",
+      "url": "https://doi.org/10.1152/jn.1979.42.1.183",
+      "verified_on": "2027-01-01",
+      "verification_note": "Tre apar med avkutta bakre nerverøter peika på målet utan å sjå armen, òg når armen vart skuva før rørsla. Vart kroppen flytta i høve til målet, trefte dei ikkje, medan dei uskadde snart retta seg. Samandraget er kontrollert mot PubMed 107279."
+    },
+    {
+      "id": "399",
+      "citation": "Jones, O. (1856). The Grammar of Ornament. Day and Son.",
+      "year": "1856",
+      "url": "https://archive.org/details/grammarornament00Jone",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 4–6: «General Principles in the Arrangement of Form and Colour, in Architecture and the Decorative Arts», 37 nummererte proposisjonar. Talde i skanninga av fyrsteutgåva."
+    },
+    {
+      "id": "400",
+      "citation": "Alexander, C. (1971). Preface to the paperback edition. I Notes on the Synthesis of Form. Harvard University Press.",
+      "year": "1971",
+      "url": "https://archive.org/details/AlexanderChristopherNotesOnTheSynthesisOfForm",
+      "verified_on": "2027-01-01",
+      "verification_note": "Andre sida i føreordet, utan sidetal: «I reject the whole idea of design methods as a subject of study». Lesen på sidebilete."
+    },
+    {
+      "id": "401",
+      "citation": "Krippendorff, K. (2006). The Semantic Turn: A New Foundation for Design. CRC Press.",
+      "year": "2006",
+      "url": "https://doi.org/10.4324/9780203299951",
+      "doi": "10.4324/9780203299951",
+      "verified_on": "2027-01-01",
+      "verification_note": "Undertittelen er kontrollert på sida til forlaget. Boka er ikkje opna."
+    },
+    {
+      "id": "402",
+      "citation": "Le Corbusier (1954). The Modulor: A Harmonious Measure to the Human Scale Universally Applicable to Architecture and Mechanics. Faber and Faber.",
+      "year": "1954",
+      "url": "https://archive.org/details/LeCorbusierElModulor1",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 56 om mannen på 1,75 meter, politimennene i kriminalromanane og seks fot, det vil seie 182,88 centimeter; 183 er avrunda. Lesen i den spanske utgåva frå 1961, s. 52–53. Den engelske ordlyden er lesen hjå to som siterer han."
+    },
+    {
+      "id": "403",
+      "citation": "Lorenzo-Palomera, J., Fuentes-Pérez, C. & Aranda-Jiménez, Y. (2022). Le Corbusier’s Modulor: Anthropometric Myth. Civil Engineering and Architecture, 10(1), 112–120.",
+      "year": "2022",
+      "url": "https://doi.org/10.13189/cea.2022.100110",
+      "doi": "10.13189/cea.2022.100110",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 113 stadfester at mannen gjekk frå 175 til 183 centimeter."
+    },
+    {
+      "id": "404",
+      "citation": "Gaver, W. (2012). What should we expect from research through design? Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI ’12), 937–946. ACM.",
+      "year": "2012",
+      "url": "https://doi.org/10.1145/2207676.2208538",
+      "doi": "10.1145/2207676.2208538",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 940: «Rather than making statements about what is, design is concerned with creating what might be». S. 940–941: «it is to create theories that are sometimes right». Lesen i forfattarmanuskriptet hjå Goldsmiths; sidetala er rekna ut av det."
+    },
+    {
+      "id": "405",
+      "citation": "Nynorskordboka. Formlære. Universitetet i Bergen og Språkrådet. Lese 1. januar 2027.",
+      "year": "2027",
+      "url": "https://ord.uib.no/nn/article/20600.json",
+      "verified_on": "2027-01-01",
+      "verification_note": "Tre tydingar: «i arkitektur: lære om stilarter», «i musikk: lære om ulike musikalske uttrykk» og «i språkvitskap: lære om dei ytre formene i eit språk, særleg avleiing og bøying av ord». Bokmålsordboka har dei same tre."
+    },
+    {
+      "id": "406",
+      "citation": "Gropius, W. (1923). Idee und Aufbau des Staatlichen Bauhauses. I Staatliches Bauhaus Weimar 1919–1923. Bauhausverlag.",
+      "year": "1923",
+      "url": "https://germanhistory-intersections.org/de/wissen-und-bildung/ghis:document-203",
+      "verified_on": "2027-01-01",
+      "verification_note": "«Die Lehre gliedert sich in: 1. Werklehre […] 2. Formlehre». Lesen i utdraget hjå Det tyske historiske instituttet i Washington."
+    },
+    {
+      "id": "407",
+      "citation": "Norsk Jern- og Metallarbeiderforbund (1970). Full støtte fra Forskningsrådet til forbundets prosjekt. Jern- og metallarbeideren, 74(11/12), 15.",
+      "year": "1970",
+      "url": "https://www.nb.no/items/URN:NBN:no-nb_digitidsskrift_2019011881427_001",
+      "verified_on": "2027-01-01",
+      "verification_note": "Prosjektet skulle klårleggje vilkåra for «aktiv medvirkning av de ansatte selv og deres tillitsmenn i utformingen av framtidige metoder». Framlegget til landsmøtet same året, i 74(2), s. 4, ville motverke «systemer hvor mennesket innpasses som en mekanisk og programmert produksjonsfaktor». Lese på sidebilete."
+    },
+    {
+      "id": "408",
+      "citation": "Lov 4. februar 1977 nr. 4 om arbeidervern og arbeidsmiljø m.v., § 12 nr. 3 og § 27. Norsk Lovtidend, avd. I, nr. 4, s. 83–84 og 94.",
+      "year": "1977",
+      "url": "https://lovdata.no/dokument/NLO/lov/1977-02-04-4",
+      "verified_on": "2027-01-01",
+      "verification_note": "§ 12 nr. 3 om systema for planlegging og styring: arbeidstakarane «skal være med på å utforme dem». § 27 om verneombodet: «kan arbeidet stanses inntil Arbeidstilsynet har tatt stilling». Lova tok til å gjelde 1. juli 1977. Lesen på sidebilete."
+    },
+    {
+      "id": "409",
+      "citation": "Direktoratet for samfunnssikkerhet og beredskap. (2026, 14. desember). DSB er bekymret for KI-leker.",
+      "year": "2026",
+      "url": "https://www.dsb.no/produkter-og-forbrukertjenester/aktuelt-produkter-og-forbrukertjenester/dsb-er-bekymret-for-ki-leker/",
+      "verified_on": "2027-01-01",
+      "verification_note": "Sitatet er ordrett."
+    },
+    {
+      "id": "410",
+      "citation": "Federal Trade Commission v. Amazon.com, Inc. (W.D. Wash. 2025). Stipulated Order for Permanent Injunction, Monetary Relief, Civil Penalty Judgment, and Other Relief, No. 2:23-cv-0932, dokument 535, 25. september 2025.",
+      "year": "2025",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.323520/gov.uscourts.wawd.323520.535.0.pdf",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 8: 1,5 milliardar dollar til kundane og 1 milliard i bot. S. 7, punkt V.A: «Include a clear option or button for customers to decline […] (e.g., cannot say “no thanks, I don’t want free shipping”)». S. 3: selskapet korkje vedgår eller nektar. S. 4: gjeld Prime i USA."
+    },
+    {
+      "id": "411",
+      "citation": "Ser, M. (2016, 31. mai). Accident underscores dangers of contract work. Korea JoongAng Daily.",
+      "year": "2016",
+      "url": "https://www.koreajoongangdaily.com/korea/accident-underscores-dangers-of-contract-work/10899381",
+      "verified_on": "2027-01-01",
+      "verification_note": "Handboka kravde to om arbeidet; seks mekanikarar hadde 49 stasjonar. Dei to fyrste som omkom: Seongsu 19. januar 2013 og Gangnam 29. august 2015."
+    },
+    {
+      "id": "412",
+      "citation": "Lee, K. (2016, 1. juni). Subway accident shows safety ignored. The Korea Times.",
+      "year": "2016",
+      "url": "https://www.koreatimes.co.kr/southkorea/20160601/subway-accident-shows-safety-ignored",
+      "verified_on": "2027-01-01",
+      "verification_note": "Kontrakten kravde at mekanikarane var framme innan ein time."
+    },
+    {
+      "id": "413",
+      "citation": "Chung, E. (2016, 30. juni). Metros to receive laser upgrades. Korea JoongAng Daily.",
+      "year": "2016",
+      "url": "https://www.koreajoongangdaily.com/korea/metros-to-receive-laser-upgrades/11684957",
+      "verified_on": "2027-01-01",
+      "verification_note": "Sensorane som måtte reparerast frå sporsida, var kring 80 prosent av alle og kosta ein femdel av lasersensorane. Byen lova laser på alle stasjonane innan 2018."
+    },
+    {
+      "id": "414",
+      "citation": "Park, J. (2025, 10. januar). 20 Years of Seoul Subway Platform Screen Doors Installation, Average Annual Deaths Reduced to Zero. The Asia Business Daily.",
+      "year": "2025",
+      "url": "https://www.asiae.co.kr/en/article/2025011014250513224",
+      "verified_on": "2027-01-01",
+      "verification_note": "37,1 døde i året frå 2001 til 2009 og 0,4 frå 2010 til 2024. Tre innleigde mekanikarar omkom; ingen etter 2017. Artikkelen er maskinomsett til engelsk."
+    },
+    {
+      "id": "415",
+      "citation": "Lov om arbeidsmiljø, arbeidstid og stillingsvern mv. (arbeidsmiljøloven), lov 17. juni 2005 nr. 62, § 6-3.",
+      "year": "2005",
+      "url": "https://lovdata.no/lov/2005-06-17-62/§6-3",
+      "verified_on": "2027-01-01",
+      "verification_note": "Det er nok at verneombodet meiner at faren er der; ombodet svarar ikkje for tapet verksemda får av stansen. Ot.prp. nr. 3 (1975–76), s. 117: retten set styringsretten «midlertidig ut av kraft». På skip avgjer skipsføraren."
+    },
+    {
+      "id": "416",
+      "citation": "Lov om planlegging og byggesaksbehandling (plan- og bygningsloven), lov 27. juni 2008 nr. 71, §§ 21-2 og 21-3.",
+      "year": "2008",
+      "url": "https://lovdata.no/lov/2008-06-27-71/§21-3",
+      "verified_on": "2027-01-01",
+      "verification_note": "§ 21-3: varsel til naboar og gjenbuarar, frist på minst to veker, med unntak. § 21-2 fjerde ledd: søkjaren skal gjere greie for merknadene og kva som er gjort med dei."
+    },
+    {
+      "id": "417",
+      "citation": "Madajewicz, M., Tompsett, A. & Habib, M. A. (2021). How does delegating decisions to communities affect the provision and use of a public service? Evidence from a field experiment in Bangladesh. Journal of Development Economics, 150, 102609.",
+      "year": "2021",
+      "url": "https://doi.org/10.1016/j.jdeveco.2020.102609",
+      "doi": "10.1016/j.jdeveco.2020.102609",
+      "verified_on": "2027-01-01",
+      "verification_note": "Den fagfellevurderte artikkelen om forsøket. Berre samandraget er lese."
+    },
+    {
+      "id": "418",
+      "citation": "Habib, M. A., Madajewicz, M. & Tompsett, A. (2023). When does community participation in decision-making improve outcomes? Evidence from a field experiment in Bangladesh. ADBI Working Paper 1406. Asian Development Bank Institute.",
+      "year": "2023",
+      "url": "https://doi.org/10.56506/FEQW6636",
+      "doi": "10.56506/FEQW6636",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 17: 27, 14 og 15 prosentpoeng. S. 18 og 20: skilnaden er stor i det eine området og lita i det andre. S. 45: par for par p = 0,057 og 0,069; mot dei to andre samla p = 0,034. Lese i fulltekst."
+    },
+    {
+      "id": "451",
+      "citation": "Refrigerator Safety Act. Public Law 84-930, 70 Stat. 953, 2. august 1956. 15 U.S.C. §§ 1211–1214.",
+      "year": "1956",
+      "url": "https://www.law.cornell.edu/uscode/text/15/1211",
+      "verified_on": "2027-01-01",
+      "verification_note": "§ 1211 forbyd å føre kjøleskap til hushald ut i handelen mellom statane om døra ikkje let seg opne innanfrå. Kravet tok til å gjelde 30. oktober 1958."
+    },
+    {
+      "id": "452",
+      "citation": "National Bureau of Standards (1956). A Study of Child Behavior in Relation to Safety Release Devices for Refrigerators. NBS Report 4873. U.S. Department of Commerce.",
+      "year": "1956",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport4873.pdf",
+      "verified_on": "2027-01-01",
+      "verification_note": "Kapittel 1.1: born omkom kvart år fordi dei vart stengde inne i iskasser, kjøleskap og frysarar, og det førte til lova. Forsøket stengde 201 born inne i ei kasse som likna, med seks slag opning; 97 kom seg ut. Lesen i digital avskrift."
+    },
+    {
+      "id": "453",
+      "citation": "U.S. Consumer Product Safety Commission (1984, 21. juni). CPSC Warns About Children Suffocating in Old, Unused Refrigerators. Release 84-040.",
+      "year": "1984",
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/1984/CPSC-Warns-About-Children-Suffocating-In-Old-Unused-Referigerators",
+      "verified_on": "2027-01-01",
+      "verification_note": "Kjøleskap selde etter 30. oktober 1958 skal ha «a mechanism, such as a magnet, permitting a child to push open the door if it accidentally closes». 96 born var melde omkomne i gamle kjøleskap sidan 1973."
+    },
+    {
+      "id": "454",
+      "citation": "Lov om revisjon og revisorer (revisorloven), lov 20. november 2020 nr. 128, § 9-2 fyrste ledd.",
+      "year": "2020",
+      "url": "https://lovdata.no/dokument/NL/lov/2020-11-20-128",
+      "verified_on": "2027-01-01",
+      "verification_note": "Før eit revisjonsføretak tek på seg ein lovfesta revisjon, skal det spørje den førre revisoren om «forhold som tilsier at en ny revisor ikke bør påta seg oppdraget». Den førre skal svare «uten hinder av taushetsplikten» og «opplyse om begrunnelsen for sin fratreden». Ordlyden er lesen i Lovvedtak 14 (2020–2021)."
+    },
+    {
+      "id": "455",
+      "citation": "Pasek, M. A., Block, K. & Pasek, V. (2012). Fulgurite morphology: a classification scheme and clues to formation. Contributions to Mineralogy and Petrology, 164(3), 477–492.",
+      "year": "2012",
+      "url": "https://doi.org/10.1007/s00410-012-0753-5",
+      "doi": "10.1007/s00410-012-0753-5",
+      "verified_on": "2027-01-01",
+      "verification_note": "Lyn som slår ned i sand, kan smelte kvartsen til røyr av glas, fulgurittar. Tittel og tilvising er kontrollerte hjå Crossref; artikkelen er ikkje lesen i fulltekst."
+    },
+    {
+      "id": "456",
+      "citation": "Grimnes, O. K. & Dørum, K. (2026). Haakon 7. I Store norske leksikon. Oppdatert 2. september 2026. Lese 1. januar 2027.",
+      "year": "2026",
+      "url": "https://snl.no/Haakon_7.",
+      "verified_on": "2027-01-01",
+      "verification_note": "Kongen sa «at han heller ville abdisere enn å utnevne en regjering ledet av Quisling. Men det måtte være regjeringen som tok avgjørelsen». Artikkelen gjev att protokollen: «Statsrådet tilrådde Kongen å meddele avslag», «Kongen bifalt Statsrådets tilråding.»"
+    },
+    {
+      "id": "457",
+      "citation": "Meland, A. (2007, 4. mai). Jeg sa nei til tyskerne. Dagbladet Magasinet.",
+      "year": "2007",
+      "url": "https://www.dagbladet.no/magasinet/jeg-sa-nei-til-tyskerne/66336409",
+      "verified_on": "2027-01-01",
+      "verification_note": "Om lydbandopptak av Halvdan Koht frå 1957, som Arvid Bryne skreiv om i Dag og Tid. Grimnes: «Det som faktisk skjedde ble gjort i fellesskap mellom kongen og regjeringa.»"
+    },
+    {
+      "id": "458",
+      "citation": "Brevveksling med skulen, juni til september 2026. Upublisert; hjå forfattaren.",
+      "year": "2026",
+      "url": "",
+      "verified_on": "2027-01-01",
+      "verification_note": "Forfattaren skreiv til rektor 30. juni og 30. september 2026. Det som står om kven som viste til kva, er forfattaren sitt eige samandrag i brevet frå september."
+    },
+    {
+      "id": "444",
+      "citation": "Metropolis, Nicholas, Arianna W. Rosenbluth, Marshall N. Rosenbluth, Augusta H. Teller og Edward Teller. «Equation of State Calculations by Fast Computing Machines». The Journal of Chemical Physics 21 (6), 1953, s. 1087–1092.",
+      "year": "1953",
+      "url": "https://doi.org/10.1063/1.1699114",
+      "doi": "10.1063/1.1699114",
+      "verified_on": "2027-01-01",
+      "verification_note": "Forfattarar, tittel, tidsskrift, årgang, hefte, sider og DOI er kontrollerte mot Crossref."
+    },
+    {
+      "id": "419",
+      "citation": "Maass, M., Stöver, A., Pridöhl, H., Bretthauer, S., Herrmann, D., Hollick, M. & Spiecker, I. (2021). Effective Notification Campaigns on the Web: A Matter of Trust, Framing, and Support. Proceedings of the 30th USENIX Security Symposium, 2489–2506. USENIX Association.",
+      "year": "2021",
+      "url": "https://www.usenix.org/system/files/sec21-maass.pdf",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 2498: svara til dei 54 eigarane. Tabell 4, s. 2506: brev frå ein privatperson, retta etter 55 dagar 47,1 (personvern) og 67,0 (lova) av hundre. Tabell 3, s. 2505: utan varsel 9,2; alle varsla 45,3 og 58,1. Dei som ikkje retta, fekk ei påminning etter ein månad. Eigarane er tyske og ikkje representative (s. 2503)."
+    },
+    {
+      "id": "420",
+      "citation": "Dewey, J. (1927). The Public and Its Problems. Henry Holt and Company.",
+      "year": "1927",
+      "url": "https://archive.org/details/bwb_W8-CCY-802",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 15–16. Lesen på sidebilete i 1927-utgåva."
+    },
+    {
+      "id": "421",
+      "citation": "Geiger, R. S. & Halfaker, A. (2013). When the Levee Breaks: Without Bots, What Happens to Wikipedia’s Quality Control Processes? Proceedings of the 9th International Symposium on Open Collaboration (WikiSym ’13), 1–6.",
+      "year": "2013",
+      "url": "https://stuartgeiger.com/wikisym13-cluebot.pdf",
+      "doi": "10.1145/2491055.2491061",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 2: fire periodar nede frå februar til mai 2011. S. 5: medianen 744 sekund når programmet gjekk, og 1286 når det var nede; like stor del vart til slutt teken bort. Talet gjeld alle forkasta endringar, ikkje berre hærverk (s. 6)."
+    },
+    {
+      "id": "422",
+      "citation": "Spinoza, B. de (1895). Epistola L. I Opera quotquot reperta sunt (J. van Vloten & J. P. N. Land, utg., 2. utg., bd. 2, s. 360–362). Martinus Nijhoff.",
+      "year": "1895",
+      "url": "https://archive.org/details/benedictidespin01landgoog",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 361, brev til Jarig Jelles 2. juni 1674: «figura non aliud quam determinatio, et determinatio negatio est». Brevet er skrive på nederlandsk; latinen er frå 1677. Lesen på sidebilete."
+    },
+    {
+      "id": "423",
+      "citation": "Stern, R. (2016). ‘Determination is negation’: The adventures of a doctrine from Spinoza to Hegel to the British Idealists. Hegel Bulletin, 37(1), 29–52.",
+      "year": "2016",
+      "url": "https://doi.org/10.1017/hgl.2016.2",
+      "doi": "10.1017/hgl.2016.2",
+      "verified_on": "2027-01-01",
+      "verification_note": "«Spinoza nowhere quite writes ‘omnis determinatio est negatio’». Lesen i forfattarmanuskriptet, s. 5."
+    },
+    {
+      "id": "424",
+      "citation": "Debreu, G. (1960). [Melding av Individual Choice Behavior: A Theoretical Analysis, av R. D. Luce]. The American Economic Review, 50(1), 186–188.",
+      "year": "1960",
+      "url": "https://archive.org/details/sim_american-economic-review_1960-03_50_1",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 188: éi plate med Debussy-kvartetten og to med den same Beethoven-symfonien under kvar sin dirigent. Lesen på sidebilete."
+    },
+    {
+      "id": "425",
+      "citation": "Robins, J. M. & Greenland, S. (1989). Estimability and estimation of excess and etiologic fractions. Statistics in Medicine, 8(7), 845–859.",
+      "year": "1989",
+      "url": "https://doi.org/10.1002/sim.4780080709",
+      "doi": "10.1002/sim.4780080709",
+      "verified_on": "2027-01-01",
+      "verification_note": "Berre samandraget er lese, hjå PubMed."
+    },
+    {
+      "id": "426",
+      "citation": "Robins, J. & Greenland, S. (1989). The probability of causation under a stochastic model for individual risk. Biometrics, 45(4), 1125–1138.",
+      "year": "1989",
+      "url": "https://doi.org/10.2307/2531765",
+      "doi": "10.2307/2531765",
+      "verified_on": "2027-01-01",
+      "verification_note": "Berre samandraget er lese, hjå PubMed."
+    },
+    {
+      "id": "427",
+      "citation": "Hersey, P. & Blanchard, K. H. (1974). So you want to know your leadership style? Training and Development Journal, 28(2), 22–37.",
+      "year": "1974",
+      "url": "https://assets.td.org/m/436a80e81d7820/original/So-You-Want-To-Know-Your-Leadership-Style.pdf",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 28: «willingness and ability to take responsibility». I 1969, i same tidsskriftet, stod det berre evne."
+    },
+    {
+      "id": "428",
+      "citation": "Michie, S., van Stralen, M. M. & West, R. (2011). The behaviour change wheel: A new method for characterising and designing behaviour change interventions. Implementation Science, 6, 42.",
+      "year": "2011",
+      "url": "https://doi.org/10.1186/1748-5908-6-42",
+      "doi": "10.1186/1748-5908-6-42",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 4: motivasjonen er «all those brain processes that energize and direct behaviour, not just goals and conscious decision-making»."
+    },
+    {
+      "id": "429",
+      "citation": "Wright, L. (1973). Functions. The Philosophical Review, 82(2), 139–168.",
+      "year": "1973",
+      "url": "https://doi.org/10.2307/2183766",
+      "doi": "10.2307/2183766",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 161, formel (2). Lesen på sidebilete."
+    },
+    {
+      "id": "430",
+      "citation": "Banham, R. (1960). Theory and Design in the First Machine Age. Architectural Press.",
+      "year": "1960",
+      "url": "https://monoskop.org/images/6/65/Banham_Reyner_Theory_and_Design_in_the_First_Machine_Age_2nd_ed.pdf",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 320: «Louis Sullivan’s empty jingle». Lesen i andre utgåva, Praeger 1967."
+    },
+    {
+      "id": "431",
+      "citation": "Gray, C. M., Kou, Y., Battles, B., Hoggatt, J. & Toombs, A. L. (2018). The Dark (Patterns) Side of UX Design. Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems, artikkel 534, 1–14.",
+      "year": "2018",
+      "url": "https://doi.org/10.1145/3173574.3174108",
+      "doi": "10.1145/3173574.3174108",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 3 om Brignull og ordet. Året 2010 er etter sida til Brignull, deceptive.design."
+    },
+    {
+      "id": "432",
+      "citation": "Mathur, A., Acar, G., Friedman, M. J., Lucherini, E., Mayer, J., Chetty, M. & Narayanan, A. (2019). Dark Patterns at Scale: Findings from a Crawl of 11K Shopping Websites. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW), artikkel 81, 1–32.",
+      "year": "2019",
+      "url": "https://doi.org/10.1145/3359183",
+      "doi": "10.1145/3359183",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 2: 1818 tilfelle på 1254 av om lag 11 000 nettbutikkar, «a lower bound». Lesen i forfattarutgåva på arXiv."
+    },
+    {
+      "id": "433",
+      "citation": "Luguri, J. & Strahilevitz, L. J. (2021). Shining a Light on Dark Patterns. Journal of Legal Analysis, 13(1), 43–109.",
+      "year": "2021",
+      "url": "https://doi.org/10.1093/jla/laaa006",
+      "doi": "10.1093/jla/laaa006",
+      "verified_on": "2027-01-01",
+      "verification_note": "11,3, 25,8 og 41,9 av hundre sa ja. Tala er lesne i utkastet frå 5. august 2019, s. 21–22; av den trykte artikkelen er berre samandraget lese."
+    },
+    {
+      "id": "434",
+      "citation": "Lov om barneombud (barneombudsloven), lov 6. mars 1981 nr. 5, § 5.",
+      "year": "1981",
+      "url": "https://lovdata.no/lov/1981-03-06-5/§5",
+      "verified_on": "2027-01-01",
+      "verification_note": "«Ombudet har rett til å uttale seg om forhold som går inn under Ombudets arbeidsområde». At ombodet var det fyrste i verda ved lov, er etter ombodet sjølv og det europeiske nettverket av barneombod."
+    },
+    {
+      "id": "435",
+      "citation": "Instruks om utredning av statlige tiltak (utredningsinstruksen), instruks 19. februar 2016 nr. 184, punkt 2-1.",
+      "year": "2016",
+      "url": "https://lovdata.no/dokument/INS/forskrift/2016-02-19-184",
+      "verified_on": "2027-01-01",
+      "verification_note": "Dei seks spørsmåla står i punkt 2-1. Spørsmål 4 er kva verknadene er, «og hvem blir berørt». Instruksen gjeld statlege tiltak, ikkje kommunar eller private."
+    },
+    {
+      "id": "436",
+      "citation": "Burge, J. E. & Bracewell, R. (2008). Guest editorial: Special issue: Design rationale. Artificial Intelligence for Engineering Design, Analysis and Manufacturing, 22(4), 309–310.",
+      "year": "2008",
+      "url": "https://doi.org/10.1017/S0890060408000206",
+      "doi": "10.1017/S0890060408000206",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 309: «Despite over 30 years of research, there are still few rationale systems used in practice.»"
+    },
+    {
+      "id": "437",
+      "citation": "Lee, J. (1997). Design rationale systems: Understanding the issues. IEEE Expert, 12(3), 78–85.",
+      "year": "1997",
+      "url": "https://doi.org/10.1109/64.592267",
+      "doi": "10.1109/64.592267",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 83: «When the cost bearer is not the same as the beneficiary, providing a cost-effective system becomes more problematic.»"
+    },
+    {
+      "id": "438",
+      "citation": "Haynes, A. B., Weiser, T. G., Berry, W. R., Lipsitz, S. R., Breizat, A.-H. S., Dellinger, E. P., Herbosa, T., Joseph, S., Kibatala, P. L., Lapitan, M. C. M., Merry, A. F., Moorthy, K., Reznick, R. K., Taylor, B. & Gawande, A. A. (2009). A surgical safety checklist to reduce morbidity and mortality in a global population. New England Journal of Medicine, 360(5), 491–499.",
+      "year": "2009",
+      "url": "https://doi.org/10.1056/NEJMsa0810119",
+      "doi": "10.1056/NEJMsa0810119",
+      "verified_on": "2027-01-01",
+      "verification_note": "1,5 prosent før og 0,8 etter; 3733 pasientar før og 3955 etter. Før og etter, utan kontrollgruppe."
+    },
+    {
+      "id": "439",
+      "citation": "Urbach, D. R., Govindarajan, A., Saskin, R., Wilton, A. S. & Baxter, N. N. (2014). Introduction of surgical safety checklists in Ontario, Canada. New England Journal of Medicine, 370(11), 1029–1038.",
+      "year": "2014",
+      "url": "https://doi.org/10.1056/NEJMsa1308261",
+      "doi": "10.1056/NEJMsa1308261",
+      "verified_on": "2027-01-01",
+      "verification_note": "0,71 prosent før og 0,65 etter, P = 0,13. Pålegget galdt å melde offentleg kor ofte lista vart brukt."
+    },
+    {
+      "id": "440",
+      "citation": "Khwaja, A. I. (2004). Is increasing community participation always a good thing? Journal of the European Economic Association, 2(2–3), 427–436.",
+      "year": "2004",
+      "url": "https://doi.org/10.1162/154247604323068113",
+      "doi": "10.1162/154247604323068113",
+      "verified_on": "2027-01-01",
+      "verification_note": "Berre samandraget er lese."
+    },
+    {
+      "id": "441",
+      "citation": "Star, S. L. & Ruhleder, K. (1996). Steps toward an ecology of infrastructure: Design and access for large information spaces. Information Systems Research, 7(1), 111–134.",
+      "year": "1996",
+      "url": "https://doi.org/10.1287/isre.7.1.111",
+      "doi": "10.1287/isre.7.1.111",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 113. Lesen på sidebilete."
+    },
+    {
+      "id": "442",
+      "citation": "Cho, H. & Ser, M. (2016, 1. juni). Subway death was result of violated safety guidelines. Korea JoongAng Daily.",
+      "year": "2016",
+      "url": "https://www.koreajoongangdaily.com/korea/subway-death-was-result-of-violated-safety-guidelines/11556992",
+      "verified_on": "2027-01-01",
+      "verification_note": "«engineers were sent alone in 48 out of 195 dispatches» i juni 2015."
+    },
+    {
+      "id": "443",
+      "citation": "FORMLÆRE (2027). Kven held biletet? Førehandsregistrering, kode, tal og resultat. Innsjekking d1a9200.",
+      "year": "2027",
+      "url": "https://github.com/lukketsvane/FORML-RE/tree/d1a9200/studiar/kven-held-biletet",
+      "verified_on": "2027-01-01",
+      "verification_note": "Prosjektet si eiga prøve. Planen vart låst før tala vart opna; eitt tillegg vart skrive etterpå, òg før tala vart opna."
+    },
+    {
+      "id": "445",
+      "citation": "Frederick, S., Lee, L. & Baskin, E. (2014). The Limits of Attraction. Journal of Marketing Research, 51(4), 487–507.",
+      "year": "2014",
+      "url": "https://doi.org/10.1509/jmr.12.0061",
+      "doi": "10.1509/jmr.12.0061",
+      "verified_on": "2027-01-01",
+      "verification_note": "S. 493: 38 forsøk. Talmatriser: 4 av 5 med signifikant verknad. Alle eigenskapane som tal, men minst éin òg vist eller omtalt: 2 av 5. Minst éin eigenskap kunne opplevast direkte: ingen av 27, og éin signifikant verknad i motsett lei. Lesen i forfattarutgåva."
+    },
+    {
+      "id": "446",
+      "citation": "Latané, B. & Darley, J. M. (1970). The Unresponsive Bystander: Why Doesn’t He Help? Appleton-Century-Crofts.",
+      "year": "1970",
+      "url": "https://openlibrary.org/works/OL6601434W",
+      "verified_on": "2027-01-01",
+      "verification_note": "Rekkja av steg er attgjeven etter oversynsartiklar; sjølve boka er ikkje lesen."
+    },
+    {
+      "id": "447",
+      "citation": "Huber, J., Payne, J. W. & Puto, C. P. (2014). Let’s Be Honest About the Attraction Effect. Journal of Marketing Research, 51(4), 520–525.",
+      "year": "2014",
+      "url": "https://doi.org/10.1509/jmr.14.0208",
+      "doi": "10.1509/jmr.14.0208",
+      "verified_on": "2027-01-01",
+      "verification_note": "Svar til Frederick, Lee og Baskin. Attgjeve etter samandraget."
+    },
+    {
+      "id": "448",
+      "citation": "Brendl, C. M., Atasoy, Ö. & Samson, C. (2023). Preferential Attraction Effects With Visual Stimuli: The Role of Quantitative Versus Qualitative Visual Attributes. Psychological Science, 34(2), 265–278.",
+      "year": "2023",
+      "url": "https://doi.org/10.1177/09567976221134476",
+      "doi": "10.1177/09567976221134476",
+      "verified_on": "2027-01-01",
+      "verification_note": "Attgjeve etter samandraget: verknaden er robust for storleikar ein kan sjå, og snur når eigenskapen ikkje er ein storleik."
+    },
+    {
+      "id": "449",
+      "citation": "Rodkey, E. N. & Pillai Riddell, R. (2013). The infancy of infant pain research: The experimental origins of infant pain denial. The Journal of Pain, 14(4), 338–350.",
+      "year": "2013",
+      "url": "https://doi.org/10.1016/j.jpain.2012.12.017",
+      "doi": "10.1016/j.jpain.2012.12.017",
+      "verified_on": "2027-01-01",
+      "verification_note": "Lese som samandrag i PubMed (PMID 23548489), ikkje i fulltekst."
+    },
+    {
+      "id": "450",
+      "citation": "Anand, K. J. S., Sippell, W. G. & Aynsley-Green, A. (1987). Randomised trial of fentanyl anaesthesia in preterm babies undergoing surgery: Effects on the stress response. The Lancet, 329(8524), 62–66.",
+      "year": "1987",
+      "url": "https://doi.org/10.1016/S0140-6736(87)91907-6",
+      "doi": "10.1016/S0140-6736(87)91907-6",
+      "verified_on": "2027-01-01",
+      "verification_note": "Lese som samandrag i PubMed (PMID 2879174). Prenta på nytt same året i 329(8527), 243–248."
     }
   ],
   "notes": [
@@ -2084,7 +2560,7 @@
       "id": "prop-2-14",
       "proposition": "2.14",
       "section": null,
-      "note": "Affordansen er relasjonell hjå Gibson. Å kople han vidare til landskap og semiotikk og å definere klassen gjennom ein delt konstellasjon av operasjonar er teksten sitt grep.",
+      "note": "Det ei form gjev høve til for ein kropp, kallar Gibson ein affordanse, og affordansen er eit samband mellom dei to. Å kople han vidare til landskap og semiotikk og å definere klassen gjennom ein delt konstellasjon av operasjonar er teksten sitt grep.",
       "sources": [
         "12",
         "55",
@@ -2154,8 +2630,8 @@
       "relation": "vidareføring"
     },
     {
-      "id": "prop-5-1104",
-      "proposition": "5.1104",
+      "id": "prop-5-1143",
+      "proposition": "5.1143",
       "section": null,
       "note": "Hjå Friston gjev variasjonell fri energi ei øvre grense for kor uventa ein observasjon er under ein modell.",
       "sources": [
@@ -2164,8 +2640,8 @@
       "relation": "variasjonell fri energi"
     },
     {
-      "id": "prop-5-112",
-      "proposition": "5.112",
+      "id": "prop-5-113",
+      "proposition": "5.113",
       "section": null,
       "note": "Kybernetikken skildrar korleis tilbakekopling kan halde ein målverdi under forstyrring.",
       "sources": [
@@ -2201,7 +2677,7 @@
       "id": "prop-5-22",
       "proposition": "5.22",
       "section": null,
-      "note": "Kognitive lyskjegler namngjev grenser for kva mål eit system kan arbeide mot. Den aksevise og tidslege definisjonen her er teksten si presisering. I figuren er «romleg rekkjevidd» ein projeksjon, ikkje ei fysisk grense for sansing eller handling.",
+      "note": "Kognitive lyskjegler namngjev grenser for kva mål eit system kan arbeide mot. Den aksevise og tidslege definisjonen her er teksten si presisering. Kvar loddrett strek i figuren er eit omsyn. Lengda viser kor langt målet rekk, fram og attende. Strekane er ordna etter lengd, og avstanden mellom dei tyder ingenting.",
       "sources": [
         "21",
         "22",
@@ -2237,8 +2713,8 @@
       "relation": "definisjonsforslag"
     },
     {
-      "id": "prop-5-701",
-      "proposition": "5.701",
+      "id": "prop-5-702",
+      "proposition": "5.702",
       "section": null,
       "note": "Stiny og Gips skildrar formgrammatikk, Hatchuel og Weil samspelet mellom konsept og kunnskap, og Fields og Levin kompetanse i navigasjon. Overgangsregelen nyttar ei kjend Metropolis-form som ein hypotese om val; akseptregelen er ikkje utleidd frå dei tre tradisjonane. Resten av overgangssannsynet vert verande i x. Korreksjonen i 5.7031 gjeld kvart framlegg med positivt sannsyn; er sannsynet for vegen attende null, vert steget aldri godteke.",
       "sources": [
@@ -2310,13 +2786,14 @@
       "id": "prop-6-6",
       "proposition": "6.6",
       "section": null,
-      "note": "Den eksponentielle familien og normaliseringa er kjende statistiske verkemiddel. Jaynes gjev maksimalentropigrunnlaget, her nytta relativt til grunnfordelinga, og Levin og Peres vilkår for konvergens i Markov-kjeder. Kjeldene om kompetanse og persistente system er bakgrunn for tolkinga av grunnvekt, estimerte avvik og agentinnverknad. Modellen føreset ei ikkje-tom mengd D, positiv grunnvekt på D og faste estimat og vekter. For eit endeleg D er dette den fordelinga som gjer den relative entropien Σ P(x) ln(P(x)/μ_SG(x)) minst under ei øvre grense for det forventa vekta avviket Φ (6.6011). β ≥ 0 er multiplikatoren til grensa; når ho ikkje bind, er β = 0, og ei grense ved minimumet av Φ vert nådd fyrst når β → ∞. Til opninga i 6.1261 kan me knyte ei eiga prøve av valpostulatet. Hald venstre i 1 og lat høgre velje mellom 1, 2 og 3. Set grunnvektene like og β = ln 2 før utrekninga. Toleransen er 1 for breidd og eiga stilling, ein halv for midtpunktet; me nyttar absolutt avvik delt på toleransen. Breiddemålet gjev kostnadene (2, 1, 0) og sannsyna (1/7, 2/7, 4/7). Eiga stilling gjev (1, 0, 1) og (1/4, 1/2, 1/4). Midtpunktet gjev (0, 1, 2) og (4/7, 2/7, 1/7). I den andre oppstillinga tek me referansen i (−2, 3), held venstre i 0 og lèt høgre velje mellom 1, 3 og 5. Med same toleransar og styrke gjev breiddemålet kostnadene (4, 2, 0) og sannsyna (1/21, 4/21, 16/21); eiga stilling gjev (2, 0, 2) og (1/6, 2/3, 1/6); midtpunktet gjev (0, 2, 4) og (16/21, 4/21, 1/21). Alle tala er eksakte syntetiske føreseiingar under den valde lova. β er ikkje tilpassa desse utfalla. Den deterministiske tilbakekoplinga i 6.1261 og valpostulatet i 6.6 er to skildringar med ulike føresetnader: ved endeleg styrke kan eit anna alternativ enn det måloppfyllande verte valt. Ei korrekt utrekning av sannsyna er ikkje ei empirisk stadfesting av 6.6.",
+      "note": "Den eksponentielle familien og normaliseringa er kjende statistiske verkemiddel. Eksponentialforma er ikkje vald i tillegg til dei to vilkåra i 6.6, ho følgjer av dei: kjem forholdet mellom to sannsyn an på dei to åleine og på skilnaden i vurdering, må faktoren for to steg etter kvarandre vere produktet av faktorane, og gjev små skilnader i vurdering små skilnader i sannsyn, er eksponentialfunksjonen den einaste som kan det. Det er prova i Lean (Formlaere.Luce.forced), når kvar vurdering finst hjå ei form. Jaynes gjev maksimalentropigrunnlaget, her nytta relativt til grunnfordelinga, og Levin og Peres vilkår for konvergens i Markov-kjeder. Kjeldene om kompetanse og persistente system er bakgrunn for tolkinga av grunnvekt, estimerte avvik og agentinnverknad. Modellen føreset ei ikkje-tom mengd D, positiv grunnvekt på D og faste estimat og vekter. For eit endeleg D er dette den fordelinga som gjer den relative entropien Σ P(x) ln(P(x)/μ_SG(x)) minst under ei øvre grense for det forventa vekta avviket Φ (6.6011). β ≥ 0 er multiplikatoren til grensa; når ho ikkje bind, er β = 0, og ei grense ved minimumet av Φ vert nådd fyrst når β → ∞. Til opninga i 6.211 kan me knyte ei eiga prøve av valpostulatet. Hald venstre i 1 og lat høgre velje mellom 1, 2 og 3. Set grunnvektene like og β = ln 2 før utrekninga. Toleransen er 1 for breidd og eiga stilling, ein halv for midtpunktet; me nyttar absolutt avvik delt på toleransen. Breiddemålet gjev kostnadene (2, 1, 0) og sannsyna (1/7, 2/7, 4/7). Eiga stilling gjev (1, 0, 1) og (1/4, 1/2, 1/4). Midtpunktet gjev (0, 1, 2) og (4/7, 2/7, 1/7). I den andre oppstillinga tek me referansen i (−2, 3), held venstre i 0 og lèt høgre velje mellom 1, 3 og 5. Med same toleransar og styrke gjev breiddemålet kostnadene (4, 2, 0) og sannsyna (1/21, 4/21, 16/21); eiga stilling gjev (2, 0, 2) og (1/6, 2/3, 1/6); midtpunktet gjev (0, 2, 4) og (16/21, 4/21, 1/21). Alle tala er eksakte syntetiske føreseiingar under den valde lova. β er ikkje tilpassa desse utfalla. Den deterministiske tilbakekoplinga i 6.211 og valpostulatet i 6.6 er to skildringar med ulike føresetnader: ved endeleg styrke kan eit anna alternativ enn det måloppfyllande verte valt. Ei korrekt utrekning av sannsyna er ikkje ei empirisk stadfesting av 6.6.",
       "sources": [
         "86",
         "89",
         "110",
         "113",
-        "122"
+        "122",
+        "170"
       ],
       "relation": "syntese i denne teksten"
     },
@@ -2343,8 +2820,8 @@
       "relation": "hypotese i denne teksten"
     },
     {
-      "id": "prop-1-55",
-      "proposition": "1.55",
+      "id": "prop-1-54",
+      "proposition": "1.54",
       "section": null,
       "note": "Dei fire retningane C→C, C→K, K→C og K→K er henta frå C–K-teorien. Koplinga til materielle regionar og det utenkte er utvikla her, med forkorta notasjon for skiljet i 1.5. Det gjeld éin av oss, eitt omsyn og éi tid. I figuren viser C og K statusen til formposisjonar langs eitt oppgjeve omsyn; K→K-rørsla er ikkje teikna.",
       "sources": [
@@ -2357,7 +2834,7 @@
       "id": "prop-1-61",
       "proposition": "1.61",
       "section": null,
-      "note": "I teikn: Regelen a → b kan brukast på forma s når θ(a) ≤ s for ei tillaten flytting θ, og gjev s − θ(a) + θ(b). Innleiring lèt ei delform løyse ut ein regel utan at delinga var fastsett på førehand. Figuren viser tre reglar og ei avleiing, med bokstavmerke til venstre og punktmerke til høgre.",
+      "note": "I teikn: Regelen a → b kan brukast på forma s når θ(a) ≤ s for ei tillaten avbilding θ, og gjev s − θ(a) + θ(b). Flytting, dreiing og skalering er tillatne her. Innleiring lèt ei delform løyse ut ein regel utan at delinga var fastsett på førehand. Forma i figuren er strekane, ikkje flatene dei avgrensar. Øvst står regelen, og under står fire former i språket. Den tjukke streken viser kvadratet regelen tek i neste steg. Frå den andre forma av er det eit kvadrat ingen har teikna.",
       "sources": [
         "18"
       ],
@@ -2401,7 +2878,7 @@
       "id": "prop-5-11-design",
       "proposition": "5.11",
       "section": null,
-      "note": "Simon undersøkjer målretta kunstige system i møtet mellom indre og ytre vilkår. Alexander analyserer tilpassing til kontekst gjennom samanhengande krav. Med fast grammatikk og full styring får ein eit optimeringsproblem. Med rette estimat, full kapasitet og omhug langs alle omsyn står konflikten mellom mål att. Det fyrste grensetilfellet tek opp spørsmålet hjå Simon, det andre spørsmålet hjå Alexander. Å stille saman mål og politikk (5.11), modell (5.1102) og toleranse (1.324) er teksten sitt grep. Tradisjonane deler korkje alle ledda eller éi tolking av dei.",
+      "note": "Simon undersøkjer målretta kunstige system i møtet mellom indre og ytre vilkår. Alexander analyserer tilpassing til kontekst gjennom samanhengande krav. Med fast grammatikk og full styring får ein eit optimeringsproblem. Med rette estimat, full kapasitet og omhug langs alle omsyn står konflikten mellom mål att. Det fyrste grensetilfellet tek opp spørsmålet hjå Simon, det andre spørsmålet hjå Alexander. Å stille saman mål og politikk (5.11), modell (5.114) og toleranse (1.324) er teksten sitt grep. Tradisjonane deler korkje alle ledda eller éi tolking av dei.",
       "sources": [
         "119",
         "120"
@@ -2420,8 +2897,8 @@
       "relation": "kjend matematisk konstruksjon"
     },
     {
-      "id": "prop-6-633",
-      "proposition": "6.633",
+      "id": "prop-6-634",
+      "proposition": "6.634",
       "section": null,
       "note": "Derivasjon av forventingar i ein eksponentialfamilie gjev kovariansidentitetar; sjå Wainwright og Jordan, del 3.5. Formlære nyttar dette kjende resultatet til å skilje prioriteringsvekt, estimat og faktisk følgje. Deriverten gjeld ein fri parameter; normaliserte omhugsvekter kan ikkje endrast éi om gongen utan at andre vekter vert endra. Identiteten gjeld for eit endeleg D når D, grunnfordelinga og alle estimata står faste; forventing og kovarians vert tekne under den same fordelinga P. Med omsorg er den frie vekta β w_i (1 − γ_i) ω_k(A_i) for eit eige omsyn hjå agent A_i, og β w_i c for biletet hans av ein annan når c er den delen han legg på det.",
       "sources": [
@@ -2430,10 +2907,10 @@
       "relation": "standardresultat og føreslått bruk"
     },
     {
-      "id": "prop-5-2311",
-      "proposition": "5.2311",
+      "id": "prop-5-2313",
+      "proposition": "5.2313",
       "section": null,
-      "note": "Kor langt agenten føreseier, kor langt målet rekk, og kor lenge han kan halde, må fastsetjast frå same starttid, for same omsyn og under same prøvevilkår. Ligg følgja innanfor det han føreseier, men utanfor målet, er det likegyldigheit i tid når eit vern er tilgjengeleg, og blindskap når både mål og kapasitet manglar. Ligg ho innanfor målet, men utanfor haldet, er det avmakt i tid. Utanfor det han føreseier kan lokal tilbakekopling eller eit vern sett i verk no likevel halde omsynet når følgja kjem.",
+      "note": "Kor langt agenten føreseier, kor langt målet rekk, og kor lenge han kan halde, må fastsetjast frå same starttid, for same omsyn og under same prøvevilkår. Ligg følgja utanfor det han føreseier, er han blind for henne, men lokal tilbakekopling eller eit vern sett i verk no kan likevel halde omsynet når ho kjem. Ligg ho innanfor det han føreseier, men utanfor målet, er det likegyldigheit i tid. Ligg ho innanfor målet, men utanfor haldet, er det avmakt i tid.",
       "sources": [],
       "relation": "operasjonell presisering"
     },
@@ -2441,7 +2918,7 @@
       "id": "prop-1-2321",
       "proposition": "1.2321",
       "section": null,
-      "note": "Russell drøftar korleis fysikken gjev den relasjonelle og matematiske strukturen til det målte utan dermed å fastsetje den indre naturen til ledda. Utvidinga gjennom minimalitetspostulatet (1.234), feltpostulatet (1.24) og individuasjonspostulatet (5.117) er utvikla i denne teksten.",
+      "note": "Russell drøftar korleis fysikken gjev den relasjonelle og matematiske strukturen til det målte utan dermed å fastsetje den indre naturen til ledda. Utvidinga gjennom minimalitetspostulatet (1.234), feltpostulatet (1.24) og individuasjonspostulatet (5.118) er utvikla i denne teksten.",
       "sources": [
         "124"
       ],
@@ -2470,8 +2947,8 @@
       "relation": "omgrepsleg parallell"
     },
     {
-      "id": "prop-6-122",
-      "proposition": "6.122",
+      "id": "prop-6-121",
+      "proposition": "6.121",
       "section": null,
       "note": "At uro kan delast mellom celler utan merke om opphavet, og slik binde dei saman til ein større heilskap, er Levin sin idé. Definisjonen av delt spenning er teksten si presisering.",
       "sources": [
@@ -2484,15 +2961,20 @@
       "id": "prop-6-613",
       "proposition": "6.613",
       "section": null,
-      "note": "At forholdet mellom to alternativ ikkje avheng av dei andre, er Luce sitt valaksiom og eit kjent trekk ved den eksponentielle valmodellen. Menneskelege val bryt det ofte. Her er det difor ført opp som ei prøve modellen kan falle på.",
+      "note": "At forholdet mellom to alternativ ikkje avheng av dei andre, er valaksiomet til Luce og eit kjent trekk ved den eksponentielle valmodellen. Debreu viste i 1960 at aksiomet svarar gale når to alternativ er nesten like: éi innspeling til av den same symfonien ville snu eit val frå Debussy til Beethoven. Tversky viste i 1972 at eit nytt alternativ tek mest frå dei det liknar. I ei blanding av folk kan forholdet òg flytte seg utan at nokon av dei bryt aksiomet. Difor skal det meir til for å felle 6.6 her: ei gammal form må verte vald oftare enn før. Det kan inga blanding gje. Kor sikkert funnet er, er omstridt. Frederick, Lee og Baskin gjorde 38 forsøk på å få det fram. Der alle eigenskapane stod som tal i ein tabell, kom det fram i fire av fem. Der minst éin av dei kunne sjåast, takast på eller smakast, kom det ikkje fram i noko av dei tjuesju. Huber, Payne og Puto svara at funnet held når vilkåra er dei same som den fyrste gongen. Brendl, Atasoy og Samson fann det att der det ein såg, var ein storleik, som kor mykje ei flaske rommar, og det motsette der det ikkje var det, som fargen på henne.",
       "sources": [
-        "170"
+        "170",
+        "304",
+        "424",
+        "445",
+        "447",
+        "448"
       ],
       "relation": "standardresultat og prøve"
     },
     {
-      "id": "prop-6-711",
-      "proposition": "6.711",
+      "id": "prop-6-714",
+      "proposition": "6.714",
       "section": null,
       "note": "Ei eksponentiell vekting med ein funksjon endrar ikkje fordelinga innanfor nivåmengdene til funksjonen (6.6311); det er eit standardresultat for eksponentialfamiliar. Skriv ê for biletet, θ for den frie vekta på det og h for svarkurva. Då avheng h ikkje av θ, og ∂E[e]/∂θ = −Cov(h(ê), ê). Tolkinga som svarkurve og lukka sløyfe er teksten sitt forslag. Resultatet gjeld når berre vekta til biletet endrar seg. Er svarkurva flat, endrar ikkje omsorga avviket hjå den andre i middel.",
       "sources": [
@@ -2501,10 +2983,10 @@
       "relation": "standardresultat og føreslått bruk"
     },
     {
-      "id": "prop-6-73",
-      "proposition": "6.73",
+      "id": "prop-6-731",
+      "proposition": "6.731",
       "section": null,
-      "note": "Likningssystemet i 6.7311 er kjent frå økonomisk teori om velvilje mellom aktørar; Bergstrom gjev vilkåra for at det har éi løysing. Bruken på omsorg i valmodellen er teksten sitt forslag. Likninga er grensetilfellet der A kjenner vurderinga til B utan feil; med eit bilete av henne legg feila seg saman langs vegen. Løysinga finst og er eintydig når kvar agent anten har eigne omsyn, γ < 1, eller ein omsorgsveg til ein som har det. I den samla vurderinga tel B då med innverknaden Σ_A w_A χ_AB.",
+      "note": "Likningssystemet i 6.73111 er kjent frå økonomisk teori om velvilje mellom aktørar; Bergstrom gjev vilkåra for at det har éi løysing. Bruken på omsorg i valmodellen er teksten sitt forslag. Likninga er grensetilfellet der A kjenner vurderinga til B utan feil; med eit bilete av henne legg feila seg saman langs vegen. Løysinga finst og er eintydig når kvar agent anten har eigne omsyn, γ < 1, eller ein omsorgsveg til ein som har det. I den samla vurderinga tel B då med innverknaden Σ_A w_A χ_AB.",
       "sources": [
         "110",
         "171"
@@ -2515,7 +2997,7 @@
       "id": "prop-6-742",
       "proposition": "6.742",
       "section": null,
-      "note": "Sjå på éi form om gongen og endeleg mange agentar. I kvar gruppe Q går vekta frå i vidare internt etter ei fast irredusibel overgangsmatrise P med stasjonær fordeling π. Av heile vekta vert t s_i att hjå i, og t u_ij går til j utanfor Q. Set v_i = s_i + Σ_j u_ij. Resten 1 − t v_i går internt. Alle satsar er faste og ikkje-negative, t er liten og positiv, og frå kvar gruppe finst ein veg til ei positiv eigenvekt. Då er vurderingane vekta middel av dei eigne og difor avgrensa. I kvar delgrense når t går mot null må verdiane innanfor Q oppfylle F = PF. Maksimumsprinsippet gjev éin verdi F_Q for heile gruppa. Multipliser no kvar rad i 6.7311 med π_i, summer i Q og bruk πP = π. Etter deling med t og grenseovergang får me (Σ_i π_i v_i) F_Q = Σ_i π_i s_i Φ^0_i + Σ_R U_QR F_R, der R går over dei andre gruppene og U_QR er summen av π_i u_ij frå Q til R. Deler me på koeffisienten til venstre, står likninga i 6.7311 att på gruppenivå. Vegvilkåret gjer løysinga eintydig (6.7311). Alle delgrenser er difor like. Dette samlar vurderingar. Om gruppa sjølv er ein agent, krev 5.11 ei eiga prøve.",
+      "note": "Sjå på éi form om gongen og endeleg mange agentar. I kvar gruppe Q går vekta frå i vidare internt etter ei fast irredusibel overgangsmatrise P med stasjonær fordeling π. Av heile vekta vert t s_i att hjå i, og t u_ij går til j utanfor Q. Set v_i = s_i + Σ_j u_ij. Resten 1 − t v_i går internt. Alle satsar er faste og ikkje-negative, t er liten og positiv, og frå kvar gruppe finst ein veg til ei positiv eigenvekt. Då er vurderingane vekta middel av dei eigne og difor avgrensa. I kvar delgrense når t går mot null må verdiane innanfor Q oppfylle F = PF. Maksimumsprinsippet gjev éin verdi F_Q for heile gruppa. Multipliser no kvar rad i 6.73111 med π_i, summer i Q og bruk πP = π. Etter deling med t og grenseovergang får me (Σ_i π_i v_i) F_Q = Σ_i π_i s_i Φ^0_i + Σ_R U_QR F_R, der R går over dei andre gruppene og U_QR er summen av π_i u_ij frå Q til R. Deler me på koeffisienten til venstre, står likninga i 6.73111 att på gruppenivå. Vegvilkåret gjer løysinga eintydig (6.73111). Alle delgrenser er difor like. Dette samlar vurderingar. Om gruppa sjølv er ein agent, krev 5.11 ei eiga prøve.",
       "sources": [
         "119",
         "172",
@@ -2566,24 +3048,24 @@
       "relation": "vilkår"
     },
     {
-      "id": "prop-5-1103-2",
-      "proposition": "5.1103",
+      "id": "prop-5-213-2",
+      "proposition": "5.213",
       "section": null,
       "note": "Avstanden og eininga må fastsetjast for kvart omsyn. For ei ikkje-tom prøve med avgrensa avvik finst det ei minste øvre grense, også når inga forstyrring og ikkje noko tidspunkt når henne. I ei endeleg prøve er ho det største avviket.",
       "sources": [],
       "relation": "vilkår"
     },
     {
-      "id": "prop-5-113",
-      "proposition": "5.113",
+      "id": "prop-5-11321",
+      "proposition": "5.11321",
       "section": null,
       "note": "Prøva av haldshorisonten må fastsetje forstyrringane, starttilstanden og ei eventuell innstillingstid. Kor langt målet rekk, vert rekna frå same starttid (5.22).",
       "sources": [],
       "relation": "vilkår"
     },
     {
-      "id": "prop-5-701-2",
-      "proposition": "5.701",
+      "id": "prop-5-702-2",
+      "proposition": "5.702",
       "section": null,
       "note": "Lat framlegga vere ±h v_i, kvart med sannsyn p_i/2, i eit endeleg utval der summen av p_i er 1. Elementet med indeksar j, k i kovariansmatrisa er h² gonger summen av p_i v_ij v_ik. Ved fast β og h minkande mot null går skilnaden mellom akseptsannsyna for dei to retningane, delt på h, mot −β gonger indreproduktet av v_i og gradienten til Φ_A. Summen av bidraga gjev middelsteget med ein rest som delt på h² går mot null. Tovegs symmetri i sjølve overgangsforslaget og jamn grunnvekt gjev r_A = 1. Symmetri berre om utgangspunktet sikrar ikkje dette forholdet ved Hastings-korreksjon.",
       "sources": [],
@@ -2601,7 +3083,7 @@
       "id": "prop-5-731",
       "proposition": "5.731",
       "section": null,
-      "note": "Fullstendigheit gjeld ledda i overgangen. Opphavet til ei evne er eit eige spørsmål. Eit mønster kan verke gjennom eitt eller fleire ledd som alt er med. Kvar venta verknad må plasserast før prøva. Flyttar me henne etter eit motdøme, er det eit tap. Rekneskapen bergar då berre seg sjølv. Innstiginga i 2.002 får difor ingen fast plass i rekneskapen ved definisjon.",
+      "note": "Fullstendigheit gjeld ledda i overgangen. Opphavet til ei evne er eit eige spørsmål. Eit mønster kan verke gjennom eitt eller fleire ledd som alt er med. Kvar venta verknad må plasserast før prøva. Flyttar me henne etter eit motdøme, er det eit tap. Rekneskapen bergar då berre seg sjølv. At eit mønster verkar i ein kropp (2.002), får difor ingen fast plass i rekneskapen ved definisjon.",
       "sources": [],
       "relation": "vilkår"
     },
@@ -2614,16 +3096,16 @@
       "relation": "avgrensing"
     },
     {
-      "id": "prop-6-61",
-      "proposition": "6.61",
+      "id": "prop-6-601",
+      "proposition": "6.601",
       "section": null,
       "note": "Estimatet kan avhenge av heile konfigurasjonen. Innverknadene og omhugsvektene er ikkje-negative; ved tom lyskjegle er vurderinga og innverknaden sette til null. Vektene, dei toleranseskalerte estimata og β er dimensjonslause og må fastsetjast før modellen vert prøvd; kva vala åleine kan fastsetje, står i 6.641. Grunnfordelinga kjem frå både grammatikken og den oppgjevne stegprosessen.",
       "sources": [],
       "relation": "vilkår"
     },
     {
-      "id": "prop-6-611",
-      "proposition": "6.611",
+      "id": "prop-6-61",
+      "proposition": "6.61",
       "section": null,
       "note": "Når Φ når eit globalt minimum i D, samlar massen seg i grensa β → ∞ om dei globale minima, fordelt etter grunnvekta dersom fleire står likt. Sterk seleksjon er difor ikkje nødvendigvis eitt utfall. Grensa gjeld den normaliserte fordelinga i 6.6. For den reversible regelen i 5.703 er denne fordelinga stasjonær når vurderinga står fast, jamfør 6.62. Ei stasjonær fordeling treng ikkje vere det ein nærmar seg frå kvar start. Binær vekting av kjent suksess forklarar heller ikkje korleis konsept og kunnskap vert utvida i C–K-teorien.",
       "sources": [
@@ -2665,26 +3147,26 @@
       "relation": "vilkår"
     },
     {
-      "id": "prop-6-632",
-      "proposition": "6.632",
+      "id": "prop-6-633",
+      "proposition": "6.633",
       "section": null,
-      "note": "Er toleransen ukjend, er berre forholdet mellom vekta og toleransen fastsett. For store styrkar kan ein òg spørje kor vid dalen er (3.1213). Her byter me summen i 6.6 ut med eit integral over alle verdiar av koordinatane. Vurderinga og grunntettleiken er kontinuerlege. Grunntettleiken er dessutan ikkje-negativ og avgrensa, og positiv i minimumet. Lat h vere ei flytting frå minimumet. Skriv Q(h) for halve den kvadratiske forma med ei positivt definitt matrise H. For kvar h skal auken i vurderinga ved flyttinga th, delt på t², gå mot Q(h) når t går mot null frå høgre. Auken ved h skal dessutan vere minst cQ(h), med same c > 0 for alle h. Då er kovariansen av koordinatane, gonga med β, i grensa lik den inverse av H. Det siste vilkåret er ikkje nødvendig, men det er nok: Etter at alle lengder er gonga med kvadratrota av β, gjev det øvre grenser for integrala av vekta og dei to fyrste momenta som er dei same for kvar β. For ei reint kvadratisk vurdering og konstant grunnvekt gjeld likskapen ved kvar positiv styrke. Sjå Schillings, Sprungk og Wacker om Laplace-tilnærminga under andre vilkår.",
+      "note": "Er toleransen ukjend, er berre forholdet mellom vekta og toleransen fastsett. For store styrkar kan ein òg spørje kor vid dalen er (3.1212). Her byter me summen i 6.6 ut med eit integral over alle verdiar av koordinatane. Vurderinga og grunntettleiken er kontinuerlege. Grunntettleiken er dessutan ikkje-negativ og avgrensa, og positiv i minimumet. Lat h vere ei flytting frå minimumet. Skriv Q(h) for halve den kvadratiske forma med ei positivt definitt matrise H. For kvar h skal auken i vurderinga ved flyttinga th, delt på t², gå mot Q(h) når t går mot null frå høgre. Auken ved h skal dessutan vere minst cQ(h), med same c > 0 for alle h. Då er kovariansen av koordinatane, gonga med β, i grensa lik den inverse av H. Det siste vilkåret er ikkje nødvendig, men det er nok: Etter at alle lengder er gonga med kvadratrota av β, gjev det øvre grenser for integrala av vekta og dei to fyrste momenta som er dei same for kvar β. For ei reint kvadratisk vurdering og konstant grunnvekt gjeld likskapen ved kvar positiv styrke. Sjå Schillings, Sprungk og Wacker om Laplace-tilnærminga under andre vilkår.",
       "sources": [
         "204"
       ],
       "relation": "bakgrunn og utleiing"
     },
     {
-      "id": "prop-6-634",
-      "proposition": "6.634",
+      "id": "prop-6-635",
+      "proposition": "6.635",
       "section": null,
       "note": "I teikn er den deriverte av E[e_j] med omsyn til den frie vekta på ê_k lik −Cov(e_j, ê_k). Det faktiske avviket må vere målt uavhengig av estimatet og stå fast under endringa. Den deriverte kan skrivast −corr(e_j, ê_k) σ(e_j) σ(ê_k), med absoluttverdi høgst σ(e_j) σ(ê_k). Ved null kovarians er fyrstederiverten null. For ei endeleg endring må samvariasjonen følgjast langs endringa. Er følgja uviss også for ei gjeven form, gjeld identiteten med middelverdien av avviket for kvar form. Endrar prioriteringa òg modellen, følgjene eller dei tilgjengelege alternativa, gjeld ikkje den partielle deriverte åleine.",
       "sources": [],
       "relation": "vilkår"
     },
     {
-      "id": "prop-6-7021",
-      "proposition": "6.7021",
+      "id": "prop-6-702",
+      "proposition": "6.702",
       "section": null,
       "note": "Når ingen lyskjegle er tom, summerer målvektene seg til 1.",
       "sources": [],
@@ -2694,7 +3176,7 @@
       "id": "prop-6-704",
       "proposition": "6.704",
       "section": null,
-      "note": "Vekta i 6.704 og 6.7043 gjeld det samla bidraget til vurderinga frå eitt oppgjeve bilete. Er det berre A som ber biletet, er vekta produktet av innverknaden til A og omsorgsvekta hans i 6.702. Skal me finne denne siste, må me òg kjenne innverknaden til A, og han må vere positiv. Prøva føreset positive grunnvekter og positiv styrke, fastsette utan å hente dei frå vala me prøver. Frå reine utfall treng me i tillegg ei kjend gjennomføring som skil vala (6.6181).",
+      "note": "Vekta i 6.704 og 6.7043 gjeld det samla bidraget til vurderinga frå eitt oppgjeve bilete. Er det berre A som ber biletet, er vekta produktet av innverknaden til A og omsorgsvekta hans i 6.702. Skal me finne denne siste, må me òg kjenne innverknaden til A, og han må vere positiv. Prøva føreset positive grunnvekter og positiv styrke, fastsette utan å hente dei frå vala me prøver. Frå reine utfall treng me i tillegg ei kjend gjennomføring som skil vala (6.6171).",
       "sources": [],
       "relation": "måleforslag"
     },
@@ -2702,21 +3184,21 @@
       "id": "prop-6-71",
       "proposition": "6.71",
       "section": null,
-      "note": "Identiteten gjeld under vilkåra i notatet til 6.634. Flyttar A vekt frå eigne omsyn til omsorga, er den deriverte −β w_A Cov(e_B, b − Φ^0_A), der b er biletet og Φ^0_A vurderinga av eigne omsyn. Det A gjev opp, kan sjølv ha verna B (6.635).",
+      "note": "Identiteten gjeld under vilkåra i notatet til 6.635. Flyttar A vekt frå eigne omsyn til omsorga, er den deriverte −β w_A Cov(e_B, b − Φ^0_A), der b er biletet og Φ^0_A vurderinga av eigne omsyn. Det A gjev opp, kan sjølv ha verna B (6.632).",
       "sources": [],
       "relation": "vilkår"
     },
     {
-      "id": "prop-6-713",
-      "proposition": "6.713",
+      "id": "prop-6-712",
+      "proposition": "6.712",
       "section": null,
       "note": "I rekninga svarar det å lukke sløyfa til å setje h(ê) i staden for ê. Då er h(u) = u, den deriverte er −Var(ê), og E[e] = E[ê] for kvar vekt. Éi retting er nok så lenge berre omsorgsvekta endrar seg. Endrar andre vekter, estimat eller steg seg, må svaret hentast på nytt.",
       "sources": [],
       "relation": "vilkår"
     },
     {
-      "id": "prop-6-714",
-      "proposition": "6.714",
+      "id": "prop-6-713",
+      "proposition": "6.713",
       "section": null,
       "note": "Byggjer biletet berre på eit svar Y frå den andre, er |Cov(e, ê)| ≤ η σ(e) σ(ê), med η² = Var(E[e | Y])/Var(e). Eit finare svar forklarar aldri mindre. Utan kanal er η = 0, og retninga på omsorga er uprøvd.",
       "sources": [],
@@ -2736,7 +3218,7 @@
       "id": "prop-6-74",
       "proposition": "6.74",
       "section": null,
-      "note": "Lat Q vere ei samling agentar med positiv innverknad, og β > 0. Valfordelinga er uendra under kvar omfordeling av innverknaden innanfor Q dersom og berre dersom vurderingane deira er like på D opp til konstantar. Lik vurdering kan òg kome av like mål utan kopling. Prøva kan difor syne at vurderingane er ulike, men ikkje at spenninga er delt.",
+      "note": "Lat Q vere ei samling agentar med positiv innverknad, og β > 0. Valfordelinga er uendra under kvar omfordeling av innverknaden innanfor Q dersom og berre dersom vurderingane deira er like på D opp til konstantar. Lik vurdering kan òg kome av like mål utan kopling. Prøva kan difor vise at vurderingane er ulike, men ikkje at spenninga er delt.",
       "sources": [],
       "relation": "vilkår"
     },
@@ -2744,7 +3226,7 @@
       "id": "prop-6-741",
       "proposition": "6.741",
       "section": null,
-      "note": "Hald dei eigne vurderingane av kvar form fast. Frå kvar agent skal ein ha ein veg til kvar annan med den faste overgangsmatrisa P. For kvar prøve før grensa må vekta kunne nå eit eige omsyn. Skriv s_i for delen agent i held att, m for den største slike delen og r for spennet i dei eigne vurderingane av forma. Dei samla vurderingane F ligg i same intervall. Etter 6.7311 er F_i = s_i Φ^0_i + (1 − s_i) Σ_j P_ij F_j, der P_ij er den delen av resten som går frå i til j. Det gjev |F_i − Σ_j P_ij F_j| ≤ mr. Set M lik den største av F_i. Frå i til j får me P_ij (M − F_j) ≤ M − F_i + mr. Start der F er størst og følg ein veg til kvar av dei andre. Avstanden frå M er ved starten null. For kvart steg kan ein byte ut den førre grensa c mr med (c + 1) mr/P_ij. Det er endeleg mange par. Det finst difor éin fast konstant C slik at skilnaden mellom kva to vurderingar som helst er høgst Cmr. Når m går mot null, går skilnaden mot null. Det krev ikkje ein sams fart. For eit val mellom endeleg mange former med fast styrke går alle endringar i logaritmane til parforholda mot null. Etter normalisering går då endringa i kvart valsannsyn mot null. Held kvar att t s_i, med faste og positive s_i, går χ_AB mot π_B s_B delt på summen av π_i s_i når t går mot null. Her er π den stasjonære fordelinga til P. Dette siste tilfellet følgjer òg av 6.742.",
+      "note": "Hald dei eigne vurderingane av kvar form fast. Frå kvar agent skal ein ha ein veg til kvar annan med den faste overgangsmatrisa P. For kvar prøve før grensa må vekta kunne nå eit eige omsyn. Skriv s_i for delen agent i held att, m for den største slike delen og r for spennet i dei eigne vurderingane av forma. Dei samla vurderingane F ligg i same intervall. Etter 6.73111 er F_i = s_i Φ^0_i + (1 − s_i) Σ_j P_ij F_j, der P_ij er den delen av resten som går frå i til j. Det gjev |F_i − Σ_j P_ij F_j| ≤ mr. Set M lik den største av F_i. Frå i til j får me P_ij (M − F_j) ≤ M − F_i + mr. Start der F er størst og følg ein veg til kvar av dei andre. Avstanden frå M er ved starten null. For kvart steg kan ein byte ut den førre grensa c mr med (c + 1) mr/P_ij. Det er endeleg mange par. Det finst difor éin fast konstant C slik at skilnaden mellom kva to vurderingar som helst er høgst Cmr. Når m går mot null, går skilnaden mot null. Det krev ikkje ein sams fart. For eit val mellom endeleg mange former med fast styrke går alle endringar i logaritmane til parforholda mot null. Etter normalisering går då endringa i kvart valsannsyn mot null. Held kvar att t s_i, med faste og positive s_i, går χ_AB mot π_B s_B delt på summen av π_i s_i når t går mot null. Her er π den stasjonære fordelinga til P. Dette siste tilfellet følgjer òg av 6.742.",
       "sources": [
         "110"
       ],
@@ -2754,7 +3236,7 @@
       "id": "prop-6-752",
       "proposition": "6.752",
       "section": null,
-      "note": "Lesinga skil seg frå tapt evne ved det ho føreseier: cella held sitt eige like godt eller betre, og vevet kan ta opp att forma når koplinga vert retta, utan at cella vert bytt ut. Der svulsten held fram med retta kopling, held ikkje lesinga for det tilfellet. Skriv Φ_A = (1 − γ_A) Φ^0_A + γ_A Ψ_A. Hald dei to delvurderingane og alle andre agentvurderingar faste. Då gjeld 6.633 langs retninga frå eigne til andre sine omsyn. Der kovariansen mellom Ψ_A og Φ^0_A er høgst null, fører litt lågare γ_A til at Φ^0_A i middel held seg eller minkar og Ψ_A i middel held seg eller aukar. Dette er ei utsegn om bileta. Sjølve evna til å halde noko er heller ikkje målt med dette.",
+      "note": "Lesinga skil seg frå tapt evne ved det ho føreseier: cella held sitt eige like godt eller betre, og vevet kan ta opp att forma når koplinga vert retta, utan at cella vert bytt ut. Der svulsten held fram med retta kopling, held ikkje lesinga for det tilfellet. Skriv Φ_A = (1 − γ_A) Φ^0_A + γ_A Ψ_A. Hald dei to delvurderingane og alle andre agentvurderingar faste. Då gjeld 6.634 langs retninga frå eigne til andre sine omsyn. Der kovariansen mellom Ψ_A og Φ^0_A er høgst null, fører litt lågare γ_A til at Φ^0_A i middel held seg eller minkar og Ψ_A i middel held seg eller aukar. Dette er ei utsegn om bileta. Sjølve evna til å halde noko er heller ikkje målt med dette.",
       "sources": [],
       "relation": "hypotese i denne teksten"
     },
@@ -2770,15 +3252,15 @@
       "id": "prop-7-013",
       "proposition": "7.013",
       "section": null,
-      "note": "Uhalde tyder: ikkje halde av nokon, heller ikkje av den som ber følgja. Vernet går gjennom eit anna omsyn (6.635). Det er eit samband, ikkje eit hald: det kan snu når vilkåra endrar seg. Skil berre grunnfordelinga mellom formene (6.6311), er utfallet ikkje verna, men overlate til stega (7.02).",
+      "note": "Uhalde tyder: ikkje halde av nokon, heller ikkje av den som ber følgja. Vernet går gjennom eit anna omsyn (6.632). Det er eit samband, ikkje eit hald: det kan snu når vilkåra endrar seg. Skil berre grunnfordelinga mellom formene (6.6311), er utfallet ikkje verna, men overlate til stega (7.02).",
       "sources": [],
       "relation": "operasjonell presisering"
     },
     {
-      "id": "prop-6-618",
-      "proposition": "6.618",
+      "id": "prop-6-617",
+      "proposition": "6.617",
       "section": null,
-      "note": "Med tala frå 6.6172 er s = (6a + b)/7. Når a og b er ulike, er P(x) = (s − b)/(a − b). Set a = 3/4 og b = 1/4. Til eit sannsyn på 6/7 for å velje x svarar då eit sannsyn på 19/28 for å ende der. Verdiane for a og b må finnast uavhengig av utfallet ein vil føreseie. Held dei seg faste, ligg s mellom dei. Uvisse om s vert forstørra med faktoren 1/|a − b| når me reknar attende. Nær likskap kan gjere sjølv eit eintydig svar lite brukande. Ved likskap kan ei anna måling likevel skilje vala. Den same omrekninga finst hjå Rogan og Gladen for ei måling som kan vise feil. Her kan sjølve gjennomføringa endre det som vert til, også når målinga er rett.",
+      "note": "Med tala frå 6.6162 er s = (6a + b)/7. Når a og b er ulike, er P(x) = (s − b)/(a − b). Set a = 3/4 og b = 1/4. Til eit sannsyn på 6/7 for å velje x svarar då eit sannsyn på 19/28 for å ende der. Verdiane for a og b må finnast uavhengig av utfallet ein vil føreseie. Held dei seg faste, ligg s mellom dei. Uvisse om s vert forstørra med faktoren 1/|a − b| når me reknar attende. Nær likskap kan gjere sjølv eit eintydig svar lite brukande. Ved likskap kan ei anna måling likevel skilje vala. Den same omrekninga finst hjå Rogan og Gladen for ei måling som kan vise feil. Her kan sjølve gjennomføringa endre det som vert til, også når målinga er rett.",
       "sources": [
         "188"
       ],
@@ -2788,7 +3270,7 @@
       "id": "prop-7-012",
       "proposition": "7.012",
       "section": null,
-      "note": "Figuren er skjematisk. Det uhaldne (7.013) og det uverna (7.02) fell ikkje saman med det skraverte området: noko av det kan ein annan halde, og det agenten har som mål utan å kunne halde (5.231), ligg utanfor.",
+      "note": "Figuren viser éin agent. Kvar stad til sides er eit omsyn; der det ikkje står nokon strek, har ikkje agenten det som mål. Noko av det som ligg i det tomme rommet i verknadskjegla, kan ein annan halde. Det tomme er difor ikkje det same som det uhaldne (7.013) eller det uverna (7.02). Den tjukke streken viser kvar lyskjegla og verknadskjegla går inn over kvarandre, og ikkje at agenten kan halde det som ligg der (5.231).",
       "sources": [],
       "relation": "operasjonell presisering"
     },
@@ -2796,7 +3278,7 @@
       "id": "prop-5-231",
       "proposition": "5.231",
       "section": null,
-      "note": "Blindskap er ei operativ nemning: ho seier at agenten korkje svarar eller kan halde, ikkje at han manglar all kunnskap om aksen.",
+      "note": "Blindskap er ei operativ nemning: ho seier at avviket ikkje vert registrert langs denne aksen no, ikkje at agenten manglar all kunnskap om han. I figuren står dei tre spørsmåla etter kvarandre, og kvar strek stansar ved det fyrste som får nei. Den tjukke streken er den som kan halde.",
       "sources": [],
       "relation": "operasjonell presisering"
     },
@@ -2809,10 +3291,10 @@
       "relation": "prøveopplegg"
     },
     {
-      "id": "prop-6-21",
-      "proposition": "6.21",
+      "id": "prop-6-23",
+      "proposition": "6.23",
       "section": null,
-      "note": "Eit høgare sjølv i den operative tydinga krev at ei eiga hinne vert halden ved lag gjennom reguleringa innanfor henne. Felles regulering og samordna rørsle er ikkje kvar for seg prov på at tidlegare åtskilde opplevingar har vorte éi. Den slutninga treng eit individuasjonsprinsipp utover den funksjonelle skildringa. Markov-teppet er heller ikkje eit slikt prinsipp: ei betinga uavhengigheit i ein modell fastset ikkje ei subjektgrense. Prøvene i 6.1261 og 6.1262 kan undersøkje kva styringa svarar på, utan å måle ei felles oppleving.",
+      "note": "Eit høgare sjølv i den operative tydinga krev at ei eiga hinne vert halden ved lag gjennom reguleringa innanfor henne. Felles regulering og samordna rørsle er ikkje kvar for seg prov på at tidlegare åtskilde opplevingar har vorte éi. Den slutninga treng eit individuasjonsprinsipp utover den funksjonelle skildringa. Markov-teppet er heller ikkje eit slikt prinsipp: ei betinga uavhengigheit i ein modell fastset ikkje ei subjektgrense. Prøvene i 6.211 og 6.212 kan undersøkje kva styringa svarar på, utan å måle ei felles oppleving.",
       "sources": [
         "83"
       ],
@@ -2842,7 +3324,7 @@
       "id": "prop-6-641",
       "proposition": "6.641",
       "section": null,
-      "note": "I 6.6133 kan kvar konstant leggjast til heile vurderinga utan å røre forholdet mellom to sannsyn. Omvendt må alle skilnader innanfor ei prøve vere dei same når alle forholda er det. Styrken og grunnvektene kan variere mellom prøvene, men må vere kjende og haldast like for dei to forklaringane i kvar prøve. Resonnementet gjeld fordelingane av val. Eit einskilt val avgjer ikkje kva fordeling det kom frå. I eitt endeleg val med positive grunnvekter og faste estimat kan alle frie vekter identifiserast i det indre av parameterrommet nett når kovariansmatrisa til estimata er positivt definitt. Ein nullvektor for matrisa gjev ein kombinasjon av estimata som er konstant. For fleire val må kombinasjonen vere konstant innanfor kvart av dei (6.643). Er grunnfordelinga ukjend, kan ho ta opp ein del av vektinga. To identiske estimat syner berre summen av vektene.",
+      "note": "I 6.6134 kan kvar konstant leggjast til heile vurderinga utan å røre forholdet mellom to sannsyn. Omvendt må alle skilnader innanfor ei prøve vere dei same når alle forholda er det. Styrken og grunnvektene kan variere mellom prøvene, men må vere kjende og haldast like for dei to forklaringane i kvar prøve. Resonnementet gjeld fordelingane av val. Eit einskilt val avgjer ikkje kva fordeling det kom frå. I eitt endeleg val med positive grunnvekter og faste estimat kan alle frie vekter identifiserast i det indre av parameterrommet nett når kovariansmatrisa til estimata er positivt definitt. Ein nullvektor for matrisa gjev ein kombinasjon av estimata som er konstant. For fleire val må kombinasjonen vere konstant innanfor kvart av dei (6.643). Er grunnfordelinga ukjend, kan ho ta opp ein del av vektinga. To identiske estimat viser berre summen av vektene.",
       "sources": [
         "170"
       ],
@@ -2852,7 +3334,7 @@
       "id": "prop-6-64401",
       "proposition": "6.64401",
       "section": null,
-      "note": "Vel x som utgangspunkt og avstanden kvar av dei to kantane vert flytta, som eining. På x, y, z har den fyrste vurderinga verdiane 0, 1, 1 og den andre 0, 1, 2. Med lik grunnvekt og β = ln 2 gjev dei høvesvis 2 mot 1 og 4 mot 1 i den tredje opninga. Den sams vurderinga med verdiane 0, 1, ln 6/ln 2 gjev derimot alle dei tre forholda i 6.6171–6.6172. Tala avgjer ikkje kva som vert halde i ei fjerde opning. Dei er rekna, ikkje observerte.",
+      "note": "Vel x som utgangspunkt og avstanden kvar av dei to kantane vert flytta, som eining. På x, y, z har den fyrste vurderinga verdiane 0, 1, 1 og den andre 0, 1, 2. Med lik grunnvekt og β = ln 2 gjev dei høvesvis 2 mot 1 og 4 mot 1 i den tredje opninga. Den sams vurderinga med verdiane 0, 1, ln 6/ln 2 gjev derimot alle dei tre forholda i 6.6161–6.6162. Tala avgjer ikkje kva som vert halde i ei fjerde opning. Dei er rekna, ikkje observerte.",
       "sources": [],
       "relation": "utrekning"
     },
@@ -2875,8 +3357,8 @@
       "relation": "vilkår"
     },
     {
-      "id": "prop-2-0012",
-      "proposition": "2.0012",
+      "id": "prop-2-0011",
+      "proposition": "2.0011",
       "section": null,
       "note": "Durant og medarbeidarane fann at dyr med same ytre anatomi kunne ha ulike sannsyn for kva anatomi som seinare kom att. Levin drøftar dette i del 3.2 og figur 4. Skilnaden gjeld fordelinga av utfall. Han fastset ikkje kva som vil skje i kvart einskilt tilfelle.",
       "sources": [
@@ -2906,26 +3388,26 @@
       "relation": "hypotese i denne teksten"
     },
     {
-      "id": "prop-5-7041",
-      "proposition": "5.7041",
+      "id": "prop-5-7042",
+      "proposition": "5.7042",
       "section": null,
       "note": "Summen er lova om totalt sannsyn for endeleg mange val. J er ei fordeling over utfall for kvart val, også når y = x. Vilkåra kan omfatte forhistoria til kroppen. Reknemåten gjev ingen rett til å lese J ut av dei same samla utfalla som skal prøve reknemåten.",
       "sources": [],
       "relation": "kjend matematisk konstruksjon"
     },
     {
-      "id": "prop-6-614",
-      "proposition": "6.614",
+      "id": "prop-6-6132",
+      "proposition": "6.6132",
       "section": null,
-      "note": "Levin spør kva mønster som kan verke gjennom kva kroppar. Her prøver me å overføre éi vurdering. Lik vurdering er svakare enn likskap mellom heile agentar. Fastset kva former som svarar til kvarandre, også når dei er laga på ulike måtar. Mål grunnvekter og styrkar utan å nytte dei vala som skal føreseiast. Prøva gjeld val og krev eigne data for gjennomføringa dersom me berre får sjå utfall (5.7041).",
+      "note": "Levin spør kva mønster som kan verke gjennom kva kroppar. Her prøver me å overføre éi vurdering. Lik vurdering er svakare enn likskap mellom heile agentar. Fastset kva former som svarar til kvarandre, også når dei er laga på ulike måtar. Mål grunnvekter og styrkar utan å nytte dei vala som skal føreseiast. Prøva gjeld val og krev eigne data for gjennomføringa dersom me berre får sjå utfall (5.7042).",
       "sources": [
         "180"
       ],
       "relation": "prøveopplegg"
     },
     {
-      "id": "prop-6-617",
-      "proposition": "6.617",
+      "id": "prop-6-616",
+      "proposition": "6.616",
       "section": null,
       "note": "Produktregelen for like styrkar og like grunnvekter er kjend frå Bradley–Terry-modellen og valteorien til Luce. Prøva her gjeld kva som kan førast frå ein kropp til ein annan når både grunnvekter og styrkar kan vere ulike. I 6.615 føreset me positive valsannsyn og tek med alle vegar mellom dei same formene, også samanlikningar gjorde i to ulike kroppar. Kvar samanhengande del har sitt eige nullpunkt. Endelege teljingar gjev estimat med uvisse.",
       "sources": [
@@ -2938,7 +3420,7 @@
       "id": "prop-6-643",
       "proposition": "6.643",
       "section": null,
-      "note": "Teikn kvar form som ein prikk og kvart par me kan måle, som ein strek mellom to prikkar. Lat Φ og Ψ vere to moglege vurderingar, og ta skilnaden Φ − Ψ i kvar prikk. Alle målbare par må ha lik skilnad i båe endar om dei to vurderingane skal gje dei same utfalla. Langs ein strek får me dette frå 6.6181 og 6.641 når gjennomføringa er kjend og fast. Der båe vala i eit par gjev same fordeling for alt me måler, kan ingen to vurderingar skiljast på det paret. Dermed gjev dei same utfall overalt nett når Φ − Ψ er konstant i kvar samanhengande del. Sjølve resultatet om skilnader langs ein graf er velkjent. I denne bruken avgjer materialet, gjennomføringa og måten me måler på kva strekar me har.",
+      "note": "Teikn kvar form som ein prikk og kvart par me kan måle, som ein strek mellom to prikkar. Lat Φ og Ψ vere to moglege vurderingar, og ta skilnaden Φ − Ψ i kvar prikk. Alle målbare par må ha lik skilnad i båe endar om dei to vurderingane skal gje dei same utfalla. Langs ein strek får me dette frå 6.6171 og 6.641 når gjennomføringa er kjend og fast. Der båe vala i eit par gjev same fordeling for alt me måler, kan ingen to vurderingar skiljast på det paret. Dermed gjev dei same utfall overalt nett når Φ − Ψ er konstant i kvar samanhengande del. Sjølve resultatet om skilnader langs ein graf er velkjent. I denne bruken avgjer materialet, gjennomføringa og måten me måler på kva strekar me har.",
       "sources": [
         "186",
         "187"
@@ -2959,7 +3441,7 @@
       "id": "prop-6-7403",
       "proposition": "6.7403",
       "section": null,
-      "note": "Hald dei to formene, grunnvektene, styrken, vurderingane, omsorgsvegane og gjennomføringa fast. Lat 0 ≤ w ≤ w_A. Når vandringane i 6.7311 endar med sannsyn 1, har radene i χ sum 1. Etter 6.6133 er endringa i logaritmen til forholdet mellom valsannsyna lik βw gonga med summen av (χ_Bi − χ_Ai)g_i over i. Dei positive koeffisientane summerer seg til δ_AB og dei negative til −δ_AB. Absoluttverdien er såleis høgst t = βwrδ_AB. To logaritmar med avstand t gjev størst skilnad i sannsyn når dei er −t/2 og t/2. Set dei inn i p(l) = 1/(1 + exp(−l)). Skilnaden er tanh(t/4). At dette er den største, følgjer også av at den deriverte er jamn om null og fell mot båe sider. Etter 6.618 vert skilnaden i utfallet |a − b| gonger så stor. Dei to grensene er kjende frå teorien om stokastiske matriser og sannsynsmål. Samansetjinga her gjeld flytting av innverknad frå ein agent til ein annan.",
+      "note": "Hald dei to formene, grunnvektene, styrken, vurderingane, omsorgsvegane og gjennomføringa fast. Lat 0 ≤ w ≤ w_A. Når vandringane i 6.73111 endar med sannsyn 1, har radene i χ sum 1. Etter 6.6134 er endringa i logaritmen til forholdet mellom valsannsyna lik βw gonga med summen av (χ_Bi − χ_Ai)g_i over i. Dei positive koeffisientane summerer seg til δ_AB og dei negative til −δ_AB. Absoluttverdien er såleis høgst t = βwrδ_AB. To logaritmar med avstand t gjev størst skilnad i sannsyn når dei er −t/2 og t/2. Set dei inn i p(l) = 1/(1 + exp(−l)). Skilnaden er tanh(t/4). At dette er den største, følgjer også av at den deriverte er jamn om null og fell mot båe sider. Etter 6.617 vert skilnaden i utfallet |a − b| gonger så stor. Dei to grensene er kjende frå teorien om stokastiske matriser og sannsynsmål. Samansetjinga her gjeld flytting av innverknad frå ein agent til ein annan.",
       "sources": [
         "189",
         "190"
@@ -2970,21 +3452,21 @@
       "id": "prop-6-7404",
       "proposition": "6.7404",
       "section": null,
-      "note": "Innverknad og omsorg er ulike vekter. Agenten med direkte innverknad 1 tek inn vurderinga til den andre med vekt 1/3. I 6.7311 får me då χ_AA = χ_BB = 3/4 og χ_AB = χ_BA = 1/4. Dermed er r = 4, δ_AB = 1/2 og w = 1. Med omsorga for den andre er skilnadene 1 og −1. Valsannsyna for x er 2/3 og 1/3, medan a = 3/4 og b = 1/4. Grensa i 6.7403 vert 1/6. Desse tala er konstruerte for å vise at inga mindre grense held i alle tilfelle.",
+      "note": "Innverknad og omsorg er ulike vekter. Agenten med direkte innverknad 1 tek inn vurderinga til den andre med vekt 1/3. I 6.73111 får me då χ_AA = χ_BB = 3/4 og χ_AB = χ_BA = 1/4. Dermed er r = 4, δ_AB = 1/2 og w = 1. Med omsorga for den andre er skilnadene 1 og −1. Valsannsyna for x er 2/3 og 1/3, medan a = 3/4 og b = 1/4. Grensa i 6.7403 vert 1/6. Desse tala er konstruerte for å vise at inga mindre grense held i alle tilfelle.",
       "sources": [],
       "relation": "utrekning"
     },
     {
-      "id": "prop-5-210142",
-      "proposition": "5.210142",
+      "id": "prop-5-21132",
+      "proposition": "5.21132",
       "section": null,
       "note": "Skriv a for den ønskte flyttinga av høgre kant og l, b, r for toleransane til venstre kant, breidda og høgre kant. Alle fire tal er ikkje-negative. Dei tre krava er |u| ≤ l, |v − u| ≤ b og |a − v| ≤ r. Summerer me, får me a ≤ l + b + r. Omvendt kan me setje u lik det minste av l og a, og v lik det minste av u + b og a. Er a = l + b + r, må alle dei tre øvre grensene vere nådde. Det er dette som gjev den eine løysinga. At kvar av to og to grenser kan haldast, seier ingenting om kor stort spriket i heile runden er.",
       "sources": [],
       "relation": "utleiing"
     },
     {
-      "id": "prop-5-21021",
-      "proposition": "5.21021",
+      "id": "prop-5-2121",
+      "proposition": "5.2121",
       "section": null,
       "note": "På eitt steg er det òg tilstrekkeleg at kvar gruppe forstyrringar med same melding har eit felles tilgjengeleg svar. Vel eitt slikt svar til kvar melding. Gjeld det fleire steg, må det gå fram kva agenten får vite når. Ein plan som krev ei seinare melding før ho kjem, er ingen tilgjengeleg politikk.",
       "sources": [],
@@ -3010,8 +3492,8 @@
       "relation": "utrekning"
     },
     {
-      "id": "prop-6-1281",
-      "proposition": "6.1281",
+      "id": "prop-6-241",
+      "proposition": "6.241",
       "section": null,
       "note": "Kantane står fyrst ved 0 og 3. Etter innsnevringa står dei ved 1 og 3 eller ved 0 og 2. Den som rettar, vel éin gong kor langt kvar kant skal flyttast, ut frå den meldinga som ligg føre. Ei slik retting får att både breidd og midtpunkt i båe høve om og berre om meldingane er ulike. Med eit fast anslag, ein ny observasjon undervegs eller ei anna innretning kan sjølve rørsla bere skiljet. Reknestykket avgjer heller ikkje kven som eig eit avvik.",
       "sources": [],
@@ -3050,10 +3532,10 @@
       "relation": "vilkår og utleiing"
     },
     {
-      "id": "prop-6-731",
-      "proposition": "6.731",
+      "id": "prop-6-7311",
+      "proposition": "6.7311",
       "section": null,
-      "note": "Her gjeld overføringa heile vurderinga i neste ledd. Eit eige omsyn med del a av den eigne vurderinga til j får då samla vekt a gonger summen av w_i χ_ij over i. Eit ledd i summen er positivt nett når w_i er positiv, ein positiv veg går frå i til j, og j held att noko til sine eigne omsyn. Bilete som er fastsette direkte hjå kvar agent i 6.701, kan vere ulike. Vegen gjennom 6.7311 føreset at agentane fører den same vurderinga vidare.",
+      "note": "Her gjeld overføringa heile vurderinga i neste ledd. Eit eige omsyn med del a av den eigne vurderinga til j får då samla vekt a gonger summen av w_i χ_ij over i. Eit ledd i summen er positivt nett når w_i er positiv, ein positiv veg går frå i til j, og j held att noko til sine eigne omsyn. Bilete som er fastsette direkte hjå kvar agent i 6.701, kan vere ulike. Vegen gjennom 6.73111 føreset at agentane fører den same vurderinga vidare.",
       "sources": [],
       "relation": "vilkår og utleiing"
     },
@@ -3084,16 +3566,16 @@
       "relation": "vilkår og utleiing"
     },
     {
-      "id": "prop-6-1282",
-      "proposition": "6.1282",
+      "id": "prop-6-242",
+      "proposition": "6.242",
       "section": null,
       "note": "Kravet som gjeld, er kjent for den som svarar. Kantane kan flyttast uavhengig. Dei andre krava bind ikkje rørsla i dette forsøket. Eitt spørsmål er nok av di kvart par har eit sams grep. Utan spørsmål måtte eitt grep duge for alle tre. Ved flytting tre fell behovet for melding bort nett når summen av dei tre toleransane er minst tre, også om toleransane er ulike. Med like toleransar er grensa éi eining.",
       "sources": [],
       "relation": "vilkår og utleiing"
     },
     {
-      "id": "prop-6-1284",
-      "proposition": "6.1284",
+      "id": "prop-6-244",
+      "proposition": "6.244",
       "section": null,
       "note": "Alle platene har hol på dei same stadene og ligg same vegen. Kvar samling av n hol kan vere stengd. Kvar melding utløyser eitt bestemt grep, og ingen annan veg for opplysningar står open. Arbeidet skal lukkast kvar gong. Talet me finn, er storleiken på eit forråd av moglege meldingar ved éi avgjerd. Det er korkje talet på meldingar som vert sende i forsøket eller ei gjennomsnittleg kodelengd. I mengdelæra spør me etter det minste utvalet av hol som møter mengda av opne hol på kvar plate. Det finst nærskylde spørsmål om sensorar i robotikk og om koding når fleire tilfelle toler det same svaret.",
       "sources": [
@@ -3103,16 +3585,16 @@
       "relation": "samanlikning og utleiing"
     },
     {
-      "id": "prop-6-1285",
-      "proposition": "6.1285",
+      "id": "prop-6-245",
+      "proposition": "6.245",
       "section": null,
       "note": "For kvart par kan me velje ein ny avtale før arbeidet tek til. Lat det gjennomgåande holet få fyrsteplassen når det er ope. Den same avtalen skal duge for alle platene. Med færre enn n + 1 meldingar er det umogleg. Me kan òg velje r plater og la kvar ha rn + 1 hol med n stengde. Minst eitt hol står då ope gjennom alle r. Framleis er n + 1 meldingar nok og nødvendige. For r minst to og n positiv kan difor kvar av dei valde gruppene få ei sams melding i ein avtale som brukar færrast mogleg meldingar. Éin avtale kan ikkje gjere dette for kvar gruppe på ein gong.",
       "sources": [],
       "relation": "utleiing"
     },
     {
-      "id": "prop-6-1286",
-      "proposition": "6.1286",
+      "id": "prop-6-246",
+      "proposition": "6.246",
       "section": null,
       "note": "Føreset at kvart tilfelle kan møtast og at avsendaren står fritt til å velje kva han skal skilje. Eit par kan få same melding nett når det har eit grep sams. Vil me sløyfe alle slike skilje på ein gong, må meldinga vere den same langs kvar kjede av slike par. Mottakaren lyt då ha eit grep som duger i heile den samanhengande delen. Finst det eit slikt grep i kvar del, er namnet på delen nok. Dermed har me ei grovaste tilstrekkeleg inndeling. Når berre eitt bestemt svar er tillate i kvart tilfelle, slik det er når me skal gje att eit tal nøyaktig, finst denne inndelinga alltid. Når fleire grep duger, kan det finnast fleire inndelingar som brukar færrast mogleg meldingar utan at noka av dei er grovare enn alle dei andre.",
       "sources": [
@@ -3124,7 +3606,7 @@
       "id": "prop-1-2211",
       "proposition": "1.2211",
       "section": null,
-      "note": "Legg platene over kvarandre i fast stilling, med hola på dei same tre aksane. Lyset går rett langs éin av dei. Steng det fyrste holet i kvar plate. Steng så i staden eitt hol i kvar plate, alle på ulike stader. Svara for alle para er dei same. Svaret for dei tre skiftar. Dette gjeld for så mange plater ein vil, når kvar har like mange hol som det er plater. I den andre stabelen slepp lyset gjennom så snart me tek vekk ei einaste plate, same kva plate me tek. I 6.1284 kjem platene att, og talet på hol kan vere større. Der skal ein som ikkje ser plata, setje ein tapp i eit ope hol.",
+      "note": "Legg platene over kvarandre i fast stilling, med hola på dei same tre aksane. Lyset går rett langs éin av dei. Steng det fyrste holet i kvar plate. Steng så i staden eitt hol i kvar plate, alle på ulike stader. Svara for alle para er dei same. Svaret for dei tre skiftar. Dette gjeld for så mange plater ein vil, når kvar har like mange hol som det er plater. I den andre stabelen slepp lyset gjennom så snart me tek vekk ei einaste plate, same kva plate me tek. I 6.244 kjem platene att, og talet på hol kan vere større. Der skal ein som ikkje ser plata, setje ein tapp i eit ope hol.",
       "sources": [],
       "relation": "vilkår og utleiing"
     },
@@ -3140,27 +3622,27 @@
       "id": "prop-1-2215",
       "proposition": "1.2215",
       "section": null,
-      "note": "Fest eitt spørsmål om utfallet. Ein samanheng med ein ledig plass kan sjølv setjast inn i ein større. Gjev to delar same svar i alle samanhengar, gjer dei det òg etter at me har lagt det same kring båe. Elles ville framhaldet som skilde dei, saman med det me alt hadde lagt til, ha skilt dei frå fyrst av. Det er såleis nok å hugse kva delar som gjev dei same svara. Det er òg nødvendig. Gjev me same namn til to delar som ei prøve skil, kan ingen som berre får namnet, rekne ut båe svara i den prøva. Eit umogleg steg må kunne merkjast som umogleg. Samanlikn med kongruensen i Myhill–Nerode-setninga for tre. Her kan svaret ha fleire verdiar, og talet på klassar kan vere uendeleg. Kravet om eit eintydig svar fell bort i 6.1286.",
+      "note": "Fest eitt spørsmål om utfallet. Ein samanheng med ein ledig plass kan sjølv setjast inn i ein større. Gjev to delar same svar i alle samanhengar, gjer dei det òg etter at me har lagt det same kring båe. Elles ville framhaldet som skilde dei, saman med det me alt hadde lagt til, ha skilt dei frå fyrst av. Det er såleis nok å hugse kva delar som gjev dei same svara. Det er òg nødvendig. Gjev me same namn til to delar som ei prøve skil, kan ingen som berre får namnet, rekne ut båe svara i den prøva. Eit umogleg steg må kunne merkjast som umogleg. Samanlikn med kongruensen i Myhill–Nerode-setninga for tre. Her kan svaret ha fleire verdiar, og talet på klassar kan vere uendeleg. Kravet om eit eintydig svar fell bort i 6.246.",
       "sources": [
         "196"
       ],
       "relation": "vilkår og utleiing"
     },
     {
-      "id": "prop-5-11314",
-      "proposition": "5.11314",
+      "id": "prop-5-11325",
+      "proposition": "5.11325",
       "section": null,
-      "note": "Tida vert rekna i steg. For kvar mogleg rekkje av meldingar er det éin plass i ein tabell. I kvar plass kan me setje eitt av dei endeleg mange svara. Ein full tabell gjev ein regel. Alle tabellane er tillatne i denne prøva. Tabellrommet er eit produkt av endelege diskrete rom og dermed kompakt. Eit brot er vitna av endeleg mange svar når alle som gjev nett dei svara, sviktar under den same forstyrringa på det same steget. Dei som sviktar der, utgjer då ei open mengd. Dei som held gjennom eit oppgjeve tal på steg, utgjer ei lukka mengd. Er ingen av desse minkande, lukka mengdene tomme, har dei ein regel sams. Om nokon kan byggje, lære eller finne regelen, er eit anna spørsmål. I 5.11312 er alle reglar som held fram utan å stogge, haldne utanfor på førehand.",
+      "note": "Tida vert rekna i steg. For kvar mogleg rekkje av meldingar er det éin plass i ein tabell. I kvar plass kan me setje eitt av dei endeleg mange svara. Ein full tabell gjev ein regel. Alle tabellane er tillatne i denne prøva. Tabellrommet er eit produkt av endelege diskrete rom og dermed kompakt. Eit brot er vitna av endeleg mange svar når alle som gjev nett dei svara, sviktar under den same forstyrringa på det same steget. Dei som sviktar der, utgjer då ei open mengd. Dei som held gjennom eit oppgjeve tal på steg, utgjer ei lukka mengd. Er ingen av desse minkande, lukka mengdene tomme, har dei ein regel sams. Om nokon kan byggje, lære eller finne regelen, er eit anna spørsmål. I 5.11323 er alle reglar som held fram utan å stogge, haldne utanfor på førehand.",
       "sources": [
         "197"
       ],
       "relation": "vilkår og utleiing"
     },
     {
-      "id": "prop-5-11315",
-      "proposition": "5.11315",
+      "id": "prop-5-11326",
+      "proposition": "5.11326",
       "section": null,
-      "note": "Vel for kvar regel som sviktar, éi forstyrring og eitt tidspunkt som syner brotet. Merk av dei endeleg mange svara som er nok til å syne det. Lat alle dei andre svara stå opne. Sviktar alle reglane, dekkjer desse opne mengdene heile tabellrommet. Endeleg mange av dei dekkjer då alt. Ta med dei merkte plassane frå kvar av desse. Korleis ein regel svarar på desse endeleg mange stadene, er no nok til å peike ut ei prøve på lista som feller han. Det kan vere eit stort sprik mellom ei grense for alle reglar og ei grense for dei reglane me har prøvd.",
+      "note": "Vel for kvar regel som sviktar, éi forstyrring og eitt tidspunkt som viser brotet. Merk av dei endeleg mange svara som er nok til å vise det. Lat alle dei andre svara stå opne. Sviktar alle reglane, dekkjer desse opne mengdene heile tabellrommet. Endeleg mange av dei dekkjer då alt. Ta med dei merkte plassane frå kvar av desse. Korleis ein regel svarar på desse endeleg mange stadene, er no nok til å peike ut ei prøve på lista som feller han. Det kan vere eit stort sprik mellom ei grense for alle reglar og ei grense for dei reglane me har prøvd.",
       "sources": [
         "197"
       ],
@@ -3170,7 +3652,7 @@
       "id": "prop-6-7411",
       "proposition": "6.7411",
       "section": null,
-      "note": "Lat 0 < t ≤ 2. Den delen kvar gjev frå seg, er (2 − t)/(2 + t). Set me t og −t inn for dei skilnadene som står att, går båe likningane i 6.7311 opp. Med like grunnvekter og all innverknad hjå den eine er logaritmen til forholdet βt. Hjå den andre er han −βt. For β = (ln 2)/t er valsannsyna 2/3 og 1/3 i alle desse prøvene. Ved t = 1 får me att dømet i 6.7404.",
+      "note": "Lat 0 < t ≤ 2. Den delen kvar gjev frå seg, er (2 − t)/(2 + t). Set me t og −t inn for dei skilnadene som står att, går båe likningane i 6.73111 opp. Med like grunnvekter og all innverknad hjå den eine er logaritmen til forholdet βt. Hjå den andre er han −βt. For β = (ln 2)/t er valsannsyna 2/3 og 1/3 i alle desse prøvene. Ved t = 1 får me att dømet i 6.7404.",
       "sources": [],
       "relation": "utleiing"
     },
@@ -3178,7 +3660,7 @@
       "id": "prop-6-7412",
       "proposition": "6.7412",
       "section": null,
-      "note": "Lat den minste delen t gå frå 1/3 til 1/9, 1/27 og vidare. Held den fyrste att 2t og den andre t, seier 6.7311 at den fyrste vurderinga er (1 − 2t) gonger den andre, og den andre er t pluss (1 − t) gonger den fyrste. Dermed får me (1 − 2t)/(3 − 2t) og 1/(3 − 2t). Båe går mot 1/3. Held den andre mest att, får me dei to tala i omvend rekkjefølgje, kvart trekt frå 1. Båe går då mot 2/3. Sjølv den største delen i neste omgang, 2t/3, er mindre enn den minste no. Det er berre høvet mellom eigenvektene som vekslar.",
+      "note": "Lat den minste delen t gå frå 1/3 til 1/9, 1/27 og vidare. Held den fyrste att 2t og den andre t, seier 6.73111 at den fyrste vurderinga er (1 − 2t) gonger den andre, og den andre er t pluss (1 − t) gonger den fyrste. Dermed får me (1 − 2t)/(3 − 2t) og 1/(3 − 2t). Båe går mot 1/3. Held den andre mest att, får me dei to tala i omvend rekkjefølgje, kvart trekt frå 1. Båe går då mot 2/3. Sjølv den største delen i neste omgang, 2t/3, er mindre enn den minste no. Det er berre høvet mellom eigenvektene som vekslar.",
       "sources": [],
       "relation": "utleiing"
     },
@@ -3186,7 +3668,7 @@
       "id": "prop-6-64313",
       "proposition": "6.64313",
       "section": null,
-      "note": "Me kan velje kva for ein kropp me vil prøve ei påstått sams vurdering i. Myung og Pitt drøftar det allmenne spørsmålet om å velje forsøk for å skilje modellar. Her endrar me to eigenskapar ved den nye kroppen medan dei gamle krava står fast. Skriv d for skilnaden i vurdering og c for logaritmen til forholdet mellom grunnvektene for x og z. Etter 6.6133 er logaritmen til oddsen for x lik c + βd. Med positiv styrke og a større enn b veks utfallssannsynet s(d) strengt med d. Merka er s(L) og s(U). Er a mindre enn b, kan me telje det andre utfallet.",
+      "note": "Me kan velje kva for ein kropp me vil prøve ei påstått sams vurdering i. Myung og Pitt drøftar det allmenne spørsmålet om å velje forsøk for å skilje modellar. Her endrar me to eigenskapar ved den nye kroppen medan dei gamle krava står fast. Skriv d for skilnaden i vurdering og c for logaritmen til forholdet mellom grunnvektene for x og z. Etter 6.6134 er logaritmen til oddsen for x lik c + βd. Med positiv styrke og a større enn b veks utfallssannsynet s(d) strengt med d. Merka er s(L) og s(U). Er a mindre enn b, kan me telje det andre utfallet.",
       "sources": [
         "198"
       ],
@@ -3204,7 +3686,7 @@
       "id": "prop-6-64316",
       "proposition": "6.64316",
       "section": null,
-      "note": "Etter 6.6133 skal c + βL vere −ln 2 og c + βU vere ln 2. Trekkjer me den fyrste likninga frå den andre, får me β = 2 ln 2/(U − L). Når me legg saman, får me c = −β(L + U)/2. Dei to grunnvektene kan båe gongast med same positive tal. I 6.7404 er L = −1, U = 1 og c = 0. Dei fire sannsyna er 1/4, 5/12, 7/12 og 3/4. Avstanden mellom grannar er 1/6. Feilen må vere strengt mindre enn 1/12. Ved likskap kan dei to midtre båe lesast som ein halv.",
+      "note": "Etter 6.6134 skal c + βL vere −ln 2 og c + βU vere ln 2. Trekkjer me den fyrste likninga frå den andre, får me β = 2 ln 2/(U − L). Når me legg saman, får me c = −β(L + U)/2. Dei to grunnvektene kan båe gongast med same positive tal. I 6.7404 er L = −1, U = 1 og c = 0. Dei fire sannsyna er 1/4, 5/12, 7/12 og 3/4. Avstanden mellom grannar er 1/6. Feilen må vere strengt mindre enn 1/12. Ved likskap kan dei to midtre båe lesast som ein halv.",
       "sources": [],
       "relation": "utleiing"
     },
@@ -3262,8 +3744,8 @@
       "relation": "bakgrunn og utleiing"
     },
     {
-      "id": "prop-5-11521",
-      "proposition": "5.11521",
+      "id": "prop-5-11512",
+      "proposition": "5.11512",
       "section": null,
       "note": "At hinna held, tyder at minst éin av dei tilgjengelege politikkane kunne halde hinna gjennom heile prøva. Kvart vilkår for å kunne nytte ein politikk må stå fast så lenge vegane han treng, er opne. Å opne ein veg skal såleis vere å gje eit høve. Tvingar opninga fram ein lekkasje, er det ei anna prøve. I pålitelegheitsteori finn me eit tilsvarande vilkår for system av delar som kvar for seg anten verkar eller sviktar.",
       "sources": [
@@ -3273,8 +3755,8 @@
       "relation": "modell og fagleg samband"
     },
     {
-      "id": "prop-5-11523",
-      "proposition": "5.11523",
+      "id": "prop-5-11514",
+      "proposition": "5.11514",
       "section": null,
       "note": "Ved endeleg mange vegar kan me skrive opp kvart utval som gjev ja, men der svaret vert nei om ein av vegane i utvalet går ut. Me kan òg skrive opp kvart utval av stengde vegar som gjev nei, men der svaret vert ja om ein av dei vert opna att. Kvar av dei to listene avgjer den andre. Skal eit bortfall vere nok til å bryte haldet, må det råke kvart utval på den fyrste lista. Det er òg nok. Tala på vegar treng ikkje vere like i dei ulike utvala.",
       "sources": [
@@ -3284,24 +3766,24 @@
       "relation": "samband og utleiing"
     },
     {
-      "id": "prop-5-11524",
-      "proposition": "5.11524",
+      "id": "prop-5-11515",
+      "proposition": "5.11515",
       "section": null,
       "note": "Me spør om det finst vilkår der det hjelper å opne dei indre vegane. Går det bra når ingen andre ytre vegar er opne enn dei som er opne i ei prøve som sviktar, kan me halde dei ytre faste slik dei var ved svikta, og opne alle dei indre. Då går det bra. Finst det ikkje to slike svar, kan me forklare alt me veit med dei ytre vegane åleine. Lat dei vere nok kvar gong dei omfattar alle dei ytre vegane frå minst éi ja-prøve. Set svaret til nei elles. Denne regelen gjev rett svar på kvar einaste prøve me har gjort.",
       "sources": [],
       "relation": "utleiing"
     },
     {
-      "id": "prop-5-11525",
-      "proposition": "5.11525",
+      "id": "prop-5-11516",
+      "proposition": "5.11516",
       "section": null,
-      "note": "Eit spørsmål står att fyrst når me har drege båe slutningane i 5.11523 så langt dei rekk. Ta eit utval der eit slikt spørsmål står att. Me kan då setje nei der vegen me spør om, er teken ut av utvalet, og ja der han er med. Dei to prøvene skil seg berre på denne vegen. For kvar veg finst det ein måte å fylle ut svara på der han gjer utslaget. Kva for ein måte som skildrar den verkelege hinna, veit me enno ikkje. Ingen av desse stega krev at det er endeleg mange vegar. Må heile lista av prøver veljast på førehand, utan andre opplysningar enn eit nei når alt er stengt og eit ja når alt er ope, kan kvart anna utval verte nødvendig. Lat S vere eit utelate, ikkje-tomt utval utan den vegen me spør om. Etter éin regel er alle vegane i S til saman nok, og kvar av dei trengst. Etter ein annan trengst dessutan ein veg til, same kva for ein. Berre svaret på S skil reglane. Fyrst under den andre kan vegen me spør om, gjere utslaget. Ligg vegen i det utelatne utvalet, byter me om på ope og stengt og på ja og nei.",
+      "note": "Eit spørsmål står att fyrst når me har drege båe slutningane i 5.11514 så langt dei rekk. Ta eit utval der eit slikt spørsmål står att. Me kan då setje nei der vegen me spør om, er teken ut av utvalet, og ja der han er med. Dei to prøvene skil seg berre på denne vegen. For kvar veg finst det ein måte å fylle ut svara på der han gjer utslaget. Kva for ein måte som skildrar den verkelege hinna, veit me enno ikkje. Ingen av desse stega krev at det er endeleg mange vegar. Må heile lista av prøver veljast på førehand, utan andre opplysningar enn eit nei når alt er stengt og eit ja når alt er ope, kan kvart anna utval verte nødvendig. Lat S vere eit utelate, ikkje-tomt utval utan den vegen me spør om. Etter éin regel er alle vegane i S til saman nok, og kvar av dei trengst. Etter ein annan trengst dessutan ein veg til, same kva for ein. Berre svaret på S skil reglane. Fyrst under den andre kan vegen me spør om, gjere utslaget. Ligg vegen i det utelatne utvalet, byter me om på ope og stengt og på ja og nei.",
       "sources": [],
       "relation": "utleiing"
     },
     {
-      "id": "prop-5-11522",
-      "proposition": "5.11522",
+      "id": "prop-5-11513",
+      "proposition": "5.11513",
       "section": null,
       "note": "I båe tilfella bøter den einaste opne vegen skaden når den andre er stengd. Med båe opne kan kvar ordning gje sin veg førerett. Alle prøvene av kva som held, får same svar i båe ordningane. Vil me vite kven som gjorde arbeidet då båe vegane var opne, må me òg undersøkje kva som gjekk gjennom dei.",
       "sources": [],
@@ -3381,7 +3863,7 @@
       "id": "prop-6-7045",
       "proposition": "6.7045",
       "section": null,
-      "note": "Prøva gjeld 6.701–6.702. Kvar kan leggje vekt på kva mål som helst hjå andre. Me kjenner innverknaden til kvar, den eigne fordelinga hans og dei samla målvektene. Alle er ikkje-negative. Innverknadene summerer seg til éin, dei samla målvektene til éin og den eigne fordelinga til kvar til éin. Kjenner me berre vala, må retten til å lese ut målvektene prøvast for seg (6.641). Med fleire ledd som i 6.73 får me eit anna spørsmål. Kor mykje av den samla innverknaden som går til andre, seier heller ikkje kor sterkt nokon kjenner noko.",
+      "note": "Prøva gjeld 6.701–6.702. Kvar kan leggje vekt på kva mål som helst hjå andre. Me kjenner innverknaden til kvar, den eigne fordelinga hans og dei samla målvektene. Alle er ikkje-negative. Innverknadene summerer seg til éin, dei samla målvektene til éin og den eigne fordelinga til kvar til éin. Kjenner me berre vala, må retten til å lese ut målvektene prøvast for seg (6.641). Med fleire ledd som i 6.731 får me eit anna spørsmål. Kor mykje av den samla innverknaden som går til andre, seier heller ikkje kor sterkt nokon kjenner noko.",
       "sources": [],
       "relation": "vilkår"
     },
@@ -3447,100 +3929,100 @@
       "relation": "utleiing"
     },
     {
-      "id": "prop-7-1121",
-      "proposition": "7.1121",
+      "id": "prop-7-1123",
+      "proposition": "7.1123",
       "section": null,
-      "note": "Nummerer vilkåra frå éin til fire i rekkjefølgja i teksten. Dei gjeld vekt, tilgang til eit eigna steg, fråvær av hindrande konflikt og eit bilete som peikar rett. Regelen om rørsle er lagd inn i denne prøva. Han er ikkje utleidd frå den stokastiske valmodellen i 6.6. Me føreset at ei retting oppfyller det valde vilkåret heilt, også når det alt heldt, utan å endre noko anna. Alle delmengder av vilkåra kan rettast. Etter kvart forsøk set me opp den same opphavlege tilstanden; svikta lærer, veks eller flyttar seg ikkje. Avlesinga er feilfri. Ved blindskap (5.231) vantar både omhug og kapasitet. Dei fem forklaringsnamna er difor ikkje fem uavhengige brytarar. Det finst inga måling av menneske eller eigne mål i dette dømet.",
+      "note": "Nummerer vilkåra frå éin til fire i rekkjefølgja i teksten. Dei gjeld vekt, tilgang til eit eigna steg, fråvær av hindrande konflikt og eit bilete som peikar rett. Regelen om rørsle er lagd inn i denne prøva. Han er ikkje utleidd frå den stokastiske valmodellen i 6.6. Me føreset at ei retting oppfyller det valde vilkåret heilt, også når det alt heldt, utan å endre noko anna. Alle delmengder av vilkåra kan rettast. Etter kvart forsøk set me opp den same opphavlege tilstanden; svikta lærer, veks eller flyttar seg ikkje. Avlesinga er feilfri. Blindskap og likegyldigheit (5.231) sviktar båe på det fyrste vilkåret, og modellen skil dei ikkje; det gjer det å seie frå, som i 7.113. Dei fem forklaringsnamna er difor ikkje fem uavhengige brytarar. Det finst inga måling av menneske eller eigne mål i dette dømet.",
       "sources": [],
       "relation": "vilkår og avgrensa modell"
     },
     {
-      "id": "prop-7-1122",
-      "proposition": "7.1122",
+      "id": "prop-7-11231",
+      "proposition": "7.11231",
       "section": null,
       "note": "Dei fem tillatne mangelsetta er {1, 2}, {1}, {2}, {3} og {4}. Dei svarar i denne modellen til blindskap, likegyldigheit, avmakt, konflikt og feilvendt estimat. Rett fyrst vilkår 1 og 2, så 1 og 3, så 2 og 4. Med éin for rørsle og null for ro får dei fem tilfella høvesvis 100, 110, 101, 010 og 001. Alle kan såleis skiljast utan å velje prøve etter svaret. To binære svar gjev høgst fire ulike svarrekkjer, også med eit adaptivt val av den andre prøva. Det er for få til fem tilfelle. Denne grensa gjeld nett desse fem alternativa, ikkje vilkårlege samansette svikter eller inngrep ein ikkje kan gjennomføre.",
       "sources": [],
       "relation": "utleiing og prøveplan"
     },
     {
-      "id": "prop-7-1123",
-      "proposition": "7.1123",
+      "id": "prop-7-11232",
+      "proposition": "7.11232",
       "section": null,
       "note": "Den opphavlege roa utelukkar det tomme mangelsettet. Det står att femten ikkje-tomme delmengder av fire vilkår. Ei prøve som lèt berre vilkår j stå urørt, gjev ro nett når j sviktar. Fire slike prøver finn heile mangelsettet. For den nedre grensa følgjer me svara når alle fire sviktar. For kvart j må me skilje dette tilfellet frå det der alle unnateke j sviktar. Dei to gjev same svar ved alle prøver utanom den som lèt nett j stå urørt. Alle fire slike prøver må difor finnast langs denne eine svarvegen. At neste inngrep vert valt etter tidlegare svar, endrar ikkje kravet. Den fyrste ubehandla roa er alt kjend og vert ikkje talt mellom dei fire nye prøvene.",
       "sources": [],
       "relation": "utleiing"
     },
     {
-      "id": "prop-7-1124",
-      "proposition": "7.1124",
+      "id": "prop-7-11233",
+      "proposition": "7.11233",
       "section": null,
-      "note": "Lat U vere dei fire vilkåra, D det faste ukjende mangelsettet og Q mengda me lèt urørt i ei prøve. Rørsle tyder D∩Q = ∅; ro tyder D∩Q ≠ ∅. Dette er den støyfrie regelen i gruppetesting, med ro som positivt testsvar. Lat C vere U utan unionen av alle Q som gav rørsle. Ved kvar prøve t som gav ro, set E_t = Q_t∩C. Ta òg med den opphavlege roa, med Q_0 = U. Ho krev at D ikkje er tom. COMP-regelen i kjelda utelukkar tilsvarande kvart ledd som var med i ei negativ gruppeprøve. Frå 7.1123 av er alle delmengder tillatne som forklaringar. Ingen kjend øvre grense for talet på manglar kjem i tillegg.",
+      "note": "Lat U vere dei fire vilkåra, D det faste ukjende mangelsettet og Q mengda me lèt urørt i ei prøve. Rørsle tyder D∩Q = ∅; ro tyder D∩Q ≠ ∅. Dette er den støyfrie regelen i gruppetesting, med ro som positivt testsvar. Lat C vere U utan unionen av alle Q som gav rørsle. Ved kvar prøve t som gav ro, set E_t = Q_t∩C. Ta òg med den opphavlege roa, med Q_0 = U. Ho krev at D ikkje er tom. COMP-regelen i kjelda utelukkar tilsvarande kvart ledd som var med i ei negativ gruppeprøve. Frå 7.11232 av er alle delmengder tillatne som forklaringar. Ingen kjend øvre grense for talet på manglar kjem i tillegg.",
       "sources": [
         "211"
       ],
       "relation": "kjeldegrunnlag og modell"
     },
     {
-      "id": "prop-7-1125",
-      "proposition": "7.1125",
+      "id": "prop-7-11234",
+      "proposition": "7.11234",
       "section": null,
       "note": "Svarrekkja høver med modellen nett når alle E_t er ikkje-tomme. Den eine retninga følgjer av at eit verkeleg D må liggje i C og treffe kvart E_t. For den andre vel me D = C. Då treffer D alle dei mislukka prøvene og ingen av dei vellukka. Den opphavlege roa sikrar òg at vitnet ikkje er tomt. Dette er eit eksistensprov: me seier ikkje at alt på lista verkeleg svikta. Til dømes kan prøva gje ro når vilkår 1 og 2 står urørte saman, og rørsle når berre det eine av dei står urørt. Då har båe falle ut av C, og den fyrste prøva står med ein tom rest. Ingen fast kombinasjon av dei fire manglane kan forklare desse tre svara.",
       "sources": [],
       "relation": "utleiing og samsvarsvilkår"
     },
     {
-      "id": "prop-7-1126",
-      "proposition": "7.1126",
+      "id": "prop-7-11235",
+      "proposition": "7.11235",
       "section": null,
-      "note": "Føreset samsvar som i 7.1125. Kvart j i C kan ha svikta, for D = C er eit sams vitne. Står E_t = {j} ved éi mislukka prøve, må kvart sams D innehalde j. Omvendt: finst ingen slik einerest, kan me ta D = C utan j. Alle E_t har framleis minst eitt ledd, og dette D forklarar dei same svara utan at j sviktar. Den opphavlege roa sikrar at D framleis er ikkje-tomt. Den nødvendige mangelen kan kome fram etter utelukking; ei rå gruppe med to ledd treng ikkje vere eit tvitydig svar til slutt. Kjelda sin DD-regel nyttar denne eineresten. Med ein ekstra føresetnad om kor mange manglar det kan vere, ville fleire slutningar kunne følgje; den føresetnaden nyttar me ikkje her.",
+      "note": "Føreset samsvar som i 7.11234. Kvart j i C kan ha svikta, for D = C er eit sams vitne. Står E_t = {j} ved éi mislukka prøve, må kvart sams D innehalde j. Omvendt: finst ingen slik einerest, kan me ta D = C utan j. Alle E_t har framleis minst eitt ledd, og dette D forklarar dei same svara utan at j sviktar. Den opphavlege roa sikrar at D framleis er ikkje-tomt. Den nødvendige mangelen kan kome fram etter utelukking; ei rå gruppe med to ledd treng ikkje vere eit tvitydig svar til slutt. Kjelda sin DD-regel nyttar denne eineresten. Med ein ekstra føresetnad om kor mange manglar det kan vere, ville fleire slutningar kunne følgje; den føresetnaden nyttar me ikkje her.",
       "sources": [
         "211"
       ],
       "relation": "kjeldegrunnlag og utleiing"
     },
     {
-      "id": "prop-7-1127",
-      "proposition": "7.1127",
+      "id": "prop-7-11236",
+      "proposition": "7.11236",
       "section": null,
       "note": "Eit tomt E_t feller ikkje berre éi forklaring, men heile samsvarsmodellen for dei registrerte svara. Det avgjer ikkje kva føresetnad som var feil. Ei ufullstendig retting, eit inngrep som endrar andre vilkår, ulik starttilstand, varierande svikt, feil svar eller ein feil regel kan alle bryte modellen. Ein må undersøkje desse kvar for seg. Ein ny årsak som vert lagd til etterpå, er ei ny modellutgåve og krev ei ny prøve. Når svarrekkja er umogleg i modellen, må me heller ikkje lese den logiske formuleringa om alle sams forklaringar som om ho gav sikre årsaker. Då finst inga slik forklaring. Modellsamsvar åleine er heller ikkje empirisk støtte for dei fire vilkåra som ei uttømmande forklaring av verkelege agentar.",
       "sources": [],
       "relation": "rekkjevidd og tolking"
     },
     {
-      "id": "prop-7-1128",
-      "proposition": "7.1128",
+      "id": "prop-7-11237",
+      "proposition": "7.11237",
       "section": null,
       "note": "Lat Q vere vilkåra som står urørte i neste prøve. Ro er mogleg nett når Q∩C er ikkje-tom: D = C er då eit vitne. Rørsle er mogleg nett når E_t utan Q er ikkje-tom for kvar tidlegare ro, inkludert den opphavlege. I så fall er D = C utan Q eit sams vitne som gjev rørsle. Dersom eit heilt E_t ligg i Q, må alle sams D treffe Q, og roa er sikker. Ei oppdeling av forklaringane som står att, krev at båe svara er moglege. Dette er ein dom om skiljekrafta, gjeven før prøva, ikkje eit sannsyn for kvart svar eller eit løfte om ei jamn deling. Kostnaden ved å rette vilkåra er heller ikkje med i modellen.",
       "sources": [],
       "relation": "utleiing og val av neste prøve"
     },
     {
-      "id": "prop-7-1129",
-      "proposition": "7.1129",
+      "id": "prop-7-11238",
+      "proposition": "7.11238",
       "section": null,
-      "note": "Ei mislukka prøve med dei to fyrste vilkåra urørte gjev E = {1, 2}, dersom inga vellukka prøve har utelukka nokon av dei. Ingen av dei to er nødvendig åleine: både D = {1} og D = {2} høver med opplysninga. Likevel må minst éin av dei svikte. Ei ny prøve som berre rettar 3 og 4, lèt heile E stå urørt og må gje ro. Utsegna om at alt individuelt nødvendig er retta, er oppfylt her utan at noko slikt ledd finst. Ho er svakare enn kravet om å treffe kvar attverande gruppe av moglege årsaker. Motdømet skil nødvendig einskildmangel frå nødvendig alternativ, og viser kvifor båe vilkåra i 7.1128 trengst.",
+      "note": "Ei mislukka prøve med dei to fyrste vilkåra urørte gjev E = {1, 2}, dersom inga vellukka prøve har utelukka nokon av dei. Ingen av dei to er nødvendig åleine: både D = {1} og D = {2} høver med opplysninga. Likevel må minst éin av dei svikte. Ei ny prøve som berre rettar 3 og 4, lèt heile E stå urørt og må gje ro. Utsegna om at alt individuelt nødvendig er retta, er oppfylt her utan at noko slikt ledd finst. Ho er svakare enn kravet om å treffe kvar attverande gruppe av moglege årsaker. Motdømet skil nødvendig einskildmangel frå nødvendig alternativ, og viser kvifor båe vilkåra i 7.11237 trengst.",
       "sources": [],
       "relation": "motdøme og rekkjevidd"
     },
     {
-      "id": "prop-6-1261",
-      "proposition": "6.1261",
+      "id": "prop-6-211",
+      "proposition": "6.211",
       "section": null,
       "note": "Lat l og r vere posisjonane til venstre og høgre kant. Ved samankopling tek modellen vare på breidda w = r − l og på dei gamle lokale posisjonane som eigne referansar. Reguleringsregelen vert deretter vald til å rette avviket frå w; dei lokale posisjonsmåla får ikkje avgjere rettinga. Kvar del nyttar eiga stilling, ei melding om den andre og den lagra referansen. Den opphavlege verdien vert ikkje lesen inn på nytt ved kvar forstyrring. I utgangsstillinga er avviket null under alle tre måla, og både kantane og ei vilkårleg lang uforstyrra historie kan vere like. Dette er ei eksakt syntetisk undersøking av kva eit inngrep kan skilje, ikkje ein observasjon av eit naturleg oppstått sjølv.",
       "sources": [],
       "relation": "konstruksjon og prøvevilkår"
     },
     {
-      "id": "prop-6-1261-2",
-      "proposition": "6.1261",
+      "id": "prop-6-211-2",
+      "proposition": "6.211",
       "section": null,
       "note": "Målverdien vert fanga ved samankopling: eit tal frå den aktuelle kroppen vert halde att som referanse. Det skil denne konstruksjonen frå å leggje inn breidd 2 som ein konstant for alle kroppar. Men konstruktøren har valt at nett breidda skal lesast, at talet skal lagrast, og at avviket skal utløyse retting. Her kjem ein ny verdi inn i ein vald regel; ingen regel for å halde mål oppstår av seg sjølv. Ved utskifting kan den andre delen sin kopi halde referansen oppe. Slettar me båe kopiane og tek opp referansen på nytt etter skaden, vert det den skadde breidda som vert halden. Det er ein annan modelltilstand, ikkje eit prov på at det gamle målet vart nådd.",
       "sources": [],
       "relation": "opphav til målverdi og regel"
     },
     {
-      "id": "prop-6-1262",
-      "proposition": "6.1262",
+      "id": "prop-6-212",
+      "proposition": "6.212",
       "section": null,
       "note": "Ei stiv avstandsbinding kan halde same breidd og gje same rørsle som regulatoren. Difor er rørsla etter éi forstyrring ikkje nok til å påvise registrering og svar. Når me stengjer meldinga, held me både den lagra referansen og mekanikken faste. Den høgre kanten vert då ståande der han sist vart styrt. Skriv (l, r) for stillingane til venstre og høgre kant. Etter ei retting til (1, 3) flyttar me venstre til 2. Er meldinga stengd, står høgre i 3, og breidda er 1. Når meldinga kjem att, går høgre til 4 og breidda til 2. Den passive bindinga gjev r = 4 også utan meldinga. Denne skilnaden kviler på at stenginga berre råkar målevegen. Om inngrepet òg losnar ei mekanisk binding eller slettar referansen, testar me ikkje lenger dei same rivalane.",
       "sources": [],
@@ -3589,8 +4071,8 @@
       "relation": "argument og rekkjevidd"
     },
     {
-      "id": "prop-1-2353",
-      "proposition": "1.2353",
+      "id": "prop-1-2352",
+      "proposition": "1.2352",
       "section": null,
       "note": "Konklusjonen byggjer på den ontologiske føresetnaden i 1.23. Fysikken si relasjonelle form er ikkje i seg sjølv premiss nok til å slutte at materie er oppleving. Utsegna om korleis eit mønster tek seg ut for eit anna gjeld det materielle biletet i denne tolkinga; ho gjev ingen rett til å lese ut kva mønster som har eit eige samla innanfrå.",
       "sources": [],
@@ -3605,8 +4087,8 @@
       "relation": "felt og subjekt"
     },
     {
-      "id": "prop-5-117",
-      "proposition": "5.117",
+      "id": "prop-5-118",
+      "proposition": "5.118",
       "section": null,
       "note": "Det operative sjølvet i 5.116 er avgrensa ved sjølvhald. Det er ei skildring av verkemåte, og ho provar ikkje at den same grensa avgrensar ei samla oppleving. Her vert eit nødvendig samband mellom opplevd avgrensing og ei verkande avgrensing sett som filosofisk postulat. Den sjølvhaldne reguleringa er framlegget til kvar ein skal leite. Kva som ville vere tilstrekkeleg for eitt innanfrå, står att. Ei empirisk prøve av korleis signal vert samla, kan avgrense kandidatane utan dermed å vere ei direkte måling av opplevinga.",
       "sources": [],
@@ -3634,7 +4116,7 @@
       "id": "prop-1-241",
       "proposition": "1.241",
       "section": null,
-      "note": "Ei fysisk eller analytisk grense er ikkje åleine ei påvist grense for oppleving. Postulatet gjev heller ikkje kvar del me skil ut, eit eige sjølv. Proposisjonen skil mellom ein monistisk grunn og spørsmålet om kva som høyrer til eitt innanfrå. Spørsmålet vert teke opp att som eit konkret individuasjonsproblem i 5.117.",
+      "note": "Ei fysisk eller analytisk grense er ikkje åleine ei påvist grense for oppleving. Postulatet gjev heller ikkje kvar del me skil ut, eit eige sjølv. Proposisjonen skil mellom ein monistisk grunn og spørsmålet om kva som høyrer til eitt innanfrå. Spørsmålet vert teke opp att som eit konkret individuasjonsproblem i 5.118.",
       "sources": [],
       "relation": "individuasjon og rekkjevidd"
     },
@@ -3727,8 +4209,8 @@
       "relation": "operasjonell vidareføring"
     },
     {
-      "id": "prop-6-712",
-      "proposition": "6.712",
+      "id": "prop-6-711",
+      "proposition": "6.711",
       "section": null,
       "note": "For kvart par krev me at produktet av skilnaden i estimat og skilnaden i faktisk avvik er ikkje-negativt. Då er kovariansen ikkje-negativ under kvar av valfordelingane. Det gjeld også når estimatet set dei to likt. Med avvik 0 og 1 og det same estimatet i båe tilfella endrar vekta ingen ting. Agenten kan då velje det dårlegaste utan å bryte regelen om å velje det lågaste estimatet.",
       "sources": [],
@@ -3785,24 +4267,24 @@
       "id": "prop-2-1411"
     },
     {
-      "proposition": "4.431",
+      "proposition": "4.432",
       "section": null,
       "note": "«Nicht alles ist zu allen Zeiten möglich», ikkje alt er mogleg til alle tider, skriv Wölfflin, for synet har si eiga historie. I ordbruken her er det då det utenkte som skiftar (1.511). Det moglege står fast med objekta og relasjonane (1.223).",
       "sources": [
         "324"
       ],
       "relation": "usemje",
-      "id": "prop-4-431"
+      "id": "prop-4-432"
     },
     {
-      "proposition": "5.11043",
+      "proposition": "5.1141",
       "section": null,
-      "note": "Dømet er etter Anscombe (§ 32). Hjå henne viser dei to listene skilnaden på praktisk og teoretisk kunnskap. Her viser dei skilnaden på mål og modell (5.11042).",
+      "note": "Dømet er etter Anscombe (§ 32). Hjå henne viser dei to listene skilnaden på praktisk og teoretisk kunnskap. Her viser dei skilnaden på mål og modell (5.114).",
       "sources": [
         "338"
       ],
       "relation": "omgrepsleg parallell",
-      "id": "prop-5-11043"
+      "id": "prop-5-1141"
     },
     {
       "proposition": "5.15211",
@@ -3828,7 +4310,7 @@
     {
       "proposition": "5.11511",
       "section": null,
-      "note": "Paley sluttar frå uret til ein urmakar. Her vert berre skiljet hans mellom uret og steinen prøvd. Han spør kven som har laga tingen. Etter 5.1151 er spørsmålet kven som held grensa til tingen.",
+      "note": "Paley sluttar frå uret til ein urmakar. Her vert berre skiljet hans mellom uret og steinen prøvd. Han spør kven som har laga tingen. Etter 5.1164 er spørsmålet kven som held grensa til tingen.",
       "sources": [
         "329"
       ],
@@ -3838,7 +4320,7 @@
     {
       "proposition": "6.011",
       "section": null,
-      "note": "Marx nemner to ting i same stykket: at cella finst i hovudet på førehand, og at arbeidaren har eit føremål. Her vert dei skilde. Den fyrste er ein modell (5.1102), den andre eit mål (5.11).",
+      "note": "Marx nemner to ting i same stykket: at cella finst i hovudet på førehand, og at arbeidaren har eit føremål. Her vert dei skilde. Den fyrste er ein modell (5.114), den andre eit mål (5.11).",
       "sources": [
         "330"
       ],
@@ -3856,14 +4338,14 @@
       "id": "prop-5-41"
     },
     {
-      "proposition": "6.121",
+      "proposition": "6.124",
       "section": null,
       "note": "James gjev tolv menn kvart sitt ord av ei setning. Ingen stad finst det då eit medvit om heile setninga. Slik vil James vise at medvit ikkje kan leggjast saman. Etter 6.12 er det koplinga som manglar mellom dei. Om ei slik kopling ville gje eitt medvit, vert ikkje påstått.",
       "sources": [
         "326"
       ],
       "relation": "usemje",
-      "id": "prop-6-121"
+      "id": "prop-6-124"
     },
     {
       "proposition": "6.8011",
@@ -3906,14 +4388,14 @@
       "id": "prop-7-013-himmel"
     },
     {
-      "proposition": "7.311",
+      "proposition": "7.1521",
       "section": null,
-      "note": "Cross grunngjev faget med at det har eigne ting å vite, eigne måtar å vite dei på og eigne måtar å finne dei ut på. Han argumenterer òg for at design bør vere med i allmennutdanninga. Kan alle lære måtane, kan alle ta prøva opp att, og då er kravet i 7.31 møtt.",
+      "note": "Cross grunngjev faget med at det har eigne ting å vite, eigne måtar å vite dei på og eigne måtar å finne dei ut på. Han argumenterer òg for at design bør vere med i allmennutdanninga. Kan alle lære måtane, kan alle ta prøva opp att, og då er kravet i 7.152 møtt.",
       "sources": [
         "162"
       ],
       "relation": "usemje",
-      "id": "prop-7-311"
+      "id": "prop-7-1521"
     },
     {
       "proposition": "1.2221",
@@ -3967,14 +4449,14 @@
       "id": "prop-1-32411"
     },
     {
-      "proposition": "5.11011",
+      "proposition": "5.1111",
       "section": null,
       "note": "Hjå Sullivan er det ei lov for alt, organisk og uorganisk. Her gjeld det berre der eit mål held forma.",
       "sources": [
         "125"
       ],
       "relation": "usemje",
-      "id": "prop-5-11011-sullivan"
+      "id": "prop-5-1111-sullivan"
     },
     {
       "proposition": "4.2111",
@@ -3987,14 +4469,14 @@
       "id": "prop-4-2111"
     },
     {
-      "proposition": "5.11721",
+      "proposition": "5.11821",
       "section": null,
       "note": "Mill lèt den som har kjent båe, døme mellom to gleder. Dommaren har då kjent dei etter kvarandre og har aldri hatt dei føre seg på éin gong.",
       "sources": [
         "359"
       ],
       "relation": "usemje",
-      "id": "prop-5-11721"
+      "id": "prop-5-11821"
     },
     {
       "proposition": "2.12211",
@@ -4016,6 +4498,151 @@
       ],
       "relation": "empirisk grunnlag",
       "id": "prop-5-261"
+    },
+    {
+      "id": "prop-2-1011",
+      "proposition": "2.1011",
+      "section": null,
+      "note": "Epidemiologien kjenner det same: av risikotala åleine kan ein ikkje rekne ut kor mange av tilfella eksponeringa stod bak, berre kor få og kor mange det kan vere.",
+      "sources": [
+        "425",
+        "426"
+      ],
+      "relation": "omgrepsleg parallell"
+    },
+    {
+      "id": "prop-5-0121",
+      "proposition": "5.0121",
+      "section": null,
+      "note": "Tanken følgjer av 5.012 og fell om det steget ikkje held. Han seier kvar det ikkje nyttar å leite. Den som har sett mange hegrar, gjettar ofte rett, men då er det hegrane han har sett, som svarar. Å felle tanken er å vise ein som av forma åleine, utan å ha sett noko slikt verte rørt, kan seie kva som held henne.",
+      "sources": [],
+      "relation": "filosofisk standpunkt og argument"
+    },
+    {
+      "id": "prop-5-01211",
+      "proposition": "5.01211",
+      "section": null,
+      "note": "Kor mykje biletet likevel røper, prøvde me å måle på r/place i 2022, der vel ti millionar kontoar teikna på det same lerretet. Prøva vart uavgjord. Der to stader hadde same biletet, vart så å seie kvar røring retta på båe (22 891 av 22 983), og då er det ingen skilnad å gjette på.",
+      "sources": [
+        "443"
+      ],
+      "relation": "prøveopplegg"
+    },
+    {
+      "id": "prop-5-0122",
+      "proposition": "5.0122",
+      "section": null,
+      "note": "ClueBot NG er eit program som rettar hærverk på engelsk Wikipedia. I fyrste halvåret 2011 var det nede fire gonger. Mediantida før ei forkasta endring vart teken bort, gjekk frå 12,4 til 21,4 minutt, men til slutt vart like stor del teken bort, av andre enn programmet. At båe heldt, viste seg fyrst då det eine fall ut.",
+      "sources": [
+        "421"
+      ],
+      "relation": "empirisk grunnlag"
+    },
+    {
+      "id": "prop-5-0131",
+      "proposition": "5.0131",
+      "section": null,
+      "note": "Star og Ruhleder skriv det same om infrastruktur: han «becomes visible upon breakdown» (1996, s. 113).",
+      "sources": [
+        "441"
+      ],
+      "relation": "omgrepsleg parallell"
+    },
+    {
+      "id": "prop-5-1-2",
+      "proposition": "5.1",
+      "section": null,
+      "note": "Nærast grensa kom tre apar som hadde fått kutta sansenervane frå armen. Dei trefte målet utan å sjå handa, òg når armen vart skuva før rørsla. Men vart kroppen flytta i høve til målet, bomma dei, medan dei uskadde snart retta seg. Det fyrste kan ein ferdig innstelt arm gjere. Det andre krev at avviket vert ført attende.",
+      "sources": [
+        "397",
+        "398"
+      ],
+      "relation": "grensetilfelle"
+    },
+    {
+      "id": "prop-5-231-2",
+      "proposition": "5.231",
+      "section": null,
+      "note": "Tronto reknar opp fire ledd i god omsorg: merksemd, ansvar, kompetanse og svaret frå den som får henne. Dei tre fyrste svarar til spørsmåla her: ser agenten avviket, bryr han seg, og kan han halde? Det fjerde kjem i 6.8. Latané og Darley sette opp ei liknande rekkje for den som er vitne til ei ulukke: ein må leggje merke til at noko hender, skjøne kva det er og ta ansvaret før ein kan hjelpe, og sviktar eitt av stega, kjem det inga hjelp. Hersey og Blanchard skil mellom vilje og evne hjå den som vert leidd, og Michie, van Stralen og West mellom evne, høve og motivasjon. Her gjeld spørsmåla éin akse om gongen.",
+      "sources": [
+        "225",
+        "427",
+        "428",
+        "446"
+      ],
+      "relation": "omgrepsleg samanlikning"
+    },
+    {
+      "id": "prop-5-7202",
+      "proposition": "5.7202",
+      "section": null,
+      "note": "Spinoza skreiv det om figuren: «determinatio negatio est», avgrensing er nekting. Forma med «omnis», all, er kjend frå Hegel. Her er det steget som vert nekta, ikkje figuren.",
+      "sources": [
+        "422",
+        "423"
+      ],
+      "relation": "omgrepsleg bakgrunn"
+    },
+    {
+      "id": "prop-6-86",
+      "proposition": "6.86",
+      "section": null,
+      "note": "Dewey kalla dei som følgjene når utan at dei er med, eit publikum: «The public consists of all those who are affected by the indirect consequences of transactions to such an extent that it is deemed necessary to have those consequences systematically cared for» (1927, s. 15 og 16). Den uspurde er trongare: ein som forma når langs eit omsyn der ingenting hjå han kan rette den forma han får.",
+      "sources": [
+        "420"
+      ],
+      "relation": "omgrepsleg samanlikning"
+    },
+    {
+      "id": "prop-7-022",
+      "proposition": "7.022",
+      "section": null,
+      "note": "Powers uroar det han trur eit system held, og ser om noko skuvar imot. Prøva hans har eitt steg til: finn sansinga, steng henne av, og sjå om haldet sviktar.",
+      "sources": [
+        "181"
+      ],
+      "relation": "kjeldegrunnlag"
+    },
+    {
+      "id": "prop-7-11",
+      "proposition": "7.11",
+      "section": null,
+      "note": "Femtifire eigarar av nettstader med den same personvernfeilen svara på kvifor han stod der enno, og dei kunne gje fleire grunnar. Tjueto hadde ikkje visst om han, tjue visste ikkje korleis han skulle rettast, tolv sa at anna gjekk føre, ti hadde ikkje tid, og seks tok ikkje meldinga på alvor. På skjermen var det ingenting å sjå.",
+      "sources": [
+        "419"
+      ],
+      "relation": "empirisk grunnlag"
+    },
+    {
+      "id": "prop-7-112",
+      "proposition": "7.112",
+      "section": null,
+      "note": "I det same forsøket retta 47 av hundre eigarar feilen når eit brev frå ein privatperson sa at han skada gjestene, og 67 når brevet sa at han braut lova. Av dei som ikkje fekk vite noko, retta ni. Skilnaden er mellom grupper og seier ikkje kva den einskilde tenkte. Privatpersonen var ein av forskarane.",
+      "sources": [
+        "419"
+      ],
+      "relation": "empirisk grunnlag"
+    },
+    {
+      "id": "prop-5-15211-2",
+      "proposition": "5.15211",
+      "section": null,
+      "note": "Kva laksen tek feil av, avgjer her historia hans: det var i elva forfedrane gytte, og lukta var vegen dit. Det er i slekt med Wright, som seier at ein ting har ein funksjon når han er der fordi han gjer nett det. Om opphavet alltid avgjer kva noko er til for, er omstridt, og det følgjer ikkje av denne proposisjonen: ein agent kan skifte mål (5.131).",
+      "sources": [
+        "429"
+      ],
+      "relation": "filosofisk standpunkt og argument"
+    },
+    {
+      "id": "prop-7-21241",
+      "proposition": "7.21241",
+      "section": null,
+      "note": "I 1987 vart seksten for tidleg fødde opererte ved hjartet med lystgass og curare, som lammar. Halvparten fekk fentanyl attåt. Dei som ikkje fekk det, hadde sterkare stressreaksjonar og fleire komplikasjonar etterpå. Det viser at kroppen svara. At nokon kjende noko, viser det ikkje (1.2342).",
+      "sources": [
+        "449",
+        "450"
+      ],
+      "relation": "empirisk grunnlag"
     }
   ],
   "aliases": {

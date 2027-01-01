@@ -6,7 +6,7 @@
 
 | Verk | Kva gjer teksten? | Arbeidsgrunnlag |
 | --- | --- | --- |
-| [FORMLÆRE](traktat/pdf/formlaere.pdf) · 77 s. · [English](traktat/pdf/formlaere-en.pdf) · [Norsk og engelsk side om side](traktat/pdf/formlaere-parallell.pdf) | Føreord, 539 nummererte proposisjonar og etterord. Prov, døme, lesekode, notat og kjelder står i [merknadene](traktat/pdf/merknader.pdf), òg [på engelsk](traktat/pdf/formlaere-en-notes.pdf). | [Manus](traktat/tekst/formlaere.tex) · [Kjelder](traktat/kjelder.json) · [Prøver](traktat/tests/) |
+| [FORMLÆRE](traktat/pdf/formlaere.pdf) · 82 s. · [English](traktat/pdf/formlaere-en.pdf) · [Norsk og engelsk side om side](traktat/pdf/formlaere-parallell.pdf) | Føreord, 493 nummererte proposisjonar og etterord. Prov, døme, lesekode, notat og kjelder står i [merknadene](traktat/pdf/merknader.pdf), òg [på engelsk](traktat/pdf/formlaere-en-notes.pdf). | [Manus](traktat/tekst/formlaere.tex) · [Kjelder](traktat/kjelder.json) · [Prøver](traktat/tests/) |
 | [Forma viser kor langt omhugen nådde](tekstar/forma-viser-kor-langt/forma-viser-kor-langt.pdf) · 57 s. | Kva endrar seg om den som teiknar ein stol får meir kunnskap om den som skal sitje? | [Bok og figurar](tekstar/forma-viser-kor-langt/) |
 | [Atlas over FORMLÆRE](tekstar/formskrift-atlas/pdf/formlaere-atlas-samla.pdf) · 16 s. | Teiknar sambanda mellom påstandane og viser korleis ein kan skrive dei med teikn. | [Notasjon](tekstar/formskrift-atlas/pdf/notasjon.pdf) · [Formskrift](tekstar/formskrift-atlas/pdf/formlaere-formskrift-unicode.pdf) |
 | [Who pays for form?](tekstar/who-pays-for-form/who-pays-for-form.pdf) · v5, 87 s. | To reiskapar gjer det mogleg å skilje innsatsen som skal til for å lage eit mønster frå innsatsen som skal til for å skildre det. | [Forsøka bak platene](tekstar/who-pays-for-form/kjelde/experiments/) · [Ornamentprøva](lab/bandverkstad/) |
@@ -36,6 +36,12 @@ Start med [Å snakke om form](studiar/helleristingar/a-snakke-om-form/a-snakke-o
 [Sorteringsatlaset](studiar/sortering/sorteringsatlas/sorteringsatlas.pdf) viser forsøka i sju plater. Den femte prøva i [sorteringsrekneskapen](studiar/sortering/sorteringsrekneskap/RESULTAT.md) låser modellen før han møter 200 celler. Kalibreringa held, men modellen spår for mykje klumping i begge Levin-blandingane.
 
 [Førehandsteksten til prøve 5](studiar/sortering/sorteringsrekneskap/forehandsregistrering-modellen.md) · [Tidspunkt og kontrollsummar](studiar/sortering/sorteringsrekneskap/hashlogg.txt) · [Kode og resultat](studiar/sortering/sorteringsrekneskap/)
+
+## Kven held biletet?
+
+På r/place i 2022 teikna millionar av kontoar på det same lerretet. [Prøva](studiar/kven-held-biletet/RESULTAT.md) spør om eit bilete røper kven som held det. Ho gav ikkje svar. Ei anna prøve på dei same opplysningane vart trekt attende før utfallet var opna, for ho kunne ha dømt modellen feil.
+
+[Planen, registrert før utfalla vart opna](studiar/kven-held-biletet/forehandsregistrering.md) · [Kvifor den eine prøva vart trekt](studiar/kven-held-biletet/tillegg-1.md) · [Tidspunkt og kontrollsummar](studiar/kven-held-biletet/hashlogg.txt) · [Kode og tal](studiar/kven-held-biletet/kode/)
 
 ## Kva veit designfaget om seg sjølv?
 

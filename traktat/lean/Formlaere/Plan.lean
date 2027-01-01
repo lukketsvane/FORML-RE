@@ -43,7 +43,7 @@ theorem dual_plan (d : decides S i) :
     simpa
   simpa only [turn_iff] using d _ _ (dual_normal hf) (dual_normal hg) v
 
---@ 5.11525 | D | Held me att eit ikkje-tomt utval som vegen ligg utanfor, er det to moglege reglar som berre skil seg på det utvalet. I den eine gjer vegen aldri utslaget, i den andre kan han gjere det.
+--@ 5.11516 | D | Held me att eit ikkje-tomt utval som vegen ligg utanfor, er det to moglege reglar som berre skil seg på det utvalet. I den eine gjer vegen aldri utslaget, i den andre kan han gjere det.
 theorem one_missing (ne : s ≠ ∅) (out : i ∉ s) :
     ∃ f g : Set I → Prop, normal f ∧ normal g ∧
       (∀ a, a ≠ s → (g a ↔ f a)) ∧ ¬ matters f i ∧ matters g i := by
@@ -70,7 +70,7 @@ theorem must_ask (d : decides S i) (ne : s ≠ ∅) (out : i ∉ s) : s ∈ S :=
   obtain ⟨f,g,a,b,same,no,yes⟩ := one_missing ne out
   exact no ((d f g a b ⟨b.1,fun t h => same t (fun e => absent (e ▸ h))⟩).mpr yes)
 
---@ 5.11525 | P | Skal ei liste vald før svara alltid avgjere om ein bestemt veg kan gjere utslaget, må og kan ho ta med kvart utval utanom ingen og alle. Her kjenner me svaret på dei to siste frå før.
+--@ 5.11516 | P | Skal ei liste vald før svara alltid avgjere om ein bestemt veg kan gjere utslaget, må og kan ho ta med kvart utval utanom ingen og alle. Her kjenner me svaret på dei to siste frå før.
 theorem full_plan : decides S i ↔ allProper S := by
   constructor
   · intro d s ne part
@@ -91,7 +91,7 @@ theorem full_plan : decides S i ↔ allProper S := by
       exact a.2 t (all t n k)
     rw [e]
 
---@ 5.11525 5.115251 | P | Held ein veg åleine og sviktar det med alle dei andre i lag, er kvart svar avgjort. Nøyaktig dei utvala der vegen er open, gjev ja.
+--@ 5.11516 5.115161 | P | Held ein veg åleine og sviktar det med alle dei andre i lag, er kvart svar avgjort. Nøyaktig dei utvala der vegen er open, gjev ja.
 theorem two_can_settle_all (hf : Monotone f) (suff : f {i}) (rest : ¬ f {i}ᶜ) :
     (∀ a, f a ↔ i ∈ a) ∧ determined {{i},{i}ᶜ} f ∧
     ∀ j, matters f j ↔ i = j := by
@@ -121,7 +121,7 @@ theorem two_can_settle_all (hf : Monotone f) (suff : f {i}) (rest : ¬ f {i}ᶜ)
 
 def usesOnly (g : Set I → Prop) (b : Set I) := ∀ a, g a ↔ g (a ∩ b)
 
---@ 5.11524 | P | Ei forklaring som berre treng dei utpeika vegane, finst nett når det for kvart ja og kvart nei finst ein utpeika veg som er open ved ja og stengd ved nei.
+--@ 5.11515 | P | Ei forklaring som berre treng dei utpeika vegane, finst nett når det for kvart ja og kvart nei finst ein utpeika veg som er open ved ja og stengd ved nei.
 theorem support_iff (b : Set I) :
     (∃ h, agrees S f h ∧ usesOnly h b) ↔
       ∀ t ∈ S, ∀ s ∈ S, f t → ¬ f s → ∃ j ∈ b, j ∈ t ∧ j ∉ s := by

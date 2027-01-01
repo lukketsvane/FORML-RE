@@ -59,7 +59,7 @@ theorem second :
     ratioAt right (log 2) Y Z' ≠ 3 ∧ ratioAt bothEdges (log 2) Y Z' ≠ 3 := by
   norm_num [ratioAt,right,bothEdges,Y,Z',Real.exp_log (by norm_num : (0:ℝ) < 2)]
 
---@ 6.617 6.6171 6.6172 6.64402 | D | Dei to oppgjevne vurderingane kan svikte utan at alle sams vurderingar sviktar. Ei tredje gjev 2, 3 og 6 i rekkjefølgje.
+--@ 6.616 6.6161 6.6162 6.64402 | D | Dei to oppgjevne vurderingane kan svikte utan at alle sams vurderingar sviktar. Ei tredje gjev 2, 3 og 6 i rekkjefølgje.
 theorem other_score :
     ∃ φ : Pair → ℝ, ratioAt φ (log 2) X Y = 2 ∧ ratioAt φ (log 2) Y Z' = 3 ∧
       ratioAt φ (log 2) X Z' = 6 := by

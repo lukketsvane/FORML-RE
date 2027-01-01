@@ -12,7 +12,7 @@ variable {low high a b ε x y : ℝ} {free shared : ℝ → Prop}
 def Possible (ε : ℝ) (x r : ℝ) := |r-x| ≤ ε
 def Apart (ε : ℝ) (x y : ℝ) := ¬ ∃ r, Possible ε x r ∧ Possible ε y r
 
---@ 6.6181 6.64314 | P | Kvar sams avlesing er utelukka nett når avstanden er strengt større enn to gongar feilgrensa. Elles duger midtpunktet.
+--@ 6.6171 6.64314 | P | Kvar sams avlesing er utelukka nett når avstanden er strengt større enn to gongar feilgrensa. Elles duger midtpunktet.
 theorem exact_threshold (x y ε : ℝ) : Apart ε x y ↔ 2*ε < |x-y| := by
   constructor
   · intro h

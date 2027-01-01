@@ -35,7 +35,7 @@ theorem exact_mean (flat : Flat q) (squareCost : Quadratic q) (hb : 0 < β)
   rw [localMean,n,exact_moment q flat squareCost hb known,mul_div_cancel_left₀ _
     (nonzero q).ne']
 
---@ 3.1213 | M | For ei eksakt kvadratisk vurdering på heile rommet og konstant grunnvekt er kvart element i kovariansmatrisa lik det tilsvarande elementet i den inverse krummingsmatrisa delt på styrken.
+--@ 3.1212 | M | For ei eksakt kvadratisk vurdering på heile rommet og konstant grunnvekt er kvart element i kovariansmatrisa lik det tilsvarande elementet i den inverse krummingsmatrisa delt på styrken.
 theorem exact_covariance (flat : Flat q) (squareCost : Quadratic q) (hb : 0 < β) (i j : I) :
     covariance q β i j = q.H⁻¹ i j / β := by
   apply (eq_div_iff hb.ne').mpr
@@ -77,14 +77,14 @@ def plain (x : I → ℝ) (H B : Matrix I I ℝ) (e : Bᵀ * H * B = 1) : Peak I
     field_simp
     ring
 
---@ 3.1213 | M | Det kvadratiske dømet oppfyller alle vilkåra i den generelle grensesetninga og gjev den oppførte kovariansen i dei opphavlege koordinatane.
+--@ 3.1212 | M | Det kvadratiske dømet oppfyller alle vilkåra i den generelle grensesetninga og gjev den oppførte kovariansen i dei opphavlege koordinatane.
 theorem example_law (x : I → ℝ) (H B : Matrix I I ℝ) (e : Bᵀ * H * B = 1)
     (hb : 0 < β) (i j : I) : covariance (plain x H B e) β i j = H⁻¹ i j / β := by
   apply exact_covariance (plain x H B e) (fun _ => rfl) _ hb
   intro u
   simp [plain,quad]
 
---@ 6.632 | D | Doblar me ei vekt og halverer krumminga til bidraget, står heile tettleiken ved lag i det eine kvadratiske bidraget. Heller ikkje ei full avlesing av spreiinga skil tilfella.
+--@ 6.633 | D | Doblar me ei vekt og halverer krumminga til bidraget, står heile tettleiken ved lag i det eine kvadratiske bidraget. Heller ikkje ei full avlesing av spreiinga skil tilfella.
 theorem hidden_weight (β w h : ℝ) :
     Spread.density 2 (β*(2*w)*(h/2)/2) = Spread.density 2 (β*w*h/2) := by
   rw [show β*(2*w)*(h/2)/2 = β*w*h/2 by ring]

@@ -17,7 +17,7 @@
         "Evolusjonsbiologi",
         "Populasjonsgenetikk"
       ],
-      "connection": "Her vert landskapsbiletet overført til formgjeving, der låg spenning svarar til god tilpassing; likskapen er modelleringsforma, ikkje at design og biologisk seleksjon har same mål eller mekanisme."
+      "connection": "Her vert landskapsbiletet overført til formgjeving, der liten høgd svarar til god tilpassing; likskapen er modelleringsforma, ikkje at design og biologisk seleksjon har same mål eller mekanisme."
     },
     {
       "id": "affordanse",
@@ -122,7 +122,7 @@
       "definition": "Hatchuel og Weil sin designteori om samspelet mellom konsept og kunnskap. Eit konsept er eit forslag som den tilgjengelege kunnskapen enno ikkje kan avgjere; design utviklar både forslaga og kunnskapen som kan avgjere dei.",
       "propositions": [
         "1.5",
-        "1.55",
+        "1.54",
         "6.613"
       ],
       "sources": [
@@ -160,9 +160,9 @@
       "definition": "Ein familie sannsynsfordelingar der parameterane vektar faste statistiske storleikar i ein eksponent, med ein normaliseringsfaktor som avheng av parameterane.",
       "propositions": [
         "6.6",
-        "6.633",
         "6.634",
-        "6.711"
+        "6.635",
+        "6.714"
       ],
       "sources": [
         "113",
@@ -219,8 +219,8 @@
       "connection": "Frå celle til vev og organisme går spørsmålet frå mange lokale reguleringar til eit felles hald; teksten les den nye sjølvhaldne hinna som ei ny avgrensing i det same opplevingsfeltet.",
       "propositions": [
         "6.12",
-        "6.125",
-        "6.21",
+        "6.2",
+        "6.23",
         "6.75"
       ],
       "sources": [
@@ -232,7 +232,7 @@
       "term": "Fri energi-prinsippet",
       "definition": "Friston sitt rammeverk for å skildre korleis tilpassande system held seg i eit avgrensa repertoar av tilstandar ved å minimere variasjonell fri energi. Denne storleiken er eit informasjonsteoretisk øvre tak på kor uventa observasjonane er ifølgje ein modell.",
       "propositions": [
-        "5.1104"
+        "5.1143"
       ],
       "sources": [
         "19"
@@ -241,14 +241,14 @@
         "Teoretisk nevrovitskap",
         "Informasjonsteori"
       ],
-      "connection": "I 5.1104 gjeld prediksjonsfeilen kor godt modellen forklarar det observerte, ikkje kor nær utfallet ligg målet."
+      "connection": "I 5.1143 gjeld prediksjonsfeilen kor godt modellen forklarar det observerte, ikkje kor nær utfallet ligg målet."
     },
     {
       "id": "generativ-modell",
       "term": "Generativ modell",
       "definition": "Ein sannsynsmodell som bind ukjende storleikar til observerbare data. Han kan lage føreseiingar og brukast til å slutte frå observasjonar til kva underliggjande storleikar som er sannsynlege.",
       "propositions": [
-        "5.1102"
+        "5.114"
       ],
       "sources": [
         "112"
@@ -270,10 +270,10 @@
       "definition": "Ei sannsynsfordeling der kvar grunnvekt vert multiplisert med ein eksponentialfaktor som er størst ved lågast energi eller kostnad. Ein felles faktor gjer summen av sannsyna lik 1.",
       "connection": "I 6.6 gjev den dimensjonslause seleksjonsstyrken β utslaget av ein skilnad i vurdering på vala. Når kvart val kan få fleire utfall, treng me også ei fordeling av desse.",
       "propositions": [
-        "5.7041",
+        "5.7042",
         "6.6",
-        "6.61",
-        "6.618",
+        "6.601",
+        "6.617",
         "6.62"
       ],
       "sources": [
@@ -311,7 +311,7 @@
       "definition": "Homeostase er regulering som held viktige indre tilstandar innanfor levelege grenser. Allostase framhevar at regulering òg kan førebu venta behov og samordne fleire prosessar på førehand.",
       "connection": "Behov, føreseiing og handling møtest i ei regulering som både svarar på og førebur det som kjem; for eit sjølv les teksten dette innanfrå som at noko har noko å seie.",
       "propositions": [
-        "5.113",
+        "5.11321",
         "5.14",
         "5.203"
       ],
@@ -324,7 +324,7 @@
       "term": "Hysterese",
       "definition": "At tilstanden til eit system avheng av historia, slik at same påverknad kan gje ulike utfall. Ein termostat kan til dømes slå varmen på ved éin temperatur og av ved ein annan.",
       "propositions": [
-        "5.112"
+        "5.113"
       ],
       "sources": [
         "7",
@@ -417,7 +417,7 @@
       "connection": "Termostaten, cella og mennesket kan samanliknast gjennom mål, avvik og justering; teksten les denne strukturen vidare innanfrå når reguleringa høyrer til eit sjølv.",
       "propositions": [
         "5.1",
-        "5.112"
+        "5.113"
       ],
       "sources": [
         "4",
@@ -466,7 +466,7 @@
       "propositions": [
         "5.7",
         "5.703",
-        "5.7041",
+        "5.7042",
         "6.62",
         "6.621"
       ],
@@ -492,8 +492,7 @@
       "connection": "Tilstandar i dynamikk og morfologi i biologi kan kartleggjast som punkt; formrommet i teksten generaliserer dette grepet, medan geometrien framleis må veljast for kvart empirisk rom.",
       "propositions": [
         "1.31",
-        "1.32",
-        "1.322"
+        "1.32"
       ],
       "sources": [
         "20"
@@ -505,8 +504,8 @@
       "definition": "Ei sløyfe der ei endring gjev eit svar som motverkar endringa. Termostaten er eit døme: når temperaturen fell under grensa, aukar oppvarminga.",
       "propositions": [
         "5.1",
-        "5.112",
-        "6.123"
+        "5.113",
+        "6.122"
       ],
       "sources": [
         "4",
@@ -516,7 +515,7 @@
         "Kybernetikk",
         "Reguleringsteknikk"
       ],
-      "connection": "For eit sjølv får sløyfa ei innside: eit avvik vert kjent som uro, handlinga svarar, og roa kjem når avviket fell under toleransen."
+      "connection": "For eit sjølv får sløyfa ei innside: spenninga vert kjend som uro, handlinga svarar, og roa er at spenninga slepper (5.142)."
     },
     {
       "id": "nisjekonstruksjon",
@@ -570,7 +569,7 @@
       "fields": [
         "Etikk"
       ],
-      "connection": "Dei fire fasane har motstykke i vekt, bilete, hald og svar. Teksten gjev vilkåra for at omsorga skal verke; ei plikt til omsorg vert ikkje utleidd."
+      "connection": "Dei fire fasane har motstykke i å sjå avviket, å bry seg om det, å kunne halde (5.231) og i svaret (6.8). Teksten gjev vilkåra for at omsorga skal verke; ei plikt til omsorg vert ikkje utleidd."
     },
     {
       "id": "paretooptimalitet",
@@ -585,7 +584,7 @@
       "propositions": [
         "2.122",
         "2.1222",
-        "5.11042",
+        "5.114",
         "6.72"
       ],
       "sources": [
@@ -603,9 +602,9 @@
       "definition": "To alternativ vert stilte til val om gongen. I Bradley–Terry-modellen er forholdet mellom valsannsyna lik forholdet mellom to positive skårar.",
       "connection": "I dei tre opningane er det ei sams vurdering me leitar etter når både kroppen og vilkåra for å velje kan skifte.",
       "propositions": [
-        "6.6141",
+        "6.614",
         "6.615",
-        "6.617",
+        "6.616",
         "6.64301",
         "6.6431"
       ],
@@ -626,7 +625,7 @@
       "definition": "Ein regel eller strategi for å velje handling ut frå ein tilstand eller observasjon, kalla policy på engelsk. Han kan gje éi handling eller sannsyn for fleire moglege handlingar.",
       "propositions": [
         "5.11",
-        "5.112",
+        "5.113",
         "5.21"
       ],
       "sources": [
@@ -664,8 +663,7 @@
       "connection": "Kanalisering i utvikling og feilretting mellom kompetente delar møtest i spørsmålet om kva som vert halde gjennom endring; robustheita gjeld alltid bestemte funksjonar og forstyrringar.",
       "propositions": [
         "3.2",
-        "6.13",
-        "6.131"
+        "6.13"
       ],
       "sources": [
         "116"
@@ -698,7 +696,7 @@
       "definition": "Den største skilnaden mellom sannsyna to fordelingar gjev den same hendinga. For endeleg mange utfall er han halve summen av dei absolutte skilnadene i sannsyn.",
       "connection": "I 6.7402 gjeld avstanden kor stor del av vekta som endar hjå ulike agentar når me følgjer omsorga heilt fram.",
       "propositions": [
-        "6.7311",
+        "6.73111",
         "6.7402",
         "6.7403"
       ],
@@ -713,7 +711,7 @@
       "definition": "I nokre valmodellar endrar ikkje forholdet mellom sannsyna for to alternativ seg når eit tredje kjem til. Eigenskapen følgjer av valaksiomet til Luce og vert ofte broten i menneskelege val.",
       "propositions": [
         "6.613",
-        "6.6141"
+        "6.614"
       ],
       "sources": [
         "170"
@@ -722,7 +720,7 @@
         "Valteori",
         "Statistikk"
       ],
-      "connection": "Etter 6.613 kan eit nytt alternativ berre endre grunnvektene. Står forholdet mellom dei fast, gjeld valaksiomet, og då kan det prøvast."
+      "connection": "Etter 6.613 kan eit nytt alternativ berre endre grunnvektene. Står forholdet mellom dei fast, gjeld valaksiomet, og då kan det prøvast. Hjå folk som vel mellom varer skildra med tal, har det ikkje halde."
     },
     {
       "id": "variasjonell-inferens",
@@ -735,7 +733,7 @@
       "definition": "Å erstatte ei vanskeleg utreknbar sannsynsfordeling med ei enklare tilnærming, vald ved optimering. I vanleg variasjonell inferens vert KL-divergensen mellom tilnærminga og den ønskte fordelinga minimert, rekna i den rekkjefølgja.",
       "connection": "Optimering av ein modell og navigasjon i eit landskap får eit felles matematisk språk; her er det sannsynsfordelinga som vert tilpassa, medan formgjeving også endrar det modellen handlar om.",
       "propositions": [
-        "5.1104"
+        "5.1143"
       ],
       "sources": [
         "112"

@@ -13,13 +13,13 @@ theorem horizon {δ τ : ℝ} (pos : 0 < τ) :
   rw [div_le_iff₀ pos,lt_div_iff₀ pos,one_mul]
   exact ⟨Iff.rfl,Iff.rfl⟩
 
---@ 5.2311 7.13 | D | Same følgje etter åtte einingar ligg utanfor ein horisont på éi eining og innanfor ein på tolv. Ved målhorisont ni og haldshorisont fire ligg ho innanfor målet og utanfor haldet.
+--@ 5.2313 7.13 | D | Same følgje etter åtte einingar ligg utanfor ein horisont på éi eining og innanfor ein på tolv. Ved målhorisont ni og haldshorisont fire ligg ho innanfor målet og utanfor haldet.
 theorem windows :
     let delay : ℝ := 8
     delay / 1 = 8 ∧ 1 < delay / 1 ∧ delay / 12 ≤ 1 ∧ delay ≤ 9 ∧ 4 < delay := by
   norm_num
 
---@ 5.702 6.61 | P | Positiv sams endring av måleeining bevarer både det skalerte avviket og avgjerda om kva som fell innanfor.
+--@ 5.701 | P | Positiv sams endring av måleeining bevarer både det skalerte avviket og avgjerda om kva som fell innanfor.
 theorem units {a : ℝ} (ha : 0 < a) (e ε : ℝ) :
     a * e / (a * ε) = e / ε ∧ (a*e ≤ a*ε ↔ e ≤ ε) :=
   ⟨mul_div_mul_left _ _ ha.ne',

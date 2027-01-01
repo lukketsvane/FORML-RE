@@ -44,7 +44,7 @@ theorem converges {a : I → ℝ} (pos : ∀ i, 0 ≤ a i) (small : ∀ i, a i �
   apply tendsto_atTop_ciSup (grows m pos i)
   exact ⟨1,by rintro _ ⟨n,rfl⟩; exact bounded m small n i⟩
 
---@ 6.7311 | P | Grensa av dei endelege vandringane løyser omsorgslikninga for kvar sluttverdi mellom null og éin.
+--@ 6.73111 | P | Grensa av dei endelege vandringane løyser omsorgslikninga for kvar sluttverdi mellom null og éin.
 theorem limit_solves {a : I → ℝ} (pos : ∀ i, 0 ≤ a i) (small : ∀ i, a i ≤ 1) :
     Solves m a (finish m a) := by
   intro i
@@ -55,7 +55,7 @@ theorem limit_solves {a : I → ℝ} (pos : ∀ i, 0 ≤ a i) (small : ∀ i, a 
     (converges m pos small i).comp (tendsto_add_atTop_nat 1)
   exact tendsto_nhds_unique ss (t.const_add (m.stop i*a i))
 
---@ 6.7311 6.7321 | P | Veg til ei positiv eigenvekt frå kvar agent er nok i ein endeleg krins. Sannsynet for at vandringa er slutt etter høgst n omgangar går mot éin.
+--@ 6.73 6.73111 | P | Veg til ei positiv eigenvekt frå kvar agent er nok i ein endeleg krins. Sannsynet for at vandringa er slutt etter høgst n omgangar går mot éin.
 theorem absorption (i : I) :
     Tendsto (fun n => stopped m (fun _ => 1) n i) atTop (𝓝 1) := by
   have positive : ∀ _ : I, (0:ℝ) ≤ 1 := fun _ => zero_le_one
@@ -74,12 +74,12 @@ theorem hit (j : I) : Solves m (indicator j) (fun i => χ m i j) :=
   limit_solves m (fun i => by unfold indicator; split <;> norm_num)
     (fun i => by unfold indicator; split <;> norm_num)
 
---@ 6.7311 6.7402 | P | Kvart ledd i χ er eit sannsyn mellom null og éin for at vekta endar hjå ein bestemt agent.
+--@ 6.73111 6.7402 | P | Kvart ledd i χ er eit sannsyn mellom null og éin for at vekta endar hjå ein bestemt agent.
 theorem range (i j : I) : 0 ≤ χ m i j ∧ χ m i j ≤ 1 :=
   between m (hit m j) (fun _ => by unfold indicator; split <;> norm_num)
     (fun _ => by unfold indicator; split <;> norm_num) i
 
---@ 6.7311 6.7401 | P | Med endelege reelle eigenvurderingar gjev vekting etter χ ei løysing. Også vurderingar med forteikn er med.
+--@ 6.73111 6.7401 | P | Med endelege reelle eigenvurderingar gjev vekting etter χ ei løysing. Også vurderingar med forteikn er med.
 theorem mixture (a : I → ℝ) :
     Solves m a (fun i => ∑ j, χ m i j * a j) := by
   intro i
@@ -99,12 +99,12 @@ theorem mixture (a : I → ℝ) :
       rw [one,Finset.sum_comm]
       simp only [send,Finset.mul_sum]
 
---@ 6.7311 6.7402 | P | Fordelingane over endepunkt er normaliserte, også når ein agent sjølv held null att i fyrste omgang.
+--@ 6.73111 6.7402 | P | Fordelingane over endepunkt er normaliserte, også når ein agent sjølv held null att i fyrste omgang.
 theorem rows (i : I) : ∑ j, χ m i j = 1 := by
   have eq := unique m (mixture m (fun _ => 1)) (constant_solves m 1)
   simpa only [mul_one] using congrFun eq i
 
---@ 6.7311 6.7401 6.742 | P | Eksistens, eintydigheit og den oppgjevne formelen i eitt. Ingen rest av vandringa må leggjast til.
+--@ 6.73111 6.7401 6.742 | P | Eksistens, eintydigheit og den oppgjevne formelen i eitt. Ingen rest av vandringa må leggjast til.
 theorem representation (a z : I → ℝ) :
     Solves m a z ↔ ∀ i, z i = ∑ j, χ m i j * a j := by
   constructor

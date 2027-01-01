@@ -42,13 +42,13 @@ theorem coord (i : I) : Data (fun z : I → ℝ => z i) 0 :=
 theorem mixed (i j : I) : Data (fun z : I → ℝ => z i * z j) (if i=j then 1 else 0) :=
   ⟨fun b hb => (cross hb i j).1,by rw [(cross (by norm_num : (0:ℝ) < 1/2) i j).2,unit_variance]⟩
 
---@ 3.1213 | M | Kvar lineær kombinasjon av dei sentrerte koordinatane er òg sentrert.
+--@ 3.1212 | M | Kvar lineær kombinasjon av dei sentrerte koordinatane er òg sentrert.
 theorem projected (B : Matrix I I ℝ) (i : I) :
     Data (fun z => (B *ᵥ z) i) 0 := by
   have h := linear (fun k : I => scale (coord k) (B i k))
   simpa only [mul_zero,sum_const_zero,mulVec,dotProduct] using h
 
---@ 3.1213 | M | Etter eit vilkårleg lineært omskifte B er kovariansane mellom dei nye koordinatane elementa i B gonger den transponerte.
+--@ 3.1212 | M | Etter eit vilkårleg lineært omskifte B er kovariansane mellom dei nye koordinatane elementa i B gonger den transponerte.
 theorem transformed (B : Matrix I I ℝ) (i j : I) :
     Data (fun z => (B *ᵥ z) i * (B *ᵥ z) j) ((B * Bᵀ) i j) := by
   have h := linear (fun k : I => linear
