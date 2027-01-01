@@ -82,13 +82,13 @@ class PortableVectorFigures(unittest.TestCase):
         self.assertEqual(tex.count(r"\begin{widebody}"), 1,
                          "Only a figure explicitly marked wide may enter the number margin")
 
-    def test_portable_bundle_carries_fixed_fonts_licence_and_cover(self):
+    def test_portable_bundle_carries_only_the_fixed_fonts_and_licence(self):
         layout = self.root / "layout"
         source_fonts = layout / "fonts"
         source_fonts.mkdir(parents=True)
         expected = {"fonts/EBGaramond12-Regular.otf": b"font specimen",
-                    "fonts/OFL.txt": b"font licence specimen",
-                    "cover-stolar.png": self.raster.read_bytes()}
+                    "fonts/OFL.txt": b"font licence specimen"}
+        (layout / "retired-cover.png").write_bytes(self.raster.read_bytes())
         for name, data in expected.items():
             (layout / name).write_bytes(data)
         stale = self.work / "fonts" / "removed-font.otf"

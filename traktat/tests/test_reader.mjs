@@ -29,6 +29,7 @@ class Element {
     child.parentNode = this; this.children.push(child); return child;
   }
   append(...children) { children.forEach(child => this.appendChild(child)); }
+  remove() { this.parentNode.children = this.parentNode.children.filter(node => node !== this); }
   replaceChildren(...children) { this.ownText = ''; this.children = []; this.append(...children); }
   setAttribute(name, value) { this.attributes.set(name, String(value)); if (name === 'class') this.className = String(value); }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
@@ -52,7 +53,7 @@ class Element {
 
 function descendants(element) { return [element, ...element.children.flatMap(descendants)]; }
 
-async function reader({ mathText, mathematics = {}, extraSource = false, status = 't', figures = [] } = {}) {
+async function reader({ mathText, mathematics = {}, extraSource = false, status = 't', figures = [], tractate = false, language = 'nn' } = {}) {
   const props = [
     { n: '1', status: 'd', paragraphs: ['Form med kjelde.[[kjelde:7]] Sjå (1.1).'], notes: ['note-one'] },
     { n: '1.1', status, paragraphs: ['Ein utfyllande proposisjon.'], notes: [] },
@@ -76,7 +77,20 @@ async function reader({ mathText, mathematics = {}, extraSource = false, status 
     data.notes[0].sources.push('110');
     data.glossary[0].sources.push('110');
   }
+  if(tractate){
+    data.traktatform=true;
+    data.title='formlære';data.author='Ein forfattar';data.backCover='1.11';
+    data.apparatusPropositions=['1.1111'];
+    props[3].grounds=['1.1','1.11'];props[4].grounds=['1.111','1.1111'];
+    data.tokens=[...data.tokens.filter(token => token.kind !== 'prop'), ...props.map(prop => ({ kind: 'prop', ...prop }))];
+    for (const token of data.tokens.slice(0, 2)) token.part = 'foreword';
+    data.tokens.push({ kind: 'heading', text: 'Etterord', part: 'afterword' },
+      { kind: 'paragraph', text: 'Eit ord attpå.[[kjelde:7]]', part: 'afterword' },
+      { kind: 'heading', text: 'Nedst på arket', part: 'afterword' },
+      { kind: 'paragraph', text: 'Den siste lina.', part: 'afterword' });
+  }
   const document = new Element('document'); document.body = new Element('body');
+  document.documentElement = { lang: language };
   const read = new Element('main'); read.id = 'read'; read.scrollTop = 0;
   const stream = new Element('div'); stream.id = 'stream'; read.append(stream);
   const tree = new Element('svg'); tree.id = 'tree';
@@ -92,16 +106,18 @@ async function reader({ mathText, mathematics = {}, extraSource = false, status 
   window.history = { replaceState() {} }; window.innerWidth = 390; window.innerHeight = 844;
   window.matchMedia = () => ({ matches: false }); window.getSelection = () => null;
   const errors = [];
-  const frames = [];
+  const frames = [], timers = [], requests = [];
   runInNewContext(script, { document, window, navigator: {}, URL, Map, Set, Promise,
-    fetch: async () => ({ ok: true, json: async () => data }),
-    setTimeout: () => 1, clearTimeout() {}, requestAnimationFrame: callback => { frames.push(callback); return frames.length; },
+    fetch: async url => { requests.push(url); return { ok: true, json: async () => data }; },
+    setTimeout: callback => timers.push(callback), clearTimeout() {}, requestAnimationFrame: callback => { frames.push(callback); return frames.length; },
     performance: { now: () => 0 }, console: { error: error => errors.push(error) } });
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(errors, [], 'The reader fixture must initialize successfully');
   const nodes = descendants(document.body);
   return { document, window, stream, nodes, byId: id => document.getElementById(id),
     flushFrames() { while (frames.length) frames.shift()(); },
+    flushTimers() { while (timers.length) timers.shift()(); },
+    requests,
     preview: document.getElementById('prop-preview'),
     source: nodes.find(node => node.href === '#referanse-7'),
     note: nodes.find(node => node.href === '#notat-note-one'),
@@ -341,6 +357,8 @@ test('native LaTeX math is rendered from the shared MathML and copied once as Te
   const native=descendants(paragraph).find(node=>node.classList.contains('native-math'));
   assert.equal(native.getAttribute('data-source'),tex);
   assert.ok(native.textContent.includes('<mfrac>'));
+  assert.ok(descendants(paragraph).some(node=>node.classList.contains('math-unit')&&node.contains(native)&&node.textContent.endsWith('.')),
+    'The full stop stays on the same line as the formula');
   const fragment=new Element('fragment');fragment.append(cloneElement(paragraph));
   app.window.getSelection=()=>({isCollapsed:false,rangeCount:1,anchorNode:paragraph.children[0],focusNode:paragraph.children.at(-1),
     containsNode:node=>paragraph.contains(node),getRangeAt:()=>({cloneContents:()=>fragment})});
@@ -391,4 +409,74 @@ test('shared figure captions remain visible and original images can be opened at
   assert.equal(link.rel, 'noopener noreferrer');
   assert.match(link.getAttribute('aria-label'), /full storleik/);
   assert.equal(visible.textContent, caption);
+});
+
+test('tractate form shows foreword, propositions and afterword, with sources in the companion', async () => {
+  const app = await reader({ tractate: true });
+  const [cover, ...blocks] = app.stream.children;
+  assert.equal(cover.className, 'opening');
+  assert.deepEqual(blocks.slice(0, 2).map(node => [node.tagName, node.className, node.id]), [
+    ['H2', 'section-title', 'introduksjon'], ['P', 'plain-paragraph', undefined]]);
+  assert.ok(blocks[2].classList.contains('proposition-section'), 'The reading code belongs to the companion');
+  assert.deepEqual(blocks.slice(3).map(node => [node.tagName, node.className, node.id]), [
+    ['H2', 'section-title', 'del-etterord'], ['P', 'plain-paragraph', undefined],
+    ['H3', 'essay-title', 'del-nedst-på-arket'], ['P', 'plain-paragraph', undefined]]);
+  assert.equal(app.byId('ordliste'), undefined);
+  assert.equal(app.byId('notat'), undefined);
+  assert.equal(app.note, undefined, 'Note numbers belong to the companion');
+  assert.deepEqual(app.nodes.filter(node => node.classList.contains('prop')).map(node => node.id), ['1', '1.1', '1.11', '1.111'],
+    'Proofs and examples belong to the companion');
+  assert.equal(descendants(app.byId('1')).some(node => node.classList.contains('source-ref')), false);
+  const source = descendants(blocks[4]).find(node => node.tagName === 'A');
+  assert.equal(source.href, '/traktat/merknader.pdf#nameddest=referanse-7');
+  source.dispatch('pointerenter', { pointerType: 'mouse' });
+  assert.ok(app.preview.children[1].textContent.includes('Ei fullstendig bibliografisk kjelde.'));
+});
+
+test('a number opens what the companion says about the proposition, and closes it again', async () => {
+  const app = await reader({ tractate: true, figures: [{ after: '1.1111', file: 'ck.png', alt: 'Ei teikning', caption: 'Under teikninga.' }] });
+  const numbers = app.nodes.filter(node => node.tagName === 'BUTTON' && node.className === 'n');
+  assert.deepEqual(numbers.map(node => node.textContent), ['1', '1.1', '1.11', '1.111']);
+  assert.ok(!app.nodes.some(node => node.className === 'companion'), 'Nothing is open until it is asked for');
+  const open = n => { numbers.find(node => node.textContent === n).dispatch('click'); return app.byId(n).lastElementChild; };
+  const first = open('1');
+  assert.equal(first.className, 'companion');
+  assert.equal(numbers[0].getAttribute('aria-expanded'), 'true');
+  assert.deepEqual(first.children.map(node => node.textContent), ['definisjon', 'Dette er notatet.1', '1 · Ei fullstendig bibliografisk kjelde.']);
+  const last = open('1.111');
+  assert.deepEqual(last.children.map(node => node.textContent), ['illustrasjon · av 1.1, 1.11', '1.1111 · observasjon · av 1.111, 1.1111',
+    'Den siste i greina.', 'Under teikninga.'], 'A proof or an example opens under the printed number above it');
+  assert.deepEqual(descendants(last).filter(node => node.tagName === 'BUTTON').map(node => node.textContent), ['1.1', '1.11', '1.111'],
+    'Only printed numbers are links');
+  assert.equal(open('1').className, 't', 'The same number closes it again');
+  assert.equal(numbers[0].getAttribute('aria-expanded'), 'false');
+});
+
+test('the page opens on the cover, and only a touch tells the two squares apart', async () => {
+  const app = await reader({ tractate: true });
+  const cover = app.stream.children[0];
+  const [title, line, ...squares] = cover.children;
+  assert.equal(title.tagName, 'H1');
+  assert.equal(title.textContent, 'Ein forfattarformlære');
+  assert.equal(squares.length, 2);
+  assert.equal(squares[0].className, squares[1].className, 'Nothing in the page shows which one is held');
+  for (const square of squares) square.dispatch('click');
+  assert.ok(squares.every(square => square.classList.contains('down')), 'Both fall alike');
+  assert.equal(line.textContent, '');
+  app.flushTimers();
+  assert.equal(squares.filter(square => square.classList.contains('down')).length, 1, 'One is held and comes back; the other only stayed');
+  assert.equal(line.textContent, 'Ei nærare utgreiing.', 'The proposition on the back of the book');
+});
+
+test('the English page reads the English edition and speaks English', async () => {
+  const app = await reader({ tractate: true, language: 'en' });
+  assert.deepEqual(app.requests, ['/traktat/document.en.json']);
+  const number = app.nodes.find(node => node.tagName === 'BUTTON' && node.className === 'n');
+  assert.equal(number.getAttribute('aria-label'), '1, grounds and notes');
+  number.dispatch('click');
+  assert.equal(app.byId('1').lastElementChild.children[0].textContent, 'definition');
+  assert.equal(app.byId('tree').getAttribute('aria-valuetext'), 'Proposition 1');
+  const source = descendants(app.stream).find(node => String(node.href).includes('nameddest='));
+  assert.equal(source.href, '/traktat/formlaere-en-notes.pdf#nameddest=referanse-7');
+  assert.deepEqual((await reader({ tractate: true })).requests, ['/traktat/document.json']);
 });

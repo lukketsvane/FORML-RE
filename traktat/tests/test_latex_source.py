@@ -73,6 +73,8 @@ Ei følgje krev premiss.
     def test_source_line_wrapping_is_whitespace_and_explicit_breaks_are_retained(self):
         self.assertEqual(inline("Eit langt\navsnitt", {}), "Eit langt avsnitt")
         self.assertEqual(inline(r"Eit langt\newline{}avsnitt", {}), "Eit langt\navsnitt")
+        self.assertEqual(inline(r"side~7, og \textasciitilde{}", {}), "side\u00a07, og ~")
+        self.assertEqual(Renderer({"schemaVersion": 1, "props": [], "sources": [], "notes": []}).prose("side\u00a07"), "side~7")
         tokens, _, _ = parse_latex("Eit% comment\navsnitt")
         self.assertEqual(tokens[0]["text"], "Eitavsnitt")
 
@@ -96,6 +98,18 @@ Ein tekst\notat{intro-1}. 50\%.
 
 
 class ShortLatexFreshness(unittest.TestCase):
+    def test_grounds_follow_the_proposition_and_never_reach_the_prose(self):
+        def one(body):
+            return parse_latex("\\begin{formproposition}{1.2}{t}\n" + body + "\n\\end{formproposition}")[1][0]
+        prop = one("Ei setning.\\kjelder{3}\n\n\\[x\\]\n\\grunnlag{1.01,2}")
+        self.assertEqual(prop["grounds"], ["1.01", "2"])
+        self.assertNotIn("grunnlag", " ".join(prop["paragraphs"]))
+        self.assertNotIn("grounds", one("Ei setning."))
+        for body in ("Ei setning.\\grunnlag{}", "Ei setning.\\grunnlag{1.1,1.1}", "Ei setning.\\grunnlag{side 3}",
+                     "\\grunnlag{1.1} Ei setning."):
+            with self.assertRaises(ValueError):
+                one(body)
+
     def test_editing_short_tex_invalidates_committed_html(self):
         from render_kortversjon import short_source_hash, require_fresh_short, stamped_html
         with tempfile.TemporaryDirectory() as directory:

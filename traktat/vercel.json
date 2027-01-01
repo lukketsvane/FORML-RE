@@ -47,6 +47,24 @@
       ]
     },
     {
+      "source": "/en",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/en/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
       "source": "/reader.js",
       "headers": [
         {
@@ -84,6 +102,15 @@
     },
     {
       "source": "/traktat/document.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/traktat/document.en.json",
       "headers": [
         {
           "key": "Cache-Control",

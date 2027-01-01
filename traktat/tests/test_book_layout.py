@@ -51,7 +51,7 @@ class CompiledBookLayout(unittest.TestCase):
                        "note": "Eit notat i den same bokforma.", "sources": ["7"]}],
             "sources": [{"id": "7", "number": 1, "citation": "Thompson Kauffman Mifflin skifte."}],
         }
-        # Use the active template and its actual vendored cover/fonts, without
+        # Use the active template and its actual vendored fonts, without
         # mocking paths or depending on installed Garamond variants.
         with tempfile.TemporaryDirectory(prefix="formlaere-book-") as directory:
             work = Path(directory)
@@ -72,7 +72,8 @@ class CompiledBookLayout(unittest.TestCase):
             cover_text = reader.pages[0].extract_text() or ""
             self.assertIn("formlære", cover_text)
             self.assertIn("Testforfattar", re.sub(r"\s+", "", cover_text))
-            self.assertGreater(len(reader.pages[0].images), 0, "The cover must contain the chair mosaic")
+            self.assertEqual(len(reader.pages[0].images), 0, "The cover is set entirely in type")
+            self.assertIn("Eiprøveavbokforma", re.sub(r"\s+", "", cover_text))
             second_page = reader.pages[1].extract_text() or ""
             self.assertIn("Bokprøvabyrjar", re.sub(r"\s+", "", second_page), "No blank page may separate cover and foreword")
             searchable = re.sub(r"\s+", "", "".join(page.extract_text() or "" for page in reader.pages))

@@ -1,0 +1,42 @@
+Palettprøva på 28 oppdikta verder (python kode/palett_oppdikta.py 4 1). Fasiten er «sann k».
+
+sann k 0   del nye 0.15 gliding 0.1: k +0.021 (spreiing 0.011, oppgjeven uvisse 0.032), avvik i uvisser: +0.6 +0.3 +0.5 +1.4 | 112189 par | FELL 0, UAVGJORT 1, STOD 3
+sann k 0   del nye 0.15 gliding 0.4: k +0.011 (spreiing 0.051, oppgjeven uvisse 0.068), avvik i uvisser: -0.2 -0.6 +0.6 +1.3 | 91691 par | FELL 0, UAVGJORT 4, STOD 0
+sann k 0   del nye 0.05 gliding 0.2: k +0.024 (spreiing 0.114, oppgjeven uvisse 0.132), avvik i uvisser: +0.3 -0.8 +0.1 +1.4 | 111899 par | FELL 0, UAVGJORT 4, STOD 0
+sann k 0.1 del nye 0.1  gliding 0.2: k +0.112 (spreiing 0.069, oppgjeven uvisse 0.063), avvik i uvisser: +0.2 -0.9 -0.2 +2.1 | 109957 par | FELL 0, UAVGJORT 4, STOD 0
+sann k 0.3 del nye 0.05 gliding 0.2: k +0.279 (spreiing 0.112, oppgjeven uvisse 0.130), avvik i uvisser: -0.0 -1.2 -0.2 +1.0 | 111802 par | FELL 1, UAVGJORT 3, STOD 0
+sann k 0.3 del nye 0.15 gliding 0.2: k +0.313 (spreiing 0.039, oppgjeven uvisse 0.041), avvik i uvisser: +0.3 -0.9 +0.6 +1.7 | 106757 par | FELL 4, UAVGJORT 0, STOD 0
+sann k 1   del nye 0.1  gliding 0.2: k +0.979 (spreiing 0.026, oppgjeven uvisse 0.069), avvik i uvisser: -0.5 -0.8 +0.0 -0.0 | 109397 par | FELL 4, UAVGJORT 0, STOD 0
+
+Tvillingprøva på seks oppdikta verder (python kode/tjern_oppdikta.py <frø> <vekter>). Fasiten er «sant».
+
+frø 1 vekter (0.25, 0.1, 0.45, 0.2): 15.6 mill. strekar, 6068193 rørsler, 1955541 fyrste per konto, 0.12 seine | nullmark: retta 0.0004 venta 0.0017
+   15×15: 21510 par, S 0.366 [0.151, 0.553] sant 0.358 (K 0.0167/0.0162, V 0.0455/0.0454) | planta bilete 1.068, planta stad -0.037 | 18 s
+   9×9: 103919 par, S 0.356 [0.260, 0.436] sant 0.356 (K 0.0237/0.0238, V 0.0665/0.0668) | planta bilete 0.870, planta stad -0.006 | 21 s
+frø 2 vekter (0.8, 0.1, 0.05, 0.05): 14.9 mill. strekar, 6153388 rørsler, 1963344 fyrste per konto, 0.12 seine | nullmark: retta 0.0004 venta 0.0007
+   15×15: 25888 par, S 0.845 [0.674, 0.999] sant 0.821 (K 0.0328/0.0307, V 0.0388/0.0375) | planta bilete 0.995, planta stad -0.015 | 18 s
+   9×9: 107712 par, S 0.788 [0.721, 0.846] sant 0.797 (K 0.0512/0.0506, V 0.0650/0.0635) | planta bilete 0.750, planta stad 0.023 | 20 s
+frø 3 vekter (0.6, 0.1, 0.2, 0.1): 14.1 mill. strekar, 6133635 rørsler, 1973785 fyrste per konto, 0.12 seine | nullmark: retta 0.0004 venta 0.0018
+   15×15: 28690 par, S 0.577 [0.389, 0.712] sant 0.591 (K 0.0196/0.0198, V 0.0340/0.0335) | planta bilete 0.697, planta stad -0.016 | 17 s
+   9×9: 112791 par, S 0.575 [0.487, 0.653] sant 0.585 (K 0.0345/0.0347, V 0.0600/0.0593) | planta bilete 1.069, planta stad 0.003 | 20 s
+frø 4 vekter (0.4, 0.1, 0.3, 0.2): 15.4 mill. strekar, 6126947 rørsler, 1960533 fyrste per konto, 0.12 seine | nullmark: retta 0.0004 venta 0.0012
+   15×15: 20477 par, S 0.357 [0.189, 0.512] sant 0.397 (K 0.0157/0.0171, V 0.0439/0.0430) | planta bilete 1.087, planta stad 0.018 | 18 s
+   9×9: 97682 par, S 0.382 [0.303, 0.455] sant 0.388 (K 0.0255/0.0256, V 0.0667/0.0660) | planta bilete 0.994, planta stad 0.018 | 21 s
+frø 11 vekter (0.25, 0.1, 0.45, 0.2): 15.2 mill. strekar, 6067341 rørsler, 1964588 fyrste per konto, 0.12 seine | nullmark: retta 0.0004 venta 0.0024
+   15×15: 24889 par, S 0.256 [0.076, 0.401] sant 0.256 (K 0.0114/0.0109, V 0.0448/0.0427) | planta bilete 1.074, planta stad 0.069 | 16 s
+   9×9: 107210 par, S 0.260 [0.168, 0.328] sant 0.261 (K 0.0181/0.0178, V 0.0694/0.0683) | planta bilete 1.042, planta stad 0.022 | 19 s
+frø 12 vekter (0.6, 0.2, 0.15, 0.05): 14.4 mill. strekar, 6183054 rørsler, 1968289 fyrste per konto, 0.12 seine | nullmark: retta 0.0004 venta 0.0004
+   15×15: 26142 par, S 0.571 [0.364, 0.738] sant 0.619 (K 0.0210/0.0214, V 0.0368/0.0345) | planta bilete 0.746, planta stad -0.027 | 16 s
+   9×9: 108324 par, S 0.546 [0.449, 0.641] sant 0.569 (K 0.0344/0.0353, V 0.0629/0.0620) | planta bilete 0.954, planta stad -0.008 | 19 s
+
+Motprøva til H1: ei verd der kvar strek følgjer 6.6 (python kode/palett_motverd.py). «eitt»: kvar konto har éin målfarge. «mal»: kontoen målar etter ein mal.
+
+største avvik frå fargar.py i CIEDE2000: 0.0
+eitt b 3 frø 1: k -0.018 ± 0.024, nye fargar tok 0.34, 32598 par -> STOD | 7 s
+eitt b 3 frø 2: k +0.006 ± 0.031, nye fargar tok 0.35, 32718 par -> STOD | 6 s
+eitt b 8 frø 1: k +0.025 ± 0.021, nye fargar tok 0.35, 90923 par -> STOD | 6 s
+eitt b 8 frø 2: k -0.026 ± 0.023, nye fargar tok 0.35, 90879 par -> STOD | 6 s
+mal  b 3 frø 1: k +0.747 ± 0.016, nye fargar tok 0.34, 90649 par -> FELL | 6 s
+mal  b 3 frø 2: k +0.775 ± 0.015, nye fargar tok 0.35, 89818 par -> FELL | 6 s
+mal  b 8 frø 1: k +0.348 ± 0.019, nye fargar tok 0.35, 106716 par -> FELL | 6 s
+mal  b 8 frø 2: k +0.358 ± 0.017, nye fargar tok 0.35, 106286 par -> FELL | 6 s

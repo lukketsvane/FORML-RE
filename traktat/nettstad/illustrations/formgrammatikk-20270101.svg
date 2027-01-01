@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="98" viewBox="0 0 230 98" role="img" aria-labelledby="grammatikk-tittel grammatikk-omtale">
+  <title id="grammatikk-tittel">Ein formgrammatikk med éin regel</title>
+  <desc id="grammatikk-omtale">Øvst står regelen: eitt kvadrat vert til to, det andre flytta ei halv side mot høgre og ned. Under står fire former etter kvarandre: startforma, som er eitt kvadrat, og dei tre neste formene regelen gjev. I kvar er kvadratet regelen tek i neste steg, teikna tjukt. Frå den andre forma av er det firkanten der to kvadrat går inn over kvarandre.</desc>
+  <g fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M0.6 0.6 L17.6 0.6 L17.6 17.6 L0.6 17.6 Z" stroke-width="1.2"/>
+    <path d="M24 9.1 L32.9 9.1" stroke-width="0.4"/>
+    <path d="M36 9.1 L31.6 10.55 L32.5 9.1 L31.6 7.65 Z" fill="currentColor" stroke="none"/>
+    <path d="M42.5 0.6 L59.5 0.6 L59.5 17.6 L42.5 17.6 Z" stroke-width="0.4"/>
+    <path d="M51 9.1 L68 9.1 L68 26.1 L51 26.1 Z" stroke-width="0.4"/>
+    <path d="M0.6 44 L34.6 44 L34.6 78 L0.6 78 Z" stroke-width="1.2"/>
+    <path d="M48 44 L82 44 L82 78 L48 78 Z" stroke-width="0.4"/>
+    <path d="M65 61 L99 61 L99 95 L65 95 Z" stroke-width="0.4"/>
+    <path d="M65 61 L82 61 L82 78 L65 78 Z" stroke-width="1.2"/>
+    <path d="M113 44 L147 44 L147 78 L113 78 Z" stroke-width="0.4"/>
+    <path d="M130 61 L164 61 L164 95 L130 95 Z" stroke-width="0.4"/>
+    <path d="M138.5 69.5 L155.5 69.5 L155.5 86.5 L138.5 86.5 Z" stroke-width="0.4"/>
+    <path d="M138.5 69.5 L147 69.5 L147 78 L138.5 78 Z" stroke-width="1.2"/>
+    <path d="M178 44 L212 44 L212 78 L178 78 Z" stroke-width="0.4"/>
+    <path d="M195 61 L229 61 L229 95 L195 95 Z" stroke-width="0.4"/>
+    <path d="M203.5 69.5 L220.5 69.5 L220.5 86.5 L203.5 86.5 Z" stroke-width="0.4"/>
+    <path d="M207.75 73.75 L216.25 73.75 L216.25 82.25 L207.75 82.25 Z" stroke-width="0.4"/>
+    <path d="M207.75 73.75 L212 73.75 L212 78 L207.75 78 Z" stroke-width="1.2"/>
+  </g>
+</svg>

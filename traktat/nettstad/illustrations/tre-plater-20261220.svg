@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="304" viewBox="0 0 1000 304" role="img" aria-labelledby="tre-plater-tittel tre-plater-omtale">
+  <title id="tre-plater-tittel">To sett med tre plater</title>
+  <desc id="tre-plater-omtale">Eitt av tre hol er tett i kvar plate. Dei tette hola er svarte med ein kross. Til venstre er det tredje holet ope i alle tre platene. Til høgre er det eitt ope hol gjennom kvart par, men ingen gjennomgang når alle tre ligg oppå kvarandre.</desc>
+  <rect x="0" y="0" width="1000" height="304" fill="#fff"/>
+  <g id="sett-1" transform="translate(32,0)" stroke="#141414" stroke-width="2.8">
+    <g id="plate-1-1">
+      <rect x="0" y="15" width="416" height="76" rx="3" fill="#eeeeec"/>
+      <circle cx="74" cy="53" r="23" fill="#141414"/>
+      <path d="M64 43l20 20m0 -20l-20 20" fill="none" stroke="#fff" stroke-width="3.1"/>
+      <circle cx="208" cy="53" r="23" fill="#fff"/>
+      <circle cx="342" cy="53" r="23" fill="#fff"/>
+    </g>
+    <g id="plate-1-2">
+      <rect x="0" y="114" width="416" height="76" rx="3" fill="#eeeeec"/>
+      <circle cx="74" cy="152" r="23" fill="#fff"/>
+      <circle cx="208" cy="152" r="23" fill="#141414"/>
+      <path d="M198 142l20 20m0 -20l-20 20" fill="none" stroke="#fff" stroke-width="3.1"/>
+      <circle cx="342" cy="152" r="23" fill="#fff"/>
+    </g>
+    <g id="plate-1-3">
+      <rect x="0" y="213" width="416" height="76" rx="3" fill="#eeeeec"/>
+      <circle cx="74" cy="251" r="23" fill="#141414"/>
+      <path d="M64 241l20 20m0 -20l-20 20" fill="none" stroke="#fff" stroke-width="3.1"/>
+      <circle cx="208" cy="251" r="23" fill="#fff"/>
+      <circle cx="342" cy="251" r="23" fill="#fff"/>
+    </g>
+  </g>
+  <g id="sett-2" transform="translate(552,0)" stroke="#141414" stroke-width="2.8">
+    <g id="plate-2-1">
+      <rect x="0" y="15" width="416" height="76" rx="3" fill="#eeeeec"/>
+      <circle cx="74" cy="53" r="23" fill="#141414"/>
+      <path d="M64 43l20 20m0 -20l-20 20" fill="none" stroke="#fff" stroke-width="3.1"/>
+      <circle cx="208" cy="53" r="23" fill="#fff"/>
+      <circle cx="342" cy="53" r="23" fill="#fff"/>
+    </g>
+    <g id="plate-2-2">
+      <rect x="0" y="114" width="416" height="76" rx="3" fill="#eeeeec"/>
+      <circle cx="74" cy="152" r="23" fill="#fff"/>
+      <circle cx="208" cy="152" r="23" fill="#141414"/>
+      <path d="M198 142l20 20m0 -20l-20 20" fill="none" stroke="#fff" stroke-width="3.1"/>
+      <circle cx="342" cy="152" r="23" fill="#fff"/>
+    </g>
+    <g id="plate-2-3">
+      <rect x="0" y="213" width="416" height="76" rx="3" fill="#eeeeec"/>
+      <circle cx="74" cy="251" r="23" fill="#fff"/>
+      <circle cx="208" cy="251" r="23" fill="#fff"/>
+      <circle cx="342" cy="251" r="23" fill="#141414"/>
+      <path d="M332 241l20 20m0 -20l-20 20" fill="none" stroke="#fff" stroke-width="3.1"/>
+    </g>
+  </g>
+</svg>

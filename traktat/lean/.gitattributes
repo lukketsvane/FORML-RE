@@ -1,0 +1,6 @@
+*.lean text eol=lf
+*.tsv text eol=lf
+*.toml text eol=lf
+lean-toolchain text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

@@ -1,7 +1,10 @@
+const say=(no,en)=>document.documentElement?.lang==="en"?en:no;
 (async function siteInit(){
-  const response=await fetch("/traktat/document.json",{cache:"no-cache"});
+  const response=await fetch(say("/traktat/document.json","/traktat/document.en.json"),{cache:"no-cache"});
   if(!response.ok)throw new Error("Kunne ikkje laste formlære");
-  const documentData=await response.json(),DATA=documentData.props,TOKENS=documentData.tokens;
+  const documentData=await response.json(),companion=new Set(documentData.apparatusPropositions);
+  // Proofs and examples are printed in the companion, under the same numbers.
+  const DATA=documentData.props.filter(d=>!companion.has(d.n)),TOKENS=documentData.tokens.filter(tok=>tok.kind!=="prop"||!companion.has(tok.n));
   if(documentData.schemaVersion!==1||!DATA.length)throw new Error("Ufullstendig utgåve av formlære");
   const expectedSource=document.querySelector('meta[name="formlaere-source"]').content;
   if(expectedSource!==documentData.sourceHash)throw new Error("Utgåva er oppdatert. Last sida på nytt.");
@@ -20,8 +23,8 @@
   const allNotes=documentData.notes,noteById=new Map(allNotes.map(note=>[note.id,note]));
   function sourceButton(id){
     const number=sources.get(id).number;
-    const link=make("a","xref",String(number));link.href="#referanse-"+id;
-    link.setAttribute("aria-label","Til referanse "+number);
+    const link=make("a","xref",String(number));link.href=(tractate?say("/traktat/merknader.pdf","/traktat/formlaere-en-notes.pdf")+"#nameddest=":"#")+"referanse-"+id;
+    link.setAttribute("aria-label",say("Til referanse ","To reference ")+number);
     bindPreview(link,()=>sourcePreview(id));
     return link;
   }
@@ -116,9 +119,11 @@
     }
     previewAnchor=null;previewMode="";preview.hidden=true;
   }
+  const kind=status=>({d:say("definisjon","definition"),a:say("postulat/hypotese","postulate/hypothesis"),t:say("følgje under oppgjevne vilkår","consequence under stated conditions"),
+    o:say("observasjon","observation"),i:say("illustrasjon","illustration")}[status]||"");
   function propositionPreview(n){
     const d=byNum.get(n);if(!d)return null;
-    return {title:d.n+" · "+({d:"definisjon",a:"postulat/hypotese",t:"følgje under oppgjevne vilkår",o:"observasjon",i:"illustrasjon"}[d.status]||""),
+    return {title:d.n+" · "+kind(d.status),
       text:d.paragraphs.join("\n\n").replace(/\[\[kjelde:[\d,]+\]\]/g,"").replace(/\*{1,2}/g,"").trim()};
   }
   function notePreview(id){
@@ -130,7 +135,7 @@
   function sourcePreview(id){
     const source=sources.get(String(id));if(!source)return null;
     const doi=source.doi&&!source.citation.includes(source.doi)?"\n\nDOI: "+source.doi:"";
-    return {title:"Referanse "+source.number,text:source.citation+doi};
+    return {title:say("Referanse ","Reference ")+source.number,text:source.citation+doi,plain:true};
   }
   const mathRuns=new Map();let mathSerial=0;
   const superDigits=new Map([..."⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺"].map((char,index)=>[char,"0123456789-+"[index]]));
@@ -163,11 +168,17 @@
         node.setAttribute("data-display",expression.display?"block":"inline");mathRuns.set(key,node);
         if(expression.display){
           node.setAttribute("tabindex","0");node.setAttribute("role","region");
-          node.setAttribute("aria-label","Matematisk uttrykk; rull vassrett ved behov");
+          node.setAttribute("aria-label",say("Matematisk uttrykk; rull vassrett ved behov","Mathematical expression; scroll sideways if needed"));
         }
         // Build-time Pandoc output is restricted to validated MathML elements.
-        node.innerHTML=expression.mathml;el.appendChild(node);
+        node.innerHTML=expression.mathml.replace(/stretchy="true" form="(prefix|postfix)"/g,'stretchy="false" form="$1"');
         cursor=match.index+match[0].length;
+        // Punctuation after an inline formula must not start the next line.
+        const tail=expression.display?"":text.slice(cursor).match(/^[.,;:)]+/)?.[0]||"";
+        if(tail){
+          const unit=make("span","math-unit");unit.appendChild(node);unit.appendChild(document.createTextNode(tail));
+          el.appendChild(unit);cursor+=tail.length;
+        }else el.appendChild(node);
       }
       appendMathText(el,text.slice(cursor));return;
     }
@@ -279,7 +290,8 @@
     let excerpt=full.length>335?full.slice(0,332).trimEnd():full;
     const partialMath=excerpt.lastIndexOf("⟦math:");
     if(partialMath>excerpt.lastIndexOf("⟧"))excerpt=excerpt.slice(0,partialMath).trimEnd();
-    appendMathText(body,excerpt+(excerpt.length<full.length?"…":""));
+    const visible=excerpt+(excerpt.length<full.length?"…":"");
+    if(content.plain)body.textContent=visible;else appendMathText(body,visible);
     forgetMath(preview);preview.replaceChildren(number,body);
     preview.hidden=false;
     const rect=anchor.getBoundingClientRect();
@@ -322,8 +334,12 @@
   function propositionLink(n,native=false){
     const link=make(native?"a":"button","xref",n);link.dataset.ref=n;
     if(native)link.href="#"+n;else link.type="button";
-    link.setAttribute("aria-label","Vis proposisjon "+n);
-    bindPreview(link,()=>propositionPreview(n),()=>go(n));
+    link.setAttribute("aria-label",say("Vis proposisjon ","Show proposition ")+n);
+    bindPreview(link,()=>propositionPreview(n),()=>{
+      clearTimeout(placeTimer);
+      try{const history=addressWindow.history;history.replaceState({top:read.scrollTop},"");history.pushState(null,"","#"+n);}catch(e){}
+      go(n);
+    });
     return link;
   }
   function addLinkedText(el,text){
@@ -339,7 +355,7 @@
       while((match=numberPattern.exec(inner))!==null){
         appendMathText(span,inner.slice(last,match.index));
         const n=match[0];
-        if(byNum.has(n)){
+        if(n.includes(".")&&byNum.has(n)){
           span.appendChild(propositionLink(n));
         }else span.appendChild(document.createTextNode(n));
         last=match.index+n.length;
@@ -380,64 +396,116 @@
   document.addEventListener("pointerdown",e=>{
     if(previewAnchor&&!previewAnchor.contains(e.target))closePreview();
   },{capture:true});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")closePreview();});
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape")closePreview();
+    else if(document.activeElement===document.body&&["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," "].includes(e.key))read.focus({preventScroll:true});
+  });
   window.addEventListener("resize",closePreview,{passive:true});
   function make(tag,cls,text){
     const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;
   }
   const FIGURES_AFTER={};
   for(const figure of documentData.figures)(FIGURES_AFTER[figure.after]??=[]).push(figure);
-  // The reader begins at "Føreord". Title, subtitle and byline are
-  // source metadata, not part of the reading stream.
+  function figureSet(n,captions){
+    if(!FIGURES_AFTER[n])return null;
+    const group=make("div","figure-set");
+    group.setAttribute("aria-label",say("Illustrasjonar knytte til proposisjon ","Drawings for proposition ")+n);
+    for(const item of FIGURES_AFTER[n]){
+      const figure=make("figure","tractate-figure");
+      const img=document.createElement("img");
+      img.src="/traktat/illustrations/"+item.file;
+      img.alt=item.alt;
+      img.loading="eager";
+      img.decoding="async";
+      const open=make("a","figure-open");
+      open.href=img.src;open.target="_blank";open.rel="noopener noreferrer";
+      open.setAttribute("aria-label",say("Opne figuren i full storleik: ","Open the drawing at full size: ")+item.alt);
+      open.appendChild(img);figure.appendChild(open);
+      if(captions&&item.caption)figure.appendChild(make("figcaption","figure-caption",item.caption));
+      group.appendChild(figure);
+    }
+    return group;
+  }
+  const tractate=documentData.traktatform===true;
   const bodyStart=TOKENS.findIndex(tok=>tok.kind==="heading"&&tok.text==="Føreord");
-  if(bodyStart<0)throw new Error("Føreord manglar i formlære");
   const readingStart=TOKENS.findIndex(tok=>tok.kind==="heading"&&tok.text==="Lesekode");
-  if(readingStart<0)throw new Error("Lesekode manglar i formlære");
-  const visibleTokens=TOKENS.slice(bodyStart);
-  // The tree belongs to the propositions, not the foreword or reading code.
-  // Its sticky position is bounded by this section, so it leaves the screen
-  // after the last proposition instead of covering the glossary and notes.
+  if(!tractate&&bodyStart<0)throw new Error("Føreord manglar i formlære");
+  if(!tractate&&readingStart<0)throw new Error("Lesekode manglar i formlære");
+  // What the companion prints under a number opens under it here: what the proposition is and rests on, its notes, sources, proofs and examples.
+  function openNumber(n,button,row){
+    setCurrent(n,true,false);
+    const open=row.lastElementChild;
+    if(open.classList.contains("companion")){forgetMath(open);open.remove();button.setAttribute("aria-expanded","false");return;}
+    const panel=make("div","companion");
+    for(const prop of documentData.props){
+      const own=prop.n===n;
+      if(!own&&!(companion.has(prop.n)&&printedAbove(prop.n)===n))continue;
+      const line=make("p","companion-kind",(own?"":prop.n+" · ")+kind(prop.status));
+      (prop.grounds||[]).forEach((ground,index)=>{
+        line.appendChild(document.createTextNode(index?", ":say(" · av "," · from ")));
+        line.appendChild(byNum.has(ground)?propositionLink(ground):document.createTextNode(ground));
+      });
+      panel.appendChild(line);
+      if(!own)for(const text of prop.paragraphs){const p=make("p");rich(p,text);panel.appendChild(p);}
+      const figures=own?null:figureSet(prop.n,true);if(figures)panel.appendChild(figures);
+      for(const id of prop.notes){
+        const note=noteById.get(id),p=make("p");rich(p,note.note);
+        if(note.sources?.length){const refs=make("sup","source-ref");appendSources(refs,note.sources);p.appendChild(refs);}
+        panel.appendChild(p);
+      }
+      const cited=own?new Set(prop.paragraphs.flatMap(text=>[...text.matchAll(/\[\[kjelde:([\d,]+)\]\]/g)].flatMap(match=>match[1].split(",")))):[];
+      for(const id of cited)panel.appendChild(make("p","companion-source",sources.get(id).number+" · "+sources.get(id).citation));
+    }
+    row.appendChild(panel);button.setAttribute("aria-expanded","true");
+  }
+  function printedAbove(n){while(!byNum.has(n))n=n.slice(0,-1);return n;}
+  const visibleTokens=tractate?TOKENS.filter(tok=>tok.kind==="prop"||tok.part):TOKENS.slice(bodyStart);
+  // The cover of the book. Two equal squares: the one that only stayed lies where it falls, the one that is held comes back.
+  function cover(){
+    const section=make("section","opening"),title=make("h1","opening-title"),line=make("p","opening-line"),touched=new Set();
+    title.append(make("span","opening-author",documentData.author),document.createTextNode(documentData.title));
+    line.setAttribute("aria-live","polite");section.append(title,line);
+    const held=Math.random()<.5?0:1;
+    [say("Rør det venstre kvadratet","Touch the left square"),say("Rør det høgre kvadratet","Touch the right square")].forEach((name,index)=>{
+      const square=make("button","opening-square");square.type="button";square.setAttribute("aria-label",name);
+      square.addEventListener("click",()=>{
+        square.classList.add("down");
+        if(index===held)setTimeout(()=>square.classList.remove("down"),1450);
+        touched.add(index);
+        if(touched.size===2&&!line.textContent)setTimeout(()=>{appendMathText(line,byNum.get(documentData.backCover).paragraphs.join(" "));line.classList.add("shown");},2200);
+      });
+      section.appendChild(square);
+    });
+    return section;
+  }
+  if(tractate&&byNum.has(documentData.backCover))stream.appendChild(cover());
   const propositionStrip=document.querySelector(".strip");
   let propositionSection=null;
   for(const tok of visibleTokens){
-    if(tok.kind==="heading"){const h=make("h2","section-title",tok.text);h.id=tok.text==="Føreord"?"introduksjon":"del-"+tok.text.toLowerCase().replace(/[^a-z0-9æøå]+/g,"-").replace(/^-|-$/g,"");stream.appendChild(h);}
-    else if(tok.kind==="paragraph"){const p=make("p","plain-paragraph");rich(p,tok.text);addNoteLinks(p,tok.notes);stream.appendChild(p);}
+    if(tok.kind==="heading"){const sub=tok.part==="afterword"&&tok.text!==say("Etterord","Afterword"),h=make(sub?"h3":"h2",sub?"essay-title":"section-title",tok.text);h.id=tok.text===say("Føreord","Foreword")?"introduksjon":"del-"+tok.text.toLowerCase().replace(/[^a-z0-9æøå]+/g,"-").replace(/^-|-$/g,"");stream.appendChild(h);}
+    else if(tok.kind==="paragraph"){const p=make("p","plain-paragraph"+(tok.space?" space":""));rich(p,tok.text);addNoteLinks(p,tok.notes);stream.appendChild(p);}
     else if(tok.kind==="prop"){
       if(!propositionSection){
         propositionSection=make("section","proposition-section");
-        propositionSection.setAttribute("aria-label","Proposisjonar og navigasjon");
+        propositionSection.setAttribute("aria-label",say("Proposisjonar og navigasjon","Propositions and navigation"));
         propositionSection.appendChild(propositionStrip);
         stream.appendChild(propositionSection);
       }
       const row=make("article","prop depth"+Math.min(byNum.get(tok.n).depth,4)+(tok.n.length>5?" long":""));row.dataset.n=tok.n;row.id=tok.n;
-      const n=make("span","n",tok.n);const marker=make("span","status","["+tok.status+"]");n.appendChild(document.createTextNode(" "));n.appendChild(marker);
-      const body=make("div","t");for(const para of tok.paragraphs){const p=make("p","prop-paragraph");rich(p,para);body.appendChild(p);}
-      addNoteLinks(body.lastElementChild,tok.notes);
+      const n=make(tractate?"button":"span","n",tok.n);
+      if(tractate){
+        n.type="button";n.setAttribute("aria-expanded","false");n.setAttribute("aria-label",tok.n+say(", grunnlag og merknader",", grounds and notes"));
+        n.addEventListener("click",e=>{e.stopPropagation();openNumber(tok.n,n,row);});
+      }else{const marker=make("span","status","["+tok.status+"]");n.appendChild(document.createTextNode(" "));n.appendChild(marker);}
+      const body=make("div","t");for(const para of tok.paragraphs){const p=make("p","prop-paragraph");rich(p,tractate?para.replace(/\[\[kjelde:[\d,]+\]\]/g,""):para);body.appendChild(p);}
+      if(!tractate)addNoteLinks(body.lastElementChild,tok.notes);
       row.append(n,body);row.addEventListener("click",()=>{if(!window.getSelection()?.toString())setCurrent(tok.n,true,false);});
       byRow.set(tok.n,row);propositionSection.appendChild(row);
-      const figures=FIGURES_AFTER[tok.n];
-      if(figures?.length){
-        const group=make("div","figure-set");
-        group.setAttribute("aria-label","Illustrasjonar knytte til proposisjon "+tok.n);
-        for(const item of figures){
-          const figure=make("figure","tractate-figure");
-          const img=document.createElement("img");
-          img.src="/traktat/illustrations/"+item.file;
-          img.alt=item.alt;
-          img.loading="lazy";
-          img.decoding="async";
-          const open=make("a","figure-open");
-          open.href=img.src;open.target="_blank";open.rel="noopener noreferrer";
-          open.setAttribute("aria-label","Opne figuren i full storleik: "+item.alt);
-          open.appendChild(img);figure.appendChild(open);
-          if(item.caption)figure.appendChild(make("figcaption","figure-caption",item.caption));
-          group.appendChild(figure);
-        }
-        propositionSection.appendChild(group);
-      }
+      const figures=figureSet(tok.n,!tractate);
+      if(figures)propositionSection.appendChild(figures);
     }
   }
-  appendGlossary();appendEndmatter();
+  if(!tractate){appendGlossary();appendEndmatter();}
   const VW=358,PAD=0,SGAP=5,YROOT=17,YLAB=8,UNIT=75;
   const branches=roots.flatMap(r=>r.kids);
   const STEP=(VW-2*PAD-SGAP*(roots.length-1))/Math.max(1,branches.length);
@@ -468,6 +536,7 @@
       }
     }
     svg.appendChild(g);
+    svg.setAttribute("aria-valuemax",order.length);svg.setAttribute("aria-valuenow",order.indexOf(current)+1);svg.setAttribute("aria-valuetext",say("Proposisjon ","Proposition ")+current);
     read.style.setProperty("--tree-height",propositionStrip.offsetHeight+"px");
   }
   function paint(){
@@ -475,9 +544,16 @@
     drawTree();
   }
   function hashWrite(){
-    clearTimeout(hashTimer);
-    hashTimer=setTimeout(()=>{try{addressWindow.history.replaceState(null,"","#"+current);}catch(e){}},220);
+    clearTimeout(hashTimer);const n=current;
+    hashTimer=setTimeout(()=>{try{addressWindow.history.replaceState({top:read.scrollTop},"","#"+n);}catch(e){}},220);
   }
+  // The place is kept with the address, so that reload and Back return to it.
+  const kept=addressWindow.history.state?.top;let placeTimer=0;
+  function keepPlace(){
+    clearTimeout(placeTimer);
+    placeTimer=setTimeout(()=>{try{addressWindow.history.replaceState({top:read.scrollTop},"");}catch(e){}},220);
+  }
+  read.addEventListener("scroll",keepPlace,{passive:true});
   function shown(n){let d=byNum.get(n);while(d.depth>limit)d=byNum.get(d.parent);return d.n;}
   function applyDepth(v){
     limit=v;
@@ -510,7 +586,7 @@
     const nav=propositionStrip.getBoundingClientRect();
     const navPinned=nav.top<=scroller.top+2&&nav.bottom>scroller.top+2;
     const line=scroller.top+(navPinned?propositionStrip.offsetHeight:0)+20;
-    const endmatter=document.getElementById("ordliste")||document.getElementById("notat");
+    const endmatter=document.getElementById("ordliste")||document.getElementById("notat")||document.getElementById(say("del-etterord","del-afterword"));
     if(endmatter?.getBoundingClientRect().top<=line)return;
     let candidate=null;
     for(const n of order){
@@ -519,7 +595,7 @@
       if(r.top>line){candidate=n;break;}
     }
     if(!candidate)candidate=shown(order[order.length-1]);
-    if(candidate!==current)setCurrent(candidate,false);
+    if(candidate!==current)setCurrent(candidate);
   }
   read.addEventListener("scroll",()=>{if(scrollFrame)return;scrollFrame=requestAnimationFrame(()=>{scrollFrame=0;currentFromScroll();});},{passive:true});
   for(const ev of ["wheel","touchstart","keydown"])read.addEventListener(ev,()=>{navUntil=0;},{passive:true});
@@ -552,6 +628,11 @@
   svg.addEventListener("pointerup",e=>{if(hold){endHold();scrubTo(e.clientX,e.clientY);}scrubbing=false;});
   svg.addEventListener("pointercancel",()=>{endHold();scrubbing=false;});
   svg.addEventListener("contextmenu",e=>e.preventDefault());
+  svg.addEventListener("keydown",e=>{
+    const rows=order.filter(n=>byNum.get(n).depth<=limit),at=rows.indexOf(current),main=roots.findIndex(r=>r.n===byNum.get(current).n[0]);
+    const next={ArrowRight:rows[at+1],ArrowDown:rows[at+1],ArrowLeft:rows[at-1],ArrowUp:rows[at-1],PageDown:roots[main+1]?.n,PageUp:roots[main-1]?.n,Home:rows[0],End:rows[rows.length-1]}[e.key];
+    if(next){e.preventDefault();go(next,"auto");}
+  });
   function span(e){return Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}
   read.addEventListener("touchstart",e=>{
     if(e.touches.length!==2||(window.visualViewport?.scale||1)>1.01)return;
@@ -560,17 +641,38 @@
   },{passive:true});
   read.addEventListener("touchmove",e=>{
     if(!pinch||e.touches.length!==2)return;
+    // With every proposition open, spreading two fingers enlarges the page.
+    if(limit===MAXDEPTH&&pinch.limit===MAXDEPTH&&span(e)>pinch.span){pinch=null;return;}
     if(e.cancelable)e.preventDefault();
     setDepth(pinch.limit+Math.round(Math.log(span(e)/pinch.span)/Math.log(1.3)));
   },{passive:false});
   for(const ev of ["touchend","touchcancel"])read.addEventListener(ev,()=>{pinch=null;},{passive:true});
   read.addEventListener("gesturestart",e=>{if(pinch)e.preventDefault();});
+  const PLACE="formlaere-place",blocks=()=>[...read.querySelectorAll("h1,h2,h3,.plain-paragraph,.prop")];
+  document.getElementById("other-language")?.addEventListener("click",()=>{
+    const top=read.getBoundingClientRect().top,index=blocks().findIndex(el=>el.getBoundingClientRect().bottom>top+60);
+    try{sessionStorage.setItem(PLACE,JSON.stringify([index,blocks()[index].getBoundingClientRect().top-top]));}catch(e){}
+  });
+  let place=null;
+  try{place=JSON.parse(sessionStorage.getItem(PLACE));sessionStorage.removeItem(PLACE);}catch(e){}
   const h=hashNumber();if(byNum.has(h))current=h;
   paint();
-  if(byNum.has(h))requestAnimationFrame(()=>go(h,"auto"));
-  else if(h)requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView({block:"start"}));
-  addressWindow.addEventListener("hashchange",()=>{clearTimeout(hashTimer);const n=hashNumber();if(byNum.has(n))setCurrent(n,false,true,"auto");else document.getElementById(n)?.scrollIntoView({block:"start"});});
-})().catch(err=>{const read=document.getElementById("read");if(read)read.textContent="Klarte ikkje laste formlære.";console.error(err);});
+  // Fonts and figures move the text: land at once, and once more when they are in, unless the reader has moved.
+  let moved=false;for(const ev of ["wheel","touchstart","pointerdown","keydown"])window.addEventListener(ev,()=>{moved=true;},{capture:true,passive:true,once:true});
+  const land=()=>{
+    if(moved)return;
+    if(kept!==undefined)read.scrollTop=kept;
+    else if(place)read.scrollTop+=blocks()[place[0]].getBoundingClientRect().top-read.getBoundingClientRect().top-place[1];
+    else if(byNum.has(h))go(h,"auto");
+    else if(h)document.getElementById(h)?.scrollIntoView({block:"start"});
+  };
+  requestAnimationFrame(()=>{land();Promise.all([document.fonts?.ready,...[...(document.images||[])].map(img=>img.decode().catch(()=>{}))]).then(()=>requestAnimationFrame(land));});
+  addressWindow.addEventListener("hashchange",()=>{
+    clearTimeout(hashTimer);clearTimeout(placeTimer);
+    const top=addressWindow.history.state?.top;if(top!==undefined){navUntil=0;read.scrollTop=top;return;}
+    const n=hashNumber();if(byNum.has(n))setCurrent(n,false,true,"auto");else document.getElementById(n)?.scrollIntoView({block:"start"});
+  });
+})().catch(err=>{const read=document.getElementById("read");if(read)read.textContent=say("Klarte ikkje laste formlære.","Could not load formlære.");console.error(err);});
 
 if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone){
   document.querySelector('meta[name="viewport"]').content+=",maximum-scale=1,user-scalable=no";

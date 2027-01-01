@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="268" viewBox="0 0 1000 268" role="img" aria-labelledby="tre-rom-tittel tre-rom-omtale">
+  <title id="tre-rom-tittel">Sannsynet for val og for utfall</title>
+  <desc id="tre-rom-omtale">Dei fire merka null, ein tredel, to tredelar og éin svarar til ein firedel, fem tolvdelar, sju tolvdelar og tre firedelar etter gjennomføringa. Kvar av dei tre avstandane er halvert. Det tjukke stykket viser kva ei sams vurdering kan gje.</desc>
+  <rect x="0" y="0" width="1000" height="268" fill="#fff"/>
+  <g fill="#111" font-family="DejaVu Serif, Georgia, serif" font-size="35" text-anchor="middle">
+    <path d="M180 80L372 188" fill="none" stroke="#868686" stroke-width="2" stroke-dasharray="6 7"/>
+    <path d="M436 80L500 188" fill="none" stroke="#868686" stroke-width="2" stroke-dasharray="6 7"/>
+    <path d="M692 80L628 188" fill="none" stroke="#868686" stroke-width="2" stroke-dasharray="6 7"/>
+    <path d="M948 80L756 188" fill="none" stroke="#868686" stroke-width="2" stroke-dasharray="6 7"/>
+    <g id="rekke-val">
+      <text x="5" y="86" text-anchor="start">Val</text>
+      <path d="M180 74H948" stroke="#b1b1b1" stroke-width="2.5"/>
+      <path d="M180 74h768" stroke="#111" stroke-width="3.5"/>
+      <path d="M436 74h256" stroke="#111" stroke-width="9"/>
+      <circle cx="180" cy="74" r="11.5" stroke="#111" stroke-width="3.7" fill="#fff"/>
+      <text x="180" y="42">0</text>
+      <circle cx="436" cy="74" r="11.5" stroke="#111" stroke-width="3.7" fill="#111"/>
+      <text x="436" y="42">1/3</text>
+      <circle cx="692" cy="74" r="11.5" stroke="#111" stroke-width="3.7" fill="#111"/>
+      <text x="692" y="42">2/3</text>
+      <circle cx="948" cy="74" r="11.5" stroke="#111" stroke-width="3.7" fill="#fff"/>
+      <text x="948" y="42">1</text>
+    </g>
+    <g id="rekke-utfall">
+      <text x="5" y="206" text-anchor="start">Utfall</text>
+      <path d="M180 194H948" stroke="#b1b1b1" stroke-width="2.5"/>
+      <path d="M372 194h384" stroke="#111" stroke-width="3.5"/>
+      <path d="M500 194h128" stroke="#111" stroke-width="9"/>
+      <circle cx="372" cy="194" r="11.5" stroke="#111" stroke-width="3.7" fill="#fff"/>
+      <text x="372" y="250">1/4</text>
+      <circle cx="500" cy="194" r="11.5" stroke="#111" stroke-width="3.7" fill="#111"/>
+      <text x="500" y="250">5/12</text>
+      <circle cx="628" cy="194" r="11.5" stroke="#111" stroke-width="3.7" fill="#111"/>
+      <text x="628" y="250">7/12</text>
+      <circle cx="756" cy="194" r="11.5" stroke="#111" stroke-width="3.7" fill="#fff"/>
+      <text x="756" y="250">3/4</text>
+    </g>
+  </g>
+</svg>

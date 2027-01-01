@@ -66,6 +66,7 @@ body{
 .proposition-section{position:relative;min-width:0}
 .strip{position:sticky;top:0;z-index:10;background:var(--bg);padding:1px 0 4px;border-bottom:1px solid var(--hair);margin-inline:calc(0px - var(--page-gutter))}
 .strip[hidden]{display:none}
+.strip svg:focus-visible{outline:1px solid var(--dim);outline-offset:-1px}
 .strip svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none}
 .strip{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rbar{stroke:var(--line);stroke-width:1.1;fill:none;stroke-linecap:round}
@@ -85,13 +86,36 @@ body{
 .read::-webkit-scrollbar{display:none}
 .read:focus-visible{outline:1px solid var(--dim);outline-offset:-1px}
 .stream{padding:.375rem 0 1.25rem}
+/* The cover of the book opens the page: name, title and two equal squares. A touched square falls to the hairline. */
+.opening{--side:calc((min(100vw,520px) - 2*var(--page-gutter))*.37);position:relative;height:calc(100vh - 7rem);height:calc(100svh - 7rem);min-height:calc(var(--side)*2 + 15rem);border-bottom:1px solid var(--hair)}
+.opening-title{margin:0;padding-top:2.6rem;font-size:2.7rem;font-weight:400;line-height:1.1}
+.opening-author{display:block;font-size:1rem;line-height:1.6}
+.opening-line{margin:1.1rem 0 0;line-height:1.55;opacity:0;transition:opacity .4s}
+.opening-line.shown{opacity:1}
+.opening-square{position:absolute;left:0;top:max(41%,13.5rem);width:var(--side);height:var(--side);padding:0;border:0;border-radius:0;background:var(--fg);cursor:pointer;touch-action:manipulation;transition:top 1.1s cubic-bezier(.4,0,.2,1)}
+.opening-square:last-child{left:auto;right:0}
+.opening-square.down{top:calc(100% - var(--side));transition:top .55s cubic-bezier(.5,0,1,.6)}
+.opening-square:focus-visible{outline:1px solid var(--dim);outline-offset:4px}
 .section-title{font-family:var(--serif);font-size:1.15rem;font-weight:400;line-height:1.3;margin:2.4rem 0 .8rem;padding-top:.65rem;border-top:1px solid var(--hair);scroll-margin-top:12px}
 .section-title:first-child{margin-top:.65rem;padding-top:0;border-top:0}
 #introduksjon,#del-lesekode{border-top:0;border-bottom:1px solid var(--hair);padding-top:0;padding-bottom:.55rem}
+.essay-title{font-size:1.05rem;font-weight:400;font-style:italic;line-height:1.35;margin:2rem 0 .7rem;scroll-margin-top:12px}
 .plain-paragraph{font-size:1rem;line-height:1.58;font-weight:400;white-space:pre-line;margin:.9rem 0;overflow-wrap:anywhere;text-align:justify;hyphens:auto;-webkit-hyphens:auto;-webkit-user-select:text;user-select:text}
+.plain-paragraph.space{margin-top:2.4rem}
 .plain-paragraph em,.prop em{font-style:italic}.plain-paragraph strong,.prop strong{font-weight:600}
 .prop{position:relative;display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:0 .55rem;align-items:start;width:100%;min-width:0;font-size:.98rem;line-height:1.55;font-weight:400;padding:.18rem 0;scroll-margin-top:calc(var(--tree-height,0px) + 12px)}
 .prop .n{font:inherit;color:var(--fg);font-weight:400;white-space:nowrap;text-align:left}
+/* The number opens what the companion says about the proposition. */
+button.n{display:flex;align-items:flex-start;align-self:stretch;margin:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;text-decoration:underline dotted transparent 1px;text-underline-offset:.16em}
+.active>button.n,button.n:hover,button.n:focus-visible{text-decoration-color:var(--dim)}
+button.n[aria-expanded="true"]{text-decoration:underline solid var(--fg) 1px}
+button.n:focus-visible{outline:1px solid var(--dim);outline-offset:2px}
+.companion{grid-column:2;min-width:0;margin:.5rem 0 1.1rem;padding-left:.8rem;border-left:1px solid var(--fg);font-size:.84rem;line-height:1.5;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.companion p{margin:0;white-space:pre-line}.companion p+p,.companion .figure-set+p{margin-top:.55em}
+.companion-kind{font:400 .69rem/1.6 var(--mono);color:var(--dim);hyphens:none;-webkit-hyphens:none}
+.companion p+.companion-kind,.companion .figure-set+.companion-kind{margin-top:1.3em}
+.companion-source{font-size:.94em;color:var(--dim)}
+.companion .figure-set{width:100%;margin:.7rem 0}
 .prop .status{font-size:.6em;font-style:italic;margin-left:.2em;font-weight:400;color:var(--dim)}
 /* Long addresses keep the text edge: the status letter moves under the number. */
 .prop.long .status{display:block;margin-left:0;line-height:1.3}
@@ -171,8 +195,8 @@ body{
 .endnote-meta{font:400 .62rem var(--mono);color:var(--dim);margin-bottom:.25rem}
 .endnote a{color:inherit;text-underline-offset:.16em}
 .source-links{font:400 .65rem var(--mono)}
-.source-ref{font-family:var(--mono);font-size:.63em;line-height:0;vertical-align:super;text-decoration:none;padding:0 .1em}
-.source-ref .xref{display:inline-block;line-height:1;padding:.2em .1em;margin:-.2em 0}
+.source-ref{font-family:var(--mono);font-size:.63em;line-height:0;vertical-align:super;text-decoration:none;padding:0 .1em;white-space:nowrap}
+.source-ref .xref{display:inline;line-height:1;padding:.2em .1em}
 .note-ref{display:inline-block;margin-left:.3em;color:var(--dim);font-family:var(--mono);font-size:.62em;line-height:1;vertical-align:super}
 /* Source numbers stay in the line: they show where other fields reached the same concept. Notes show on the current proposition only. */
 .prop .note-ref{opacity:0;transition:opacity .15s}
@@ -186,6 +210,7 @@ body{
   .read{padding:0;overflow:visible}.stream{padding:0}
   .prop,.plain-paragraph{font-size:10.5pt;line-height:1.42}
   .prop .n{font-size:8pt}
+  .opening{height:auto;min-height:0;border:0;break-after:page}.opening-square{display:none}
   .endmatter{break-before:page}
   .endnote{break-inside:avoid;font-size:9pt}
   .glossary-entry{break-inside:avoid;font-size:9pt}
@@ -201,8 +226,13 @@ body{
 
 /* Native mathematics comes from the shared LaTeX manuscript. */
 .native-math{font-size:1em}
+.native-math:not(.math-display){margin-right:.12em}
+.math-unit .native-math:not(.math-display){margin-right:0}
 .native-math math{font-size:1em}
+.math-unit{white-space:nowrap}
 .math-display{display:block;max-width:100%;overflow-x:auto;padding:.65em 0}
+.math-display mtd:nth-child(odd){text-align:right;text-align:-webkit-right;padding-right:0}
+.math-display mtd:nth-child(even){text-align:left;text-align:-webkit-left;padding-left:0}
 
 /* Small screens need legible text without large justification gaps. */
 @media(max-width:480px){
@@ -211,4 +241,5 @@ body{
   .prop{grid-template-columns:3.4rem minmax(0,1fr);gap:0 .5rem}
   .figure-set{width:calc(100% - 3.9rem);margin-left:3.9rem}
   .math-display{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .math-display math{font-size:min(1em,3.35vw)}
 }

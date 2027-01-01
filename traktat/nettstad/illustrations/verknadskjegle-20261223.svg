@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="930" viewBox="0 0 1254 930" role="img" aria-labelledby="verknadskjegle-title verknadskjegle-desc">
+  <title id="verknadskjegle-title">Lyskjegle og verknadskjegle</title>
+  <desc id="verknadskjegle-desc">To kjegler over same plan, der forma vert realisert og tida går oppover. Lyskjegla til agenten har grunnflata si i planet og smalnar mot ein topp. Verknadskjegla til forma byrjar i eit punkt i planet og vidar seg ut. Der dei overlappar, står mål og verknad. Den delen av lyskjegla som ligg utanfor verknadskjegla, er merkt mål utan verknad. Den delen av verknadskjegla som ligg utanfor lyskjegla, er skravert og merkt verknad utan mål.</desc>
+  <rect x="0" y="0" width="1254" height="930" fill="#fff"/>
+  <g fill="none" stroke="#080808" stroke-width="1.2" stroke-linecap="round">
+    <path d="M456.1 240 H1076.7"/>
+    <path d="M464.3 264 H1055.4"/>
+    <path d="M472.5 288 H513.3"/>
+    <path d="M556.7 288 H1034.2"/>
+    <path d="M480.7 312 H496.4"/>
+    <path d="M573.6 312 H715.0"/>
+    <path d="M969.0 312 H1012.9"/>
+    <path d="M590.5 336 H715.0"/>
+    <path d="M969.0 336 H991.6"/>
+    <path d="M607.4 360 H715.0"/>
+    <path d="M624.3 384 H715.0"/>
+    <path d="M641.2 408 H927.9"/>
+    <path d="M658.1 432 H906.6"/>
+    <path d="M675.0 456 H885.3"/>
+    <path d="M691.9 480 H864.1"/>
+    <path d="M708.8 504 H842.8"/>
+    <path d="M725.7 528 H821.5"/>
+    <path d="M742.6 552 H800.3"/>
+    <path d="M759.4 576 H779.0"/>
+  </g>
+  <g fill="none" stroke="#080808" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M190 760 L535 270 L880 760"/>
+    <path d="M430 190 L625 760 L1130 190"/>
+    <ellipse cx="780.0" cy="190" rx="350.0" ry="38"/>
+    <path d="M190 760 A345 42 0 0 0 880 760"/>
+    <path d="M190 760 A345 42 0 0 1 880 760" stroke-width="1.9" stroke-dasharray="9 14"/>
+  </g>
+  <g fill="none" stroke="#080808" stroke-width="2.1" stroke-linecap="round">
+    <path d="M96 760 V206"/>
+  </g>
+  <g fill="#080808">
+    <path d="M96 184 l-9 19 9 -5 9 5 Z"/>
+    <circle cx="625" cy="760" r="8"/>
+  </g>
+  <g font-family="DejaVu Serif, EB Garamond, Georgia, 'Times New Roman', serif" font-weight="400">
+    <text x="96" y="158" font-size="36" text-anchor="middle" fill="#080808">tid</text>
+    <text x="780.0" y="122" font-size="36" text-anchor="middle" fill="#080808">verknadskjegla</text>
+    <text x="625" y="860" font-size="36" text-anchor="middle" fill="#080808">forma vert realisert</text>
+    <text x="330" y="470" font-size="36" text-anchor="end" fill="#080808">lyskjegla</text>
+    <text x="842" y="340" font-size="32" text-anchor="middle" fill="#080808">verknad</text>
+    <text x="842" y="382" font-size="32" text-anchor="middle" fill="#080808">utan mål</text>
+    <text x="404" y="648" font-size="32" text-anchor="middle" fill="#080808">mål</text>
+    <text x="404" y="690" font-size="32" text-anchor="middle" fill="#080808">utan verknad</text>
+    <text x="628" y="520" font-size="29" text-anchor="middle" fill="#080808">mål og</text>
+    <text x="643" y="558" font-size="29" text-anchor="middle" fill="#080808">verknad</text>
+  </g>
+</svg>

@@ -168,6 +168,14 @@ class SharedSourceValidation(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "order"):
             validate_document(doc, self.root)
 
+    def test_a_proposition_rests_only_on_what_stands_before_it(self):
+        numbers = [prop["n"] for prop in self.doc["props"]]
+        for ground in (numbers[-1], numbers[10], "9.99"):
+            doc = deepcopy(self.doc)
+            doc["props"][10]["grounds"] = [ground]
+            with self.assertRaisesRegex(ValueError, "stand before it"):
+                validate_document(doc, self.root)
+
     def test_missing_asset_stops_build(self):
         (self.root / "nettstad" / "illustrations" / self.doc["figures"][0]["file"]).unlink()
         with self.assertRaisesRegex(ValueError, "missing"):
