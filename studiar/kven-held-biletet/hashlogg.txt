@@ -19,3 +19,12 @@ Tillegg låst 2027-01-01T04:56:47Z, før noko utfall er opna. Endra etter den fy
 f89876c774c68f38759817ceedf4b062d67583e111497ad85d5e8c469b3650c7  kalibrering.txt
 413c96f8d64b7080e9e196dd405148179742f302e35645580aca8b2d7f4d1327  kode/tjern_ekte.py
 d2bf1ba4e98a25aef61101d90fe006829f248fca8e9e0b76f6a54c1ab4fe64df  kode/palett_motverd.py
+
+Retta 2027-01-01T04:58:07Z: den fyrste køyringa av «prov» stogga i tabellen «rette_att», som står ved sida av, fordi ei av dei fire rutene var tom. Ho skreiv ikkje ut noko tal og lagra ingenting. Tom rute gjev no «null»; alt anna i koden er som før.
+
+0ecd5fad8de30ddfb6714acfe8f7fed14c97de6378901eed783fe7fe78f7f4bd  kode/tjern_ekte.py
+
+Etter at utfallet var opna 2027-01-01T04:59Z. Nye filer: tala, ettertellinga og resultatet.
+
+d60d016e8ce1e0d25e40c5acde4b0fc5852339e39c889c23ed60abd5634feb4d  tal/tjern.json
+c1f0499e6481b99505ff5fdf277502c5cdcadf37b06c124ecc81f358b7efb176  kode/ettertelling.py

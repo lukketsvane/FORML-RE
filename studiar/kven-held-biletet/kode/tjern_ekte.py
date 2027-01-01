@@ -64,7 +64,7 @@ if __name__ == "__main__":
         rad["utan_time"] = J.kov(rein[k], rein[j], w) / J.kov(rein[i], rein[j], w)
         rad["planta_bilete"], rad["planta_stad"] = (J.maal(kast(q), i, j, k, w, p, t, 2)["S"] for q in (bil, sta))
         rad["retta"] = float(np.average(r["att"][o["q"]][i] == 1, weights=w))
-        rad["rette_att"] = {f"vitne {a}, tvilling {b}": [float(np.average(e[j][m], weights=w[m])), int(m.sum())]
+        rad["rette_att"] = {f"vitne {a}, tvilling {b}": [float(np.average(e[j][m], weights=w[m])) if m.any() else None, int(m.sum())]
                             for a in (0, 1) for b in (0, 1) for m in [((e[i] > .5) == a) & ((e[k] > .5) == b)]}
         for namn, m in (("ein farge", ein), ("fleire fargar", ~ein)):
             rad[namn] = J.maal(e, i[m], j[m], k[m], w[m], p, t)
