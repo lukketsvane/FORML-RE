@@ -12,3 +12,10 @@ f90781f3dc766035c16b9082f5aaa5972214bf5816d0209948bc13a11627d3a1  kode/palett_ek
 4047f2a40723b6224665d98672050224b01e963b84973b4b40ac6603f1b69f7f  kode/tjern_oppdikta.py
 b1dbba276afe26e478fa963561298d49a1b448262c134584203197441d38e7c4  kode/tjern_verd.py
 e565fa04e1f9f8d5687f150b6285c62ce4f00376bbd185bc6fe20067ad0facce  kode/teljing.json
+
+Tillegg låst 2027-01-01T04:56:47Z, før noko utfall er opna. Endra etter den fyrste låsinga: kode/tjern_ekte.py og kalibrering.txt. Ny: kode/palett_motverd.py.
+
+0d4cdfd8d09d012aa3e1d285619e565e2b92e4f2f845513c0aa768c9251a8fb1  tillegg-1.md
+f89876c774c68f38759817ceedf4b062d67583e111497ad85d5e8c469b3650c7  kalibrering.txt
+413c96f8d64b7080e9e196dd405148179742f302e35645580aca8b2d7f4d1327  kode/tjern_ekte.py
+d2bf1ba4e98a25aef61101d90fe006829f248fca8e9e0b76f6a54c1ab4fe64df  kode/palett_motverd.py

@@ -9,7 +9,7 @@ import numpy as np
 import tjern as J
 
 H = 3_600_000
-RADIUS = (15, 10, 7)                   # 31 × 31 avgjer; dei to andre står ved sida av
+OPPSETT = ((15, 200), (10, 200), (7, 200), (15, 1000))      # halv kant og minste avstand til tvillingen; det fyrste avgjer
 
 
 def les(D):
@@ -40,18 +40,18 @@ def utan_time(e, time, w):
 if __name__ == "__main__":
     P, C, r = les(Path(sys.argv[2]))
     print(f"{len(r['strek'])} rørsler, {int(r['fyrst'].sum())} fyrste per konto, {int(r['null'].sum())} på ruter ingen hadde teikna på", flush=True)
-    with ThreadPoolExecutor(3) as pool:
-        alle = list(pool.map(lambda radius: J.oppsett(r, P, C, radius), RADIUS))
+    with ThreadPoolExecutor(4) as pool:
+        alle = list(pool.map(lambda a: J.oppsett(r, P, C, *a), OPPSETT))
     ut = []
-    for radius, o in zip(RADIUS, alle):
+    for (radius, avstand), o in zip(OPPSETT, alle):
         i, j, k, w, p, t = o["i"], o["j"], o["k"], o["w"][o["i"]], o["p"], o["t"]
         side, ein = 2 * radius + 1, o["fargar"][i] == 1
         blokker = len(np.unique(p[i] // J.B // 100 * 20 + p[i] % J.B // 100))
-        print(f"{side} × {side}: {len(i)} rørsler med tvilling og ei ny rørsle på staden, {blokker} blokker, {ein.mean():.2f} med berre éin farge i biletet", flush=True)
+        print(f"{side} × {side}, minst {avstand} unna: {len(i)} rørsler med tvilling og ei ny rørsle på staden, {blokker} blokker, {ein.mean():.2f} med berre éin farge i biletet", flush=True)
         if sys.argv[1] != "prov":
             continue
         e = J.utfall(r, o)
-        rad = dict(side=side, blokker=blokker, einsfarga=float(ein.mean()), **J.maal(e, i, j, k, w, p, t))
+        rad = dict(side=side, avstand=avstand, blokker=blokker, einsfarga=float(ein.mean()), **J.maal(e, i, j, k, w, p, t))
         time = t // H
         rein = e.copy()
         for rolle in (i, j, k):
@@ -74,4 +74,4 @@ if __name__ == "__main__":
         ut.append(dict(nullmark=int(n.sum()), retta=float((r["att"][n] == 1).mean()), venta=float(r["slump"][n].mean())))
         json.dump(ut, open(sys.argv[3], "w"), ensure_ascii=False, indent=1, default=float)
         s = ut[0]
-        print("FELL" if s["lo"] > .5 else "STOD" if s["hi"] < .5 and s["V"] > 0 else "UAVGJORT")
+        print("MEIR ENN HALVPARTEN" if s["lo"] > .5 else "MINDRE ENN HALVPARTEN" if s["hi"] < .5 and s["V"] > 0 else "UAVGJORT")

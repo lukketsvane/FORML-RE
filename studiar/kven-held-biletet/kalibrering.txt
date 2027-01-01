@@ -28,3 +28,15 @@ frø 11 vekter (0.25, 0.1, 0.45, 0.2): 15.2 mill. strekar, 6067341 rørsler, 196
 frø 12 vekter (0.6, 0.2, 0.15, 0.05): 14.4 mill. strekar, 6183054 rørsler, 1968289 fyrste per konto, 0.12 seine | nullmark: retta 0.0004 venta 0.0004
    15×15: 26142 par, S 0.571 [0.364, 0.738] sant 0.619 (K 0.0210/0.0214, V 0.0368/0.0345) | planta bilete 0.746, planta stad -0.027 | 16 s
    9×9: 108324 par, S 0.546 [0.449, 0.641] sant 0.569 (K 0.0344/0.0353, V 0.0629/0.0620) | planta bilete 0.954, planta stad -0.008 | 19 s
+
+Motprøva til H1: ei verd der kvar strek følgjer 6.6 (python kode/palett_motverd.py). «eitt»: kvar konto har éin målfarge. «mal»: kontoen målar etter ein mal.
+
+største avvik frå fargar.py i CIEDE2000: 0.0
+eitt b 3 frø 1: k -0.018 ± 0.024, nye fargar tok 0.34, 32598 par -> STOD | 7 s
+eitt b 3 frø 2: k +0.006 ± 0.031, nye fargar tok 0.35, 32718 par -> STOD | 6 s
+eitt b 8 frø 1: k +0.025 ± 0.021, nye fargar tok 0.35, 90923 par -> STOD | 6 s
+eitt b 8 frø 2: k -0.026 ± 0.023, nye fargar tok 0.35, 90879 par -> STOD | 6 s
+mal  b 3 frø 1: k +0.747 ± 0.016, nye fargar tok 0.34, 90649 par -> FELL | 6 s
+mal  b 3 frø 2: k +0.775 ± 0.015, nye fargar tok 0.35, 89818 par -> FELL | 6 s
+mal  b 8 frø 1: k +0.348 ± 0.019, nye fargar tok 0.35, 106716 par -> FELL | 6 s
+mal  b 8 frø 2: k +0.358 ± 0.017, nye fargar tok 0.35, 106286 par -> FELL | 6 s
