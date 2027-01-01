@@ -1,0 +1,114 @@
+{
+ "catalogue alone": {
+  "n": 1972,
+  "line": 1690,
+  "share": 85.6997971602434,
+  "sites": 861,
+  "places": 857,
+  "countries": 24
+ },
+ "checked": {
+  "n": 1374,
+  "line": 1158,
+  "share": 84.27947598253274,
+  "sites": 624,
+  "places": 621,
+  "countries": 22
+ },
+ "checked, clear": {
+  "n": 359,
+  "line": 292,
+  "share": 81.33704735376044,
+  "sites": 246,
+  "places": 246,
+  "countries": 14
+ },
+ "checked, not clear": {
+  "n": 1015,
+  "line": 866,
+  "share": 85.32019704433498,
+  "sites": 512,
+  "places": 509,
+  "countries": 21
+ },
+ "name fell": {
+  "n": 598,
+  "line": 532,
+  "share": 88.96321070234114,
+  "sites": 374,
+  "places": 373,
+  "countries": 18
+ },
+ "  Africa": {
+  "n": 589,
+  "line": 499,
+  "share": 84.71986417657045,
+  "sites": 219,
+  "places": 219,
+  "countries": 3
+ },
+ "  Asia": {
+  "n": 464,
+  "line": 385,
+  "share": 82.97413793103448,
+  "sites": 234,
+  "places": 234,
+  "countries": 6
+ },
+ "  Europe": {
+  "n": 133,
+  "line": 110,
+  "share": 82.70676691729324,
+  "sites": 99,
+  "places": 98,
+  "countries": 5
+ },
+ "  N America": {
+  "n": 39,
+  "line": 33,
+  "share": 84.61538461538461,
+  "sites": 20,
+  "places": 19,
+  "countries": 2
+ },
+ "  Oceania": {
+  "n": 118,
+  "line": 105,
+  "share": 88.98305084745763,
+  "sites": 38,
+  "places": 37,
+  "countries": 1
+ },
+ "  S America": {
+  "n": 31,
+  "line": 26,
+  "share": 83.87096774193549,
+  "sites": 14,
+  "places": 14,
+  "countries": 5
+ },
+ "outside Namibia": {
+  "n": 789,
+  "line": 662,
+  "share": 83.90367553865653,
+  "sites": 407,
+  "places": 404,
+  "countries": 21
+ },
+ "outside Namibia, clear": {
+  "n": 159,
+  "line": 126,
+  "share": 79.24528301886792,
+  "sites": 121,
+  "places": 121,
+  "countries": 13
+ },
+ "Namibia": {
+  "n": 585,
+  "line": 496,
+  "share": 84.78632478632478,
+  "sites": 217,
+  "places": 217,
+  "countries": 1
+ }
+}

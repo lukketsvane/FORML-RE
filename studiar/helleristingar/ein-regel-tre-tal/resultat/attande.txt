@@ -1,0 +1,99 @@
+== deep/reach/test.py 0
+half 0 19046 figures, drawn twice 207
+18839 figures on 4188 rocks and pages, 4507 sheets, 25 kinds
+                                             one sheet          same place           to 100 km          100 to 400        400 to 1,000             farther
+266 ships with eight strokes or more. two strokes 1 to 6 apart alike in height [0.632 0.54  0.49  0.472 0.447 0.409]
+two strokes of two ships            0.244( 0.21, 0.27)  0.153( 0.15, 0.22)  0.173( 0.13, 0.18)  0.170( 0.15, 0.21)  0.154( 0.12, 0.22)    nan(  nan,  nan)
+  height goes with the next, the next but one, the third, over the same shuffled [ 0.237  0.062 -0.028]
+  breadth goes with the next, the next but one, the third, over the same shuffled [ 0.142  0.015 -0.001]
+  gap goes with the next, the next but one, the third, over the same shuffled [ 0.152  0.023 -0.026]
+alike in look                       0.337( 0.29, 0.38)  0.213( 0.19, 0.27)  0.230( 0.19, 0.33)  0.198( 0.16, 0.24)  0.212( 0.18, 0.26)  0.200( 0.19, 0.22)
+  people, 4728                      0.329( 0.27, 0.39)  0.207( 0.19, 0.30)  0.201( 0.18, 0.36)  0.209( 0.14, 0.30)  0.246( 0.19, 0.30)  0.201( 0.18, 0.24)
+  goats, 2316                       0.343( 0.21, 0.44)  0.195( 0.16, 0.34)  0.340( 0.15, 0.39)  0.150( 0.13, 0.35)  0.212( 0.08, 0.23)  0.199( 0.13, 0.24)
+  ships, 1472                       0.349( 0.27, 0.38)  0.233( 0.22, 0.31)  0.198( 0.19, 0.24)  0.205( 0.13, 0.24)  0.200( 0.09, 0.31)  0.060( 0.04, 0.07)
+  other four-legged, 3840           0.341( 0.27, 0.43)  0.217( 0.18, 0.34)  0.266( 0.21, 0.32)  0.158( 0.10, 0.31)  0.197( 0.13, 0.29)  0.201( 0.17, 0.24)
+  Africa, 2211                      0.263( 0.19, 0.52)  0.189( 0.16, 0.24)  0.187( 0.19, 0.19)  0.154( 0.15, 0.15)  0.333( 0.33, 0.33)  0.141( 0.00, 0.20)
+  Asia, 8661                        0.343( 0.26, 0.42)  0.210( 0.18, 0.31)  0.322( 0.21, 0.35)  0.157( 0.14, 0.28)  0.221( 0.17, 0.30)  0.215( 0.18, 0.27)
+  Europe, 5809                      0.356( 0.31, 0.37)  0.252( 0.23, 0.27)  0.221( 0.22, 0.27)  0.220( 0.18, 0.25)  0.203( 0.17, 0.23)  0.206( 0.19, 0.23)
+  N America, 698                    0.319( 0.30, 0.37)  0.257( 0.24, 0.39)  0.224( 0.19, 0.36)  0.270( 0.18, 0.37)  0.275( 0.22, 0.34)  0.230( 0.19, 0.32)
+  S America, 340                    0.401( 0.33, 0.48)  0.297( 0.10, 0.34)  0.286( 0.00, 0.33)  0.266( 0.27, 0.27)  0.189( 0.00, 1.00)  0.231( 0.13, 0.32)
+  Oceania, 1120                     0.280( 0.23, 0.34)  0.217( 0.16, 0.27)  0.207( 0.00, 0.26)  0.135( 0.09, 0.29)  0.111( 0.00, 0.13)  0.144( 0.10, 0.18)
+Scandinavia: one sheet, another of the same rock (to 30 m), to 1 km, 1 to 3 km, farther
+  alike in look, 3103               0.332( 0.30, 0.37)  0.255( 0.20, 0.34)  0.210( 0.17, 0.30)  0.213( 0.16, 0.27)  0.204( 0.19, 0.25)
+as many limbs                       0.208( 0.18, 0.23)  0.197( 0.16, 0.23)  0.176( 0.14, 0.23)  0.150( 0.13, 0.18)  0.158( 0.14, 0.17)  0.181( 0.16, 0.20)
+all sheets, 1849 groups: nearest third 0.110, farthest 0.078, difference 0.032, by lot 0.000, chance 0.0010. alike of 100: 35.9 and 32.0
+  drawings in archives, 217 groups: nearest third 0.107, farthest 0.087, difference 0.020, by lot -0.001, chance 0.0799. alike of 100: 36.0 and 31.4
+  pages of books, 1632 groups: nearest third 0.110, farthest 0.078, difference 0.033, by lot 0.000, chance 0.0010. alike of 100: 35.9 and 32.1
+one thing drawn                     0.630( 0.51, 0.76)  0.385( 0.30, 0.50)  0.428( 0.23, 0.62)  0.393( 0.23, 0.52)  0.202( 0.11, 0.34)  0.182( 0.12, 0.25)
+  without ships                     0.633( 0.52, 0.77)  0.384( 0.29, 0.50)  0.407( 0.21, 0.62)  0.312( 0.20, 0.36)  0.268( 0.18, 0.41)  0.225( 0.16, 0.29)
+two people with as many limbs
+6 to 8 limbs, one form               0.706( 0.66, 0.75)  0.701( 0.68, 0.73)  0.684( 0.65, 0.71)  0.723( 0.64, 0.77)  0.652( 0.58, 0.74)  0.691( 0.67, 0.71) by the count 0.671
+8 to 12 limbs, one form               0.289( 0.25, 0.34)  0.291( 0.26, 0.35)  0.255( 0.24, 0.28)  0.306( 0.22, 0.37)  0.262( 0.19, 0.31)  0.268( 0.26, 0.29) by the count 0.267
+8 to 12 limbs, two of a kind on one sheet, one form; dealt out anew; chance [0.428 0.39  0.   ]
+HELD  1  by hand: two strokes side by side on a hull are alike in height 55 to 72 times in 100, and two that are three apart at least 5 times fewer [0.632 0.54  0.49 ]
+HELD  2  by hand: two strokes of two ships on one sheet are alike at most 33 times in 100 [0.244]
+HELD  3  by hand: over the same strokes shuffled, a stroke goes with the next in height by at least .15 and in breadth by at least .07, and with the next but one by less than half of that [0.237 0.062 0.142 0.015]
+HELD  4  by eye: two of a kind on one sheet are alike in look 28 to 40 times in 100, where strangers are 20 times [0.337]
+HELD  5  by eye: on another sheet from the same place less than half of that surplus is left [0.213]
+HELD  6  by eye: at 400 to 1,000 km it is 16 to 26 [0.212]
+HELD  7  by eye: people, goats, ships and other four-legged animals are each alike on one sheet at least 5 times in 100 more than on the next of the place [0.329 0.207 0.343 0.195 0.349 0.233 0.341 0.217]
+HELD  8  by eye: so they are, by any margin, on each of six continents [0.263 0.189 0.343 0.21  0.356 0.252 0.319 0.257 0.401 0.297 0.28  0.217]
+HELD  9  by eye: in Scandinavia, on one sheet at least 28, on another rock within a kilometre at most 26, and on another sheet of the same rock between the two [0.332 0.255 0.21  0.213 0.204]
+HELD  10 by eye: on one sheet, with one pen and one tracer, the nearest third of the pairs are more alike than the farthest third, more than 95 of 100 deals of the same figures among the same places would give [0.032 0.001]
+HELD  11 by heart: two figures on one sheet show the same thing at least 50 times in 100 [0.63]
+HELD  12 by heart: to 100 km and from 100 to 400 km at least 10 times in 100 more than beyond 1,000 km [0.428 0.393 0.182]
+HELD  13 by heart: at 400 to 1,000 km at least 8 times in 100 fewer than at 100 to 400 km [0.393 0.202]
+HELD  14 by itself: two people with six to eight limbs, as many, share a form as often on one sheet as when more than 1,000 km apart, to within 5 of 100, and there as often as the count says, to within 6 [0.706 0.691 0.671]
+HELD  15 by itself: so do people with eight to twelve limbs, to within 8 and 6 [0.289 0.268 0.267]
+HELD  16 by eye, a little, in form as well: with eight to twelve limbs two of a kind on one sheet share a form oftener than if the forms were dealt out anew in the book, by 1 of 100 or more [0.428 0.39  0.   ]
+16 of 16 held
+
+== deep/reach/test.py 1
+half 1 18782 figures, drawn twice 406
+18376 figures on 4103 rocks and pages, 4416 sheets, 27 kinds
+                                             one sheet          same place           to 100 km          100 to 400        400 to 1,000             farther
+199 ships with eight strokes or more. two strokes 1 to 6 apart alike in height [0.615 0.54  0.469 0.434 0.404 0.391]
+two strokes of two ships            0.173( 0.07, 0.22)  0.186( 0.14, 0.19)  0.173( 0.14, 0.18)  0.155( 0.12, 0.19)  0.132( 0.04, 0.20)    nan(  nan,  nan)
+  height goes with the next, the next but one, the third, over the same shuffled [ 0.218  0.059 -0.019]
+  breadth goes with the next, the next but one, the third, over the same shuffled [ 0.094  0.002 -0.002]
+  gap goes with the next, the next but one, the third, over the same shuffled [ 0.114  0.029 -0.008]
+alike in look                       0.333( 0.29, 0.36)  0.216( 0.19, 0.25)  0.226( 0.20, 0.30)  0.203( 0.17, 0.24)  0.206( 0.18, 0.25)  0.200( 0.18, 0.22)
+  people, 4724                      0.322( 0.27, 0.39)  0.208( 0.19, 0.29)  0.200( 0.19, 0.37)  0.211( 0.15, 0.33)  0.257( 0.22, 0.31)  0.200( 0.18, 0.25)
+  goats, 2038                       0.352( 0.23, 0.44)  0.213( 0.17, 0.33)  0.312( 0.15, 0.34)  0.165( 0.00, 0.17)  0.309( 0.14, 0.38)  0.199( 0.14, 0.23)
+  ships, 1260                       0.329( 0.21, 0.37)  0.183( 0.15, 0.34)  0.202( 0.19, 0.36)  0.201( 0.17, 0.27)  0.188( 0.09, 0.37)  0.108( 0.10, 0.13)
+  other four-legged, 3685           0.325( 0.27, 0.42)  0.207( 0.17, 0.30)  0.260( 0.21, 0.32)  0.179( 0.12, 0.31)  0.195( 0.15, 0.27)  0.201( 0.17, 0.25)
+  Africa, 2325                      0.274( 0.22, 0.34)  0.204( 0.10, 0.25)  0.195( 0.19, 0.19)  0.000( 0.00, 0.00)    nan(  nan,  nan)  0.125( 0.07, 0.16)
+  Asia, 8044                        0.345( 0.28, 0.40)  0.217( 0.19, 0.28)  0.299( 0.19, 0.33)  0.174( 0.16, 0.32)  0.221( 0.17, 0.31)  0.217( 0.18, 0.27)
+  Europe, 5540                      0.343( 0.28, 0.36)  0.226( 0.17, 0.25)  0.225( 0.21, 0.29)  0.218( 0.20, 0.26)  0.192( 0.18, 0.25)  0.205( 0.18, 0.23)
+  N America, 917                    0.288( 0.24, 0.32)  0.243( 0.13, 0.27)  0.271( 0.19, 0.32)  0.211( 0.16, 0.26)  0.225( 0.16, 0.27)  0.205( 0.18, 0.32)
+  S America, 340                    0.376( 0.32, 0.43)  0.316( 0.19, 0.40)  0.200( 0.19, 0.21)  0.117( 0.00, 0.15)  0.222( 0.00, 0.29)  0.201( 0.13, 0.27)
+  Oceania, 1210                     0.299( 0.26, 0.36)  0.188( 0.15, 0.24)  0.159( 0.12, 0.39)  0.148( 0.11, 0.28)  0.231( 0.12, 0.50)  0.175( 0.13, 0.25)
+Scandinavia: one sheet, another of the same rock (to 30 m), to 1 km, 1 to 3 km, farther
+  alike in look, 2870               0.336( 0.23, 0.36)  0.168( 0.12, 0.34)  0.200( 0.15, 0.26)  0.240( 0.17, 0.28)  0.199( 0.17, 0.22)
+as many limbs                       0.213( 0.19, 0.23)  0.196( 0.16, 0.22)  0.180( 0.14, 0.23)  0.156( 0.14, 0.20)  0.163( 0.14, 0.18)  0.186( 0.16, 0.21)
+all sheets, 1844 groups: nearest third 0.110, farthest 0.073, difference 0.037, by lot 0.000, chance 0.0010. alike of 100: 35.4 and 31.5
+  drawings in archives, 199 groups: nearest third 0.135, farthest 0.072, difference 0.063, by lot 0.001, chance 0.0050. alike of 100: 37.6 and 32.2
+  pages of books, 1645 groups: nearest third 0.109, farthest 0.073, difference 0.035, by lot 0.000, chance 0.0010. alike of 100: 35.2 and 31.5
+one thing drawn                     0.634( 0.52, 0.72)  0.389( 0.30, 0.54)  0.433( 0.21, 0.64)  0.409( 0.29, 0.52)  0.198( 0.11, 0.38)  0.182( 0.13, 0.24)
+  without ships                     0.642( 0.52, 0.76)  0.389( 0.29, 0.54)  0.419( 0.21, 0.65)  0.338( 0.25, 0.39)  0.304( 0.20, 0.44)  0.222( 0.17, 0.28)
+two people with as many limbs
+6 to 8 limbs, one form               0.661( 0.60, 0.72)  0.635( 0.61, 0.68)  0.615( 0.58, 0.67)  0.663( 0.58, 0.71)  0.634( 0.58, 0.68)  0.633( 0.61, 0.66) by the count 0.652
+8 to 12 limbs, one form               0.307( 0.26, 0.35)  0.258( 0.24, 0.33)  0.243( 0.23, 0.29)  0.276( 0.22, 0.35)  0.276( 0.22, 0.37)  0.258( 0.25, 0.28) by the count 0.256
+8 to 12 limbs, two of a kind on one sheet, one form; dealt out anew; chance [0.447 0.4   0.005]
+HELD  1  by hand: two strokes side by side on a hull are alike in height 55 to 72 times in 100, and two that are three apart at least 5 times fewer [0.615 0.54  0.469]
+HELD  2  by hand: two strokes of two ships on one sheet are alike at most 33 times in 100 [0.173]
+HELD  3  by hand: over the same strokes shuffled, a stroke goes with the next in height by at least .15 and in breadth by at least .07, and with the next but one by less than half of that [0.218 0.059 0.094 0.002]
+HELD  4  by eye: two of a kind on one sheet are alike in look 28 to 40 times in 100, where strangers are 20 times [0.333]
+HELD  5  by eye: on another sheet from the same place less than half of that surplus is left [0.216]
+HELD  6  by eye: at 400 to 1,000 km it is 16 to 26 [0.206]
+HELD  7  by eye: people, goats, ships and other four-legged animals are each alike on one sheet at least 5 times in 100 more than on the next of the place [0.322 0.208 0.352 0.213 0.329 0.183 0.325 0.207]
+HELD  8  by eye: so they are, by any margin, on each of six continents [0.274 0.204 0.345 0.217 0.343 0.226 0.288 0.243 0.376 0.316 0.299 0.188]
+FELL  9  by eye: in Scandinavia, on one sheet at least 28, on another rock within a kilometre at most 26, and on another sheet of the same rock between the two [0.336 0.168 0.2   0.24  0.199]
+HELD  10 by eye: on one sheet, with one pen and one tracer, the nearest third of the pairs are more alike than the farthest third, more than 95 of 100 deals of the same figures among the same places would give [0.037 0.001]
+HELD  11 by heart: two figures on one sheet show the same thing at least 50 times in 100 [0.634]
+HELD  12 by heart: to 100 km and from 100 to 400 km at least 10 times in 100 more than beyond 1,000 km [0.433 0.409 0.182]
+HELD  13 by heart: at 400 to 1,000 km at least 8 times in 100 fewer than at 100 to 400 km [0.409 0.198]
+HELD  14 by itself: two people with six to eight limbs, as many, share a form as often on one sheet as when more than 1,000 km apart, to within 5 of 100, and there as often as the count says, to within 6 [0.661 0.633 0.652]
+HELD  15 by itself: so do people with eight to twelve limbs, to within 8 and 6 [0.307 0.258 0.256]
+HELD  16 by eye, a little, in form as well: with eight to twelve limbs two of a kind on one sheet share a form oftener than if the forms were dealt out anew in the book, by 1 of 100 or more [0.447 0.4   0.005]
+15 of 16 held

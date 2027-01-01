@@ -1,0 +1,370 @@
+== SHIPS (ships-both)
+half 0 875 read, 320 in 105 drawings on 91 rocks
+  gap n post breadth height [0.149 0.715 0.809 0.152 0.47 ] [[0.03, 0.58, 0.61, 0.07, 0.31], [0.27, 0.86, 1.01, 0.24, 0.62]]
+  twice as long [1.11 1.64 1.75 1.11 1.39] [[1.02, 1.5, 1.53, 1.05, 1.24], [1.21, 1.82, 2.01, 1.18, 1.54]]
+  beside 416 0.151 0.028 two on 0.019
+  spread of gaps 602 0.21 thrown 0.87
+  even 406 773 strokes [3.0, 3.0, 5.0, 7.0, 10.0, 13.0, 31.0]
+half 1 734 read, 282 in 97 drawings on 90 rocks
+  gap n post breadth height [0.297 0.691 0.998 0.234 0.513] [[0.14, 0.48, 0.75, 0.14, 0.3], [0.48, 0.91, 1.25, 0.32, 0.76]]
+  twice as long [1.23 1.61 2.   1.18 1.43] [[1.1, 1.39, 1.68, 1.1, 1.23], [1.39, 1.88, 2.38, 1.25, 1.69]]
+  beside 339 0.141 0.032 two on 0.046
+  spread of gaps 476 0.233 thrown 0.89
+  even 331 638 strokes [3.0, 3.0, 5.0, 7.0, 10.0, 14.0, 25.0]
+both 1609 read, 602 in 202 drawings on 181 rocks
+  gap n post breadth height [0.214 0.705 0.886 0.188 0.489] [[0.12, 0.57, 0.74, 0.13, 0.34], [0.32, 0.83, 1.02, 0.24, 0.64]]
+  twice as long [1.16 1.63 1.85 1.14 1.4 ] [[1.09, 1.49, 1.66, 1.1, 1.26], [1.25, 1.77, 2.02, 1.18, 1.55]]
+  beside 755 0.147 0.021 two on 0.03
+  spread of gaps 1078 0.219 thrown 0.89
+  even 737 1411 strokes [3.0, 3.0, 5.0, 7.0, 10.0, 13.200000000000045, 31.0]
+
+== GOATS (goats-both)
+1707 goats on 641 plates {'Syunik': 663, 'Indus': 638, 'Altai': 260, 'Geghama': 146}
+horn Syunik 663 1.158 [1.11 1.21] middle half [0.86, 1.55]
+horn Geghama 146 1.154 [1.03 1.23] middle half [0.8, 1.55]
+horn Altai 260 0.78 [0.74 0.83] middle half [0.56, 1.02]
+horn Indus 638 0.918 [0.87 0.96] middle half [0.65, 1.23]
+leg Syunik 663 0.342 [0.33 0.35] middle half [0.27, 0.44]
+leg Geghama 146 0.33 [0.28 0.39] middle half [0.25, 0.45]
+leg Altai 260 0.333 [0.31 0.36] middle half [0.26, 0.47]
+leg Indus 638 0.338 [0.33 0.35] middle half [0.26, 0.44]
+tail Syunik 566 0.188 [0.17 0.21] middle half [0.13, 0.29]
+tail Geghama 121 0.194 [0.16 0.23] middle half [0.13, 0.29]
+tail Altai 221 0.176 [0.16 0.2 ] middle half [0.12, 0.27]
+tail Indus 548 0.23 [0.22 0.25] middle half [0.16, 0.34]
+between the places leg 0.001 by luck up to 0.005
+between the places tail 0.021 by luck up to 0.006
+between the places horn 0.094 by luck up to 0.005
+look right 0.606 [0.581 0.631] {'Altai': {'sum': 160, 'size': 260, 'mean': 0.615}, 'Geghama': {'sum': 91, 'size': 146, 'mean': 0.623}, 'Indus': {'sum': 377, 'size': 638, 'mean': 0.591}, 'Syunik': {'sum': 407, 'size': 663, 'mean': 0.614}}
+one goat placed by its horn 0.363 {'Syunik': 0.57, 'Geghama': 0.15, 'Altai': 0.62, 'Indus': 0.11}
+book altai-kyzyl-kel 194 0.8 0.33
+book armenia-geghama-1971 34 1.21 0.33
+book armenia-syunik 663 1.16 0.34
+book geghama-martirosyan 112 1.14 0.33
+book kalbak-tash-kubarev 66 0.69 0.34
+book manp-indus 638 0.92 0.34
+
+== PEOPLE (people-both)
+1416 elsewhere on 770 rocks; 737 in Namibia on 468 | six limbs 548 318 between 133 18
+near else     0.599 [0.571 0.627]
+by lot else   0.304 [0.296 0.326]
+near NA       0.332 [0.298 0.368]
+by lot NA     0.267 [0.256 0.278]
+between else  0.243 [0.202 0.281]
+between NA    0.057 [0.033 0.082]
+r else        0.522 [0.459 0.579]
+r NA          0.162 [0.092 0.239]
+heights 848 [  2  26  74 112  88 112 146  77  78  85  27  21   0] fullest band of 30 0.308
+               n   near
+place
+Armenia      242  0.574
+Australia    134  0.627
+India        133  0.421
+Namibia      737  0.332
+Russia       263  0.681
+Sweden       108  0.481
+Upper Indus  354  0.602
+other        182  0.687
+             count    25%    50%    75%
+place
+Armenia      139.0   91.0  103.0  132.0
+Australia     84.0   60.0   89.0  130.0
+India         56.0   44.0   77.0  104.0
+Russia       179.0   47.0   64.0   90.0
+Sweden        52.0  109.0  123.0  138.0
+Upper Indus  213.0   72.0   94.0  113.0
+other        125.0   54.0   78.0  113.0
+painted elsewhere [0.6982758620689655, 116.0]
+upright            mean  size
+na
+False  0.682458   781
+True   0.323529   170
+
+== THE LINE (size-both)
+solid four kinds | breadth 0.50 [0.48,0.51] n17333 rocks2763 | limb breadth 0.44 [0.42,0.46] n17333 rocks2763 | short side 0.85 [0.83,0.86] n17333 rocks2763 | limbs 0.35 [0.33,0.37] n17333 rocks2763
+solid person | breadth 0.48 [0.46,0.51] n6452 rocks1504 | limb breadth 0.46 [0.43,0.49] n6452 rocks1504 | short side 0.80 [0.78,0.82] n6452 rocks1504 | limbs 0.31 [0.28,0.33] n6452 rocks1504
+solid goat | breadth 0.45 [0.42,0.49] n3691 rocks648 | limb breadth 0.39 [0.36,0.42] n3691 rocks648 | short side 0.87 [0.85,0.90] n3691 rocks648 | limbs 0.43 [0.39,0.47] n3691 rocks648
+solid beast | breadth 0.54 [0.51,0.56] n6618 rocks1358 | limb breadth 0.46 [0.43,0.48] n6618 rocks1358 | short side 0.88 [0.86,0.90] n6618 rocks1358 | limbs 0.35 [0.32,0.37] n6618 rocks1358
+solid ship | breadth 0.36 [0.27,0.47] n572 rocks170 | limb breadth 0.32 [0.24,0.40] n572 rocks170 | short side 0.72 [0.63,0.81] n572 rocks170 | limbs 0.34 [0.21,0.47] n572 rocks170
+all four kinds | breadth 0.56 [0.54,0.57] n32125 rocks4459 | limb breadth 0.44 [0.42,0.45] n32125 rocks4459 | short side 0.87 [0.86,0.88] n32125 rocks4459 | limbs 0.40 [0.38,0.41] n32125 rocks4459
+all person | breadth 0.52 [0.49,0.54] n11943 rocks2437 | limb breadth 0.43 [0.41,0.46] n11943 rocks2437 | short side 0.85 [0.84,0.87] n11943 rocks2437 | limbs 0.37 [0.35,0.40] n11943 rocks2437
+all goat | breadth 0.56 [0.52,0.59] n5562 rocks774 | limb breadth 0.41 [0.38,0.44] n5562 rocks774 | short side 0.88 [0.86,0.90] n5562 rocks774 | limbs 0.46 [0.42,0.49] n5562 rocks774
+all beast | breadth 0.59 [0.57,0.62] n11953 rocks2327 | limb breadth 0.45 [0.43,0.47] n11953 rocks2327 | short side 0.90 [0.88,0.91] n11953 rocks2327 | limbs 0.40 [0.38,0.43] n11953 rocks2327
+all ship | breadth 0.55 [0.49,0.60] n2667 rocks543 | limb breadth 0.45 [0.40,0.50] n2667 rocks543 | short side 0.82 [0.79,0.85] n2667 rocks543 | limbs 0.39 [0.33,0.46] n2667 rocks543
+solid books four kinds | breadth 0.50 [0.48,0.52] n16476 rocks2536 | limb breadth 0.44 [0.43,0.46] n16476 rocks2536 | short side 0.85 [0.84,0.87] n16476 rocks2536 | limbs 0.35 [0.33,0.37] n16476 rocks2536
+solid books person | breadth 0.48 [0.46,0.51] n6290 rocks1451 | limb breadth 0.46 [0.42,0.48] n6290 rocks1451 | short side 0.80 [0.77,0.82] n6290 rocks1451 | limbs 0.30 [0.27,0.33] n6290 rocks1451
+solid books goat | breadth 0.45 [0.42,0.49] n3691 rocks648 | limb breadth 0.39 [0.36,0.43] n3691 rocks648 | short side 0.87 [0.85,0.90] n3691 rocks648 | limbs 0.43 [0.39,0.47] n3691 rocks648
+solid books beast | breadth 0.54 [0.51,0.56] n6368 rocks1292 | limb breadth 0.46 [0.43,0.48] n6368 rocks1292 | short side 0.88 [0.87,0.90] n6368 rocks1292 | limbs 0.35 [0.33,0.38] n6368 rocks1292
+solid books ship | breadth 0.66 [0.40,0.89] n127 rocks29 | limb breadth 0.54 [0.31,0.75] n127 rocks29 | short side 0.84 [0.68,1.00] n127 rocks29 | limbs 0.10 [-0.19,0.35] n127 rocks29
+solid nordic four kinds | breadth 0.34 [0.26,0.44] n857 rocks227 | limb breadth 0.30 [0.23,0.38] n857 rocks227 | short side 0.74 [0.64,0.83] n857 rocks227 | limbs 0.40 [0.30,0.51] n857 rocks227
+solid nordic person | breadth 0.47 [0.22,0.67] n162 rocks53 | limb breadth 0.56 [0.31,0.75] n162 rocks53 | short side 0.95 [0.70,1.19] n162 rocks53 | limbs 0.44 [0.24,0.70] n162 rocks53
+solid nordic beast | breadth 0.53 [0.24,0.74] n250 rocks66 | limb breadth 0.32 [0.08,0.50] n250 rocks66 | short side 0.79 [0.62,0.91] n250 rocks66 | limbs 0.30 [0.16,0.47] n250 rocks66
+solid nordic ship | breadth 0.27 [0.19,0.36] n445 rocks141 | limb breadth 0.25 [0.18,0.32] n445 rocks141 | short side 0.68 [0.58,0.78] n445 rocks141 | limbs 0.42 [0.26,0.55] n445 rocks141
+technique
+engraved_and_painted 0.64 [0.55,0.73] n865 rocks241 0.57 [0.46,0.69] n865 rocks241 0.90 [0.84,0.95] n865 rocks241
+engraving 0.44 [0.36,0.51] n1067 rocks157 0.41 [0.33,0.49] n1067 rocks157 0.84 [0.79,0.90] n1067 rocks157
+painting 0.54 [0.51,0.58] n4596 rocks957 0.51 [0.47,0.54] n4596 rocks957 0.81 [0.79,0.85] n4596 rocks957
+pecking 0.48 [0.45,0.50] n9948 rocks1181 0.41 [0.39,0.43] n9948 rocks1181 0.87 [0.85,0.88] n9948 rocks1181
+42 sources, below 1: 42 above 0: 42                        mont-bego  106 0.06
+      south-asia-tamil-nadu-2026  232 0.16
+            armenia-geghama-1971   73 0.21
+                    archive:shfa  441 0.26
+              andes-boman-strube   54 0.27
+        owens-valley-werlhof1965  178 0.29
+          caucasus-dagestan-1976   56 0.30
+                  armenia-syunik 2530 0.33
+                  namforsen-2011  543 0.33
+                    nepena-andes   50 0.36
+             siberia-olekma-1976  141 0.36
+                   archive:atlas  346 0.37
+       australia-mootwingee-gtvs   74 0.38
+             geghama-martirosyan  508 0.38
+                      manp-indus 2115 0.39
+                  brandberg-amis  678 0.42
+                    steward-1929   69 0.42
+    siberia-priamurye-mazin-1986  148 0.46
+                  siberia-baikal   82 0.48
+        whitesea-ravdonikas-1938  111 0.51
+              brandberg-southern  499 0.51
+          brandberg-umuab-karoab  460 0.53
+               brandberg-naib-nw  591 0.55
+                    baltzer-1911  143 0.55
+             siberia-devlet-2011   57 0.56
+                 altai-kyzyl-kel 2732 0.56
+              brandberg-hungorob  516 0.57
+             kalbak-tash-kubarev  362 0.59
+                      andes-peru  470 0.60
+      brandberg-naib-circus-dome  768 0.61
+                  india-neumayer  148 0.62
+           siberia-yenisei-sayan  239 0.65
+          siberia-tomskaya-aldan  162 0.66
+                   holmberg-1848  141 0.69
+         pilbara-depuch-murujuga  156 0.70
+          siberia-lena-shishkino  276 0.76
+           siberia-transbaikalia  210 0.77
+australia-regional-pilbara-sa-nt   53 0.79
+           central-asia-sher1980   58 0.83
+             australia-sa-museum   55 0.88
+            finland-lahelma-2008   71 0.89
+                  archive:unimus   61 0.93
+limbs at 10-13 breadths {'mean': {'beast': 5.44, 'goat': 5.56, 'person': 5.08, 'ship': 5.11}, 'size': {'beast': 1897, 'goat': 1085, 'person': 1931, 'ship': 138}}
+kind       beast  goat  person  ship
+b
+(0, 6]       3.3   3.6     3.4   3.0
+(6, 9]       4.2   4.3     4.3   3.5
+(9, 12]      5.1   5.3     4.9   4.6
+(12, 16]     6.1   6.4     5.5   5.7
+(16, 22]     7.0   7.3     6.1   7.3
+(22, 200]    7.7   9.1     6.8   8.4
+how much of the limbs: kind alone, L/b alone
+0.029 0.239 0.253 0.256
+
+== THE LINE, limbs with lines equally broad, half 0 (size-equal_both0)
+1. breadth of the line grows as the size to a power between .35 and .65 in people, goats and other animals, and the shorter side of the figure to one at least .2 higher; beast 0.52 and 0.88 (n 3528), goat 0.45 and 0.86 (n 1915), person 0.48 and 0.78 (n 3149): held
+mean limbs, small, large, small, large [4.809 6.65  4.736 4.869]
+3. as carved the larger of two (1.7 times or more) has at least 20 of 100 more limbs, and with lines equally broad for the length the two differ by less than 9 of 100: 33 more as carved, +0 with equal lines (700 pairs): held
+
+== THE LINE, limbs with lines equally broad, half 1 (size-equal_both1)
+1. breadth of the line grows as the size to a power between .35 and .65 in people, goats and other animals, and the shorter side of the figure to one at least .2 higher; beast 0.56 and 0.89 (n 3090), goat 0.46 and 0.89 (n 1776), person 0.48 and 0.82 (n 3303): held
+mean limbs, small, large, small, large [4.629 6.466 4.55  4.9  ]
+3. as carved the larger of two (1.7 times or more) has at least 20 of 100 more limbs, and with lines equally broad for the length the two differ by less than 9 of 100: 35 more as carved, +5 with equal lines (700 pairs): held
+
+== TWO LOOKS (twins-both)
+home 0.647 (0.640 to 0.652; 7306 figures, 2295 rocks)
+next 0.531 (0.523 to 0.539; 4220 figures, 1564 rocks)
+indus 0.788 (0.779 to 0.798; 1479 figures, 205 rocks)
+armenia 0.507 (0.495 to 0.518; 1657 figures, 435 rocks)
+
+== PLACES (places-both)
+within each half, then laid together: 53.4 [53.0 53.9] n 17961 rocks 3782 people 52.6 [51.9 53.3] n 6950 r 1538 ; ships 57.0 [55.5 58.3] n 2628 r 554 ; goats 52.8 [51.7 53.8] n 3349 r 574 ; other four-legged 53.1 [52.3 54.2] n 5034 r 1116
+places and kinds 111 above 50: 101 median 53.9
+ships 1709 {'one': [57.4, 55.9, 59.3], 'two': [50.5, 50.3, 50.7]}
+Brandberg people 4516 {'one': [53.3, 52.6, 54.1], 'two': [50.7, 50.6, 50.9]}
+
+== 48 PLACES, the plates (places-platesboth)
+1 Alta 60 6.3 a pair weighs .64, .37 to .90
+1 Lake Kanozero 35 8.6 a pair weighs .34, .07 to .81
+1 The White Sea 36 8.8 a pair weighs .34, .11 to .84
+1 Lake Onega 48 6.7 a pair weighs .41, .20 to .97
+2 Nämforsen 60 5.7 a pair weighs .25, .12 to .45
+2 Vingen 60 6.5 a pair weighs .81, .50 to 1.07
+2 Boglösa 60 6.0 a pair weighs .11, .02 to .28
+2 Norrköping 36 7.8 a pair weighs .18, .04 to .33
+3 Fredrikstad 60 6.5 a pair weighs .15, .06 to .26
+3 Sarpsborg 45 7.6 a pair weighs .09, 0 to .25
+3 Skee 54 7.0 a pair weighs .32, .10 to .81
+3 Tanum 60 6.1 a pair weighs .25, .18 to .32
+4 Kville 55 6.3 a pair weighs .57, .21 to .93
+4 Svarteborg 41 7.4 a pair weighs .23, .04 to .37
+4 Tossene 60 5.8 a pair weighs .11, .06 to .17
+4 Askum 60 6.3 a pair weighs .11, .06 to .16
+5 Bro 60 6.2 a pair weighs .06, .01 to .14
+5 Foss 54 5.5 a pair weighs .11, .04 to .14
+5 Brastad 60 6.0 a pair weighs .33, .18 to .48
+5 Minateda 33 8.1 a pair weighs .78, .34 to 1.46
+6 Mont Bego 60 6.5 a pair weighs 1.11, .73 to 1.52
+6 Foppe di Nadro 60 6.3 a pair weighs .68, .42 to 1.04
+6 Valcamonica, other rocks 60 6.0 a pair weighs .87, .57 to 1.27
+6 Naib, the Brandberg 60 6.0 a pair weighs 1.00, .71 to 1.37
+7 Circus, the Brandberg 60 6.1 a pair weighs .52, .27 to .81
+7 Karoab, the Brandberg 57 7.0 a pair weighs .76, .41 to 1.28
+7 Amis, the Brandberg 60 6.6 a pair weighs 1.11, .78 to 1.62
+7 Hungorob, the Brandberg 60 6.3 a pair weighs 1.00, .71 to 1.46
+8 Ga'aseb, the Brandberg 33 8.7 a pair weighs .62, .24 to 1.42
+8 Orabes, the Brandberg 34 8.1 a pair weighs .84, .35 to 1.52
+8 Ukhtasar, Syunik 60 6.4 a pair weighs .22, .18 to .26
+8 The Geghama Mountains 60 5.9 a pair weighs .24, .18 to .33
+9 Shatial 31 8.3 a pair weighs .73, .25 to 1.47
+9 Hodar 60 6.6 a pair weighs .47, .30 to .73
+9 Oshibat 41 8.5 a pair weighs .62, .24 to 1.07
+9 Thalpan 60 6.0 a pair weighs .71, .55 to .93
+10 Dadam Das 51 7.0 a pair weighs .87, .37 to 1.74
+10 Kalbak-Tash, the Altai 60 6.4 a pair weighs .71, .59 to .87
+10 Kyzyl-Kel, the Altai 60 6.5 a pair weighs .68, .55 to .84
+10 The upper Yenisei, Tuva 45 8.0 a pair weighs .87, .47 to 1.32
+11 The Minusinsk Basin 60 6.3 a pair weighs .35, .21 to .54
+11 Shishkino, the Lena 60 6.2 a pair weighs 1.52, .87 to 2.30
+11 Nawarla Gabarnmang 49 6.8 a pair weighs .87, .48 to 1.52
+11 Port Hedland 60 6.1 a pair weighs .57, .33 to .97
+12 Depuch Island 35 7.1 a pair weighs .90, .57 to 1.52
+12 Murujuga 60 6.1 a pair weighs .66, .37 to 1.04
+12 The Owens Valley 60 5.7 a pair weighs .47, .31 to .68
+12 The Hurtado Valley 35 8.3 a pair weighs .71, .32 to 1.27
+
+== RINGS AND WHEELS (rings-both)
+kind    both  line  side
+half q
+0    3     0    32    32
+     4     5    12    52
+1    3     0    34    26
+     4    11    12    61
+n     2   3    4   5   6   7   8   10  12
+half
+0     50   3  146   7   7   3   9   0   1
+1     61   6  118   7   5   1  10   2   0
+four or more 153 on 119 the count expects both 129.6
+
+== HOW FAR A LIKENESS REACHES (reach-both)
+both halves 38126 figures, drawn twice 621
+37505 figures on 8359 rocks and pages, 8992 sheets, 30 kinds, 37 countries
+
+== by hand (reach-bothhand)
+463 ships with eight strokes or more. two strokes 1 to 6 apart alike in height [0.623 0.539 0.478 0.454 0.426 0.397]
+two strokes of two ships            0.217( 0.16, 0.25)  0.164( 0.16, 0.19)  0.173( 0.15, 0.18)  0.166( 0.15, 0.20)  0.153( 0.13, 0.20)    nan(  nan,  nan)
+  height goes with the next, the next but one, the third, over the same shuffled [ 0.226  0.067 -0.018]
+  breadth goes with the next, the next but one, the third, over the same shuffled [ 0.123  0.009 -0.008]
+  gap goes with the next, the next but one, the third, over the same shuffled [ 0.137  0.023 -0.01 ]
+
+== by eye (reach-botheye)
+alike in look                       0.336( 0.30, 0.37)  0.216( 0.19, 0.27)  0.229( 0.20, 0.32)  0.201( 0.16, 0.25)  0.209( 0.19, 0.25)  0.200( 0.19, 0.23)
+  people, 9452                      0.326( 0.27, 0.39)  0.208( 0.19, 0.29)  0.201( 0.18, 0.37)  0.214( 0.16, 0.30)  0.252( 0.20, 0.29)  0.201( 0.18, 0.25)
+  goats, 4354                       0.352( 0.23, 0.45)  0.205( 0.17, 0.35)  0.329( 0.15, 0.37)  0.158( 0.11, 0.34)  0.230( 0.10, 0.27)  0.200( 0.14, 0.23)
+  ships, 2730                       0.338( 0.26, 0.36)  0.208( 0.20, 0.28)  0.200( 0.19, 0.26)  0.202( 0.16, 0.25)  0.195( 0.11, 0.33)  0.082( 0.08, 0.09)
+  other four-legged, 7525           0.331( 0.27, 0.41)  0.212( 0.17, 0.30)  0.261( 0.21, 0.31)  0.169( 0.11, 0.31)  0.195( 0.14, 0.29)  0.199( 0.17, 0.24)
+  Africa, 4537                      0.269( 0.26, 0.46)  0.197( 0.14, 0.24)  0.191( 0.19, 0.19)  0.122( 0.12, 0.12)  0.462( 0.46, 0.46)  0.133( 0.04, 0.16)
+  Asia, 16913                       0.345( 0.27, 0.41)  0.214( 0.18, 0.30)  0.313( 0.20, 0.34)  0.166( 0.15, 0.32)  0.220( 0.17, 0.30)  0.216( 0.18, 0.27)
+  Europe, 11394                     0.349( 0.30, 0.37)  0.242( 0.20, 0.27)  0.224( 0.21, 0.27)  0.219( 0.19, 0.25)  0.199( 0.18, 0.23)  0.207( 0.19, 0.23)
+  N America, 1616                   0.305( 0.28, 0.33)  0.254( 0.18, 0.31)  0.261( 0.17, 0.35)  0.241( 0.17, 0.30)  0.249( 0.20, 0.29)  0.216( 0.19, 0.31)
+  S America, 694                    0.390( 0.33, 0.45)  0.295( 0.17, 0.36)  0.245( 0.03, 0.27)  0.204( 0.00, 0.23)  0.208( 0.06, 1.00)  0.212( 0.14, 0.30)
+  Oceania, 2351                     0.293( 0.26, 0.34)  0.197( 0.15, 0.25)  0.184( 0.11, 0.29)  0.146( 0.10, 0.24)  0.190( 0.10, 0.29)  0.161( 0.13, 0.22)
+Scandinavia: one sheet, another of the same rock (to 30 m), to 1 km, 1 to 3 km, farther
+  alike in look, 5982               0.334( 0.27, 0.35)  0.189( 0.16, 0.31)  0.206( 0.15, 0.26)  0.225( 0.19, 0.25)  0.202( 0.19, 0.24)
+as many limbs                       0.210( 0.19, 0.24)  0.197( 0.16, 0.23)  0.178( 0.14, 0.23)  0.153( 0.13, 0.18)  0.161( 0.15, 0.18)  0.184( 0.16, 0.20)
+
+== by eye, near and far on one sheet (reach-bothbeside)
+all sheets, 3710 groups: nearest third 0.111, farthest 0.077, difference 0.034, by lot -0.000, chance 0.0010. alike of 100: 35.8 and 31.9
+  drawings in archives, 410 groups: nearest third 0.121, farthest 0.081, difference 0.040, by lot -0.000, chance 0.0030. alike of 100: 37.0 and 31.9
+  pages of books, 3300 groups: nearest third 0.110, farthest 0.076, difference 0.034, by lot -0.000, chance 0.0010. alike of 100: 35.7 and 31.9
+
+== by heart and by itself (reach-bothheart)
+one thing drawn                     0.628( 0.53, 0.74)  0.380( 0.28, 0.50)  0.419( 0.22, 0.62)  0.396( 0.27, 0.51)  0.195( 0.10, 0.34)  0.178( 0.12, 0.24)
+  without ships                     0.632( 0.52, 0.75)  0.380( 0.28, 0.51)  0.400( 0.21, 0.63)  0.320( 0.22, 0.36)  0.279( 0.18, 0.42)  0.219( 0.15, 0.28)
+people
+6 to 8 limbs, one form               0.684( 0.64, 0.73)  0.668( 0.65, 0.71)  0.648( 0.62, 0.69)  0.696( 0.64, 0.73)  0.651( 0.61, 0.69)  0.662( 0.64, 0.68) by the count 0.662
+8 to 12 limbs, one form               0.300( 0.27, 0.33)  0.273( 0.25, 0.33)  0.249( 0.24, 0.27)  0.284( 0.23, 0.33)  0.284( 0.25, 0.32)  0.262( 0.25, 0.28) by the count 0.261
+goats
+6 to 8 limbs, one form               0.722( 0.68, 0.78)  0.789( 0.70, 0.81)  0.675( 0.60, 0.72)  0.789( 0.38, 0.81)  0.586( 0.38, 0.79)  0.717( 0.60, 0.74) by the count 0.596
+8 to 12 limbs, one form               0.583( 0.46, 0.73)  0.616( 0.41, 0.66)  0.473( 0.32, 0.54)  0.600( 0.01, 0.74)  0.320( 0.00, 0.71)  0.512( 0.40, 0.60) by the count 0.331
+ships
+6 to 8 limbs, one form               0.823( 0.71, 0.88)  0.845( 0.73, 0.86)  0.792( 0.75, 0.83)  0.796( 0.73, 0.84)  0.786( 0.71, 0.87)  0.637( 0.50, 0.79) by the count 0.590
+8 to 12 limbs, one form               0.696( 0.61, 0.91)  0.692( 0.57, 0.75)  0.624( 0.51, 0.78)  0.669( 0.48, 0.75)  0.694( 0.51, 0.80)  0.787( 0.72, 0.85) by the count 0.354
+other four-legged
+6 to 8 limbs, one form               0.695( 0.65, 0.73)  0.724( 0.65, 0.76)  0.689( 0.63, 0.74)  0.733( 0.65, 0.78)  0.658( 0.62, 0.69)  0.669( 0.64, 0.69) by the count 0.622
+8 to 12 limbs, one form               0.397( 0.31, 0.47)  0.397( 0.28, 0.49)  0.373( 0.29, 0.43)  0.400( 0.31, 0.45)  0.312( 0.28, 0.35)  0.329( 0.29, 0.37) by the count 0.279
+8 to 12 limbs, two of a kind on one sheet, one form; dealt out anew; chance [0.434 0.392 0.   ]
+
+== WHERE A LIKENESS OF FORM COMES FROM (reach-layers)
+all, as read 37505
+people            6-12   5976  by itself 60.1 | strangers 60.1 (59 to 62) | next sheet 60.7 (59 to 65) | one sheet 62.6 (59 to 67) | carried 2.5 (-1 to 5)
+people            6-8    4340  by itself 66.2 | strangers 66.2 (64 to 68) | next sheet 66.8 (65 to 71) | one sheet 68.4 (64 to 73) | carried 2.2 (-1 to 6)
+people            8-12   2535  by itself 26.1 | strangers 26.2 (25 to 28) | next sheet 27.3 (25 to 34) | one sheet 30.0 (27 to 33) | carried 3.8 (0 to 6)
+goats             6-12   3235  by itself 57.7 | strangers 69.7 (60 to 72) | next sheet 76.8 (69 to 79) | one sheet 70.5 (66 to 76) | carried 0.8 (-2 to 11)
+goats             6-8    2562  by itself 59.6 | strangers 71.7 (62 to 74) | next sheet 78.9 (70 to 81) | one sheet 72.2 (68 to 79) | carried 0.6 (-2 to 11)
+goats             8-12   1363  by itself 33.1 | strangers 51.2 (41 to 59) | next sheet 61.6 (44 to 66) | one sheet 58.3 (46 to 73) | carried 7.1 (-0 to 24)
+ships             6-12   2001  by itself 59.0 | strangers 63.7 (50 to 79) | next sheet 84.5 (72 to 86) | one sheet 82.3 (71 to 89) | carried 18.6 (-0 to 33)
+ships             6-8    1102  by itself 59.0 | strangers 63.7 (50 to 79) | next sheet 84.5 (72 to 86) | one sheet 82.3 (71 to 89) | carried 18.6 (-0 to 33)
+ships             8-12   1221  by itself 35.4 | strangers 78.7 (72 to 85) | next sheet 69.2 (57 to 75) | one sheet 69.6 (62 to 91) | carried -9.1 (-17 to 14)
+other four-legged 6-12   5145  by itself 56.8 | strangers 61.1 (58 to 63) | next sheet 66.1 (59 to 69) | one sheet 64.6 (60 to 68) | carried 3.4 (1 to 6)
+other four-legged 6-8    3647  by itself 62.2 | strangers 66.9 (64 to 69) | next sheet 72.4 (65 to 75) | one sheet 69.5 (65 to 73) | carried 2.6 (-0 to 5)
+other four-legged 8-12   2430  by itself 27.9 | strangers 32.9 (29 to 37) | next sheet 39.7 (28 to 49) | one sheet 39.7 (31 to 46) | carried 6.8 (1 to 12)
+clear only 13118
+people            6-12   1317  by itself 66.4 | strangers 66.1 (63 to 70) | next sheet 67.8 (64 to 75) | one sheet 65.6 (59 to 74) | carried -0.5 (-6 to 7)
+people            6-8    1133  by itself 69.3 | strangers 68.6 (65 to 72) | next sheet 70.1 (66 to 78) | one sheet 69.0 (62 to 77) | carried 0.4 (-6 to 8)
+people            8-12    338  by itself 27.2 | strangers 32.4 (29 to 36) | next sheet 35.1 (29 to 45) | one sheet 29.4 (5 to 56) | carried -3.0 (-28 to 23)
+goats             6-12   1172  by itself 64.0 | strangers 78.9 (62 to 83) | next sheet 87.6 (76 to 90) | one sheet 77.8 (70 to 84) | carried -1.2 (-7 to 13)
+goats             6-8    1030  by itself 64.8 | strangers 79.6 (62 to 84) | next sheet 88.3 (76 to 90) | one sheet 77.8 (70 to 85) | carried -1.8 (-9 to 13)
+goats             8-12    336  by itself 33.7 | strangers 60.2 (46 to 76) | next sheet 70.6 (46 to 75) | one sheet 75.0 (48 to 96) | carried 14.8 (-4 to 38)
+ships             6-12    922  by itself 66.9 | strangers 67.5 (50 to 92) | next sheet 92.2 (77 to 96) | one sheet 91.9 (73 to 100) | carried 24.4 (-2 to 45)
+ships             6-8     608  by itself 66.9 | strangers 67.5 (50 to 92) | next sheet 92.2 (77 to 96) | one sheet 91.9 (73 to 100) | carried 24.4 (-2 to 45)
+ships 8 12 too few IndexError
+other four-legged 6-12   1557  by itself 64.9 | strangers 73.9 (70 to 77) | next sheet 82.8 (70 to 87) | one sheet 83.3 (74 to 88) | carried 9.4 (0 to 14)
+other four-legged 6-8    1327  by itself 65.6 | strangers 74.5 (70 to 77) | next sheet 83.5 (70 to 88) | one sheet 83.4 (74 to 88) | carried 8.9 (-0 to 14)
+other four-legged 8-12    463  by itself 33.5 | strangers 46.4 (37 to 56) | next sheet 63.9 (33 to 80) | one sheet 84.0 (54 to 100) | carried 37.6 (16 to 56)
+first half 18883
+people            6-12   2990  by itself 61.7 | strangers 63.5 (61 to 66) | next sheet 64.6 (62 to 67) | one sheet 64.9 (61 to 69) | carried 1.4 (-2 to 5)
+goats             6-12   1707  by itself 58.8 | strangers 70.6 (63 to 74) | next sheet 76.8 (69 to 79) | one sheet 68.7 (65 to 75) | carried -1.8 (-5 to 8)
+ships             6-12   1050  by itself 65.7 | strangers 69.3 (50 to 91) | next sheet 87.0 (57 to 94) | one sheet 84.0 (65 to 91) | carried 14.7 (-8 to 41)
+other four-legged 6-12   2622  by itself 56.2 | strangers 59.9 (57 to 62) | next sheet 64.7 (57 to 68) | one sheet 63.1 (58 to 67) | carried 3.2 (-1 to 7)
+second half 18622
+people            6-12   2986  by itself 58.6 | strangers 57.0 (55 to 59) | next sheet 57.1 (55 to 61) | one sheet 60.2 (56 to 66) | carried 3.2 (-1 to 7)
+goats             6-12   1528  by itself 56.6 | strangers 69.0 (56 to 73) | next sheet 76.6 (68 to 79) | one sheet 72.2 (66 to 78) | carried 3.3 (-0 to 15)
+ships             6-12    951  by itself 50.9 | strangers 66.2 (61 to 90) | next sheet 80.9 (42 to 92) | one sheet 76.9 (53 to 92) | carried 10.8 (-25 to 23)
+other four-legged 6-12   2523  by itself 57.7 | strangers 62.6 (60 to 65) | next sheet 67.6 (61 to 71) | one sheet 66.6 (62 to 71) | carried 4.0 (0 to 8)
+without Syunik 34417
+people            6-12   5571  by itself 60.0 | strangers 59.5 (58 to 62) | next sheet 59.3 (57 to 64) | one sheet 62.0 (58 to 66) | carried 2.4 (-1 to 5)
+goats             6-12   2179  by itself 57.8 | strangers 66.4 (56 to 71) | next sheet 68.5 (63 to 71) | one sheet 67.1 (62 to 72) | carried 0.6 (-4 to 11)
+ships             6-12   2001  by itself 59.0 | strangers 63.7 (50 to 79) | next sheet 84.5 (72 to 86) | one sheet 82.3 (71 to 89) | carried 18.6 (-0 to 33)
+other four-legged 6-12   4428  by itself 54.8 | strangers 57.5 (55 to 59) | next sheet 57.1 (54 to 60) | one sheet 60.6 (57 to 64) | carried 3.1 (0 to 6)
+clear, without Syunik 11874
+people            6-12   1200  by itself 66.4 | strangers 65.2 (61 to 70) | next sheet 64.8 (62 to 73) | one sheet 65.0 (57 to 75) | carried -0.1 (-7 to 8)
+goats             6-12    746  by itself 65.1 | strangers 76.0 (56 to 82) | next sheet 77.9 (72 to 82) | one sheet 71.9 (68 to 78) | carried -4.2 (-11 to 17)
+ships             6-12    922  by itself 66.9 | strangers 67.5 (50 to 92) | next sheet 92.2 (77 to 96) | one sheet 91.9 (73 to 100) | carried 24.4 (-2 to 45)
+other four-legged 6-12   1273  by itself 64.8 | strangers 71.0 (68 to 74) | next sheet 69.3 (67 to 73) | one sheet 79.1 (70 to 83) | carried 8.1 (-1 to 13)
+
+== WHAT A DOUBTER ASKED, once both halves were open (reach-doubts)
+                                             one sheet          same place           to 100 km          100 to 400        400 to 1,000             farther
+people 5976 of them in the 34 books whose names follow the outline 3060 with a joint in doubt 4659
+as read {'6 to 8': 4340, '8 to 12': 2535}
+6 to 8 limbs, one form               0.684( 0.64, 0.73)  0.668( 0.65, 0.71)  0.648( 0.62, 0.69)  0.696( 0.64, 0.73)  0.651( 0.61, 0.69)  0.662( 0.64, 0.68) by the count 0.662
+8 to 12 limbs, one form               0.300( 0.27, 0.33)  0.273( 0.25, 0.33)  0.249( 0.24, 0.27)  0.284( 0.23, 0.33)  0.284( 0.25, 0.32)  0.262( 0.25, 0.28) by the count 0.261
+without the 34 books {'6 to 8': 2109, '8 to 12': 1220}
+6 to 8 limbs, one form               0.669( 0.62, 0.73)  0.665( 0.63, 0.73)  0.641( 0.60, 0.69)  0.667( 0.60, 0.73)  0.646( 0.58, 0.70)  0.660( 0.63, 0.69) by the count 0.661
+8 to 12 limbs, one form               0.292( 0.25, 0.33)  0.256( 0.24, 0.27)  0.245( 0.23, 0.26)  0.266( 0.23, 0.36)  0.264( 0.21, 0.37)  0.248( 0.24, 0.26) by the count 0.261
+clear {'6 to 8': 1133, '8 to 12': 338}
+6 to 8 limbs, one form               0.690( 0.62, 0.77)  0.701( 0.66, 0.78)  0.672( 0.63, 0.74)  0.720( 0.50, 0.84)  0.688( 0.57, 0.77)  0.686( 0.65, 0.72) by the count 0.693
+8 to 12 limbs, one form               0.294( 0.05, 0.57)  0.351( 0.28, 0.46)  0.353( 0.22, 0.41)  0.449( 0.22, 0.68)  0.272( 0.07, 0.62)  0.324( 0.29, 0.36) by the count 0.272
+clear, and the name stood in the check by eye {'6 to 8': 585, '8 to 12': 160}
+6 to 8 limbs, one form               0.692( 0.48, 0.80)  0.665( 0.55, 0.70)  0.671( 0.53, 0.73)  0.657( 0.53, 0.80)  0.578( 0.37, 0.76)  0.646( 0.59, 0.68) by the count 0.705
+clear, and the name fell {'6 to 8': 480, '8 to 12': 171}
+6 to 8 limbs, one form               0.805( 0.66, 0.95)  0.827( 0.67, 0.88)  0.685( 0.65, 0.83)  0.734( 0.48, 0.86)  0.796( 0.72, 0.89)  0.723( 0.66, 0.77) by the count 0.677
+people, as many limbs               0.236( 0.22, 0.25)  0.232( 0.19, 0.25)  0.243( 0.20, 0.25)  0.206( 0.16, 0.24)  0.212( 0.19, 0.24)  0.215( 0.19, 0.23)
+goats: strangers 71.7, the count 59.6, beyond it 12.1 (2 to 15)
+goats without Syunik: strangers 68.2, the count 59.6, beyond it 8.6 (-2 to 14)
+ships, likeness without a bar       0.729( 0.68, 0.74)  0.662( 0.66, 0.73)  0.667( 0.66, 0.72)  0.664( 0.63, 0.70)  0.664( 0.61, 0.72)  0.659( 0.65, 0.68)
+463 ships: any two strokes of one ship equally high 0.483
+all people: 5815 people, gain 31.9, by lot 6.8, chance 0.0005; AM 0.59 (486), SE 0.86 (467), RU 0.94 (657), NO 0.94 (61), US 0.94 (275), PE 0.94 (58), NA 1.03 (1839), AU 1.03 (739), IN 1.13 (452), PK 1.24 (711), IT 1.36 (70)
+without the 34 books: 2814 people, gain 6.5, by lot 4.5, chance 0.1629; US 0.78 (51), NO 0.86 (50), AM 0.94 (62), RU 0.94 (274), PE 0.94 (43), AU 1.03 (716), NA 1.03 (523), SE 1.13 (314), PK 1.24 (711), IT 1.36 (70)
+6 to 8 limbs, a pair weighs .6 in one country and 1.2 in the next: neighbours have one form oftener than strangers by 0.013
+8 to 12 limbs, a pair weighs .6 in one country and 1.2 in the next: neighbours have one form oftener than strangers by 0.028
+the next sheet: five points on the map give 0.63 ten 0.79 the first alone 0.34 39.683/46.05
+sheets 8992 of them pages or plates of books 7018

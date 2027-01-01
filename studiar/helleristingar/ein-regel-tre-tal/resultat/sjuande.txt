@@ -1,0 +1,57 @@
+== deep/ships/test.py 1
+half 1: 734 ships read, 282 of them in 97 drawings with another, 90 rocks
+1. the gap between strokes goes with the length of the ship, on one rock, by the power: 0.30 (threshold at most .30; copies made larger or smaller would give 1)  held
+2. the higher post goes with the length by a power greater than that of the gap, by: 0.70 (threshold at least .45)  held
+3. a gap goes with the gap beside it, over shuffled gaps, by: 0.14 (threshold at least .09; a hull divided beforehand would give less than 0)  held
+
+== deep/rocks/test.py 1
+half 1: 171 ships, 44 drawings, 42 rocks
+1. the step from stroke to stroke grows with less than the power .40 of the length: 0.30 (0.16 to 0.45) held
+2. the crew (strokes less the two stems) grows with more than the power .55 of the length: 0.50 (0.32 to 0.68) fell
+3. of two ships on one rock, one at least half as long again as the other, the longer has more strokes in more than 75 of 100 pairs: 79 of 100, 115 pairs, 29 drawings held
+
+== deep/goats/test.py 1
+half 1 goats 826 {'Syunik': 316, 'Geghama': 78, 'Altai': 126, 'Indus': 306}
+horn {'Syunik': 1.13, 'Geghama': 1.17, 'Altai': 0.74, 'Indus': 0.9}
+leg  {'Syunik': 0.34, 'Geghama': 0.3, 'Altai': 0.33, 'Indus': 0.33}
+1. The horn has the accent. Syunik over the Altai 1.53 (at least 1.25), over the upper Indus 1.25 (at least 1.10): held
+2. The leg has none. Longest median leg of the three over the shortest 1.02 (at most 1.15): held
+3. They look right. 0.602 of all (at least .55), and more than half in each of the three: {'Syunik': 0.62, 'Geghama': 0.641, 'Altai': 0.587, 'Indus': 0.578} held
+
+== deep/people/test.py 1
+719 people elsewhere on 387 rocks, 373 in Namibia on 241
+arms within 20 degrees: elsewhere 0.615, by chance 0.318; Namibia 0.316, by chance 0.264
+1. elsewhere the arms agree more often than arms paired at random, and by at least .15 more than in Namibia: 0.244 held
+2. of the 442 people elsewhere whose arms agree, no band of 30 degrees holds more than .35: 0.337 held
+sixth limb between the legs: elsewhere 0.235 of 272, Namibia 0.056 of 162
+3. the sixth limb hangs between the legs more often elsewhere than in Namibia, by at least .13: 0.180 held
+
+== deep/size/test.py 1
+1. breadth of the line grows as the size to a power between .35 and .65 in people, goats and other animals, and the shorter side of the figure to one at least .2 higher; beast 0.56 and 0.89 (n 3090), goat 0.46 and 0.89 (n 1776), person 0.48 and 0.82 (n 3303): held
+2. of two figures of one kind, one at least twice as long, the one with the finer line for its length is the larger, at least 75 times of 100: 81 (1877 groups): held
+3. as carved the larger of two (1.7 times or more) has at least 20 of 100 more limbs, and with lines equally broad for the length the two differ by less than 9 of 100: 35 more as carved, +5 with equal lines (700 pairs): held
+81 s
+
+== deep/twins/test.py 1
+people 4500 second tracings dropped 10
+1. People: the likest of fifty and fifty stands under 100 km and not beyond 2000 km, share between .57 and .70: 0.648 (0.640 to 0.657; 3625 figures, 1143 rocks) held
+2. People: strangers from 300 to 2000 km against strangers from beyond 8000 km, share of the nearer between .42 and .58: 0.557 (0.546 to 0.566; 2107 figures, 773 rocks) held
+goats 2096 second tracings dropped 14
+   Indus 0.773 (0.760 to 0.785; 726), Armenia 0.503 (0.487 to 0.521; 803)
+3. Goats: home wins more often on the upper Indus than in Armenia, by .12 or more: 0.270 held
+
+== deep/places/test.py 1
+1. the one from its own rock is the more alike in at least 52.5 cases of 100: 53.3 [52.6 54.0], 8630 figures on 1828 rocks. held
+2. so it is in at least 8 of 10 places and kinds (20 figures, 5 rocks or more): 65 of 78. held
+3. ships of the largest archive, against ships from other places: on one rock at least 55, on two rocks of one parish at most 52: 56.1 [54.0 58.5] and 50.6 [50.1 51.2], 912 ships. held
+
+== deep/rings/test.py 1
+1. round nests with four closed figures or more: 84 on 66 rocks, line 12, side 61, both 11; share both 0.13, the count 0.85; foretold at most .20: held
+2. round nests with three: 60, line 34, side 26; share line 0.57, the count .50; foretold .33 to .67: held
+3. clean wheels with three spokes or more: 149, by spokes {3: 6, 4: 118, 5: 7, 6: 5, 7: 1, 8: 10, 10: 2}; share with four 0.79, with three 0.04; foretold at least .60 and at most .10: held
+(wheels with one line across: 61; 77 s)
+
+== kva dette svarer
+Alle 22 spådommane i forehandsregistrering-7.md held. ships 1 held med liten margin (.297 mot grensa .30).
+deep/rocks/test.py skriv tre linjer. Berre den tredje er ein registrert spådom (ships 4). Den fyrste er ei anna lesing av ships 1 og held.
+Den andre (mannskapet veks med ein potens over .55) var ikkje med i tabellen og fall: .50 (.32 til .68).

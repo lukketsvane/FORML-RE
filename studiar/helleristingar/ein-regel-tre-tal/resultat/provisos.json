@@ -1,0 +1,114 @@
+{
+ "rule 1": {
+  "share": {
+   "3": 0.8809523809523809,
+   "4": 0.6287425149700598
+  },
+  "count": {
+   "expected": 5.786569717707442,
+   "found": 8,
+   "so_many_or_more": 0.0671771292304793
+  },
+  "equal": {
+   "expected": 5.725296442687747,
+   "found": 8,
+   "so_many_or_more": 0.06359853332729011
+  },
+  "steps": {
+   "expected": 5.948100544051545,
+   "found": 8,
+   "so_many_or_more": 0.08620204710958675
+  },
+  "rooms": {
+   "expected": 5.955225745845656,
+   "found": 8,
+   "so_many_or_more": 0.08133388875149929
+  }
+ },
+ "rule 2": {
+  "share": {
+   "3": 0.2619047619047619,
+   "4": 0.4291417165668663
+  },
+  "count": {
+   "expected": 2.931422868548617,
+   "found": 8,
+   "so_many_or_more": 0.00026147721733908816
+  },
+  "equal": {
+   "expected": 3.0637351778656123,
+   "found": 8,
+   "so_many_or_more": 0.0003858924096513468
+  },
+  "steps": {
+   "expected": 2.5446379116868525,
+   "found": 8,
+   "so_many_or_more": 7.902635509751706e-05
+  },
+  "rooms": {
+   "expected": 3.845332346179116,
+   "found": 8,
+   "so_many_or_more": 0.0022553342718077234
+  }
+ },
+ "both": {
+  "share": {
+   "3": 0.17857142857142858,
+   "4": 0.3033932135728543
+  },
+  "count": {
+   "expected": 2.052680353578557,
+   "found": 8,
+   "so_many_or_more": 1.4637443420670876e-05
+  },
+  "equal": {
+   "expected": 2.177865612648221,
+   "found": 8,
+   "so_many_or_more": 2.4424789483341388e-05
+  },
+  "steps": {
+   "expected": 1.8799669362400473,
+   "found": 8,
+   "so_many_or_more": 5.996839577717025e-06
+  },
+  "rooms": {
+   "expected": 2.963904070377942,
+   "found": 8,
+   "so_many_or_more": 0.0002458513454812526
+  }
+ },
+ "front as back": {
+  "share": {
+   "3": 0.09523809523809523,
+   "4": 0.041916167664670656
+  },
+  "count": {
+   "expected": 0.495295124037639,
+   "found": 3,
+   "so_many_or_more": 0.009895988732465376
+  },
+  "equal": {
+   "expected": 0.9194664031620553,
+   "found": 3,
+   "so_many_or_more": 0.052355635105018714
+  },
+  "steps": {
+   "expected": 0.4985935491271557,
+   "found": 3,
+   "so_many_or_more": 0.010057920649492834
+  },
+  "rooms": {
+   "expected": 0.5952374305574942,
+   "found": 3,
+   "so_many_or_more": 0.01170956110546676
+  }
+ },
+ "front as back, given rule 2": {
+  "expected": 0.8942917547568711,
+  "so_many_or_more": 0.04772362518292095
+ },
+ "front as back, given both": {
+  "expected": 0.9947368421052631,
+  "so_many_or_more": 0.06296936229124925
+ }
+}

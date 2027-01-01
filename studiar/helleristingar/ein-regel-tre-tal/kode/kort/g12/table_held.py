@@ -1,0 +1,15 @@
+"""The last column of Table 1: how many of 100 in each crowd were held to a row, if the rest came by the count, with limits from places picked anew. And for each crowd whether this or one weight for all fits better."""
+import sys;sys.path[:0]=['work','v11','g12'];sys.argv=['x']
+from half import *
+m=D.mclass.str.replace(' ?','',regex=False);A=D[usable(D)&~D.dup&D.k_t33.between(6,12)].copy();A['by']=A.source.astype(str)+'|'+A.site.astype(str);A['m']=A.mclass.str.replace(' ?','',regex=False);A['cl']=A['c1.0']==A.cub_t33
+Q=pd.read_pickle('v11/Q.pkl');MAN=['anthropomorph','hunter_warrior'];isb=lambda q:q.region.astype(str).str.contains('Brandberg')|q.site.astype(str).str.contains('Brandberg');P=Q[Q.technique=='painting'];M=A[A.m.isin(MAN)]
+L=[('Ships',Q[Q.mclass=='bronze_age_ship']),('Goats',Q[Q.mclass=='caprid']),('Other four-legged animals',Q[Q.mclass=='quadruped_other']),('Paintings',P),('  not from the Brandberg',P[~isb(P)]),('  doubtful joints let in',A[A.technique=='painting']),('People whose names stand',Q[Q.mclass.isin(MAN)]),('  not from Namibia',Q[Q.mclass.isin(MAN)&(Q.country!='NA')]),('People, all clear ones',M[M.cl]),('People, doubtful joints let in',M),('  not from Namibia',M[M.country!='NA']),('All clear figures from rock',Q)]
+O=pd.read_parquet('work/o_organisms_open.parquet');O=O[O.share>=.8];Y=pd.read_parquet('work/o_chairs_open.parquet');B=pd.read_parquet('city/houses_sealed.parquet');B=B[B.clear];N=pd.read_pickle('work/chairs9.pkl').rename(columns={'cub':'cub_t33','k':'k_t33','c1':'c1.0'});N=N[N.k_t33.between(6,12)].assign(k_t33=lambda x:x.k_t33.astype(int))
+B['by']=B.city;own_=lambda q:q[q.k_t33.between(6,12)].reset_index(drop=True).assign(by=lambda x:np.arange(len(x)));clear=lambda q:q[q['c1.0']==q.cub_t33]          # houses by city, the rest one by one
+L+=[('Terraces',B[(B.use=='terrace')&B.k_t33.between(6,12)]),('Flats',B[(B.use=='flats')&B.k_t33.between(6,12)]),('Schools',B[(B.use=='school')&B.k_t33.between(6,12)]),('Real mammals',own_(clear(O[O.set.str.contains('mammal')]))),('Other real animals',own_(clear(O[O.set=='animal']))),('Chairs',own_(clear(Y))),('  from six more museums',own_(clear(N))),('Sketches on a screen',S.assign(by=S['set']))]
+def one(n,q):
+    q=q.reset_index(drop=True);f=fits(vec(q));_,b=draws(q,'by',B=2000);return f"{n:32s}{len(q):6d}  one weight {f['one']:.2f} (+{f['gain_one']:.1f})  held {100*f['held']:3.0f} of 100 ({lim(b.held)}) (+{f['gain_held']:.1f}), better than one weight in {100*(b.gain_held>b.gain_one).mean():3.0f} of 100;  both: held {f['held2']:.2f}, rest {f['rest']:.2f} (+{f['gain_both']:.1f})"
+if __name__=='__main__':
+    print(*Parallel(4)(delayed(one)(*z) for z in L),sep='\n')
+    x=vec(Q);h=fits(x)['held'];own=sum(h*x[SL[k]].sum()*C[SL[k]][ROW[SL[k]]].sum() for k in K);n=x.sum();print(f'held {h*n:.0f} of {n:.0f}; rows without being held {own:.0f} of them, which is {own/(h*n):.3f}')
+    for k in K: y=x[SL[k]];p=C[SL[k]][ROW[SL[k]]].sum();print(k,int(y.sum()),f'found {y[ROW[SL[k]]].sum()/y.sum():.3f}  count {p:.3f}  held {h+(1-h)*p:.3f}  off by {y[ROW[SL[k]]].sum()/y.sum()-(h+(1-h)*p):+.3f}')

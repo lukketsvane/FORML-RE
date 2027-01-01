@@ -1,0 +1,42 @@
+{
+ "all": {
+  "equal": 40.2,
+  "ends": 25.7,
+  "count": 13.9,
+  "rows only": 21.6,
+  "chance": 1.8,
+  "n": 7944
+ },
+ "people": {
+  "equal": 28.3,
+  "ends": 9.3,
+  "count": 6.5,
+  "rows only": 33.3,
+  "chance": 5.2,
+  "n": 678
+ },
+ "painted": {
+  "equal": 31.1,
+  "ends": 13.8,
+  "count": 4.3,
+  "rows only": 30.9,
+  "chance": 4.5,
+  "n": 1041
+ },
+ "goats": {
+  "equal": 44.6,
+  "ends": 29.7,
+  "count": 18.2,
+  "rows only": 14.4,
+  "chance": 3.9,
+  "n": 1013
+ },
+ "ships": {
+  "equal": 60.9,
+  "ends": 52.4,
+  "count": 39.5,
+  "rows only": 8.8,
+  "chance": 7.8,
+  "n": 751
+ }
+}

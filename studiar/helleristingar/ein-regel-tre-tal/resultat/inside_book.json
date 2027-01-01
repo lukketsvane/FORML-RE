@@ -1,0 +1,65 @@
+{
+ "people over animals, all": {
+  "books": 22,
+  "ratio": 1.5157165665103955,
+  "lo": 1.3195079107728929,
+  "hi": 1.7411011265922445,
+  "higher": 18
+ },
+ "people over animals, name by eye": {
+  "books": 8,
+  "ratio": 2.14354692507258,
+  "lo": 1.5691681957934986,
+  "hi": 2.639015821545778,
+  "higher": 7
+ },
+ "people over animals, name by the outline": {
+  "books": 14,
+  "ratio": 1.2311444133449152,
+  "lo": 1.071773462536293,
+  "hi": 1.39133124220421,
+  "higher": 11
+ },
+ "ships over animals, all": {
+  "books": 5,
+  "ratio": 0.34151006418860036,
+  "lo": 0.2500000000000014,
+  "hi": 0.4352752816480635,
+  "higher": 0
+ },
+ "ships over animals, name by eye": {
+  "books": 1,
+  "ratio": 0.35355339059327523,
+  "lo": 0.24148408223121276,
+  "hi": 0.5458081837701798,
+  "higher": 0
+ },
+ "ships over animals, name by the outline": {
+  "books": 4,
+  "ratio": 0.318640156829817,
+  "lo": 0.22531261565270888,
+  "hi": 0.45896814514848516,
+  "higher": 0
+ },
+ "goats over other animals, all": {
+  "books": 5,
+  "ratio": 0.9659363289248457,
+  "lo": 0.8122523963562361,
+  "hi": 1.1095694720678446,
+  "higher": 1
+ },
+ "goats over other animals, name by eye": {
+  "books": 3,
+  "ratio": 1.0,
+  "lo": 0.8705505632961246,
+  "hi": 1.1095694720678446,
+  "higher": 1
+ },
+ "goats over other animals, name by the outline": {
+  "books": 2,
+  "ratio": 0.9330329915368076,
+  "lo": 0.7578582832551999,
+  "hi": 1.1486983549970344,
+  "higher": 0
+ }
+}

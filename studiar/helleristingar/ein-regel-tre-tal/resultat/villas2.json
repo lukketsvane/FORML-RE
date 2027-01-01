@@ -1,0 +1,55 @@
+{
+ "front as back": {
+  "found": 3,
+  "count": {
+   "expected": 0.495295124037639,
+   "so_many_or_more": 0.009895988732465376,
+   "so_few_or_fewer": 0.9992634471905459
+  },
+  "equal": {
+   "expected": 0.9194664031620553,
+   "so_many_or_more": 0.052355635105018714,
+   "so_few_or_fewer": 0.9924922031859013
+  }
+ },
+ "no room across the whole width": {
+  "found": 8,
+  "count": {
+   "expected": 6.337040205303679,
+   "so_many_or_more": 0.14789293047418148,
+   "so_few_or_fewer": 1.0
+  },
+  "equal": {
+   "expected": 6.367094861660079,
+   "so_many_or_more": 0.15567952490852463,
+   "so_few_or_fewer": 0.9999999999999999
+  }
+ },
+ "no room through the whole depth": {
+  "found": 6,
+  "count": {
+   "expected": 6.2797975477616195,
+   "so_many_or_more": 0.7648979991907954,
+   "so_few_or_fewer": 0.5426153987190965
+  },
+  "equal": {
+   "expected": 6.057806324110672,
+   "so_many_or_more": 0.6972073370642492,
+   "so_few_or_fewer": 0.6166814973395133
+  }
+ },
+ "a central room that is not a rectangle": {
+  "found": 3,
+  "count": {
+   "expected": 3.499714856002281,
+   "so_many_or_more": 0.7581444206321694,
+   "so_few_or_fewer": 0.5062823108047478
+  },
+  "equal": {
+   "expected": 3.4466403162055337,
+   "so_many_or_more": 0.7461176935102309,
+   "so_few_or_fewer": 0.5218789839426781
+  }
+ },
+ "two alike": 0.171185
+}

@@ -1,0 +1,41 @@
+42 cities; 2289 plans with six to twelve limbs; 708 clear
+V  same city, school over flats: x5.21 [2.01 13.46] in 11 cities -> held
+W  schools, hospitals and churches 1.19 [0.84 1.62] n 650 places 40; lines thrown, as broad 1.62 [1.27 2.07]; ratio 0.73 -> held
+X  terraces 0.00 [0.00 0.00] n 75 places 11 | flats 0.27 [0.08 0.57] n 255 places 32 -> held
+Y  in the joints: all 94.8 (stringing p 0.005) | school 100.0 (p 0.781), flats 98.9 (p 0.274), church 96.3 (p 0.244) -> fell
+Z  the use spares 2.5 of 100 (175.1, 174.6, 170.3 for 100 plans, n 1028) -> fell
+all, close joints left open
+  terrace    0.00 [0.00 0.00] n 75 places 11 | lines thrown, as broad 1.32 [0.47 2.46] | breadth 0.17 | joints 716 strung 0.0 (p 1.00) share 100
+  flats      0.27 [0.08 0.57] n 255 places 32 | lines thrown, as broad 1.32 [0.84 2.07] | breadth 0.20 | joints 355 strung 3.8 (p 0.33) share 99
+  office     0.81 [0.16 1.11] n 48 places 16 | lines thrown, as broad 1.37 [0.28 3.61] | breadth 0.21 | joints 456 strung 2.5 (p 0.51) share 99
+  school     0.78 [0.54 1.28] n 284 places 35 | lines thrown, as broad 1.57 [1.00 2.64] | breadth 0.23 | joints 70 strung -6.2 (p 0.63) share 100
+  hospital   1.41 [0.68 2.55] n 128 places 34 | lines thrown, as broad 1.62 [0.66 2.83] | breadth 0.25 | joints 101 strung -4.2 (p 0.52) share 100
+  church     1.80 [0.90 2.93] n 238 places 22 | lines thrown, as broad 1.74 [1.15 2.38] | breadth 0.37 | joints 192 strung 6.4 (p 0.31) share 97
+  house      1.00 [0.00 3.61] n 29 places 13 | lines thrown, as broad 1.93 [0.00 12.55] | breadth 0.28 | joints 27 strung 0.0 (p 1.00) share 100
+  not known  0.57 [0.39 0.79] n 1046 places 42 | lines thrown, as broad 1.32 [1.03 1.63] | breadth 0.21 | joints 139 strung 17.8 (p 0.01) share 89
+  ALL        0.64 [0.54 0.78] n 2289 places 42 | lines thrown, as broad 1.41 [1.23 1.62] | breadth 0.23 | joints 157 strung 8.3 (p 0.01) share 95
+  same city, school over flats : x5.21 [2.01 13.46] in 11 cities
+  same city, school+hospital over flats : x5.21 [2.34 12.81] in 13 cities
+  same city, school over terrace : x127.74 [9.97 148.41] in 3 cities
+  same city, flats over terrace : x5.21 [0.08 148.41] in 2 cities
+  same city, church over flats : x6.05 [2.12 18.17] in 5 cities
+  same city, church over school : x1.49 [0.64 3.49] in 8 cities
+  questions for 100 plans of known use, n 1028: count 175.1, one weight 174.6, by use 170.3; the use spares 4.3, 2.5 of 100
+clear
+  terrace    0.00 [0.00 0.00] n 53 places 9 | lines thrown, as broad 1.04 [0.35 2.22] | breadth 0.16 | six limbs 42, three pairs 0 | joints 321 strung 0.0 (p 1.00) share 100
+  flats      0.20 [0.03 0.66] n 108 places 26 | lines thrown, as broad 1.00 [0.59 1.62] | breadth 0.15 | six limbs 66, three pairs 3 | joints 371 strung -0.3 (p 0.50) share 100
+  school     0.78 [0.50 1.15] n 86 places 28 | lines thrown, as broad 1.00 [0.48 1.80] | breadth 0.17 | six limbs 60, three pairs 9 | joints 53 strung 5.6 (p 0.28) share 91
+  hospital   2.00 [0.81 4.14] n 29 places 17 | lines thrown, as broad 1.00 [0.15 2.75] | breadth 0.18 | six limbs 20, three pairs 5 | joints 123 strung 0.0 (p 1.00) share 100
+  not known  0.42 [0.28 0.59] n 350 places 39 | lines thrown, as broad 1.07 [0.81 1.37] | breadth 0.15 | six limbs 211, three pairs 19 | joints 101 strung 24.5 (p 0.01) share 80
+  ALL        0.41 [0.31 0.54] n 708 places 41 | lines thrown, as broad 1.04 [0.84 1.27] | breadth 0.16 | six limbs 452, three pairs 41 | joints 123 strung 4.9 (p 0.08) share 96
+  same city, school over flats : x148.41 [2.01 148.41] in 2 cities
+  same city, school+hospital over flats : x148.41 [8.58 148.41] in 3 cities
+  same city, school over terrace : x148.41 [0.25 148.41] in 1 cities
+  same city, flats over terrace : x0.90 [0.08 141.17] in 1 cities
+  same city, church over flats : none
+  same city, church over school : none
+  questions for 100 plans of known use, n 295: count 69.7, one weight 61.7, by use 55.5; the use spares 6.1, 10.0 of 100
+
+real	0m22.026s
+user	0m50.696s
+sys	0m5.147s

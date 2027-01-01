@@ -1,0 +1,123 @@
+nummer,sider,id,stad,land,teknikk,teljingar
+1,3 5 6 10,shfa-127485-c41,Sparöd Tossene,SE,pecking,all
+2,3 5 6 10 16 19,geghama71-p130-05,"Geghama Mountains (Martirosyan & Israelyan 1971, p. 130)",AM,pecking,all
+3,6,eurasia-geghama1971-p217-03,Geghama Mountains,AM,engraving,all
+3,3 5 19,namforsen-noton-h4-p065-03,Nämforsen — Notön,SE,engraving,all
+3,10 16,shfa-122377-c1028,Ståleröd Askum,SE,pecking,all
+5,3 5 6 9 10 19,onega-lob16-p19-054,Lake Onega,RU,pecking,all
+7,19 20,brunius1868-pl04-29,Bohuslän (Brunius 1868),SE,engraving,all
+7,3 6 10 16,syunik70-p150-11,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 150)",AM,pecking,all
+9,3 6 10,brunius1868-pl01-13,Bohuslän (Brunius 1868),SE,engraving,all
+9,3 19,geghama-martirosyan1981-w6-p148-40,Geghama Mountains,AM,pecking,all
+9,3,us-ca-werlhof65-f39-m42,"Owens Valley, Inyo County",US,pecking,all
+12,3,shfa-127403-c17,Torp Tossene,SE,pecking,all
+12,3 9 10 16 19,pe-rocotuyoc-rp12-p298-m27,"Rocotuyoc (RP12), Marcará",PE,painting,all
+12,3 5 6,kyzyl85-p091-08,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 91)",RU,pecking,all
+12,3,kyzyl85-p136-53,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 136)",RU,pecking,all
+15,3,holmberg1848-p215-05,"Brastad, Stångenäs, Bohuslän",SE,engraving,all
+15,3 6 10,shfa-114582-c99,Askekärr Svenneby / Svenneby 19:1,SE,engraving,all
+16,3 10 16,minus11-p130-09,"Minusinsk Basin (Kovaleva 2011, p. 130)",RU,pecking,all
+16,3 6 19,syunik70-p066-09,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 66)",AM,pecking,all
+18,3 6,kyzyl85-p144-02,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 144)",RU,pecking,all
+18,3 10 16 19,us-ca-werlhof65-f32-m38,"Owens Valley, Inyo County",US,pecking,all
+20,3,shfa-122351-c109,Askum,SE,pecking,all
+20,3 6 10,us-steward29-p122-m09,Arizona (Steward 1929),US,pecking,all
+24,3 10,manp9-t003-04,Thalpan,PK,pecking,all
+24,5 6,lena59-p159-14,"Shishkino Cliffs (Okladnikov 1959, p. 159)",RU,pecking,all
+25,10,us-ca-werlhof65-f30-m34,"Owens Valley, Inyo County",US,pecking,readers
+27,6 10,brunius1868-pl01-11,Bohuslän (Brunius 1868),SE,engraving,all
+28,10 16 19,hr_c734ce9946fb_002,Lyngrabben 4:7f / Lyngrabben 4:7f (Vingen Lyngrabben 7) / Askeladden 1,NO,engraving,readers
+28,6,us-ca-werlhof65-f37-m24,"Owens Valley, Inyo County",US,pecking,all
+30,6 10,onega-lob16-p19-051,Lake Onega,RU,pecking,all
+32,10,tn26-p454-10,"Tamil Nadu (Rajan & Sivanantham 2026, p. 454)",IN,engraved_and_painted,all
+35,10,geghama71-p215-08,"Geghama Mountains (Martirosyan & Israelyan 1971, p. 215)",AM,pecking,all
+36,5 6 10,kyzyl85-p048-17,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 48)",RU,pecking,all
+40,6 10,tomsk72-p072-01,"Tomskaya Pisanitsa (Okladnikov & Martynov 1972, p. 72)",RU,engraved_and_painted,all
+42,6 10 16,syunik70-p247-06,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 247)",AM,pecking,readers
+45,10,eurasia-geghama1971-p204-06,Geghama Mountains,AM,engraving,readers
+45,6,holmberg1848-p219-81,"Lyse & Foss, Bohuslän",SE,engraving,all
+48,10,namforsen-noton-q1a-p076-03,Nämforsen — Notön,SE,engraving,readers
+48,24,us-az-kidder19-p289-m18,"Kayenta / Marsh Pass, Northeastern Arizona",US,pecking,all
+49,10,nubia-verner-p083-10,el-Wâdî el-Abyad,EG,pecked_and_incised,all
+50,10,mont-bego-bicknell1913-p203-m13,Mont Bego — Vallee des Merveilles,FR,pecking,all
+54,6 10,syunik70-p066-05,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 66)",AM,pecking,all
+55,10,us-ca-werlhof65-f27-m60,"Owens Valley, Inyo County",US,pecking,readers
+56,2 20,manp3-t013-02,Hodar,PK,pecking,all
+56,6 10 16,syunik70-p127-12,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 127)",AM,pecking,all
+60,6 10,namforsen-noton-t4-p082-04,Nämforsen — Notön,SE,engraving,all
+63,6,eurasia-geghama1971-p103-07,Geghama Mountains,AM,engraving,all
+63,10,finland-lahelma2008-p254-01,"Syrjäsalmi, Puumala",FI,painting,all
+64,24,norway-onsoy2000-p068-06,"Bossum / Huseby, Onsøy, Fredrikstad",NO,engraving,readers
+64,10,us-ca-werlhof65-f15-m40,"Owens Valley, Inyo County",US,pecking,all
+65,10,us-ca-werlhof65-f28-m71,"Owens Valley, Inyo County",US,pecking,readers
+70,10,geghama71-p086-02,"Geghama Mountains (Martirosyan & Israelyan 1971, p. 86)",AM,pecking,all
+72,10,manp3-t089-08,Hodar,PK,pecking,all
+75,10,winkler-egypt-v1-p63-05,Southern Upper Egypt — Eastern Desert & Upper Egypt,EG,pecking,all
+77,10,na-mallery1893-p108-m22,"Owens Valley, California",US,pecking,readers
+78,6,kyzyl85-p059-12,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 59)",RU,pecking,all
+78,9 10,kyzyl85-p130-42,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 130)",RU,pecking,all
+81,10,wilson02-p148-m082,Western Pacific Motif Corpus,VU,engraved_and_painted,all
+84,20,ca-sher1980-p185-03,"Tastau, Karatau",KZ,engraving,all
+84,5 6 10,syunik70-p105-10,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 105)",AM,pecking,all
+88,10,manp7-t019-04,Thalpan,PK,pecking,program+one
+90,6 10,ekade-1937-p005-08,Tassili n'Ajjer (Tassiliberge),DZ,painting,all
+91,10,kyzyl85-p132-21,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 132)",RU,pecking,all
+98,10 16,kyzyl85-p058-31,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 58)",RU,pecking,all
+100,10,manp4-t069-06,Gichi Nala,PK,pecking,readers
+104,10,shfa-133914-c25,Brattebakken 9:1 (Vingen Brattebakken 1),NO,pecking,all
+104,6 20,brandberg-ap12-naib24-p193-04,Brandberg — Naib 24,NA,painting,all
+105,10,whitesea-rav1938-pl32-026,White Sea — Besovy Sledki,RU,pecking,all
+108,10,us-az-kidder19-p289-m29,"Kayenta / Marsh Pass, Northeastern Arizona",US,pecking,program+one
+110,10,manp8-t027-07,Thalpan,PK,pecking,all
+112,10,us-nv-lago58-p025-m17,Lagomarsino Petroglyph Group (26-St-1),US,pecking,all
+117,6 10,kyzyl85-p131-18,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 131)",RU,pecking,all
+119,10,brandberg-ap20-naib108-p157-03,Brandberg — Naib 108,NA,painting,all
+120,10,mont-bego-bicknell1913-p071-m09,Mont Bego — Vallee des Merveilles & Val Fontanalba,FR,pecking,program+one
+121,10,us-co-cole87-p117-m02,West-Central Colorado (BLM),US,pecking,all
+126,6 10 20,manp11-t047-05,Gukona,PK,pecking,all
+128,10,whitesea-rav1938-pl27-038,White Sea — Besovy Sledki,RU,pecking,all
+130,10,shfa-122288-c104,Sanneröd Askum,SE,pecking,all
+132,10,namforsen-noton-s6-p080-27,Nämforsen — Notön,SE,engraving,all
+133,10,kyzyl85-p143-27,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 143)",RU,pecking,all
+140,10,geghama-martirosyan1981-w6-p210-08,Geghama Mountains,AM,pecking,all
+143,10,us-ca-werlhof65-f12-m46,"Owens Valley, Inyo County",US,pecking,all
+144,10,unimus-khm-12660827-c152,"Hornes Mellem, Sarpsborg",NO,engraving,readers
+147,10,minus11-p077-07,"Minusinsk Basin (Kovaleva 2011, p. 77)",RU,pecking,all
+152,6 10,minateda-breuil1920-p069-m06,Abrigo Grande de Minateda,ES,painting,all
+153,10,brandberg-ap10-umuab1-p045-21,Brandberg — Umuab 1,NA,painting,program+one
+154,10,shfa-127494-c50,Hogsäm Tossene,SE,pecking,all
+156,9 10,global-it-valcamonica-campanine-r3-ant-34,"Campanine, Valcamonica",IT,engraving,readers
+156,5 6,kyzyl85-p070-24,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 70)",RU,pecking,all
+168,10,geghama71-p086-13,"Geghama Mountains (Martirosyan & Israelyan 1971, p. 86)",AM,pecking,all
+169,10,wilson02-p147-m001,Western Pacific Motif Corpus,VU,engraved_and_painted,all
+171,6 10,manp3-t011-18,Hodar,PK,pecking,readers
+176,10,brandberg-ap10-karoab42-p391-01,Brandberg — Karoab 42,NA,painting,readers
+182,17,shfa-122131-c213,Häggvall Lyse,SE,pecking,all
+182,17,norway-krygh1908-p011-02,Gravin / Sør-Trøndelag,NO,engraving,all
+182,17,brandberg-ap12-naib24-p196-06,Brandberg — Naib 24,NA,painting,all
+182,17,bom08-p372-05,"NW Argentina (Boman 1908, p. 372)",AR,pecking,all
+182,10 16 17,syunik70-p184-16,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 184)",AM,pecking,all
+187,10,minateda-breuil1920-p072-m19,Abrigo Grande de Minateda,ES,painting,all
+190,10,syunik70-p111-11,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 111)",AM,pecking,all
+196,10 20,syunik70-p264-13,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 264)",AM,pecking,all
+204,10,manp10-t083-05,Dardarbati Das,PK,pecking,all
+208,10,lena59-p150-08,"Shishkino Cliffs (Okladnikov 1959, p. 150)",RU,pecking,all
+209,10,us-ca-werlhof65-f26-m36,"Owens Valley, Inyo County",US,pecking,program+one
+221,10,finland-lahelma2008-p237-11,"Linnasaari & Ruominkapia, Lemi",FI,painting,program+one
+224,10,manp4-t081-08,Gichi Nala,PK,pecking,all
+228,6 10,syunik70-p380-10,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 380)",AM,pecking,all
+234,6,syunik70-p387-02,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 387)",AM,pecking,all
+238,10,nubia-verner-p081-02,Khôr Rahma el-Qiblî,EG,pecked_and_incised,all
+247,10,minateda-breuil1920-p028-m12,Abrigo Grande de Minateda,ES,painting,program+one
+256,10,syunik70-p257-05,"Syunik / Ukhtasar (Karakhanyan & Safyan 1970, p. 257)",AM,pecking,all
+266,10 16,kyzyl85-p120-41,"Kyzyl-Kel (Okladnikov & Okladnikova 1985, p. 120)",RU,pecking,all
+272,10,namforsen-noton-c3-p050-24,Nämforsen — Notön,SE,engraving,readers
+276,6 20,brandberg-hun4-p76-15,Brandberg — Hungorob 4,NA,painting,all
+304,10,brandberg-ap7-gaaseb5-p066-11,Brandberg — Ga'aseb 5,NA,painting,all
+342,6,tn26-p426-02,"Tamil Nadu (Rajan & Sivanantham 2026, p. 426)",IN,engraved_and_painted,all
+361,10,us-ca-werlhof65-f26-m25,"Owens Valley, Inyo County",US,pecking,all
+444,5 6,us-ca-werlhof65-f15-m59,"Owens Valley, Inyo County",US,pecking,all
+666,5 6 8,eurasia-geghama1971-p200-05,Geghama Mountains,AM,engraving,program+one
+666,23,eurasia-geghama1971-p169-01,Geghama Mountains,AM,engraving,all
+666,8 20,manp11-t069-04,Drang Das,PK,pecking,all
+392498,22,holmberg1848-p213-31,"Brastad, Stångenäs, Bohuslän",SE,engraving,all

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>666 is a goat</title>
+<meta name="claude:search" content="Type any whole number and see its drawing, then the real rock carvings and paintings that have the same number. Draw with a finger and get your own number. Tap the rooms of a shell in which eight drawings are missing. Black figures with thin red lines on white. A number toy about rock art, petroglyphs and Matula numbers.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120f0d);--ink:light-dark(#000,#f6f1ea);--red:light-dark(#d8200f,#ff4b33);--soft:light-dark(#666,#a89f96);--rule:light-dark(#d9d9d9,#3b342f);--field:light-dark(#d8200f,#b51c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+h1,h2{margin:0;font-weight:900;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(22px,2.6vw,34px)}
+h2{font-size:clamp(38px,6.4vw,76px)}
+p{margin:0;max-width:62ch;text-wrap:pretty}
+h2+p{margin-top:16px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+svg{display:block;overflow:visible}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:46px;padding:0 18px;border:2px solid currentColor;border-radius:99px;font-weight:700}
+@media(max-width:480px){.tools button{padding:0 13px;font-size:16px}}
+.tools button:active{background:var(--ink);color:var(--bg)}
+.tools button:disabled{opacity:.35;cursor:default}
+
+/* the number and its picture */
+#number{padding-top:clamp(18px,3vw,44px)}
+#number .in{display:grid;grid-template-columns:minmax(0,1fr);column-gap:5vw;row-gap:14px}
+#words{container-type:inline-size}
+#n{display:block;width:100%;height:.98em;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--ink);caret-color:var(--red);font:900 clamp(38px,calc(100cqw/(var(--len,3)*.64)),210px)/.98 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.055em;font-variant-numeric:lining-nums;outline:0}
+#n::selection{background:var(--red);color:#fff}
+#words label{display:block;color:var(--soft);font-size:15px;margin-top:6px}
+#what{font-weight:900;font-size:clamp(27px,3.6vw,48px);letter-spacing:-.03em;line-height:1.04}
+#where{color:var(--soft);font-size:15px;margin-top:5px;min-height:1.4em}
+#rock{width:100%;height:clamp(230px,41vh,560px)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;width:62px;height:62px;padding:7px;border-bottom:3px solid transparent}
+.strip button[aria-pressed=true]{border-color:var(--red)}
+.strip svg{width:100%;height:100%}
+#say{font-size:18px}
+#near{display:flex;align-items:center;gap:16px;margin-top:16px;text-align:left;font-weight:700;font-size:19px;line-height:1.25}
+#near[hidden]{display:none}
+#near svg{flex:none;width:104px;height:104px}
+#near u{text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
+.sum{display:flex;flex-wrap:wrap;align-items:end;gap:6px 10px;margin-top:14px}
+.sum button{display:grid;justify-items:center;gap:4px;font-weight:800;min-width:52px}
+.sum svg{width:58px;height:58px}
+.sum span{font-weight:800;font-size:22px;padding-bottom:0;line-height:1.5}
+#how p{margin-top:20px}
+@media(min-width:860px){
+ #number .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto 1fr}
+ #picture{grid-column:2;grid-row:1/3}
+ #rock{height:min(66vh,620px)}
+}
+
+/* draw */
+#draw{background:var(--field);color:#fff}
+#draw .in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 5vw}
+#draw :focus-visible{outline-color:#fff}
+#pad{position:relative;background:var(--bg);color:var(--ink);aspect-ratio:1;width:100%;max-width:560px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#pad canvas,#pad svg{position:absolute;inset:0;width:100%;height:100%}
+#pad svg{pointer-events:none}
+#pad p{position:absolute;inset:auto 0 18px;margin:auto;text-align:center;color:var(--soft);pointer-events:none}
+#mine b{display:block;font-size:clamp(44px,9vw,112px);font-weight:900;letter-spacing:-.045em;line-height:.95;overflow-wrap:anywhere}
+#mine p{margin-top:12px;font-size:19px}
+#mine .strip button{width:84px;height:84px}
+#mine .strip button[aria-pressed=true]{border-color:transparent}
+@media(min-width:860px){#draw .in{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start}#pad{max-width:none}}
+
+/* the first numbers */
+#shell .in{display:grid;grid-template-columns:minmax(0,1fr);gap:22px 5vw}
+#nautilus{width:100%;height:auto;max-height:92vh}
+#nautilus .room{fill:transparent;cursor:pointer}
+#nautilus .room:hover,#nautilus .room:focus-visible{fill:color-mix(in srgb,var(--red) 22%,transparent);outline:0}
+#nautilus text{font:700 10px Inter,"Helvetica Neue",Arial,sans-serif;fill:currentColor;text-anchor:middle;pointer-events:none}
+#nautilus .gone{font-weight:900;fill:#fff}#nautilus .one{font-weight:900;fill:var(--bg)}
+@media(max-width:560px){#nautilus text:not(.gone,.one){display:none}}
+@media(min-width:860px){#shell .in{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:center}}
+#shell .tools{margin-top:22px}
+
+#notes{border-top:2px solid var(--ink)}
+#notes .in{columns:2 320px;column-gap:5vw}
+#notes p{break-inside:avoid;margin-bottom:16px;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<section class="band" id="number"><div class="in">
+ <div id="words">
+  <h1>Every whole number is a drawing.</h1>
+  <label for="n">Type your house number, or your birthday.</label>
+  <input id="n" inputmode="numeric" autocomplete="off" spellcheck="false" enterkeyhint="done" value="666" maxlength="16" aria-describedby="what">
+  <p id="what" aria-live="polite">is a goat in Armenia.</p>
+  <p id="where">Geghama Mountains</p>
+ </div>
+ <div id="picture">
+  <svg id="rock" role="img" aria-label="A rock carving of a goat, with the ten lines of its drawing in red" viewBox="220 220 560 560"></svg>
+  <div id="strip" class="strip" aria-label="Other figures with this number"></div>
+  <div class="tools"><button id="less" type="button">One less</button><button id="more" type="button">One more</button><button id="luck" type="button">Surprise me</button></div>
+ </div>
+ <div id="tell">
+  <p id="say">It takes 10 lines. 30 figures on rocks in 10 countries have the same drawing.</p>
+  <button id="near" type="button" hidden></button>
+  <div id="how"></div>
+ </div>
+</div></section>
+
+<section class="band" id="draw"><div class="in">
+ <div>
+  <h2>Now draw yourself.</h2>
+  <p>Use a finger. Your lines are counted the way the lines on the rocks were, and you get your number.</p>
+  <div id="mine" aria-live="polite"></div>
+ </div>
+ <div>
+  <div id="pad"><canvas id="ink"></canvas><svg id="count" aria-hidden="true"></svg><p id="hint">Draw here</p></div>
+  <div class="tools" style="margin-top:14px"><button id="undo" type="button">Undo</button><button id="clear" type="button">Start again</button></div>
+ </div>
+</div></section>
+
+<section class="band" id="shell"><div class="in">
+ <svg id="nautilus" role="group" aria-label="A shell with 95 rooms, a real figure in 87 of them, eight rooms empty"></svg>
+ <div>
+  <h2>Eight empty rooms.</h2>
+  <p>There are exactly 95 ways to join up to eight straight lines without closing a ring. Here is a room for each, from the dot in the middle and out. The fewer lines, the further in.</p>
+  <p style="margin-top:14px">In 87 of them sits a figure from a rock. Tap one to see it. Eight are empty. We have been through 78,636 tracings and found nobody to move in.</p>
+  <p style="margin-top:14px">96 is an arm with a bent elbow and five fingers. Have you seen it on a rock?</p>
+  <div class="tools"><button id="see96" type="button">Look at 96</button></div>
+ </div>
+</div></section>
+
+<section class="band" id="notes"><div class="in">
+ <p><b>The rule.</b> 1 is a dot. To multiply, join drawings at one point. A prime is a drawing hung on one more line: the twelfth prime is 37, so 37 is the drawing 12 on a line. That is all. Every whole number gives one drawing, and every drawing that closes no ring has a number. David Matula found this in 1968, for trees.</p>
+ <p><b>The same drawing can have more than one number,</b> because you can hold it at different points. The ring shows which point.</p>
+ <p><b>How the rocks were counted.</b> A program looked at 78,636 tracings of figures on rocks and counted the lines of each one in 28 slightly different ways. A line counts as bent when it turns more than about 60 degrees one way. Thick or thin makes no difference. In 26,293 figures the lines join up, close no ring, and most of the 28 ways give the same number. Those are the figures here, from 37 countries. The red lines show how they were counted. You may count some of them differently.</p>
+ <p><b>How many numbers are taken?</b> Of the first hundred, only 80, 96 and 99 are missing. The figures in the shell were counted twice more, by two other automatic readers that look at the whole picture. Each sits in its room because at least two of the three counts agree. The other figures here have the number that the program gave them.</p>
+ <p><b>What is luck and what is not.</b> That the goat got 666 is luck. That the goat and the person with their arms up have the same number is not luck. They are the same drawing.</p>
+ <p><b>Most figures here are carved, some are painted.</b> If you want to add number 96 to the world, please use paper. Rocks with carvings are protected.</p>
+</div></section>
+</main>
+<script>
+{
+/* ---------- whole numbers into drawings and back; runs in a worker ---------- */
+function numbers(){
+ const M=4e6,H=M/2,STEP=1e8,LIM=1e11;let small,upto,odd,steps=null,sums=null;
+ function start(){
+  small=new Uint8Array(H);small[0]=1;                                   // place i stands for the odd number 2i+1
+  for(let i=1;(2*i+1)**2<M;i++)if(!small[i])for(let j=2*i*(i+1);j<H;j+=2*i+1)small[j]=1;
+  upto=new Uint32Array((H>>9)+2);odd=[];let c=1;
+  for(let i=0;i<H;i++){if(!(i&511))upto[i>>9]=c;if(!small[i]){c++;if(2*i+1<320000)odd.push(2*i+1)}}
+  upto[H>>9]=c;upto[(H>>9)+1]=c;
+ }
+ const table=t=>{steps=t;sums=[0];for(const s of t)sums.push(sums.at(-1)+s)};
+ function factor(n){const f=[];while(n%2===0){f.push(2);n/=2}for(const p of odd){if(p*p>n)break;while(n%p===0){f.push(p);n/=p}}if(n>1)f.push(n);return f}
+ function block(a,m){                                                    // odd numbers a+1, a+3 ... a+2m-1, a even
+  const s=new Uint8Array(m);
+  for(const p of odd){if(p*p>a+2*m)break;let f=Math.max(p*p,Math.ceil((a+1)/p)*p);if(f%2===0)f+=p;for(let j=(f-a-1)/2;j<m;j+=p)s[j]=1}
+  return s;
+ }
+ function between(a,b){                                                  // how many primes in (a, b], a even and large
+  let c=0;const B=1<<18;for(let x=a;x<b;x+=2*B){const m=Math.min(B,Math.floor((b-x+1)/2)),s=block(x,m);for(let j=0;j<m;j++)c+=1-s[j]}return c;
+ }
+ function pi(p){
+  if(p===2)return 1;
+  if(p<M){const i=(p-1)/2;let c=upto[i>>9];for(let j=i>>9<<9;j<=i;j++)if(!small[j])c++;return c}
+  const k=Math.round(p/STEP);
+  if(p<STEP/2)return pi(M-1-((M-1)%2===0))+between(M,p);
+  return p>=k*STEP?sums[k]+between(k*STEP,p):sums[k]-between(p+1,k*STEP);
+ }
+ function nth(n){
+  if(n===1)return 2;
+  if(n<=upto[H>>9]){let a=0,b=H>>9;while(a<b-1){const m=(a+b)>>1;if(upto[m]<n)a=m;else b=m}let c=upto[a];for(let i=a<<9;;i++)if(!small[i]&&++c===n)return 2*i+1}
+  let x=M,c=upto[H>>9];
+  if(sums){let k=0;while(k<1000&&sums[k+1]<n)k++;if(k>=1000)return null;if(k>0){x=k*STEP;c=sums[k]}}else return null;
+  const B=1<<18;for(;;x+=2*B){const s=block(x,B);for(let j=0;j<B;j++)if(!s[j]&&++c===n)return x+2*j+1}
+ }
+ function tree(n){const A=[[]];(function go(m,u){for(const p of factor(m)){const v=A.length;A.push([u]);A[u].push(v);go(pi(p),v)}})(n,0);return A}
+ function size(A,u,f){                                                   // natural logarithm of the number, roughly
+  let r=0;for(const v of A[u])if(v!==f){const l=size(A,v,u);r+=l<.1?Math.log(2):l<8?Math.log(nth(Math.max(1,Math.round(Math.exp(l))))):l+Math.log(l+Math.log(l)-1)}return r;
+ }
+ function number(A,u,f){let r=1;for(const v of A[u])if(v!==f){const k=number(A,v,u),p=k===null?null:nth(k);if(p===null)return null;r*=p;if(r>LIM)return null}return r}
+ function lowest(A){const s=A.map((_,u)=>[size(A,u,-1),u]).sort((a,b)=>a[0]-b[0]);const n=number(A,s[0][1],-1);return {n,u:s[0][1],digits:Math.floor(s[0][0]/Math.LN10)+1}}
+ start();
+ return {table,tree,lowest,factor,pi};
+}
+const jobs=new Map();let ticket=0,worker=null,local=null;
+const work=numbers.toString()+';const N=numbers();onmessage=e=>{const[i,f,x]=e.data;let r,o=true;try{r=N[f](x)}catch(z){r=String(z);o=false}postMessage([i,o,r])}';
+try{worker=new Worker(URL.createObjectURL(new Blob([work],{type:'text/javascript'})));worker.onmessage=e=>{const[i,o,r]=e.data,j=jobs.get(i);jobs.delete(i);if(j)o?j[0](r):j[1](Error(r))};worker.onerror=()=>{worker=null;for(const[i,j]of jobs){jobs.delete(i);j[2]()}}}catch{worker=null}
+const ask=(f,x)=>worker?new Promise((y,n)=>{const i=++ticket;jobs.set(i,[y,n,()=>y(ask(f,x))]);worker.postMessage([i,f,x])}):Promise.resolve().then(()=>(local??=numbers(),tabled&&!local.has&&(local.table(tabled),local.has=1),local[f](x)));
+let tabled=null;const primes=fetch('data/primes.json').then(r=>r.json()).then(t=>{tabled=t;return worker&&ask('table',t)}).catch(()=>{});
+
+/* ---------- drawings ---------- */
+const sub=(A,u,f)=>'('+A[u].filter(v=>v!==f).map(v=>sub(A,v,u)).sort().reverse().join('')+')';
+function free(A){                                                        // one name for the drawing, wherever it is held
+ const n=A.length;if(n===1)return'()';const w=Array(n).fill(0);
+ (function go(u,f){let s=1,m=0;for(const v of A[u])if(v!==f){const k=go(v,u);s+=k;m=Math.max(m,k)}w[u]=Math.max(m,n-s);return s})(0,-1);
+ const b=Math.min(...w);return A.map((_,u)=>u).filter(u=>w[u]===b).map(u=>sub(A,u,-1)).sort()[0];
+}
+function without(A,u){const m=i=>i-(i>u);return A.filter((_,i)=>i!==u).map(a=>a.filter(v=>v!==u).map(m))}
+function parse(s){const A=[],st=[];for(const c of s)if(c==='('){const i=A.length;A.push([]);if(st.length){A[i].push(st.at(-1));A[st.at(-1)].push(i)}st.push(i)}else st.pop();return A}
+function layout(A){                                                      // the drawing by rule: straight lines of one length, no two crossing, bends that show
+ const n=A.length;if(n===1)return[[0,0]];
+ const D=A.map((_,s)=>{const d=Array(n).fill(-1);d[s]=0;const q=[s];for(const u of q)for(const v of A[u])if(d[v]<0){d[v]=d[u]+1;q.push(v)}return d});
+ const mid=(a,b)=>A[a].find(v=>A[b].includes(v)),E=[];A.forEach((a,u)=>a.forEach(v=>u<v&&E.push([u,v])));
+ const want=A.map((_,a)=>A.map((_,b)=>{if(D[a][b]===1)return[1,.5,1];if(D[a][b]===2){const k=A[mid(a,b)].length;return k===2?[1.38,.4,1]:[Math.min(1.75,2.05*Math.sin(Math.PI/k)),.4,0]}if(D[a][b]===3){const u=A[a].find(v=>D[v][b]===2),v=A[u].find(v=>D[v][b]===1);if(A[u].length===2&&A[v].length===2)return[2.19,.4,1]}return[1.55,.22,0]}));
+ let seed=7,best=null;const rnd=()=>(seed=seed*16807%2147483647)/2147483647-.5;
+ const leaves=(u,f)=>{const k=A[u].filter(v=>v!==f);return k.length?k.reduce((s,v)=>s+leaves(v,u),0):1};
+ let c=0;for(let u=0;u<n;u++)if(Math.max(...D[u])<Math.max(...D[c]))c=u;
+ for(let t=0;t<14;t++){
+  const P=Array(n);P[c]=[0,0];
+  (function go(u,f,a0,a1,s){const k=A[u].filter(v=>v!==f);if(t)k.sort(()=>rnd());const L=k.reduce((q,v)=>q+leaves(v,u),0);let a=a0;for(const v of k){const w=(a1-a0)*leaves(v,u)/L;let g=a+w/2;if(A[u].length===2)g+=f>=0?s*.75:v===k[0]?.75:-.75;P[v]=[P[u][0]+Math.cos(g)+rnd()*.1,P[u][1]+Math.sin(g)+rnd()*.1];const o=Math.min(w,2.6);go(v,u,g-o/2,g+o/2,f<0&&A[u].length===2?v===k[0]?-1:1:-s);a+=w}})(c,-1,0,Math.PI*2,t%2?1:-1);
+  for(let i=0;i<320;i++){const h=i<220?1:.5;for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){const[g,k,both]=want[a][b];let x=P[b][0]-P[a][0],y=P[b][1]-P[a][1],d=Math.hypot(x,y)||.01;if(!both&&d>=g)continue;const f=(d-g)*k*h/d/2;P[a][0]+=x*f;P[a][1]+=y*f;P[b][0]-=x*f;P[b][1]-=y*f}}
+  const cr=(o,p,q)=>(p[0]-o[0])*(q[1]-o[1])-(p[1]-o[1])*(q[0]-o[0]);let X=0,near=9;
+  for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){const[a,b]=E[i],[c,d]=E[j];if(a===c||a===d||b===c||b===d)continue;if(cr(P[a],P[b],P[c])*cr(P[a],P[b],P[d])<0&&cr(P[c],P[d],P[a])*cr(P[c],P[d],P[b])<0)X++}
+  for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)near=Math.min(near,Math.hypot(P[a][0]-P[b][0],P[a][1]-P[b][1]));
+  const s=X*10-near;if(!best||s<best[0])best=[s,P];if(!X&&near>.6&&t>1)break;
+ }
+ return best[1];
+}
+const K=18;
+function even(p){                                                        // K points at equal steps along a line
+ const s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const L=s.at(-1),o=[];let j=0;
+ for(let i=0;i<K;i++){const t=L*i/(K-1);while(j<p.length-2&&s[j+1]<t)j++;const f=s[j+1]>s[j]?(t-s[j])/(s[j+1]-s[j]):0;o.push([p[j][0]+(p[j+1][0]-p[j][0])*f,p[j][1]+(p[j+1][1]-p[j][1])*f])}return o;
+}
+function graph(L){                                                       // counted lines of a real figure -> joints, neighbours, lines
+ const id=new Map(),A=[],P=[],W=new Map();const at=(x,y)=>{const k=x+','+y;if(!id.has(k)){id.set(k,A.length);A.push([]);P.push([x,y])}return id.get(k)};
+ for(const l of L){const p=[];for(let i=0;i<l.length;i+=2)p.push([l[i],l[i+1]]);const u=at(...p[0]),v=at(...p.at(-1));A[u].push(v);A[v].push(u);W.set(u+'>'+v,p);W.set(v+'>'+u,[...p].reverse())}
+ return{A,P,W};
+}
+const straight=(A,P)=>({A,P,W:{get:k=>k.split('>').map(i=>P[+i])}});
+function walk(G,root){                                                   // the lines in an order that is the same for every figure with this drawing
+ const out=[];(function go(u,f,d,dir){const k=G.A[u].filter(v=>v!==f).map(v=>{const p=G.W.get(u+'>'+v),q=p[Math.min(p.length-1,3)];return{v,c:sub(G.A,v,u),a:(Math.atan2(q[1]-p[0][1],q[0]-p[0][0])-dir+Math.PI*6)%(Math.PI*2),p}});
+  k.sort((x,y)=>x.c<y.c?1:x.c>y.c?-1:x.a-y.a);for(const e of k){out.push({d,p:even(e.p)});const q=e.p,z=q[Math.max(0,q.length-4)];go(e.v,u,d+1,Math.atan2(z[1]-q.at(-1)[1],z[0]-q.at(-1)[0]))}})(root,-1,0,Math.PI/2);return out;
+}
+function stand(P,root){                                                  // turn it so that it grows upwards from the point where it is held, and fit it in the picture
+ const n=P.length,m=P.reduce((s,p)=>[s[0]+p[0]/n,s[1]+p[1]/n],[0,0]),a=-Math.PI/2-Math.atan2(m[1]-P[root][1],m[0]-P[root][0]),c=Math.cos(a),s=Math.sin(a);return fitted(P.map(p=>[p[0]*c-p[1]*s,p[0]*s+p[1]*c]));
+}
+function fitted(P,box=[250,250,750,750]){const x=P.map(p=>p[0]),y=P.map(p=>p[1]),x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y),k=Math.min((box[2]-box[0])/Math.max(x1-x0,.8),(box[3]-box[1])/Math.max(y1-y0,.8));return P.map(p=>[(box[0]+box[2])/2+(p[0]-(x0+x1)/2)*k,(box[1]+box[3])/2+(p[1]-(y0+y1)/2)*k])}
+function lay(P,Q){                                                       // turn, mirror and size P so that it lies on Q as well as it can
+ const n=P.length;if(n<2)return Q.map(q=>[...q]);const c=Z=>Z.reduce((s,p)=>[s[0]+p[0]/n,s[1]+p[1]/n],[0,0]),a=c(P),b=c(Q);let best=null;
+ for(const m of[1,-1]){let x=0,y=0,s=0;P.forEach((p,i)=>{const u=(p[0]-a[0])*m,v=p[1]-a[1],z=Q[i][0]-b[0],w=Q[i][1]-b[1];x+=u*z+v*w;y+=u*w-v*z;s+=u*u+v*v});const h=Math.hypot(x,y);if(!best||h>best.h)best={h,m,k:h/s,c:x/h||1,s:y/h||0}}
+ return P.map(p=>{const u=(p[0]-a[0])*best.m,v=p[1]-a[1];return[b[0]+best.k*(u*best.c-v*best.s),b[1]+best.k*(u*best.s+v*best.c)]});
+}
+
+/* ---------- svg ---------- */
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const S=(t,a={},...k)=>{const e=document.createElementNS(NS,t);for(const n in a)e.setAttribute(n,a[n]);e.append(...k);return e};
+const H=(t,a={},...k)=>{const e=document.createElement(t);for(const n in a)n in e&&n!=='list'?e[n]=a[n]:e.setAttribute(n,a[n]);e.append(...k);return e};
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const d=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+const frame=b=>{const m=26,w=b[2]-b[0]+2*m,h=b[3]-b[1]+2*m;return`${b[0]-m} ${b[1]-m} ${w} ${h}`};
+const small=(f,o={})=>S('svg',{viewBox:frame(f.b),'aria-hidden':'true',...o},S('path',{d:f.o,fill:'currentColor','fill-rule':'evenodd'}));
+function sketch(A,root=0){                                               // a little red drawing by rule
+ const P=stand(layout(A),root),s=S('svg',{viewBox:'215 215 570 570','aria-hidden':'true'});
+ A.forEach((a,u)=>a.forEach(v=>u<v&&s.append(S('path',{d:d([P[u],P[v]]),stroke:'var(--red)','stroke-width':26,'stroke-linecap':'round',fill:'none'}))));
+ s.append(S('circle',{cx:P[root][0],cy:P[root][1],r:A.length>1?30:44,fill:'var(--red)'}));return s;
+}
+class Picture{
+ constructor(svg){this.svg=svg;this.body=S('path',{fill:'currentColor','fill-rule':'evenodd'});this.old=S('path',{fill:'currentColor','fill-rule':'evenodd'});this.g=S('g',{fill:'none',stroke:'var(--red)','stroke-linecap':'round','stroke-linejoin':'round'});this.ring=S('circle',{fill:'var(--bg)',stroke:'var(--red)'});svg.replaceChildren(this.old,this.body,this.g,this.ring);this.lines=[];this.box=[250,250,750,750];this.run=0}
+ show(to,{o='',b=[250,250,750,750],root,from=null,grow=false}){           // to: lines in order; from: where they start
+  const id=++this.run,N=to.length,a=from??this.lines.map(p=>p.map(q=>[...q])),keep=!grow&&a.length===N&&N>0,A0=keep||from?a:to.map(e=>e.p),D=Math.max(1,...to.map(e=>e.d+1)),b0=keep?this.box:b,o0=keep?this.body.getAttribute('d')||'':'';
+  this.g.replaceChildren(...to.map(()=>S('path',{'vector-effect':'non-scaling-stroke','stroke-width':3.2})));this.ring.setAttribute('vector-effect','non-scaling-stroke');this.ring.setAttribute('stroke-width',3);
+  this.old.setAttribute('d',o0);this.body.setAttribute('d',o);const L=[...this.g.children],G=grow&&N?Math.min(900,240+90*N):0,T=from||keep?G+(grow?120:0)+780:G;const ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2,clamp=t=>Math.max(0,Math.min(1,t));
+  const at=t=>{const s=T>G?ease(clamp((t-(T-780))/780)):1;let now=[];
+   to.forEach((e,i)=>{const p=e.p.map((q,j)=>[A0[i][j][0]+(q[0]-A0[i][j][0])*s,A0[i][j][1]+(q[1]-A0[i][j][1])*s]);now.push(p);const g=grow?clamp((t-G*e.d/(D+.6))/(G*1.6/(D+.6))):1;L[i].setAttribute('d',g<=0?'':d(g<1?p.slice(0,Math.max(2,Math.ceil(g*K))):p))});
+   this.lines=now;const r=N?[A0[0][0][0]+(root[0]-A0[0][0][0])*s,A0[0][0][1]+(root[1]-A0[0][0][1])*s]:root;this.box=b.map((v,i)=>b0[i]+(v-b0[i])*s);const f=frame(this.box);this.svg.setAttribute('viewBox',f);
+   const[,,w,h]=f.split(' '),R=this.svg.getBoundingClientRect(),u=Math.max(w/(R.width||1),h/(R.height||1));this.ring.setAttribute('cx',r[0]);this.ring.setAttribute('cy',r[1]);this.ring.setAttribute('r',(N?6.5:9)*u);
+   this.body.setAttribute('opacity',o?s:0);this.old.setAttribute('opacity',o0?1-s:0)};
+  if(still.matches||!T){at(T||1);return}
+  const t0=performance.now();const step=t=>{if(id!==this.run)return;at(Math.min(T,t-t0));if(t-t0<T)requestAnimationFrame(step)};at(0);requestAnimationFrame(step);
+ }
+}
+
+/* ---------- the rocks ---------- */
+const LAND={AM:'Armenia',AR:'Argentina',AU:'Australia',BR:'Brazil',BS:'the Bahamas',CA:'Canada',CL:'Chile',CO:'Colombia',DK:'Denmark',DZ:'Algeria',EG:'Egypt',ES:'Spain',FI:'Finland',FR:'France',GB:'Britain',GD:'Grenada',GP:'Guadeloupe',GY:'Guyana',IE:'Ireland',IM:'the Isle of Man',IN:'India',IR:'Iran',IT:'Italy',JO:'Jordan',KG:'Kyrgyzstan',KZ:'Kazakhstan',LS:'Lesotho',LY:'Libya',MN:'Mongolia',MX:'Mexico',NA:'Namibia',NI:'Nicaragua',NO:'Norway',PE:'Peru',PK:'Pakistan',PR:'Puerto Rico',PT:'Portugal',RU:'Russia',SA:'Saudi Arabia',SE:'Sweden',TJ:'Tajikistan',US:'the United States',UZ:'Uzbekistan',VC:'Saint Vincent',VE:'Venezuela',VU:'Vanuatu',ZA:'South Africa'};
+const fmt=n=>Number(n).toLocaleString('en'),many=(n,one,more)=>n===1?`one ${one}`:`${fmt(n)} ${more}`,land=c=>LAND[c]??c;
+const index=new Map(),ready=fetch('data/index.json').then(r=>r.json()).then(t=>{for(const[k,c,n,l,low]of t)index.set(k,{k,c,n,l,low})});
+const files=new Map();
+async function figures(k){const e=index.get(k);if(!e)return[];if(!files.has(e.c))files.set(e.c,fetch(`data/c${e.c}.json`).then(r=>r.json()).then(t=>new Map(t)));try{return(await files.get(e.c)).get(k)??[]}catch(x){files.delete(e.c);throw x}}
+function nearest(A){                                                      // take away as few ends as possible until somebody has made it
+ let level=new Map([[free(A),A]]);
+ for(let k=1;k<A.length;k++){const next=new Map();for(const G of level.values())G.forEach((a,u)=>{if(a.length===1&&next.size<500){const W=without(G,u),s=free(W);if(!next.has(s))next.set(s,W)}});
+  const hit=[...next.keys()].filter(s=>index.has(s)&&index.get(s).low).sort((x,y)=>index.get(y).n-index.get(x).n);if(hit.length)return{k,s:hit[0]};level=next}
+ return null;
+}
+const lines=n=>n===0?'It has no lines, only the dot.':n===1?'It is one line.':`It takes ${fmt(n)} lines.`;
+
+/* ---------- a number ---------- */
+const GOAT=/*goat*/{"k":"(()(())(())(()()(())))","root":"(()(())(())(()()(())))","f":{"i":5090,"w":"a goat","s":"Geghama Mountains","c":"AM","p":0,"b":[255,250,746,749],"o":"M550 251l45-1 33 5 24 7 20 8 18 13 9 12 9 9 12 13 11 15 10 20 5 15 0 29-3 17-13 46-8 22-8 17-14 22-7 9-15 16-10 7-1 4 0 4 8 19 7 13 8 10 16 13 1 3 0 2-3 1-7-1-5-2-9-6-7-6-12-12-8-12-4-10-5-6-11-6-9-3-8-2-12 0-9 1-56 17-24 5-39 5-18 2-36 0-5 1-1 2 1 2 9 7 9 11 15 15 6 8 9 8 23 29 4 7 7 15 1 7-1 3-1 0-3-1-9-9-7-11-14-13-27-31-32-28-15-11-4-1-2 2-1 4 2 16 1 18 1 11 1 44-5 45-3 12-2 2-1 0-3-3-3-10-4-29 1-64-3-34-1-8-5-13-6-7-7-4-4-1-15 0-18 5-17 7-13 9-10 11-12 18-3 2-2-1-1-2 0-3 6-13 11-16 8-8 27-16 17-6 22-2 54 2 13 2 57 0 20-2 24-4 59-14 30-5 21 0 21 7 3-1 0-1-4-14-2-13 1-22 3-20 1-17 5-29 1-18 0-24-4-17-9-18-7-9-9-9-10-6-9-3-8-2-34 0-19 3-22 10-18 13-10 10-18 10-18 9-37 29-4 2-3 0-1-3 1-3 7-10 6-6 60-45 8-5 7-7 9-5 13-6 18-6 20-3 25 0 14 2 14 4 15 6 11 8 7 7 6 9 3 6 7 20 4 16 2 13 0 12-3 18-1 15-6 34-5 33 1 10 3 5 4 2 5 0 4-3 5-4 9-14 9-14 4-12 10-27 8-32 4-19 4-24-1-20-6-15-10-17-13-14-6-8-16-19-5-4-4-3-17-8-10-3-20-4-13-1-39-1-21 1-22 4-23 9-13 7-13 8-39 39-31 21-23 22-8 11-7 7-4 2-3 0-1-1 0-4 4-9 10-15 21-19 20-14 22-20 12-11 6-9 7-6 20-16 18-8 21-8z","l":[[359,394,375,372,426,331,472,285,521,263,579,257,625,261,660,272,686,294],[686,294,726,344,732,360,734,389,718,460,701,501,675,534,656,541],[413,409,445,381,538,322,580,317,608,320,620,326],[620,326,640,342,659,384,660,434,647,510,650,534,656,541],[656,541,656,556,669,588,688,609,705,618],[656,541,656,554,625,548,592,548,520,568,416,575,409,581,384,581],[384,581,376,573,361,568,330,568,305,577],[305,577,278,595,259,624],[384,581,378,589,382,745],[384,581,409,581,418,600,492,679,502,699]]}}/*goat*/;
+const rock=new Picture($('rock'));let now={n:0,k:'',root:'',A:null,pick:0,list:[]},turn=0;
+const root=(G,code)=>{const i=G.A.map((_,u)=>u).filter(u=>sub(G.A,u,-1)===code);return i.sort((a,b)=>G.P[b][1]-G.P[a][1])[0]??0};
+function put(f,first){
+ const G=f.l.length?graph(f.l):{A:[[]],P:[[(f.b[0]+f.b[2])/2,(f.b[1]+f.b[3])/2]],W:new Map()},r=root(G,now.root),to=walk(G,r);let from=null;
+ if(first&&to.length){const P=lay(layout(G.A),G.P);from=walk(straight(G.A,P),r).map(e=>e.p);const same=walk(G,r);from=same.map((e,i)=>from[i])}
+ rock.show(to,{o:f.o,b:f.b,root:G.P[r],from,grow:first});
+ $('what').textContent=`is ${f.w} in ${land(f.c)}.`;$('where').textContent=f.s+(f.p&&f.w!=='a rock painting'?', painted':'');
+ $('rock').setAttribute('aria-label',`${f.w} in ${land(f.c)}, with the lines of its drawing in red`);
+}
+async function go(n,{pick=0,quiet=false}={}){
+ const me=++turn;$('rock').style.visibility='';n=Math.max(1,Math.min(99999999999,Math.floor(n)));if($('n').value!==String(n)&&!quiet)$('n').value=n;$('n').style.setProperty('--len',Math.max(3,String(n).length));$('less').disabled=n<2;
+ const wait=setTimeout(()=>{if(me===turn)$('where').textContent='Counting …'},350);
+ let A;try{if(n>4e6)await primes;A=await ask('tree',n);await ready}catch{clearTimeout(wait);if(me===turn){$('what').textContent='could not be loaded.';$('where').textContent='Try again in a moment.'}return}
+ clearTimeout(wait);if(me!==turn)return;const k=free(A),e=index.get(k);let list=[];try{list=await figures(k)}catch{}if(me!==turn)return;
+ const same=now.k===k&&now.n;now={n,k,root:sub(A,0,-1),A,pick:0,list};try{history.replaceState(null,'','#n'+n)}catch{}
+ $('near').hidden=true;const m=A.length-1;
+ if(list.length){now.pick=Math.min(pick,list.length-1);put(list[now.pick],!same);strip();
+  $('say').textContent=!m?'It has no lines, only the dot. A small round hollow like this in a rock is called a cup mark.':`${lines(m)} ${e.n===1?'Of all the figures counted, this is the only one with this drawing.':`${fmt(e.n)} figures on rocks in ${many(e.l,'country','countries')} have the same drawing.`}`}
+ else{const P=stand(layout(A),0),G=straight(A,P),x=P.map(p=>p[0]),y=P.map(p=>p[1]);rock.show(walk(G,0),{root:P[0],grow:true,b:[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]});
+  $('what').textContent='is on no rock we have found.';$('where').textContent='This is its drawing by the rule, not a carving.';$('rock').setAttribute('aria-label',`The drawing of ${n}: ${m} lines`);$('strip').replaceChildren();$('say').textContent=lines(m);
+  setTimeout(async()=>{const h=nearest(A);if(!h||me!==turn)return;const f=(await figures(h.s).catch(()=>[]))[0];if(!f||me!==turn)return;const l=index.get(h.s).low;
+   $('near').replaceChildren(small(f),H('span',{},`Take away ${h.k===1?'one line':fmt(h.k)+' lines'} and it is ${f.w} in ${land(f.c)}: `,H('u',{},fmt(l))));$('near').hidden=false;$('near').onclick=()=>{l<=99999999999?go(l):0;top()}},30)}
+ how(n,me);save();
+}
+const top=()=>$('number').scrollIntoView({behavior:still.matches?'auto':'smooth'});
+function strip(){$('strip').replaceChildren(...(now.list.length<2?[]:now.list.map((f,i)=>{const b=H('button',{type:'button',ariaLabel:`${f.w}, ${f.s}, ${land(f.c)}`,ariaPressed:String(i===now.pick),onclick(){now.pick=i;[...$('strip').children].forEach((c,j)=>c.ariaPressed=String(j===i));put(f,false);save()}},small(f));return b})))}
+async function how(n,me){
+ const f=await ask('factor',n);if(me!==turn)return;const card=async m=>{const A=await ask('tree',m);return H('button',{type:'button',ariaLabel:`Show ${m}`,onclick(){go(m);top()}},sketch(A),fmt(m))},put=(t,...k)=>{if(me===turn)$('how').replaceChildren(H('p',{},t),H('div',{className:'sum'},...k))};
+ if(n===1)return put('1 is a dot. Everything starts there.',await card(1));
+ if(f.length===1){const q=await ask('pi',n),e=q%100>10&&q%100<14?'th':['th','st','nd','rd'][q%10]??'th';return put(q===1?'2 is the first prime. So take the drawing 1, a dot, and hang it on one more line.':`${fmt(n)} is the ${fmt(q)}${e} prime. So take the drawing ${fmt(q)} and hang it on one more line.`,await card(q),H('span',{},'→'),await card(n))}
+ const c=[];if(f.length<7){for(const p of f){if(c.length)c.push(H('span',{},'×'));c.push(await card(p))}c.push(H('span',{},'='),await card(n));return put(`${f.map(fmt).join(' × ')} = ${fmt(n)}. So join those drawings at one point.`,...c)}
+ const each=[...new Set(f)].map(p=>[p,f.filter(q=>q===p).length]);for(const[p,r]of each)c.push(H('span',{},`${r} ×`),await card(p));   // many equal factors: say how often instead of drawing each
+ put(`The prime factors of ${fmt(n)} are ${each.map(([p,r])=>r>1?`${fmt(p)} (${r} times)`:fmt(p)).join(', ')}. So join that many of each drawing at one point.`,...c);
+}
+
+/* ---------- controls ---------- */
+let late;$('n').addEventListener('input',()=>{const v=$('n').value.replace(/\D/g,'').slice(0,11);if(v!==$('n').value)$('n').value=v;$('n').style.setProperty('--len',Math.max(3,v.length));clearTimeout(late);if(v)late=setTimeout(()=>+v?go(+v,{quiet:true}):nothing(),320)});
+$('n').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('n').blur()}if(e.key==='ArrowUp'){e.preventDefault();go(now.n+1)}if(e.key==='ArrowDown'){e.preventDefault();go(now.n-1)}});
+$('n').addEventListener('focus',()=>setTimeout(()=>$('n').select(),0));$('n').addEventListener('blur',()=>{if(!+$('n').value){clearTimeout(late);go(now.n)}});
+function nothing(){turn++;$('rock').style.visibility='hidden';$('strip').replaceChildren();$('how').replaceChildren();$('near').hidden=true;$('what').textContent='is nothing, not even a dot.';$('where').textContent='The drawings start at 1.';$('say').textContent=''}
+$('less').onclick=()=>go(now.n-1);$('more').onclick=()=>go(now.n+1);
+$('luck').onclick=async()=>{await ready;const c=[...index.values()].filter(e=>e.low&&e.low>9&&e.low<1e9&&e.k!==now.k),big=Math.random()<.5?c.filter(e=>e.n>20):c;go(big[Math.floor(Math.random()*big.length)].low)};
+$('see96').onclick=()=>{go(96);top()};
+addEventListener('hashchange',()=>{const m=/^#n(\d{1,11})$/.exec(location.hash);if(m&&+m[1]!==now.n)go(+m[1])});
+
+/* ---------- draw with a finger ---------- */
+const pad=$('pad'),ink=$('ink'),cx=ink.getContext('2d');let strokes=[],live=null,soon,mark=0;
+function paint(){
+ const r=pad.getBoundingClientRect(),q=devicePixelRatio||1;if(ink.width!==Math.round(r.width*q)){ink.width=Math.round(r.width*q);ink.height=Math.round(r.height*q)}
+ cx.setTransform(q*r.width,0,0,q*r.height,0,0);cx.clearRect(0,0,1,1);cx.lineCap=cx.lineJoin='round';cx.strokeStyle=cx.fillStyle=getComputedStyle(pad).color;cx.lineWidth=.036;
+ for(const s of strokes){cx.beginPath();s.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));if(s.length===1)cx.lineTo(s[0][0]+.0001,s[0][1]);cx.stroke()}
+ $('hint').hidden=strokes.length>0;$('undo').disabled=$('clear').disabled=!strokes.length;
+}
+const spot=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(v=>+Math.max(.02,Math.min(.98,v)).toFixed(4))};
+pad.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();clearTimeout(soon);mark++;live=[spot(e)];strokes.push(live);try{pad.setPointerCapture(e.pointerId)}catch{}$('count').replaceChildren();paint()});
+pad.addEventListener('pointermove',e=>{if(!live)return;for(const c of e.getCoalescedEvents?.()??[e]){const p=spot(c),q=live.at(-1);if(Math.hypot(p[0]-q[0],p[1]-q[1])>.004)live.push(p)}paint()});
+const lift=()=>{if(!live)return;live=null;clearTimeout(soon);soon=setTimeout(mineNow,450);save()};pad.addEventListener('pointerup',lift);pad.addEventListener('pointercancel',lift);
+pad.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+$('undo').onclick=()=>{strokes.pop();mark++;$('count').replaceChildren();paint();mineNow();save()};$('clear').onclick=()=>{strokes=[];mark++;$('count').replaceChildren();paint();mineNow();save()};
+new ResizeObserver(paint).observe(pad);
+
+const G0=240,PEN=9;
+function read(strokes){                                                   // the same counting as on the rocks: thick lines, their middle, joints, bends
+ const all=strokes.flat();if(!all.length)return null;const x=all.map(p=>p[0]),y=all.map(p=>p[1]),x0=Math.min(...x),y0=Math.min(...y),w=Math.max(...x)-x0,h=Math.max(...y)-y0,big=Math.max(w,h);
+ const dot=()=>({A:[[]],P:[[x0+w/2,y0+h/2]],L:[]});if(big<.05)return dot();
+ const k=(G0-44)/big,ox=(G0-w*k)/2-x0*k,oy=(G0-h*k)/2-y0*k,T=p=>[p[0]*k+ox,p[1]*k+oy],back=p=>[(p[0]-ox)/k,(p[1]-oy)/k];
+ // strokes that nearly touch are joined
+ const Z=strokes.map(s=>s.map(T)),join=[],team=Z.map((_,i)=>i),far=(a,b)=>{let m=[1e9];for(const p of a)for(const q of b){const e=Math.hypot(p[0]-q[0],p[1]-q[1]);if(e<m[0])m=[e,p,q]}return m};
+ const F=Z.map(s=>{const o=[s[0]];for(let i=1;i<s.length;i++){const a=o.at(-1),b=s[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3);for(let j=1;j<=n;j++)o.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}return o});
+ for(;;){let m=null;for(let i=0;i<F.length;i++)for(let j=i+1;j<F.length;j++)if(team[i]!==team[j]){const e=far(F[i],F[j]);if(!m||e[0]<m[0])m=[...e,i,j]}if(!m)break;if(m[0]>G0*.11)return{why:'pieces'};join.push([m[1],m[2]]);const a=team[m[3]],b=team[m[4]];team.forEach((t,i)=>{if(t===b)team[i]=a})}
+ const c=document.createElement('canvas');c.width=c.height=G0;const q=c.getContext('2d',{willReadFrequently:true});q.lineWidth=PEN;q.lineCap=q.lineJoin='round';for(const s of[...Z,...join]){q.beginPath();s.forEach((p,i)=>i?q.lineTo(...p):q.moveTo(...p));if(s.length===1)q.lineTo(s[0][0]+.1,s[0][1]);q.stroke()}
+ const D=q.getImageData(0,0,G0,G0).data,m=new Uint8Array(G0*G0);for(let i=0;i<m.length;i++)m[i]=D[4*i+3]>127?1:0;
+ // a small ring is filled in, like a head; a large ring has no number
+ const seen=new Uint8Array(m.length),N4=[1,-1,G0,-G0];let first=true;
+ for(let s=0;s<m.length;s++){if(m[s]||seen[s])continue;const Q=[s];seen[s]=1;for(const i of Q)for(const o of N4){const j=i+o;if(j<0||j>=m.length||(o===1&&j%G0===0)||(o===-1&&i%G0===0)||m[j]||seen[j])continue;seen[j]=1;Q.push(j)}if(first){first=false;continue}if(Q.length>G0*G0*.045)return{why:'ring'};for(const i of Q)m[i]=1}
+ return{...skeleton(m),back};
+}
+function skeleton(m){
+ const n=G0,I=Int32Array.from([-n,1-n,1,1+n,n,n-1,-1,-1-n]);
+ // how far each point is from the edge
+ const e=new Float32Array(m.length);for(let i=0;i<m.length;i++)e[i]=m[i]?1e4:0;const r2=Math.SQRT2;for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x;if(m[i])e[i]=Math.min(e[i],e[i-1]+1,e[i-n]+1,e[i-n-1]+r2,e[i-n+1]+r2)}for(let y=n-2;y>0;y--)for(let x=n-2;x>0;x--){const i=y*n+x;if(m[i])e[i]=Math.min(e[i],e[i+1]+1,e[i+n]+1,e[i+n+1]+r2,e[i+n-1]+r2)}
+ // thin it to its middle (Zhang and Suen)
+ const t=Uint8Array.from(m);for(let more=true;more;){more=false;for(const f of[0,1]){const del=[];for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const i=y*n+x;if(!t[i])continue;const p=[];for(let j=0;j<8;j++)p.push(t[i+I[j]]);const b=p.reduce((s,v)=>s+v,0);if(b<2||b>6)continue;let a=0;for(let j=0;j<8;j++)if(!p[j]&&p[(j+1)%8])a++;if(a!==1)continue;if(f?(p[0]&&p[2]&&p[6])||(p[0]&&p[4]&&p[6]):(p[0]&&p[2]&&p[4])||(p[2]&&p[4]&&p[6]))continue;del.push(i)}if(del.length)more=true;for(const i of del)t[i]=0}}
+ // points and steps between them
+ const V=new Map();for(let i=0;i<t.length;i++)if(t[i])V.set(i,[]);for(const[i,a]of V){for(const o of[1,n])if(t[i+o]){a.push(i+o);V.get(i+o).push(i)}for(const[o,u,v]of[[n+1,1,n],[n-1,-1,n]])if(t[i+o]&&!t[i+u]&&!t[i+v]){a.push(i+o);V.get(i+o).push(i)}}
+ { // nothing is hollow any more, so every loop of the thin line is only a knot in its pixels
+  const up=new Map(),Q=[V.keys().next().value];up.set(Q[0],-1);for(const i of Q)for(const j of V.get(i))if(!up.has(j)){up.set(j,i);Q.push(j)}for(const[i,a]of V)V.set(i,a.filter(j=>up.get(j)===i||up.get(i)===j))
+ }
+ const xy=i=>[i%n+.5,Math.floor(i/n)+.5],J=new Map(),E=[];for(const[i,a]of V)if(a.length!==2)J.set(i,{p:xy(i),r:e[i],e:[]});if(!J.size)return{A:[[]],P:[xy([...V.keys()][0])],L:[]};
+ const len=p=>{let s=0;for(let i=1;i<p.length;i++)s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return s};
+ const done=new Set();for(const i of J.keys())for(const s of V.get(i)){if(done.has(i+'>'+s))continue;const p=[xy(i)];let a=i,b=s;for(;;){p.push(xy(b));if(J.has(b))break;const c=V.get(b).find(v=>v!==a);a=b;b=c}done.add(i+'>'+s);done.add(b+'>'+a);const g={u:i,v:b,p,l:len(p)};if(i===b)return{why:'ring'};E.push(g);J.get(i).e.push(g);J.get(b).e.push(g)}
+ const drop=g=>{E.splice(E.indexOf(g),1);for(const j of[g.u,g.v]){const q=J.get(j);if(q)q.e=q.e.filter(z=>z!==g)}},from=(g,u)=>g.u===u?g.p:[...g.p].reverse(),other=(g,u)=>g.u===u?g.v:g.u;
+ const melt=()=>{for(const[i,q]of J)if(q.e.length===2){const[a,b]=q.e,u=other(a,i),v=other(b,i);if(u===i||v===i)continue;const p=[...from(a,u),...from(b,i).slice(1)];drop(a);drop(b);J.delete(i);const g={u,v,p,l:len(p)};E.push(g);J.get(u).e.push(g);J.get(v).e.push(g)}else if(!q.e.length&&J.size>1)J.delete(i)};
+ melt();
+ for(;;){ // little spurs go, shortest first
+  const g=E.filter(g=>{const a=J.get(g.u),b=J.get(g.v);if((a.e.length===1)===(b.e.length===1))return false;const j=a.e.length===1?b:a;return j.e.length>2&&g.l-j.r<PEN*.85}).sort((a,b)=>a.l-b.l)[0];if(!g)break;const u=J.get(g.u).e.length===1?g.u:g.v;drop(g);J.delete(u);melt()}
+ for(;;){ // joints that lie in one blob are one joint
+  const g=E.filter(g=>J.get(g.u).e.length>2&&J.get(g.v).e.length>2&&g.l<Math.max(PEN*1.55,.62*(J.get(g.u).r+J.get(g.v).r))).sort((a,b)=>a.l-b.l)[0];if(!g)break;const a=J.get(g.u),b=J.get(g.v),u=g.u,v=g.v,c=[(a.p[0]+b.p[0])/2,(a.p[1]+b.p[1])/2];drop(g);if(u===v)return{why:'ring'};
+  for(const z of[...b.e]){if(z.u===v)z.u=u;if(z.v===v)z.v=u;a.e.push(z)}a.p=c;a.r=Math.max(a.r,b.r);J.delete(v);for(const z of a.e){if(z.u===u&&z.v===u)return{why:'ring'};if(z.u===u)z.p[0]=c;else z.p[z.p.length-1]=c;z.l=len(z.p)}}
+ if(E.length!==J.size-1)return{why:'ring'};
+ if(E.length===1&&E[0].l<PEN*.9)return{A:[[]],P:[E[0].p[0]],L:[]};
+ // bends
+ const A=[],P=[],L=[],id=new Map();for(const[i,q]of J){id.set(i,A.length);A.push([]);P.push(q.p)}
+ for(const g of E){const p=[...g.p];let w=id.get(g.u),last=0;const a=J.get(g.u),b=J.get(g.v),cut=bends(p,a.e.length>2?a.r*.8:0,b.e.length>2?b.r*.8:0);for(const j of cut){const z=A.length;A.push([]);P.push(p[j]);A[w].push(z);A[z].push(w);L.push([w,z,p.slice(last,j+1)]);w=z;last=j}const z=id.get(g.v);A[w].push(z);A[z].push(w);L.push([w,z,p.slice(last)])}
+ return{A,P,L};
+}
+function bends(p,lo,hi){                                                  // places where the line has turned more than 60 degrees one way
+ const s=[0];for(let i=1;i<p.length;i++)s.push(s[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const tot=s.at(-1);if(tot-lo-hi<PEN*2)return[];const q=[];let j=0;for(let t=lo;t<=tot-hi;t++){while(j<p.length-2&&s[j+1]<t)j++;const f=(t-s[j])/((s[j+1]-s[j])||1);q.push([p[j][0]+(p[j+1][0]-p[j][0])*f,p[j][1]+(p[j+1][1]-p[j][1])*f,j])}
+ const n=q.length,L=n-1,sg=Math.max(1.5,.6*PEN,.03*L),k=Math.ceil(3*sg),g=[];let G=0;for(let i=-k;i<=k;i++){const v=Math.exp(-.5*(i/sg)**2);g.push(v);G+=v}
+ const at=(i,c)=>i<0?2*q[0][c]-q[Math.min(n-1,-i)][c]:i>=n?2*q[n-1][c]-q[Math.max(0,2*n-2-i)][c]:q[i][c],z=q.map((_,i)=>[0,1].map(c=>g.reduce((s,v,o)=>s+v*at(i+o-k,c),0)/G)),a=[];
+ for(let i=1;i<n;i++){let v=Math.atan2(z[i][1]-z[i-1][1],z[i][0]-z[i-1][0]);if(a.length){while(v-a.at(-1)>Math.PI)v-=2*Math.PI;while(v-a.at(-1)<-Math.PI)v+=2*Math.PI}a.push(v)}
+ const X=Math.PI/3,out=[];let l=0,h=0,run=0;for(let i=1;i<a.length;i++){if(a[i]<a[l])l=i;if(a[i]>a[h])h=i;if(!run){if(a[i]-a[l]>=X){run=1;h=i;out.push([l,i])}else if(a[h]-a[i]>=X){run=-1;l=i;out.push([h,i])}}else if(run>0){if(a[h]-a[i]>=X){out.at(-1)[1]=h;run=-1;out.push([h,i]);l=i}}else if(a[i]-a[l]>=X){out.at(-1)[1]=l;run=1;out.push([l,i]);h=i}}
+ if(out.length)out.at(-1)[1]=run>0?h:l;return out.map(([s,e])=>{const m=(a[s]+a[e])/2;let b=s;for(let i=s;i<=e;i++)if(Math.abs(a[i]-m)<Math.abs(a[b]-m))b=i;return Math.max(1,Math.min(p.length-2,q[b][2]))}).filter((v,i,t)=>!i||v>t[i-1]);
+}
+async function mineNow(){
+ const me=++mark,box=$('mine');if(!strokes.length){box.replaceChildren();return}const R=read(strokes);if(!R)return;
+ if(R.why){box.replaceChildren(H('p',{},R.why==='ring'?'You closed a large ring, and a ring has no number. Leave a gap in it, or take it away. A small ring, like a head, is fine.':'Your drawing is in pieces. Join them, and it gets a number.'));$('count').replaceChildren();return}
+ const back=R.back??(p=>p);$('count').setAttribute('viewBox','0 0 1 1');$('count').replaceChildren(...R.L.map(([, ,p])=>S('path',{d:'M'+p.map(back).map(q=>q[0].toFixed(4)+' '+q[1].toFixed(4)).join('L'),fill:'none',stroke:'var(--red)','stroke-width':.0085,'stroke-linecap':'round','stroke-linejoin':'round'})),...R.P.map(p=>{const q=back(p);return S('circle',{cx:q[0],cy:q[1],r:.0125,fill:'var(--bg)',stroke:'var(--red)','stroke-width':.006})}));
+ await ready;const k=free(R.A),e=index.get(k);let n=e?.low??null,dig=0;if(!n){await primes;const w=await ask('lowest',R.A);n=w.n;dig=w.digits}if(me!==mark)return;
+ const head=H('b',{},n?fmt(n):`A number with ${dig} digits`),m=R.A.length-1,kids=[H('p',{},n?'You drew':'You drew'),head];kids[0].style.marginBottom='4px';
+ if(e){const list=await figures(k).catch(()=>[]);if(me!==mark)return;kids.push(H('p',{},e.n===1?`Somebody made the same drawing before you. One figure in ${land(list[0]?.c)} has it.`:`${fmt(e.n)} figures on rocks in ${many(e.l,'country','countries')} have the same drawing.`),H('div',{className:'strip'},...list.map((f,i)=>H('button',{type:'button',ariaLabel:`${f.w}, ${land(f.c)}`,onclick(){if(n<=99999999999){go(n,{pick:i});top()}}},small(f)))))}
+ else{const h=nearest(R.A),f=h&&(await figures(h.s).catch(()=>[]))[0];if(me!==mark)return;kids.push(H('p',{},`${lines(m)} Nobody we know of has made it.`+(f?` Take away ${h.k===1?'one line':fmt(h.k)+' lines'} and it is ${f.w} in ${land(f.c)}.`:'')));if(f)kids.push(H('div',{className:'strip'},H('button',{type:'button',ariaLabel:`${f.w}, ${land(f.c)}`,onclick(){const l=index.get(h.s).low;if(l<=99999999999){go(l);top()}}},small(f))))}
+ box.replaceChildren(...kids);
+}
+
+/* ---------- the first numbers, the shell ---------- */
+fetch('data/shell.json').then(r=>r.json()).then(([g,...rooms])=>{
+ const s=$('nautilus'),poly=a=>{let t='M';for(let i=0;i<a.length;i+=2)t+=(i?'L':'')+a[i]+' '+a[i+1];return t},x=[],y=[];g.wall.forEach((v,i)=>(i%2?y:x).push(v));const m=14,x0=Math.min(...x)-m,y0=Math.min(...y)-m;s.setAttribute('viewBox',`${x0} ${y0} ${Math.max(...x)+m-x0} ${Math.max(...y)+m-y0}`);
+ const open=n=>()=>{go(n);top()};
+ const label=(n,[x,y],size,c)=>{const l=S('text',{x,y:y+size*.3635,class:c,style:`font-size:${size}px`},String(n));s.append(l)};
+ for(const[n,i,room,at,num,size,o]of rooms){const d=poly(room)+'Z';s.append(S('path',{d,fill:i?'none':'var(--field)',stroke:'currentColor','stroke-width':i?4:6}));if(i)s.append(S('path',{d:o,transform:`translate(${at[0]} ${at[1]}) scale(${at[2]})`,fill:'currentColor','fill-rule':'evenodd'}));label(n,num,size,i?'':'gone')}
+ s.append(S('path',{d:poly(g.wall),fill:'none',stroke:'currentColor','stroke-width':10,'stroke-linejoin':'round'}),S('path',{d:poly(g.inner),fill:'none',stroke:'currentColor','stroke-width':3}),S('path',{d:g.dot,transform:`translate(${g.at[0]} ${g.at[1]}) scale(${g.at[2]})`,fill:'currentColor'}));label(1,[0,0],g.size,'one');
+ for(const[n,,room]of rooms){const h=S('path',{d:poly(room)+'Z',class:'room',tabindex:0,role:'button','aria-label':`Show ${n}`});h.addEventListener('click',open(n));h.addEventListener('keydown',e=>{if(e.key==='Enter')open(n)()});s.append(h)}
+}).catch(()=>{});
+
+/* ---------- start, and stay where we were after an update ---------- */
+const state=()=>({n:now.n||666,pick:now.pick,strokes});const save=()=>{try{window.claude?.hot?.snapshot(state)}catch{}};
+function start(d){const m=/^#n(\d{1,11})$/.exec(location.hash);if(Array.isArray(d?.strokes)&&d.strokes.length){strokes=d.strokes;paint();mineNow()}else paint();const n=d?.n||(m?+m[1]:666);if(GOAT&&n===666&&!d?.n){now={n:666,k:GOAT.k,root:GOAT.root,A:null,pick:0,list:[GOAT.f]};put(GOAT.f,true)}go(n,{pick:d?.pick||0})}
+const hot=window.claude?.hot;save();if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>

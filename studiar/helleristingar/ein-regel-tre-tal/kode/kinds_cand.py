@@ -1,0 +1,11 @@
+"""candidates for one typical figure of each kind in the database"""
+import sys;sys.path.insert(0,'work')
+from deep import *
+K=[('people',['anthropomorph']),('four-legged',['quadruped_other']),('goats, sheep',['caprid']),('Bronze Age ships',['bronze_age_ship']),('signs',['geometric']),('wheels',['sun_wheel']),('stupas',['stupa']),('weapons',['weapon']),('spirals',['geometric_spiral']),('elk',['elk_moose']),('hunters, warriors',['hunter_warrior']),('tamgas',['tamga','tribal_mark']),('deer',['deer']),('rings',['circle','ring','concentric_circle']),('fish',['fish']),('cattle',['bovid']),('Stone Age boats',['stone_age_boat']),('footprints',['footprint']),('tracks',['animal_track']),('birds',['bird']),('riders',['rider']),('masks',['mask']),('suns',['solar_symbol']),('dogs, wolves',['canid']),('snakes',['snake']),('hands',['handprint']),('horses',['horse']),('Pictish signs',['pictish_symbol']),('turtles',['turtle']),('wagons, ploughs',['chariot_plough']),('big cats',['feline_predator']),('reindeer',['reindeer']),('Buddhas',['buddhist_figure']),('whales',['beluga_whale','whale_cetacean']),('axes',['axe_weapon']),('shields',['shield']),('lur blowers',['lur_blower']),('trees',['tree']),('lizards',['lizard']),('houses',['hut_structure','architecture']),('crosses',['cross']),('skiers',['skier'])]
+if __name__=='__main__':
+    d=everything();d=d[d.ok&~d.id.isin(AVOID)];also_atlas();a,b=int(sys.argv[1]),int(sys.argv[2]);n=14;c=13.;fig=page(n*c+22,(b-a)*c);ax=canvas(fig);O={}
+    for r,(t,k) in enumerate(K[a:b]):
+        q=d[d.catalogue.isin(k)];z=q[(q.share>=.8)&(q.rough<1.6)&(q.area>q.area.quantile(.3))] if len(q)>60 else q;z=z.sample(min(n,len(z)),random_state=int(sys.argv[3]) if len(sys.argv)>3 else 3);y=(b-a-r-.5)*c;ax.text(0,y,f'{a+r} {t}\n{len(q)}',fontsize=8,va='center');O[a+r]=z.id.tolist()
+        for i,f in enumerate(z.id):
+            X=np.vstack(outline(f));w,h=np.ptp(X,0);s=min(c*.86/w,c*.86/h);soft(ax,f,22+(i+.5)*c,y,s);ax.text(22+i*c+.3,y+c*.5,str(i),fontsize=6,color='red',va='top')
+    fig.savefig(f'tmp/look/kinds{a}.png',dpi=150);json=__import__('json');json.dump(O,open(f'tmp/kinds{a}{"_"+sys.argv[3] if len(sys.argv)>3 else ""}.json','w'));print({t:len(d[d.catalogue.isin(k)]) for t,k in K[a:b]})

@@ -1,0 +1,5 @@
+"""The people with their arms hanging, spread or raised, from the long edition (deep/people/fig_wave_black.py), with a little more room at the sides, and with two drawn a seventh of a millimetre heavier, for a press would lose their hairlines."""
+import sys,subprocess
+f='deep/people/fig_wave_black.py';t=open(f,encoding='utf8').read()
+for a,b in (('cw*.93/w','cw*.87/w'),("    try: man(ax,r,","    n0=len(ax.patches)\n    try: man(ax,r,"),("    except Exception as e: bad.append((i,repr(e)[:60]))","    except Exception as e: bad.append((i,repr(e)[:60]))\n    if j in (126,239): [(p.set_edgecolor(p.get_facecolor()),p.set_linewidth(.42)) for p in ax.patches[n0:]]"),("fig.savefig('deep/people/figs/wave_black.pdf');fig.savefig('deep/people/figs/wave_black.png',dpi=170)","fig.savefig('g12/new/wave_full.pdf')")): assert t.count(a)==1,a;t=t.replace(a,b)
+sys.path.insert(0,'work');exec(compile(t,f,'exec'),{'__name__':'__main__','__file__':f});subprocess.run([sys.executable,'g12/thin.py','g12/new/wave_full.pdf','g12/new/wave.pdf'],check=True)
